@@ -56,14 +56,14 @@ const sideBarVariants = cva(
     variants: {
       variant: {
         plain: '',
-        // Colour and photo come from theme.css; docked, the sidebar floats as a card at least a screen tall.
+        // Colour and texture come from theme.css; docked, the sidebar floats as a card at least a screen tall.
         branded: '',
-        photo: '',
+        texture: '',
       },
     },
     compoundVariants: [
       {
-        variant: ['branded', 'photo'],
+        variant: ['branded', 'texture'],
         className: [
           'dark',
           'lg:self-start lg:rounded-2xl lg:min-h-(--side-bar-min-height) lg:in-data-[sidebar-size=rail]:w-16',

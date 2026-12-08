@@ -11,9 +11,9 @@
      --primary: #016836;
      --primary-foreground: #ffffff;
      --tint: 0.03;            neutrals' share of the primary's chroma (0 = plain grey)
-     --sidebar-image: url("/sidebar.jpg");
+     --sidebar-texture: var(--sidebar-texture-chalkboard);   texture SideBar: science (default), chalkboard
    }
-   .dark {                    also covers a branded/photo SideBar, which carries .dark
+   .dark {                    also covers a branded/texture SideBar, which carries .dark
      --primary: #197944;
      --primary-foreground: #ffffff;
    }

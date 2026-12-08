@@ -50,6 +50,7 @@ import {
   currentThemeMode,
   DEFAULT_THEME_SETTINGS,
   sameThemeSettings,
+  SIDEBAR_TEXTURES,
   subscribeThemeSettings,
   THEME_PRESETS,
   themeProblems,
@@ -73,12 +74,6 @@ const RADII = [
   { value: "0.375", label: "Tight" },
   { value: "0.625", label: "Default" },
   { value: "0.875", label: "Round" },
-] as const;
-
-const PHOTO_POSITIONS = [
-  { value: "25% bottom", label: "Left" },
-  { value: "center bottom", label: "Centre" },
-  { value: "75% bottom", label: "Right" },
 ] as const;
 
 const BRAND_COLOURS = ["#6c47ff", "#016836", "#1d3a8a", "#7a1f2b", "#0f766e", "#b45309", "#334155"];
@@ -107,8 +102,6 @@ export type ThemeBuilderProps = {
   baseLabel?: string;
   /** A project's own presets, shown before the library's. */
   presets?: ThemePreset[];
-  /** The photo a sidebar starts from when the photo style is first chosen. */
-  defaultSideBarImage?: string;
   /** Called after a save: the theme kept, or null when it went back to the theme underneath. */
   onSaved?: (modes: ThemeModes | null) => void;
   /** Called whenever the theme on screen changes, saved or not. */
@@ -472,7 +465,6 @@ export function ThemeBuilder({
   appDefault,
   baseLabel = "the default theme",
   presets = [],
-  defaultSideBarImage = "",
   onSaved,
   onChange,
   className,
@@ -675,32 +667,22 @@ export function ThemeBuilder({
               <Row label="Corners" hint="How round boxes, buttons and fields are">
                 <SegmentControl size="sm" segments={RADII} value={String(settings.radius)} onValueChange={(v) => update({ radius: Number(v) })} />
               </Row>
-              <Row label="Sidebar" hint="Branded and photo float as a card">
+              <Row label="Sidebar" hint="Branded and texture float as a card">
                 <SegmentControl
                   size="sm"
                   segments={[
                     { value: "plain", label: "Plain" },
                     { value: "branded", label: "Branded" },
-                    { value: "photo", label: "Photo" },
+                    { value: "texture", label: "Texture" },
                   ]}
                   value={settings.sideBar}
-                  onValueChange={(v) =>
-                    update({
-                      sideBar: v as ThemeSettings["sideBar"],
-                      sideBarImage: v === "photo" && !settings.sideBarImage ? defaultSideBarImage : settings.sideBarImage,
-                    })
-                  }
+                  onValueChange={(v) => update({ sideBar: v as ThemeSettings["sideBar"] })}
                 />
               </Row>
-              {settings.sideBar === "photo" && (
-                <>
-                  <Row label="Photo" hint="The photo's web address">
-                    <Input value={settings.sideBarImage} onChange={(e) => update({ sideBarImage: e.target.value })} placeholder="https://…" className="w-64" />
-                  </Row>
-                  <Row label="Photo framing" hint="Which part of the photo the narrow sidebar shows">
-                    <SegmentControl size="sm" segments={PHOTO_POSITIONS} value={settings.sideBarImagePosition} onValueChange={(v) => update({ sideBarImagePosition: v })} />
-                  </Row>
-                </>
+              {settings.sideBar === "texture" && (
+                <Row label="Texture" hint="Tiled under the brand colour">
+                  <TexturePicker value={settings.sideBarTexture} onChange={(sideBarTexture) => update({ sideBarTexture })} />
+                </Row>
               )}
               <Row label="Keep status colours apart from the brand" hint="Moves success to another hue when the brand is green">
                 <Switch checked={settings.fixStatusClash} onCheckedChange={(fixStatusClash) => update({ fixStatusClash })} />
@@ -759,6 +741,34 @@ export function ThemeBuilder({
         successMessage="Theme saved"
         errorMessage="Couldn't save the theme. Try again."
       />
+    </div>
+  );
+}
+
+/** The sidebar textures as swatches, each over the brand colour as the sidebar shows it, with their credits beneath. */
+function TexturePicker({ value, onChange }: { value: ThemeSettings["sideBarTexture"]; onChange: (id: ThemeSettings["sideBarTexture"]) => void }) {
+  const credits = SIDEBAR_TEXTURES.filter((t) => t.credit).map((t) => `${t.name} ${t.credit}`);
+  return (
+    <div className="flex flex-col items-end gap-2">
+      <div role="radiogroup" aria-label="Texture" className="flex gap-2">
+        {SIDEBAR_TEXTURES.map((t) => (
+          <button
+            key={t.id}
+            type="button"
+            role="radio"
+            aria-checked={value === t.id}
+            aria-label={t.name}
+            title={t.name}
+            onClick={() => onChange(t.id)}
+            className={cn(
+              "size-12 rounded-md ring-1 ring-border outline-offset-2 transition-[outline-color] focus-visible:outline-2 focus-visible:outline-ring",
+              value === t.id && "outline-2 outline-primary"
+            )}
+            data-sidebar-texture-swatch={t.id}
+          />
+        ))}
+      </div>
+      {credits.length > 0 && <p className="text-muted-foreground max-w-64 text-right text-xs">{credits.join("; ")}</p>}
     </div>
   );
 }

@@ -10,7 +10,18 @@
 
 export type NeutralsMode = 'classic' | 'tinted';
 export type FocusStyle = 'neutral' | 'brand';
-export type SideBarStyle = 'plain' | 'branded' | 'photo';
+export type SideBarStyle = 'plain' | 'branded' | 'texture';
+export type SideBarTexture = 'science' | 'chalkboard';
+
+/**
+ * The textures a `texture` sidebar can tile, each a seamless image in ascendra-ui/assets/sidebar-textures/ that
+ * theme.css names (--sidebar-texture-{id}). Each is used under its free licence with attribution: show `credit`
+ * wherever the textures are offered (ThemeBuilder does), or in the app's credits.
+ */
+export const SIDEBAR_TEXTURES: { id: SideBarTexture; name: string; credit: string }[] = [
+  { id: 'science', name: 'Science', credit: 'designed by brgfx - Magnific.com' },
+  { id: 'chalkboard', name: 'Chalkboard', credit: 'designed by Olga_spb - Magnific.com' },
+];
 
 export type ThemeSettings = {
   /** The preset or saved theme these settings started from — kept while fine-tuning. */
@@ -21,8 +32,8 @@ export type ThemeSettings = {
   focus: FocusStyle;
   radius: number;
   sideBar: SideBarStyle;
-  sideBarImage: string;
-  sideBarImagePosition: string;
+  /** The texture a `texture` sidebar tiles. */
+  sideBarTexture: SideBarTexture;
   fixStatusClash: boolean;
 };
 
@@ -60,8 +71,7 @@ export const DEFAULT_THEME_SETTINGS: ThemeSettings = {
   focus: 'neutral',
   radius: LIBRARY_RADIUS,
   sideBar: 'plain',
-  sideBarImage: '',
-  sideBarImagePosition: 'center bottom',
+  sideBarTexture: 'science',
   fixStatusClash: true,
 };
 
@@ -81,27 +91,27 @@ export const THEME_PRESETS: ThemePreset[] = [
   {
     id: 'school-green',
     name: 'School green',
-    description: 'Deep green brand, tinted neutrals, the school building under the sidebar.',
+    description: 'Deep green brand, tinted neutrals, a doodle texture under the sidebar.',
     settings: {
       ...DEFAULT_THEME_SETTINGS,
       preset: 'school-green',
       primary: '#016836',
       neutrals: 'tinted',
-      sideBar: 'photo',
-      sideBarImage: '/showcase/sidebar-school.jpg',
+      sideBar: 'texture',
+      sideBarTexture: 'science',
     },
   },
   {
     id: 'navy',
     name: 'Navy',
-    description: 'Navy brand, tinted neutrals, a branded gradient sidebar.',
-    settings: { ...DEFAULT_THEME_SETTINGS, preset: 'navy', primary: '#1d3a8a', neutrals: 'tinted', sideBar: 'branded' },
+    description: 'Navy brand, tinted neutrals, a chalkboard texture under the sidebar.',
+    settings: { ...DEFAULT_THEME_SETTINGS, preset: 'navy', primary: '#1d3a8a', neutrals: 'tinted', sideBar: 'texture', sideBarTexture: 'chalkboard' },
   },
   {
     id: 'maroon',
     name: 'Maroon',
-    description: 'Maroon brand, tinted neutrals, a branded gradient sidebar.',
-    settings: { ...DEFAULT_THEME_SETTINGS, preset: 'maroon', primary: '#7a1f2b', neutrals: 'tinted', sideBar: 'branded' },
+    description: 'Maroon brand, tinted neutrals, a doodle texture under the sidebar.',
+    settings: { ...DEFAULT_THEME_SETTINGS, preset: 'maroon', primary: '#7a1f2b', neutrals: 'tinted', sideBar: 'texture', sideBarTexture: 'science' },
   },
 ];
 
@@ -213,9 +223,8 @@ function vars(s: ThemeSettings): Record<string, string> {
     out['--focus-halo'] = 'color-mix(in oklab, var(--primary) 16%, transparent)';
     out['--focus-edge'] = 'color-mix(in oklab, var(--primary) 55%, transparent)';
   }
-  if (s.sideBar === 'photo' && s.sideBarImage) {
-    out['--sidebar-image'] = `url("${s.sideBarImage}")`;
-    if (s.sideBarImagePosition !== 'center bottom') out['--sidebar-image-position'] = s.sideBarImagePosition;
+  if (s.sideBar === 'texture' && s.sideBarTexture !== 'science') {
+    out['--sidebar-texture'] = `var(--sidebar-texture-${s.sideBarTexture})`;
   }
   if (s.fixStatusClash && clashes(primary, 'positive')) {
     out['--positive-light'] = movedPositive(primary);
@@ -231,7 +240,7 @@ export type ThemeMode = 'light' | 'dark';
 export type ThemeModes = Record<ThemeMode, ThemeSettings>;
 
 const MODES: ThemeMode[] = ['light', 'dark'];
-// Each mode's rule also covers a nested .dark — a branded or photo SideBar carries one, and theme.css's .dark rule
+// Each mode's rule also covers a nested .dark — a branded or texture SideBar carries one, and theme.css's .dark rule
 // would otherwise reset --primary to the library's inside it.
 const MODE_SELECTOR: Record<ThemeMode, string> = {
   light: ':root:not(.dark),\n:root:not(.dark) .dark',
@@ -247,6 +256,7 @@ const LEGACY_INLINE_VARS = [
   '--focus-edge',
   '--sidebar-image',
   '--sidebar-image-position',
+  '--sidebar-texture',
   '--positive-light',
   '--positive-dark',
   '--chart-3-light',
@@ -325,7 +335,22 @@ export function applyThemeSettings(s: ThemeSettings | ThemeModes, root: HTMLElem
   applyResolved(resolve('light' in s ? s : bothModes(s)), root);
 }
 
-const withDefaults = (s: Partial<ThemeSettings> | undefined): ThemeSettings => ({ ...DEFAULT_THEME_SETTINGS, ...s });
+const TEXTURE_IDS = new Set<string>(SIDEBAR_TEXTURES.map((t) => t.id));
+
+/**
+ * Stored settings with the library's defaults filled in. A theme saved before textures replaced the photo sidebar
+ * (`sideBar: 'photo'`, `sideBarImage`) becomes the default texture; an unknown texture becomes the default too.
+ */
+const withDefaults = (s: Partial<ThemeSettings> | undefined): ThemeSettings => {
+  const { sideBarImage: _image, sideBarImagePosition: _position, ...rest } = (s ?? {}) as Partial<ThemeSettings> & {
+    sideBarImage?: unknown;
+    sideBarImagePosition?: unknown;
+  };
+  const out = { ...DEFAULT_THEME_SETTINGS, ...rest };
+  if ((out.sideBar as string) === 'photo') out.sideBar = 'texture';
+  if (!TEXTURE_IDS.has(out.sideBarTexture)) out.sideBarTexture = DEFAULT_THEME_SETTINGS.sideBarTexture;
+  return out;
+};
 
 /** The saved settings for each mode, a mode never chosen with the library defaults; null when nothing is saved. */
 function parseSavedModes(raw: string | null): ThemeModes | null {
@@ -534,7 +559,7 @@ export function parseThemeSnapshot(snapshot: string): ThemeState {
 /** The sidebar style a runtime theme asked for in the mode on screen, or null — SideBar follows it when it has no variant prop. */
 export function readSideBarStyle(): SideBarStyle | null {
   const style = document.documentElement.getAttribute(`data-side-bar-style-${currentThemeMode()}`);
-  return style === 'branded' || style === 'photo' ? style : null;
+  return style === 'branded' || style === 'texture' ? style : null;
 }
 
 /** The app/globals.css lines, the <html> attributes and the SideBar prop that make these settings permanent. */
@@ -608,7 +633,7 @@ export function checkThemeSettings(s: ThemeSettings, mode: ThemeMode = 'light'):
       label: 'Sidebar muted text on the brand colour',
       ratio,
       level: grade(ratio, 4.5),
-      detail: `${ratio.toFixed(2)}:1 at its weakest — needs 4.5:1${s.sideBar === 'photo' ? ' (before the photo)' : ''}`,
+      detail: `${ratio.toFixed(2)}:1 at its weakest — needs 4.5:1${s.sideBar === 'texture' ? ' (before the texture)' : ''}`,
     });
   }
 

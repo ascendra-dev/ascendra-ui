@@ -259,7 +259,7 @@ export function SidebarMenuDocContent() {
 
         <div className="space-y-3">
           <h3 className="text-sm font-medium text-foreground">
-            Branded and photo sidebars
+            Branded and texture sidebars
           </h3>
           <p className="text-xs text-muted-foreground">
             <code className="rounded bg-muted px-1 font-mono text-xs">
@@ -267,10 +267,10 @@ export function SidebarMenuDocContent() {
             </code>{" "}
             fills the sidebar with a deep gradient of the primary;{" "}
             <code className="rounded bg-muted px-1 font-mono text-xs">
-              variant=&quot;photo&quot;
+              variant=&quot;texture&quot;
             </code>{" "}
-            lays a photo under the same colour, keeping only its light and
-            dark. Docked, both float as a card at least a screen tall; in the
+            tiles a doodle texture under the same colour, keeping only its
+            light and dark. Docked, both float as a card at least a screen tall; in the
             slide-in menu they fill it. Menu items, headers and search turn
             white-on-colour on their own.
           </p>
@@ -278,12 +278,11 @@ export function SidebarMenuDocContent() {
             code={`// app/globals.css
 :root {
   --primary: #016836;
-  --sidebar-image: url("/sidebar.jpg");      /* photo variant only */
-  --sidebar-image-position: center bottom;  /* which part shows; the photo sits at the bottom */
+  --sidebar-texture: var(--sidebar-texture-chalkboard);  /* texture variant: science (default), chalkboard */
 }
 
 // app/layout.tsx
-<SideBar variant="photo">
+<SideBar variant="texture">
   <SideBarLayoutToggle />
   <SideBarSearch>…</SideBarSearch>
 </SideBar>`}

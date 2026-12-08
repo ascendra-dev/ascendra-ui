@@ -508,30 +508,38 @@
 
 /* ── BRANDED SIDEBAR ──────────────────────────────────────────
    <SideBar variant="branded">: a deep gradient of the primary.
-   <SideBar variant="photo">: --sidebar-image under the same colour —
-   the photo keeps only its light and dark (luminosity blend), and a
-   veil keeps the menu text readable over it. The photo is as tall as
-   the sidebar's minimum height and sits at its bottom, so it keeps
-   its size when a menu opens or closes.
+   <SideBar variant="texture">: a doodle texture tiled under the same
+   colour — it keeps only its light and dark (luminosity blend), and a
+   veil keeps the menu text readable over it. --sidebar-texture names
+   one of the library's textures (--sidebar-texture-science, the
+   default, -chalkboard), each a seamless tile in
+   ascendra-ui/assets/sidebar-textures/. Credits: Science designed by
+   brgfx, Chalkboard by Olga_spb - Magnific.com (free licence with
+   attribution; SIDEBAR_TEXTURES holds the credit lines).
    Inside either, the surface tokens turn white-on-colour, so menu
    items, headers and search need no variant of their own. */
 :root {
-  --sidebar-image: none;
-  --sidebar-image-position: center bottom;
-  --sidebar-brand-bg:
-    radial-gradient(22rem 26rem at 15% 0%, oklch(from var(--primary) 0.56 calc(c * 1.1) h / 0.7), transparent 70%),
-    radial-gradient(18rem 20rem at 100% 100%, oklch(from var(--primary) 0.18 calc(c * 0.6) calc(h + 12) / 0.6), transparent 75%),
-    linear-gradient(
-      165deg,
-      oklch(from var(--primary) 0.38 calc(c * 0.95) h) 0%,
-      oklch(from var(--primary) 0.29 calc(c * 0.8) h) 55%,
-      oklch(from var(--primary) 0.22 calc(c * 0.62) calc(h + 8)) 100%
-    );
-  --sidebar-photo-veil: linear-gradient(
+  --sidebar-texture-science: url("../assets/sidebar-textures/science.jpg");
+  --sidebar-texture-chalkboard: url("../assets/sidebar-textures/chalkboard.jpg");
+  --sidebar-texture: var(--sidebar-texture-science);
+  --sidebar-texture-size: 260px;
+  /* The glow (two layers) is drawn on top of a texture too, so a textured sidebar keeps its gradient. */
+  --sidebar-brand-glow:
+    radial-gradient(24rem 44rem at 15% 0%, oklch(from var(--primary) 0.56 calc(c * 1.1) h / 0.55), transparent 72%),
+    radial-gradient(20rem 28rem at 100% 100%, oklch(from var(--primary) 0.16 calc(c * 0.6) calc(h + 12) / 0.6), transparent 75%);
+  --sidebar-brand-base: linear-gradient(
+    170deg,
+    oklch(from var(--primary) 0.38 calc(c * 0.95) h) 0%,
+    oklch(from var(--primary) 0.29 calc(c * 0.8) h) 70%,
+    oklch(from var(--primary) 0.22 calc(c * 0.62) calc(h + 8)) 100%
+  );
+  --sidebar-brand-bg: var(--sidebar-brand-glow), var(--sidebar-brand-base);
+  /* Dark enough under a texture for the white menu text. */
+  --sidebar-texture-veil: linear-gradient(
     to bottom,
-    oklch(from var(--primary) 0.3 calc(c * 0.9) h / 0.94) 0%,
-    oklch(from var(--primary) 0.3 calc(c * 0.9) h / 0.84) 45%,
-    oklch(from var(--primary) 0.24 calc(c * 0.7) h / 0.7) 100%
+    oklch(from var(--primary) 0.25 calc(c * 0.85) h / 0.8) 0%,
+    oklch(from var(--primary) 0.22 calc(c * 0.8) h / 0.8) 60%,
+    oklch(from var(--primary) 0.18 calc(c * 0.7) h / 0.78) 100%
   );
   --sidebar-glow: oklch(from var(--primary) 0.3 c h / 0.55);
   /* the screen, less the Header (3.5rem), the Nav (3rem) and the page's top and bottom margins */
@@ -540,8 +548,9 @@
 
 @supports not (color: oklch(from red l c h)) {
   :root {
-    --sidebar-brand-bg: linear-gradient(165deg, rgb(255 255 255 / 0.08), rgb(0 0 0 / 0.35)), var(--primary);
-    --sidebar-photo-veil: linear-gradient(to bottom, rgb(0 0 0 / 0.6), rgb(0 0 0 / 0.3));
+    --sidebar-brand-glow: linear-gradient(transparent, transparent), linear-gradient(165deg, rgb(255 255 255 / 0.08), rgb(0 0 0 / 0.35));
+    --sidebar-brand-base: linear-gradient(var(--primary), var(--primary));
+    --sidebar-texture-veil: linear-gradient(to bottom, rgb(0 0 0 / 0.62), rgb(0 0 0 / 0.5));
     --sidebar-glow: rgb(0 0 0 / 0.25);
   }
 }
@@ -550,15 +559,29 @@
   background: var(--sidebar-brand-bg);
 }
 
-[data-slot="side-bar"][data-variant="photo"] {
+/* A texture's swatch (ThemeBuilder): drawn here, not inline, so each texture's relative url resolves against this
+   stylesheet rather than the page. */
+[data-sidebar-texture-swatch] {
   background:
-    var(--sidebar-photo-veil) center bottom / 100% var(--side-bar-min-height) no-repeat,
-    var(--sidebar-image) var(--sidebar-image-position) / auto var(--side-bar-min-height) no-repeat,
-    var(--sidebar-brand-bg);
-  background-blend-mode: normal, luminosity, normal, normal, normal;
+    var(--sidebar-brand-glow),
+    var(--sidebar-texture-veil),
+    var(--sidebar-texture-swatch) 0 0 / 96px repeat,
+    var(--sidebar-brand-base);
+  background-blend-mode: normal, normal, normal, luminosity, normal;
+}
+[data-sidebar-texture-swatch="science"] { --sidebar-texture-swatch: var(--sidebar-texture-science); }
+[data-sidebar-texture-swatch="chalkboard"] { --sidebar-texture-swatch: var(--sidebar-texture-chalkboard); }
+
+[data-slot="side-bar"][data-variant="texture"] {
+  background:
+    var(--sidebar-brand-glow),
+    var(--sidebar-texture-veil),
+    var(--sidebar-texture) 0 0 / var(--sidebar-texture-size) repeat,
+    var(--sidebar-brand-base);
+  background-blend-mode: normal, normal, normal, luminosity, normal;
 }
 
-[data-slot="side-bar"]:is([data-variant="branded"], [data-variant="photo"]) {
+[data-slot="side-bar"]:is([data-variant="branded"], [data-variant="texture"]) {
   color-scheme: dark;
   --background: transparent;
   --foreground: rgb(255 255 255 / 0.94);
@@ -575,11 +598,11 @@
   color: var(--foreground);
 }
 
-[data-slot="side-bar"]:is([data-variant="branded"], [data-variant="photo"]) :focus-visible {
+[data-slot="side-bar"]:is([data-variant="branded"], [data-variant="texture"]) :focus-visible {
   outline-color: var(--ring);
 }
 
-[data-slot="side-bar"]:is([data-variant="branded"], [data-variant="photo"]) [data-slot="input-group"] {
+[data-slot="side-bar"]:is([data-variant="branded"], [data-variant="texture"]) [data-slot="input-group"] {
   background-color: rgb(255 255 255 / 0.1);
   --tw-ring-color: rgb(255 255 255 / 0.2);
   --tw-shadow: 0 0 #0000;

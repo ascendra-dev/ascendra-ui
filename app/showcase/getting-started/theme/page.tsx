@@ -23,14 +23,14 @@ const VARIABLES: { name: string; where: string; what: string }[] = [
   { name: ":root:not(.dark) / :root.dark", where: "globals.css", what: "Give light and dark their own brand colour, tint or corners: put the overrides under these instead of :root." },
   { name: "--tint", where: "globals.css", what: "Tinted only: the greys' share of the primary's chroma. 0 = plain grey, 0.03 = whisper (default), 0.06 = light." },
   { name: "--radius", where: "globals.css", what: "Corner radius of the base size; every rounded-* step is derived from it. Default 0.625rem." },
-  { name: 'variant="branded" | "photo"', where: "<SideBar>", what: "A brand-coloured floating sidebar; photo lays --sidebar-image under the colour." },
-  { name: "--sidebar-image", where: "globals.css", what: 'Photo variant: url("/sidebar.jpg"). A portrait photo, 1000×1500 or so; a scene fills it better than a cut-out.' },
-  { name: "--sidebar-image-position", where: "globals.css", what: "Photo variant: which part of the photo shows — it sits at the sidebar's bottom, e.g. 25% bottom. Default center bottom." },
+  { name: 'variant="branded" | "texture"', where: "<SideBar>", what: "A brand-coloured floating sidebar; texture tiles a doodle texture under the colour." },
+  { name: "--sidebar-texture", where: "globals.css", what: "Texture variant: var(--sidebar-texture-science) (default) or -chalkboard, the library's seamless tiles. Credits: SIDEBAR_TEXTURES." },
+  { name: "--sidebar-texture-size", where: "globals.css", what: "Texture variant: one tile's size. Default 260px." },
   { name: "--focus-halo / --focus-edge", where: "globals.css", what: "A field's glow and edge while focused by pointer. Neutral by default; set them from the primary for a brand focus." },
   { name: "--active-indicator", where: "globals.css", what: "The underline of the active nav link and tab. Classic: black; tinted: the primary." },
   { name: "--nav-line", where: "globals.css", what: "The line under the Nav bar. Classic: the border; tinted: the border with a touch of primary." },
   { name: "--active-text", where: "globals.css", what: "Text of the selected tab and nav link. Classic: the foreground; tinted: the primary." },
-  { name: "--menu-active-bg / -fg / -line", where: "globals.css", what: "The selected sidebar item's wash, text and line. Classic: grey; tinted: the primary. A branded or photo sidebar keeps them white." },
+  { name: "--menu-active-bg / -fg / -line", where: "globals.css", what: "The selected sidebar item's wash, text and line. Classic: grey; tinted: the primary. A branded or texture sidebar keeps them white." },
   { name: "--row-hover", where: "globals.css", what: "A hovered table, data-table or list row. Classic: grey; tinted: a light wash of the brand, scaled by --tint." },
   { name: "--border", where: "globals.css", what: "Row lines, separators, dividers and card edges. Tinted: 3.5× the tint, so thin lines read as tinted." },
   { name: "--positive / --negative / --info", where: "globals.css", what: "Success, danger and info — text and fills. Move one to another hue (same lightness) when it looks like the brand." },
@@ -97,7 +97,6 @@ export default function ThemeBuilderPage() {
         store={store}
         base={scope === "shared" ? null : sharedModes}
         baseLabel={scope === "shared" ? "the library default" : "the shared theme"}
-        defaultSideBarImage="/showcase/sidebar-school.jpg"
         onChange={setModes}
         onSaved={(kept) => {
           if (scope === "shared") setSharedModes(kept);
