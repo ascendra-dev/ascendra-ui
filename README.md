@@ -33,7 +33,7 @@ ascendra-ui/
 │   ├── showcase/                # Documentation pages (this repo only — never ships)
 │   ├── starter/                  # Dogfooded demo route — this is what a new project lands on
 │   ├── layout.tsx                # Root layout — ThemeProvider, QueryProvider, Toaster
-│   └── globals.css               # Design tokens (Tailwind v4)
+│   └── globals.css               # Brand overrides; tokens in ascendra-ui/styles/theme.css
 │
 ├── components/, hooks/, lib/,     # Showcase-only infrastructure (registry, previews, nav) — never ships
 │   providers/, utils/            # (providers/, utils/ are just empty here — nothing showcase-only to hold)

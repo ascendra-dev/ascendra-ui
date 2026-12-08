@@ -53,9 +53,9 @@ function InputGroup({ className, ...props }: React.ComponentProps<"div">) {
 
         // FOCUS (mouse/pointer — ring + shadow only)
         "has-[[data-slot=input-group-control][data-focused][data-pointer]:not(:read-only)]:ring-1",
-        "has-[[data-slot=input-group-control][data-focused][data-pointer]:not(:read-only)]:ring-(--color-umbra)/12",
+        "has-[[data-slot=input-group-control][data-focused][data-pointer]:not(:read-only)]:ring-(--focus-edge)",
         "dark:has-[[data-slot=input-group-control][data-focused][data-pointer]:not(:read-only)]:ring-black/88",
-        "has-[[data-slot=input-group-control][data-focused][data-pointer]:not(:read-only)]:shadow-[0_0_0_3px_rgba(0,0,0,0.08),0_4px_4px_-1px_rgba(0,0,0,0.08),0_4px_4px_-2px_rgba(0,0,0,0.04)]",
+        "has-[[data-slot=input-group-control][data-focused][data-pointer]:not(:read-only)]:shadow-[0_0_0_3px_var(--focus-halo),0_4px_4px_-1px_rgba(0,0,0,0.08),0_4px_4px_-2px_rgba(0,0,0,0.04)]",
         "dark:has-[[data-slot=input-group-control][data-focused][data-pointer]:not(:read-only)]:shadow-[0_0_0_3px_rgba(61,61,74,0.4),0_4px_4px_-1px_rgba(0,0,0,0.08),0_4px_4px_-2px_rgba(0,0,0,0.16)]",
 
         // INVALID

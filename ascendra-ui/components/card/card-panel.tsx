@@ -64,7 +64,7 @@ export function CardPanel({
           className={cn(
             "bg-background mx-1 flex flex-1 flex-col rounded-lg ring-1 ring-(--color-umbra)/4 dark:ring-black/20",
             maximized && "min-h-0",
-            "shadow-[0_1px_2px_0_rgba(25,28,33,0.06),0_0_2px_0_rgba(0,0,0,0.08)]",
+            "shadow-[0_1px_2px_0_var(--umbra-6),0_0_2px_0_rgba(0,0,0,0.08)]",
             "dark:shadow-[inset_0_0_1px_1px_rgba(255,255,255,0.01),0_1px_3px_0_rgba(0,0,0,0.4),0_0_3px_0_rgba(0,0,0,0.2)]",
             border && buildBorderClasses(border),
             bg && buildBgClasses(bg),

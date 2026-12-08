@@ -14,7 +14,7 @@ export function PickerClearButton({ onClear, className }: { onClear: () => void;
       data-slot="date-picker-clear"
       aria-hidden
       className={cn(
-        'text-muted-foreground -m-0.5 ml-auto flex cursor-pointer items-center justify-center rounded-sm p-0.5 hover:bg-black/5 dark:hover:bg-white/10',
+        'text-muted-foreground -m-0.5 ml-auto flex cursor-pointer items-center justify-center rounded-sm p-0.5 hover:bg-(--umbra-5) dark:hover:bg-white/10',
         className
       )}
       // Keep the trigger from opening the calendar: stop the click before it reaches the trigger.

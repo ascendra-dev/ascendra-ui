@@ -28,6 +28,7 @@ import {
   SideBarLayoutToggle,
   SideBarToggle,
   SimpleBadge,
+  THEME_SETTINGS_SCRIPT,
   ThemeToggle,
 } from "@/ascendra-ui";
 import {
@@ -60,6 +61,7 @@ import { VscSymbolStructure } from "react-icons/vsc";
 export default function DashboardLayout({ children }: { children: ReactNode }) {
   return (
     <PageLayout>
+      <script dangerouslySetInnerHTML={{ __html: THEME_SETTINGS_SCRIPT }} />
       <SideBarOverlay />
       <Header>
         <HeaderLinks>
@@ -105,6 +107,9 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
                     </SideBarMenuItem>
                     <SideBarMenuItem path="/showcase/getting-started/design-tokens">
                       Design Tokens
+                    </SideBarMenuItem>
+                    <SideBarMenuItem path="/showcase/getting-started/theme">
+                      Theme Builder
                     </SideBarMenuItem>
                     <SideBarMenuItem path="/showcase/getting-started/guidelines">
                       Usage Guidelines

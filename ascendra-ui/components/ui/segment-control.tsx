@@ -91,7 +91,7 @@ function SegmentControl({
           'inline-flex w-fit items-center gap-0.5 rounded-[0.5rem] p-0.5',
           // A sunken track: in light mode a translucent darkening (so it shows on white and on muted surfaces alike)
           // with a top inner shadow; in dark mode the muted surface with a faint rim.
-          'bg-black/[0.055] shadow-[inset_0_1px_1px_rgba(0,0,0,0.06)]',
+          'bg-(--umbra-6) shadow-[inset_0_1px_1px_rgba(0,0,0,0.06)]',
           'dark:bg-muted dark:shadow-[inset_0_0_0_1px_rgba(255,255,255,0.06)]',
           disabled && 'opacity-50',
           className,

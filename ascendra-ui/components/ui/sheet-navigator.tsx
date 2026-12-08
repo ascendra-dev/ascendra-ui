@@ -54,7 +54,7 @@ export function SheetNavigator({
   }, [keyboard]);
 
   const buttonClass =
-    'text-muted-foreground hover:bg-accent hover:text-foreground rounded-md p-1 transition-colors disabled:pointer-events-none disabled:opacity-40';
+    'text-muted-foreground hover:bg-accent hover:text-foreground cursor-pointer rounded-md p-1 transition-colors disabled:pointer-events-none disabled:opacity-40';
 
   return (
     <div

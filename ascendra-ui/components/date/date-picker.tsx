@@ -131,8 +131,8 @@ function DatePicker({
           className={cn(
             'overflow-hidden rounded-xl',
             'bg-white dark:bg-(--color-gray-1400)',
-            'ring-1 ring-black/8 dark:ring-white/8',
-            'shadow-[0_16px_36px_-6px_rgba(25,28,33,0.16),0_6px_16px_-2px_rgba(25,28,33,0.08)]',
+            'ring-1 ring-(--umbra-8) dark:ring-white/8',
+            'shadow-[0_16px_36px_-6px_var(--umbra-16),0_6px_16px_-2px_var(--umbra-8)]',
             'dark:shadow-[0_16px_36px_-6px_rgba(0,0,0,0.36),0_6px_16px_-2px_rgba(0,0,0,0.24)]',
             'data-[state=open]:animate-in data-[state=closed]:animate-out',
             'data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0',

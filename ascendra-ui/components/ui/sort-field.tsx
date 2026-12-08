@@ -125,7 +125,7 @@ export function SortField({
                   toggleDirection(key.field);
                 }}
                 // Same look as the chip's remove button beside it.
-                className="flex items-center justify-center rounded-xs p-0.5 opacity-50 hover:bg-black/5 hover:opacity-100 focus-visible:outline-1 dark:hover:bg-white/10"
+                className="flex cursor-pointer items-center justify-center rounded-xs p-0.5 opacity-50 hover:bg-(--umbra-5) hover:opacity-100 focus-visible:outline-1 dark:hover:bg-white/10"
               >
                 {descending ? (
                   <LuArrowDownWideNarrow className="pointer-events-none size-3" />

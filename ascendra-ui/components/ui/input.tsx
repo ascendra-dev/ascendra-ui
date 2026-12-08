@@ -35,7 +35,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
           'has-[input[aria-invalid=true]]:outline-2 has-[input[aria-invalid=true]]:outline-destructive has-[input[aria-invalid=true]]:outline-offset-1',
           // FOCUS
           isPointer &&
-            'has-[input:focus:not(:read-only)]:shadow-[0_0_0_3px_rgba(0,0,0,0.08),0_4px_4px_-1px_rgba(0,0,0,0.08),0_4px_4px_-2px_rgba(0,0,0,0.04)] has-[input:focus:not(:read-only)]:ring-1 has-[input:focus:not(:read-only)]:ring-(--color-umbra)/12 dark:has-[input:focus:not(:read-only)]:shadow-[0_0_0_3px_rgba(61,61,74,0.4),0_4px_4px_-1px_rgba(0,0,0,0.08),0_4px_4px_-2px_rgba(0,0,0,0.16)] dark:has-[input:focus:not(:read-only)]:ring-black/88',
+            'has-[input:focus:not(:read-only)]:shadow-[0_0_0_3px_var(--focus-halo),0_4px_4px_-1px_rgba(0,0,0,0.08),0_4px_4px_-2px_rgba(0,0,0,0.04)] has-[input:focus:not(:read-only)]:ring-1 has-[input:focus:not(:read-only)]:ring-(--focus-edge) dark:has-[input:focus:not(:read-only)]:shadow-[0_0_0_3px_rgba(61,61,74,0.4),0_4px_4px_-1px_rgba(0,0,0,0.08),0_4px_4px_-2px_rgba(0,0,0,0.16)] dark:has-[input:focus:not(:read-only)]:ring-black/88',
           // FOCUS VISIBLE (keyboard focus) — suppressed when field has an error
           !isPointer &&
             'has-[input:focus-visible:not(:active):not(:read-only)]:outline-primary! has-[input:focus-visible:not(:active):not(:read-only)]:outline-2! has-[input:focus-visible:not(:active):not(:read-only)]:outline-offset-1!',

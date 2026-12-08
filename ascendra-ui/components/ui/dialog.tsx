@@ -102,8 +102,8 @@ function DialogContent({
           /* outer shell — overflow-hidden clips the inner card's top & side ring */
           "overflow-hidden rounded-xl",
           "bg-gray-50 dark:bg-(--color-gray-1500)",
-          "ring-1 ring-black/8 dark:ring-black/[0.56]",
-          "shadow-[0_32px_72px_-12px_rgba(25,28,33,0.20),0_16px_32px_-6px_rgba(25,28,33,0.12)]",
+          "ring-1 ring-(--umbra-8) dark:ring-black/[0.56]",
+          "shadow-[0_32px_72px_-12px_var(--umbra-20),0_16px_32px_-6px_var(--umbra-12)]",
           "dark:shadow-[0_32px_72px_-12px_rgba(0,0,0,0.40),0_16px_32px_-6px_rgba(0,0,0,0.40)]",
           className,
         )}
@@ -120,7 +120,7 @@ function DialogContent({
           className={cn(
             "overflow-hidden rounded-b-xl",
             "bg-white dark:bg-(--color-gray-1400)",
-            "ring-1 ring-black/8 dark:ring-white/8",
+            "ring-1 ring-(--umbra-8) dark:ring-white/8",
             "shadow-[0_1px_2px_rgba(0,0,0,0.08),0_0_2px_rgba(0,0,0,0.06)]",
           )}
         >

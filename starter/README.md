@@ -25,7 +25,7 @@ ascendra-ui/                # The component library — managed, replaced wholes
   LICENSE                    # MIT terms for the vendored code
 app/
   layout.tsx                # Root shell — ThemeProvider, QueryProvider, Toaster
-  globals.css                # Design tokens (Tailwind v4)
+  globals.css                # Brand overrides; tokens in ascendra-ui/styles/theme.css
   starter/                   # Demo route — delete once you've read it
   {your-routes}/             # Your application pages go here
 components/                  # Your components (empty — start here)

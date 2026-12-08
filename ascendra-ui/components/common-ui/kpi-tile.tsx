@@ -75,8 +75,8 @@ export function KpiTrend({
         className={cn(
           'inline-flex items-center gap-0.5 text-xs font-semibold',
           direction === 'up'
-            ? 'text-emerald-600 dark:text-emerald-400'
-            : 'text-rose-600 dark:text-rose-400',
+            ? 'text-positive dark:text-emerald-400'
+            : 'text-negative dark:text-rose-400',
           className
         )}
         {...props}

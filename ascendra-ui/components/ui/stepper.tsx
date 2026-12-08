@@ -37,7 +37,7 @@ function StepIndicator({
         "relative z-10 flex size-7 shrink-0 items-center justify-center rounded-full border-2 text-xs font-semibold transition-colors duration-200",
         status === "completed" &&
           "border-primary bg-primary text-primary-foreground",
-        status === "active" && "border-primary bg-background text-primary",
+        status === "active" && "border-primary bg-background text-primary-text",
         status === "error" &&
           "border-destructive bg-destructive text-destructive-foreground",
         status === "pending" &&
@@ -130,7 +130,7 @@ export function Stepper({
                       status === "completed" && "text-foreground",
                       status === "error" && "text-destructive",
                       status === "pending" && "text-muted-foreground",
-                      clickable && "hover:text-primary transition-colors",
+                      clickable && "hover:text-primary-text transition-colors",
                     )}
                   >
                     {step.label}

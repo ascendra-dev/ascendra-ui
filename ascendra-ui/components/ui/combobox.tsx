@@ -56,7 +56,7 @@ function ComboboxTrigger({
     <ComboboxPrimitive.Trigger
       data-slot="combobox-trigger"
       className={cn(
-        "group focus-visible:ring-primary flex items-center justify-center rounded-sm p-0.5 outline-none hover:bg-black/5 focus-visible:ring-2 dark:hover:bg-white/10 [&_svg:not([class*='size-'])]:size-4",
+        "group focus-visible:ring-primary flex items-center justify-center rounded-sm p-0.5 outline-none hover:bg-(--umbra-5) focus-visible:ring-2 dark:hover:bg-white/10 [&_svg:not([class*='size-'])]:size-4",
         className,
       )}
       {...props}
@@ -72,7 +72,7 @@ function ComboboxClear({ className, ...props }: ComboboxPrimitive.Clear.Props) {
     <ComboboxPrimitive.Clear
       data-slot="combobox-clear"
       className={cn(
-        "focus-visible:ring-primary flex items-center justify-center rounded-sm p-0.5 outline-none hover:bg-black/5 focus-visible:ring-2 dark:hover:bg-white/10 [&_svg:not([class*='size-'])]:size-4",
+        "focus-visible:ring-primary flex items-center justify-center rounded-sm p-0.5 outline-none hover:bg-(--umbra-5) focus-visible:ring-2 dark:hover:bg-white/10 [&_svg:not([class*='size-'])]:size-4",
         className,
       )}
       {...props}
@@ -118,7 +118,7 @@ function ComboboxInput({
         /* State-dependent: readonly vs normal */
         readOnly ? [
           "bg-gray-100 dark:bg-white/5",
-          "shadow-[0_0_0_1px_#d1d5db] dark:shadow-[0_0_0_1px_rgba(255,255,255,0.1)]",
+          "shadow-[0_0_0_1px_var(--color-gray-300)] dark:shadow-[0_0_0_1px_rgba(255,255,255,0.1)]",
           "cursor-default",
         ] : [
           "bg-secondary",
@@ -214,7 +214,7 @@ function ComboboxContent({
             "dark:[:where(&)]:bg-secondary [:where(&)]:bg-white",
             "overflow-hidden [:where(&)]:rounded-md",
             // Ring
-            "[:where(&)]:ring-1 [:where(&)]:ring-[#191c21]/8",
+            "[:where(&)]:ring-1 [:where(&)]:ring-(--color-umbra)/8",
             "dark:[:where(&)]:ring-[#111113]/32",
             // Dark inner ring overlay (matches SelectContent)
             "dark:after:pointer-events-none dark:after:absolute dark:after:inset-0 dark:after:z-10",
@@ -266,12 +266,12 @@ function ComboboxItem({
         "group relative grid cursor-default grid-cols-[1fr_1rem] items-center gap-2",
         "rounded-[0.375rem] px-2 py-1 text-sm outline-hidden select-none",
         // Highlight state (hover / keyboard)
-        "data-highlighted:text-foreground data-highlighted:bg-[#f6f6f7]",
-        "data-highlighted:ring-1 data-highlighted:ring-[#EBEBED] data-highlighted:ring-inset",
+        "data-highlighted:text-foreground data-highlighted:bg-gray-100",
+        "data-highlighted:ring-1 data-highlighted:ring-gray-200 data-highlighted:ring-inset",
         "dark:data-highlighted:bg-border dark:data-highlighted:ring-[#1f1f23]",
         // Selected state (Base UI uses data-selected)
-        "data-selected:text-foreground data-selected:bg-[#f6f6f7]",
-        "data-selected:ring-1 data-selected:ring-[#EBEBED] data-selected:ring-inset",
+        "data-selected:text-foreground data-selected:bg-gray-100",
+        "data-selected:ring-1 data-selected:ring-gray-200 data-selected:ring-inset",
         "dark:data-selected:bg-border dark:data-selected:ring-[#1f1f23]",
         // Clerk pattern: fade selected bg when hovering other items
         "group-hover/content:data-selected:not-data-highlighted:bg-transparent",
@@ -382,7 +382,7 @@ function ComboboxChips({
         /* State-dependent: readonly vs normal */
         readOnly ? [
           "bg-gray-100 dark:bg-white/5",
-          "shadow-[0_0_0_1px_#d1d5db] dark:shadow-[0_0_0_1px_rgba(255,255,255,0.1)]",
+          "shadow-[0_0_0_1px_var(--color-gray-300)] dark:shadow-[0_0_0_1px_rgba(255,255,255,0.1)]",
           "cursor-default",
         ] : [
           "bg-secondary",
@@ -431,7 +431,7 @@ function ComboboxChip({
       {children}
       {showRemove && (
         <ComboboxPrimitive.ChipRemove
-          className="-mr-0.5 flex items-center justify-center rounded-xs p-0.5 opacity-50 hover:bg-black/5 hover:opacity-100 focus-visible:outline-1 dark:hover:bg-white/10"
+          className="-mr-0.5 flex items-center justify-center rounded-xs p-0.5 opacity-50 hover:bg-(--umbra-5) hover:opacity-100 focus-visible:outline-1 dark:hover:bg-white/10"
           data-slot="combobox-chip-remove"
         >
           <XIcon className="pointer-events-none size-3" />

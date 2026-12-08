@@ -23,7 +23,7 @@ export function DataTableRow({ className, style, children, active, opensSheet, .
       data-active={active || undefined}
       aria-current={active || undefined}
       className={cn(
-        'group/row transition-colors hover:bg-gray-700/4 data-active:bg-primary/8 data-active:hover:bg-primary/10',
+        'group/row transition-colors hover:bg-(--row-hover) data-active:bg-primary/8 data-active:hover:bg-primary/10',
         ...rowLinkRowClasses,
         sheet.className,
         className

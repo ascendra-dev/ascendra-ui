@@ -65,6 +65,7 @@ export * from './components/layout/page-focus';
 export * from './components/layout/page-header-group';
 export * from './components/layout/page-layout';
 export * from './components/layout/layout-mode';
+export * from './components/layout/theme-settings';
 export * from './components/layout/page-main';
 export * from './components/layout/page-subtitle';
 export * from './components/layout/page-title';

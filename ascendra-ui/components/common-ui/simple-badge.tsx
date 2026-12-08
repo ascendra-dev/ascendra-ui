@@ -16,7 +16,7 @@ const badgeVariants = cva(
       variant: {
         /* Primary/Purple */
         default:
-          'text-primary bg-gradient-to-t from-black/[.02] bg-primary/4 ring-primary/16 dark:bg-primary/24',
+          'text-primary-text bg-gradient-to-t from-black/[.02] bg-primary/4 ring-primary/16 dark:bg-primary/24',
 
         /* Gray */
         secondary:
@@ -24,11 +24,11 @@ const badgeVariants = cva(
 
         /* Orange */
         orange:
-          'text-warning bg-gradient-to-t from-black/[.02] bg-[var(--color-orange-700)]/4 ring-[var(--color-orange-700)]/16 dark:bg-[var(--color-orange-700)]/24',
+          'text-warning-text bg-gradient-to-t from-black/[.02] bg-[var(--color-orange-700)]/4 ring-[var(--color-orange-700)]/16 dark:bg-[var(--color-orange-700)]/24',
 
         /* Green */
         green:
-          'text-positive bg-gradient-to-t from-black/[.02] bg-[var(--color-green-700)]/4 ring-[var(--color-green-700)]/16 dark:bg-[var(--color-green-700)]/16',
+          'text-positive bg-gradient-to-t from-black/[.02] bg-positive/4 ring-positive/16 dark:bg-[var(--color-green-700)]/16',
 
         /* Blue */
         blue:
@@ -36,7 +36,7 @@ const badgeVariants = cva(
 
         /* Red / Destructive */
         red:
-          'text-negative dark:text-[var(--color-red-450)] bg-gradient-to-t from-black/[.02] bg-[var(--color-red-700)]/4 ring-[var(--color-red-700)]/16 dark:bg-[var(--color-red-700)]/24',
+          'text-negative dark:text-[var(--color-red-450)] bg-gradient-to-t from-black/[.02] bg-negative/4 ring-negative/16 dark:bg-[var(--color-red-700)]/24',
 
         /* Amber / Caution */
         amber:
@@ -48,7 +48,7 @@ const badgeVariants = cva(
 
         /* Warning (semantic alias — orange token) */
         warning:
-          'text-warning bg-gradient-to-t from-black/[.02] bg-warning/4 ring-warning/16 dark:bg-warning/24',
+          'text-warning-text bg-gradient-to-t from-black/[.02] bg-warning/4 ring-warning/16 dark:bg-warning/24',
 
         /* Positive (semantic alias — green token) */
         positive:

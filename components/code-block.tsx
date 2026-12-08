@@ -22,7 +22,7 @@ function getHighlighter(): Promise<HL> {
   if (!_hlPromise) {
     _hlPromise = import('shiki')
       .then(({ createHighlighter }) =>
-        createHighlighter({ themes: ['github-dark-dimmed'], langs: ['tsx', 'typescript', 'jsx', 'javascript', 'bash'] })
+        createHighlighter({ themes: ['github-dark-dimmed'], langs: ['tsx', 'typescript', 'jsx', 'javascript', 'bash', 'css'] })
       )
       .then((h) => {
         _hl = h as unknown as HL;

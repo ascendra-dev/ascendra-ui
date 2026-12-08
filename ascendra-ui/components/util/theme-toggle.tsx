@@ -7,9 +7,9 @@ import { LuMoon, LuSun, LuMonitor } from 'react-icons/lu';
 const CYCLE: Record<string, string> = { light: 'dark', dark: 'system', system: 'light' };
 
 const ICONS: Record<string, React.ReactNode> = {
-  light: <LuSun className="size-3.5 text-gray-400" />,
-  dark: <LuMoon className="size-3.5 text-gray-400" />,
-  system: <LuMonitor className="size-3.5 text-gray-400" />,
+  light: <LuSun className="size-3.5 text-(--theme-toggle-fg)" />,
+  dark: <LuMoon className="size-3.5 text-(--theme-toggle-fg)" />,
+  system: <LuMonitor className="size-3.5 text-(--theme-toggle-fg)" />,
 };
 
 export function ThemeToggle() {
@@ -31,7 +31,7 @@ export function ThemeToggle() {
       type="button"
       title={`Theme: ${current}`}
       onClick={() => setTheme(CYCLE[current] ?? 'system')}
-      className="focus-visible:outline-primary bg-background border-border flex min-h-7 min-w-7 cursor-pointer items-center justify-center rounded-full border focus-visible:outline-2 focus-visible:outline-offset-2"
+      className="focus-visible:outline-primary bg-(--theme-toggle-bg) border-border flex min-h-7 min-w-7 cursor-pointer items-center justify-center rounded-full border focus-visible:outline-2 focus-visible:outline-offset-2"
     >
       {ICONS[current]}
     </button>

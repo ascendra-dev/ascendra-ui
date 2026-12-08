@@ -75,7 +75,7 @@ export function CardListItem({
       role="listitem"
       data-slot="card-list-item"
       className={cn(
-        "group/row border-border px-5 py-4 text-sm transition-colors not-last:border-b hover:bg-gray-700/4",
+        "group/row border-border px-5 py-4 text-sm transition-colors not-last:border-b hover:bg-(--row-hover)",
         "first:rounded-t-lg last:rounded-b-lg",
         columns ? "col-span-full grid grid-cols-subgrid items-center gap-x-10" : "flex items-center gap-4",
         ...rowLinkRowClasses,

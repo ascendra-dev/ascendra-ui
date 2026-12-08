@@ -45,7 +45,7 @@ Everything below is pre-installed and pre-configured. **Do not add packages** wi
 |---|---|
 | **Next.js App Router** | `"use client"` directive, `<Link>` for routing, server components by default |
 | **TypeScript** | All files must be `.ts` or `.tsx` — no `.js` exceptions |
-| **Tailwind CSS** | Design tokens in `app/globals.css` — always use tokens, never hardcoded values |
+| **Tailwind CSS** | Design tokens in `ascendra-ui/styles/theme.css` (managed); the brand — `--primary`, `--primary-foreground`, `--tint`, `data-theme` — is set in `app/globals.css`. Always use tokens, never hardcoded values |
 | **CVA (`class-variance-authority`)** | Use for any variant-driven component |
 | **react-hook-form** | `useForm`, `Controller`, `FormProvider` — standard for all forms |
 | **zod + @hookform/resolvers/zod** | Schema validation; `zodResolver` passed to `useForm` |
@@ -68,7 +68,7 @@ Everything below is pre-installed and pre-configured. **Do not add packages** wi
 ```
 app/
   layout.tsx              ← managed — root HTML shell + all providers (do not edit)
-  globals.css              ← managed — design tokens and base styles (do not edit)
+  globals.css              ← yours — imports ascendra-ui/styles/theme.css; set only the brand variables here
   starter/                 ← demo route — read it, then delete it
   {your-routes}/            ← your application pages go here
 components/                ← your custom components
@@ -206,7 +206,7 @@ export function StatusBadge({
 
 ### Don't
 - Edit any file inside `ascendra-ui/` — replaced wholesale on the next update
-- Edit `app/layout.tsx` or `app/globals.css` — managed files
+- Edit `app/layout.tsx` (managed), or put anything but brand overrides in `app/globals.css` — the tokens live in `ascendra-ui/styles/theme.css` and are replaced on update
 - Re-wrap pages in `QueryProvider`, `ThemeProvider`, or `TooltipProvider` — already in root layout
 - Use relative imports (`../../`) — always use path aliases (`@/`)
 - Import from `lucide-react` directly — use `react-icons/lu`

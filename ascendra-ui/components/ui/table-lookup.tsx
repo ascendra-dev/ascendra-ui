@@ -93,7 +93,7 @@ function TriggerChip({
       <button
         type="button"
         onClick={onRemove}
-        className="-mr-0.5 flex items-center justify-center rounded-xs p-0.5 opacity-50 hover:bg-black/5 hover:opacity-100 focus-visible:outline-1 dark:hover:bg-white/10"
+        className="-mr-0.5 flex items-center justify-center rounded-xs p-0.5 opacity-50 hover:bg-(--umbra-5) hover:opacity-100 focus-visible:outline-1 dark:hover:bg-white/10"
       >
         <XIcon className="pointer-events-none size-3" />
       </button>

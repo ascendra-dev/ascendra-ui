@@ -18,7 +18,7 @@ function Checkbox({
 
         /* Light unchecked */
         'bg-white',
-        'shadow-[0_2px_2px_-1px_rgba(0,0,0,0.1),0_0_0_1px_rgba(25,28,33,.2),0_4px_4px_-2px_rgba(0,0,0,0.06)]',
+        'shadow-[0_2px_2px_-1px_rgba(0,0,0,0.1),0_0_0_1px_var(--umbra-20),0_4px_4px_-2px_rgba(0,0,0,0.06)]',
 
         /* Dark unchecked */
         'dark:bg-gray-900',
@@ -36,7 +36,7 @@ function Checkbox({
 
         /* Unchecked hover — bg shifts, ring tightens, gradients fade */
         'hover:bg-gray-100',
-        'hover:shadow-[0_2px_2px_-1px_rgba(0,0,0,0.1),0_0_0_1px_rgba(25,28,33,.28),0_4px_4px_-2px_rgba(0,0,0,0.07)]',
+        'hover:shadow-[0_2px_2px_-1px_rgba(0,0,0,0.1),0_0_0_1px_var(--umbra-28),0_4px_4px_-2px_rgba(0,0,0,0.07)]',
         'hover:before:opacity-0',
         'hover:after:opacity-0',
 
@@ -75,11 +75,11 @@ function Checkbox({
         'dark:data-[state=indeterminate]:hover:shadow-[inset_0_1px_1px_rgba(255,255,255,0),0_-1px_0_rgba(255,255,255,0.2),0_0_0_1px_var(--primary-edge),0_0_0_2px_rgba(0,0,0,0.16)]!',
 
         /* Invalid */
-        'aria-invalid:bg-red-100!',
-        'aria-invalid:shadow-[0_2px_2px_-1px_rgba(0,0,0,0.1),0_0_0_1px_#e02e2e,0_4px_4px_-2px_rgba(0,0,0,0.06)]!',
+        'aria-invalid:bg-negative/15!',
+        'aria-invalid:shadow-[0_2px_2px_-1px_rgba(0,0,0,0.1),0_0_0_1px_var(--negative),0_4px_4px_-2px_rgba(0,0,0,0.06)]!',
         'dark:aria-invalid:bg-(--color-red-1100)!',
         'dark:aria-invalid:shadow-[0_-1px_1px_rgba(255,255,255,0.12),0_0_0_1px_#f73d3d,0_0_0_2px_rgba(0,0,0,0.16)]!',
-        'aria-invalid:hover:bg-red-200!',
+        'aria-invalid:hover:bg-negative/25!',
         'dark:aria-invalid:hover:bg-(--color-red-1000)!',
 
         /* Disabled */

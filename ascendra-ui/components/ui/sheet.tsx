@@ -147,7 +147,7 @@ function SheetContent({
             "lg:bottom-3 lg:right-3 lg:left-3 lg:rounded-xl",
             "data-closed:slide-out-to-bottom data-open:slide-in-from-bottom",
           ],
-          "shadow-[0_32px_72px_-12px_rgba(25,28,33,0.2),0_16px_32px_-6px_theme(--color-black/0.2)] dark:shadow-[0_32px_72px_-12px_theme(--color-black/0.4),0_16px_32px_-6px_theme(--color-black/0.4)]",
+          "shadow-[0_32px_72px_-12px_var(--umbra-20),0_16px_32px_-6px_theme(--color-black/0.2)] dark:shadow-[0_32px_72px_-12px_theme(--color-black/0.4),0_16px_32px_-6px_theme(--color-black/0.4)]",
 
           className,
         )}
@@ -304,8 +304,8 @@ function SheetTabTrigger({
       className={cn(
         "relative px-3 py-2.5 text-sm capitalize transition-colors",
         isActive
-          ? "text-foreground after:absolute after:inset-x-0 after:-bottom-px after:h-px after:bg-foreground after:content-['']"
-          : "text-muted-foreground hover:text-foreground",
+          ? "cursor-default text-(--active-text) after:absolute after:inset-x-0 after:-bottom-px after:h-px after:bg-(--active-indicator) after:content-['']"
+          : "cursor-pointer text-muted-foreground hover:text-foreground",
         className,
       )}
       {...props}

@@ -1,6 +1,6 @@
 # Ascendra UI — UI Reference
 
-> Auto-generated on 2026-11-08.
+> Auto-generated on 2026-12-08.
 > Run `npm run gen:ui-docs` after any registry or config change.
 
 ---
@@ -1011,8 +1011,8 @@ The frame every app is built in. Shell: PageLayout > Header, Nav, MainContainer 
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `PageLayout` | `div props` | — | The root grid (min-h-screen; rows: Header, Nav, content). Applies the device's saved layout mode (centered, full width or menu) before first paint. |
-| `MainContainer` | `main props` | — | The centered container under the top bars, holding the sidebar beside the content. Drops its max width in the full-width and menu layout modes. |
+| `PageLayout` | `div props` | — | The root grid (min-h-screen; rows: Header, Nav, content). Applies the device's saved layout mode (centered or full width) and sidebar size (expanded or rail) before first paint. |
+| `MainContainer` | `main props` | — | The centered container under the top bars, holding the sidebar beside the content. Drops its max width in the full-width layout mode. |
 | `ContentArea` | `section props` | — | The flexible column beside the sidebar where each page renders (flex-1 min-w-0). |
 | `PageWrapper` | `div props` | — | Wraps a page's main content with a separator line above it, hidden when the page holds a Stepper. |
 | `MainContent` | `main props` | — | The page's main column: a full-width flex column with gap-6. |
@@ -1163,7 +1163,7 @@ One choice out of a few, all visible at once — a period (Past hour / 24 hours 
 
 #### Sidebar Menu
 
-Expandable sidebar navigation with grouped menu sets, icon headers, active link detection, and an optional SideBarSearch wrapper that filters menu items by name as you type. SideBarLayoutToggle (first inside SideBar) lets the user cycle the large-screen layout — centered → full width → menu (the slide-in menu) — remembered per device.
+Expandable sidebar navigation with grouped menu sets, icon headers, active link detection, and an optional SideBarSearch wrapper that filters menu items by name as you type. SideBarLayoutToggle (first inside SideBar) turns the sidebar's edges into large-screen switches, remembered per device: the left edge toggles the page margins (centered ⇄ full width), the right edge collapses the sidebar to an icon rail and back. In the rail, items show their title in a tooltip, section titles become dividers, a menu with sub-items opens as a flyout on hover (the menu holding the current page stays highlighted), and search becomes an icon that expands the sidebar. Not for top-of-page navigation — use Nav for that.
 
 - **Import:** `import { SideBar, useSideBar, SideBarFooter, SideBarHeader, SideBarMain, SideBarOverlay, SideBarSearch, SideBarToggle, SideBarLayoutToggle, SideBarMenu, SideBarMenuHeader, SideBarMenuContent, SideBarMenuItem, SideBarMenuItemGroup, SideBarMenuSet, SideBarMenuSetTitle } from "@/ascendra-ui"`
 - **Showcase:** [/showcase/sidebar-menu](/showcase/sidebar-menu)
@@ -1172,13 +1172,14 @@ Expandable sidebar navigation with grouped menu sets, icon headers, active link 
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
+| `variant (SideBar)` | `'plain' \| 'branded' \| 'photo'` | `'plain'` | 'plain' sits on the page background. 'branded' fills the sidebar with a deep gradient of --primary; 'photo' lays --sidebar-image under that colour (the photo keeps only its light and dark) with a veil that keeps the text readable — set --sidebar-image: url(...) and optionally --sidebar-image-position (default center bottom) in app/globals.css. The photo is as tall as the sidebar's minimum height and sits at its bottom, so it keeps its size as menus open and close. Both coloured variants float as a rounded card at least a screen tall when docked, and turn the menu's tokens white-on-colour, so every SideBar* child works unchanged. Use them for a branded product (a school, a client); keep 'plain' for a neutral admin tool. Without the prop, SideBar follows a runtime theme's sidebar style for the mode on screen (saveThemeSettings / data-side-bar-style-light and data-side-bar-style-dark on <html>), else 'plain' — so light and dark can differ. |
 | `basePath` | `string` | — | Base path used for active link detection (on SideBarMenu). |
 | `icon` | `IconType` | — | Icon for the menu header (on SideBarMenuHeader). |
 | `path` | `string` | — | Link path for the menu item (on SideBarMenuItem). |
 | `alternate` | `'default' \| 'stand-alone'` | `'default'` | Layout variant for the menu item. |
 | `children (SideBarSearch)` | `ReactNode` | — | The menu tree to search — SideBarSearch walks it to extract searchable SideBarMenuItem entries; renders a filtered flat result list in place of the tree while a query is active. |
 | `children (SideBarToggle)` | `ReactNode` | `'Menu'` | Label beside the menu button. |
-| `className (SideBarLayoutToggle)` | `string` | — | Applied to the toggle row. The toggle takes no other props — the mode lives on <html data-layout> and in localStorage (setLayoutMode / readLayoutMode for app code). |
+| `className (SideBarLayoutToggle)` | `string` | — | Applied to the edge handles' wrapper. No button or tooltip: hovering an edge shows only a system resize cursor pointing the way a click moves things; each edge is a keyboard-focusable button with an aria-label, showing a primary-coloured line while focused. The settings live on <html data-layout> / <html data-sidebar-size> and in localStorage — setLayoutMode / readLayoutMode and setSideBarSize / readSideBarSize for app code. Style a component for the rail with the rail: variant (theme.css), which applies only inside a docked, collapsed SideBar. |
 
 ---
 

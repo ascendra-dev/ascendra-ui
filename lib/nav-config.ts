@@ -6,6 +6,7 @@ export const navConfig: NavCategory[] = [
     items: [
       { name: 'Overview', slug: '' },
       { name: 'Design Tokens', slug: 'design-tokens' },
+      { name: 'Theme Builder', slug: 'theme' },
       { name: 'Usage Guidelines', slug: 'guidelines' },
       { name: 'Accessibility', slug: 'accessibility' },
     ],

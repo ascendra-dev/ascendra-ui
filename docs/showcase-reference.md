@@ -1,6 +1,6 @@
 # Ascendra UI — Showcase Reference
 
-> Auto-generated on 2026-11-08.
+> Auto-generated on 2026-12-08.
 > Run `npm run gen:ui-docs` after any config or showcase change.
 > For the component API reference (props, imports, types) see `docs/ui-reference.md`.
 
@@ -32,7 +32,7 @@ For the technical API (props, import paths, TypeScript types) see `docs/ui-refer
 | Drawer patterns | 8 |
 | Dashboard demos | 10 |
 | Report demos | 10 |
-| Showcase pages total | 125 |
+| Showcase pages total | 126 |
 
 ---
 
@@ -1849,7 +1849,7 @@ Domains covered: Finance / Accounting, Corporate / C-Suite, Healthcare / Clinica
 
 ## Showcase Gallery Entry Points
 
-The showcase has 125 pages total. These are the primary gallery landing pages. Primitive component pages follow the pattern `/showcase/{category}/{slug}` — see `docs/ui-reference.md` for individual component showcase links.
+The showcase has 126 pages total. These are the primary gallery landing pages. Primitive component pages follow the pattern `/showcase/{category}/{slug}` — see `docs/ui-reference.md` for individual component showcase links.
 
 | Section | Route |
 |---|---|

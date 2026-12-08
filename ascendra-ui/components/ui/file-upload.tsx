@@ -145,7 +145,7 @@ function FileUploadDropzone({
           // Dragover
           isDragover && "border-primary bg-primary/5 scale-[1.01]",
           // Success
-          isSuccess && "border-emerald-500/50 bg-emerald-500/5",
+          isSuccess && "border-positive/50 bg-positive/5",
           // Error
           isError && "border-destructive/50 bg-destructive/5",
           // Disabled — cursor always reflects real clickability, regardless
@@ -164,13 +164,13 @@ function FileUploadDropzone({
           )}
         >
           {isSuccess ? (
-            <CheckCircle2 className="size-8 text-emerald-500" />
+            <CheckCircle2 className="size-8 text-positive" />
           ) : isError ? (
             <AlertCircle className="size-8 text-destructive" />
           ) : (
             <div className={cn(
               "flex size-12 items-center justify-center rounded-lg ring-1 ring-inset transition-colors",
-              isDragover ? "ring-primary/40 bg-primary/10 text-primary" : "ring-border bg-gray-700/4 text-foreground",
+              isDragover ? "ring-primary/40 bg-primary/10 text-primary-text" : "ring-border bg-gray-700/4 text-foreground",
             )}>
               <Upload className="size-5" />
             </div>
@@ -179,7 +179,7 @@ function FileUploadDropzone({
           <div className="flex flex-col gap-1">
             {isSuccess ? (
               <>
-                <p className="text-sm font-medium text-emerald-600 dark:text-emerald-400">
+                <p className="text-sm font-medium text-positive dark:text-emerald-400">
                   {successLabel ??
                     (files.length === 1
                       ? files[0].name
@@ -193,11 +193,11 @@ function FileUploadDropzone({
                 <p className="text-xs text-destructive/80">{effectiveError}</p>
               </>
             ) : isDragover ? (
-              <p className="text-sm font-medium text-primary">Drop to upload</p>
+              <p className="text-sm font-medium text-primary-text">Drop to upload</p>
             ) : (
               <>
                 <p className="text-sm font-medium text-foreground">
-                  <span className="text-primary">Click to browse</span> or drag and drop
+                  <span className="text-primary-text">Click to browse</span> or drag and drop
                 </p>
                 <p className="text-xs text-muted-foreground">
                   {accept ? accept.split(",").join(", ") : "Any file type"}

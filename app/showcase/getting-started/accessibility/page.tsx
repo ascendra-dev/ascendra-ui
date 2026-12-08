@@ -221,7 +221,7 @@ const fixNow = knownGaps.filter((c) => c.priority === "fix-now");
 const statusConfig: Record<Status, { label: string; className: string }> = {
   pass: { label: "Pass", className: "bg-positive/10 text-positive" },
   fail: { label: "Fail", className: "bg-negative/10 text-negative" },
-  partial: { label: "Partial", className: "bg-warning/10 text-warning" },
+  partial: { label: "Partial", className: "bg-warning/10 text-warning-text" },
   na: { label: "N/A", className: "bg-muted text-muted-foreground" },
 };
 

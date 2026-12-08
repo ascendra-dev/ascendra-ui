@@ -6,6 +6,9 @@ import { usePathname } from "next/navigation";
 import { RiSearchLine } from "react-icons/ri";
 import { LuX } from "react-icons/lu";
 import { cn } from "@/ascendra-ui/shadcn";
+import { setSideBarSize } from "../layout/layout-mode";
+import { useSideBar } from "./side-bar";
+import { Tooltip, TooltipContent, TooltipTrigger } from "../ui/tooltip";
 import {
   InputGroup,
   InputGroupAddon,
@@ -93,7 +96,13 @@ export function SideBarSearch({ children }: { children: React.ReactNode }) {
     return allItems.filter((item) => item.name.toLowerCase().includes(q));
   }, [query, allItems]);
 
-  const isSearching = query.trim().length > 0;
+  const { railed } = useSideBar();
+  const isSearching = query.trim().length > 0 && !railed;
+
+  const expandAndSearch = () => {
+    setSideBarSize("expanded");
+    requestAnimationFrame(() => inputRef.current?.focus());
+  };
 
   const handleResultClick = () => {
     setQuery("");
@@ -104,7 +113,26 @@ export function SideBarSearch({ children }: { children: React.ReactNode }) {
 
   return (
     <>
-      <div data-slot="side-bar-search-input" className="px-3 pt-3 pb-1">
+      {railed && (
+        <div data-slot="side-bar-search-rail" className="flex justify-center px-0.5 pt-3 pb-1">
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <button
+                type="button"
+                aria-label="Search menus"
+                onClick={expandAndSearch}
+                className="text-muted-foreground hover:bg-foreground/4 hover:text-foreground focus-visible:outline-primary flex h-8 w-full cursor-pointer items-center justify-center rounded-md transition-colors focus-visible:outline-2"
+              >
+                <RiSearchLine className="size-3.5" />
+              </button>
+            </TooltipTrigger>
+            <TooltipContent side="right" sideOffset={10}>
+              Search menus
+            </TooltipContent>
+          </Tooltip>
+        </div>
+      )}
+      <div data-slot="side-bar-search-input" className="rail:hidden px-3 pt-3 pb-1">
         <InputGroup>
           <InputGroupAddon align="inline-start">
             <InputGroupText>
@@ -155,8 +183,9 @@ export function SideBarSearch({ children }: { children: React.ReactNode }) {
                     onClick={handleResultClick}
                     className={cn(
                       "flex h-8 w-full items-center gap-2 rounded-md px-3 text-sm transition-colors",
-                      "text-muted-foreground hover:bg-foreground/4 hover:text-foreground",
-                      isActive && "bg-foreground/8 text-foreground",
+                      isActive
+                        ? "bg-(--menu-active-bg) text-(--menu-active-fg)"
+                        : "text-muted-foreground hover:bg-foreground/4 hover:text-foreground",
                     )}
                   >
                     <span className="min-w-0 flex-1 truncate">{result.name}</span>

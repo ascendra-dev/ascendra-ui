@@ -61,7 +61,7 @@ export function WithCopyText({
       {children ?? value}
       <span className="flex h-4 w-4 items-center justify-center">
         {copied ? (
-          <LuCopyCheck className="h-3.5 w-3.5 text-green-600" />
+          <LuCopyCheck className="h-3.5 w-3.5 text-positive" />
         ) : (
           <LuCopy
             className={cn(

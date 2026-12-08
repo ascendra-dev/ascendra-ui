@@ -15,7 +15,7 @@ const sizeClasses = {
 
 const colorClasses = {
   default: "bg-primary",
-  success: "bg-emerald-500",
+  success: "bg-positive",
   warning: "bg-amber-500",
   destructive: "bg-destructive",
   info: "bg-sky-500",

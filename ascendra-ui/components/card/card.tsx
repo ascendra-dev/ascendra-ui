@@ -91,7 +91,7 @@ export function Card({
         tabIndex={maximized ? -1 : undefined}
         className={cn(
           "group bg-muted flex flex-col rounded-xl pb-1 has-data-[slot=card-header]:pt-1",
-          danger && "bg-red-50 dark:bg-(--color-red-1500)",
+          danger && "bg-negative/4 dark:bg-(--color-red-1500)",
           // Folded, it hugs its header and footer — not stretched to a taller neighbour in a grid or flex row. Height
           // only: self-start would also shrink its width in a flex column.
           folded && "h-fit",

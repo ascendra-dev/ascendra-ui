@@ -110,6 +110,9 @@ function setup() {
   rm("app/showcase");
   console.log("  ✓ Removed app/showcase/");
 
+  rm("public/showcase");
+  console.log("  ✓ Removed public/showcase/ (showcase-only images)");
+
   rm("scripts");
   console.log("  ✓ Removed scripts/ (doc-generation scripts — nothing left in this project can run them)");
 

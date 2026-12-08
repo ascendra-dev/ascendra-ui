@@ -80,7 +80,7 @@ export const tableCardFrameClasses = cn(
   "relative -mb-px",
   "has-[tbody]:after:pointer-events-none has-[tbody]:after:absolute has-[tbody]:after:inset-x-1 has-[tbody]:after:top-[var(--table-head-h,2.5rem)] has-[tbody]:after:bottom-px has-[tbody]:after:z-2 has-[tbody]:after:rounded-lg has-[tbody]:after:[clip-path:inset(-4px_round_calc(var(--radius-lg)+4px))]",
   "has-[tbody]:after:ring-1 has-[tbody]:after:ring-(--color-umbra)/4 dark:has-[tbody]:after:ring-black/20",
-  "has-[tbody]:after:shadow-[0_1px_2px_0_rgba(25,28,33,0.06),0_0_2px_0_rgba(0,0,0,0.08),0_0_0_var(--radius-lg)_var(--muted)]",
+  "has-[tbody]:after:shadow-[0_1px_2px_0_var(--umbra-6),0_0_2px_0_rgba(0,0,0,0.08),0_0_0_var(--radius-lg)_var(--muted)]",
   // The vertical scrollbar runs beside the rows only, not the sticky header. Important: the library's stylesheet
   // is unlayered, so it beats any Tailwind utility.
   "[&>.os-scrollbar-vertical]:top-[var(--table-head-h,2.5rem)]!",
@@ -333,7 +333,7 @@ function EmptyBody({ className, ...props }: React.ComponentProps<"div">) {
         "relative isolate transform-[translate(0)]",
         "before:bg-background before:absolute before:inset-0 before:-z-10 before:mx-1 before:rounded-lg",
         "before:ring-1 before:ring-(--color-umbra)/4 dark:before:ring-black/20",
-        "before:shadow-[0_1px_2px_0_rgba(25,28,33,0.06),0_0_2px_0_rgba(0,0,0,0.08)]",
+        "before:shadow-[0_1px_2px_0_var(--umbra-6),0_0_2px_0_rgba(0,0,0,0.08)]",
         "dark:before:shadow-[inset_0_0_1px_1px_rgba(255,255,255,0.01),0_1px_3px_0_rgba(0,0,0,2),0_0_3px_0_rgba(0,0,0,0.2)",
         "[&>tr:not(:last-child)>td]:border-border [&>tr:not(:last-child)>td]:border-b",
         // Inside a CardPanel (a CardList's loading/empty/error state): the panel is already the raised card.
@@ -396,7 +396,7 @@ function TableRow({
     <tr
       data-slot="table-row"
       className={cn(
-        "group/row transition-colors hover:bg-gray-700/4",
+        "group/row transition-colors hover:bg-(--row-hover)",
         ...rowLinkRowClasses,
         sheet.className,
         className,

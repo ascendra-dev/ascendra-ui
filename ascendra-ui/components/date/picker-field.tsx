@@ -48,6 +48,7 @@ export function pickerFieldClass({
           "bg-white dark:bg-secondary",
           "ring-(--color-umbra)/12 dark:ring-(--color-gray-1000)/88 dark:ring-inset",
           "hover:ring-(--color-umbra)/24",
+          !disabled && "cursor-pointer",
           focus,
         ],
   );
@@ -193,6 +194,7 @@ export function EditableDateField({
                 }}
                 className={cn(
                   "flex h-full min-w-0 flex-1 items-center text-left outline-none disabled:cursor-not-allowed",
+                  readOnly ? "cursor-default" : "cursor-pointer",
                   !label && "text-gray-500 dark:text-gray-700",
                 )}
               >
@@ -205,7 +207,7 @@ export function EditableDateField({
                 aria-label={editLabel}
                 disabled={disabled}
                 onClick={() => startEditing(committedText, true)}
-                className="text-muted-foreground hover:bg-black/5 dark:hover:bg-white/10 flex shrink-0 items-center justify-center rounded-sm p-0.5 outline-none disabled:pointer-events-none"
+                className="text-muted-foreground hover:bg-(--umbra-5) dark:hover:bg-white/10 flex shrink-0 cursor-pointer items-center justify-center rounded-sm p-0.5 outline-none disabled:pointer-events-none"
               >
                 <MdOutlineEditNote className="size-3.5" />
               </button>

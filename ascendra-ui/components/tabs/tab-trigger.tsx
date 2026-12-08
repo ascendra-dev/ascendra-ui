@@ -30,8 +30,8 @@ export function TabTrigger({
         href={'#'}
         inert={disabled}
         className={cn(
-          'focus-visible:outline-primary hover:text-foreground inline-flex h-6 items-center rounded-[0.375rem] px-2 text-nowrap transition-colors focus-visible:outline-2',
-          isActive ? 'text-foreground cursor-default' : 'text-muted-foreground',
+          'focus-visible:outline-primary inline-flex h-6 items-center rounded-[0.375rem] px-2 text-nowrap transition-colors focus-visible:outline-2',
+          isActive ? 'text-(--active-text) cursor-default' : 'text-muted-foreground hover:text-foreground',
           disabled ? 'pointer-events-none cursor-not-allowed opacity-50' : '',
           className
         )}
@@ -44,7 +44,7 @@ export function TabTrigger({
           className={cn(
             'relative',
             isActive &&
-              "after:absolute after:-bottom-2 after:left-0 after:h-px after:w-full after:bg-black after:content-[''] dark:after:bg-white"
+              "after:absolute after:-bottom-2 after:left-0 after:h-px after:w-full after:bg-(--active-indicator) after:content-['']"
           )}
         >
           <div className="flex items-baseline gap-1.5">

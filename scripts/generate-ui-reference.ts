@@ -105,7 +105,7 @@ const SAMPLE_CATEGORIES = new Set([
 
 // Known nav items that are gallery/guide pages with no registry entry (not drift).
 const KNOWN_NON_REGISTRY_SLUGS = new Set([
-  "", "design-tokens", "guidelines", "accessibility",
+  "", "design-tokens", "theme", "guidelines", "accessibility",
   "dialogs", "sheets", "drawers", "dashboards", "forms", "reports", "charts",
   "data-table-lab", "layout-guide",
   ...formsConfig.map((f) => `forms/${f.slug}`),
