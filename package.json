@@ -7,6 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test 'tests/**/*.test.mts'",
     "gen:ui-docs": "npx tsx scripts/generate-ui-reference.ts && npx tsx scripts/generate-showcase-reference.ts",
     "analyze": "ANALYZE=true next build"
   },

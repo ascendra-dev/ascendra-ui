@@ -158,8 +158,11 @@ const lines: string[] = [
 
 // ── Part 1: primitives grouped by navConfig category ──────────────────────────
 
+// Getting Started is mostly guides; the ones with a registry entry (the Theme Builder) are documented.
+const SKIPPED_IN_REFERENCE = new Set([...SAMPLE_CATEGORIES].filter((title) => title !== "Getting Started"));
+
 for (const category of navConfig) {
-  if (SAMPLE_CATEGORIES.has(category.title)) continue;
+  if (SKIPPED_IN_REFERENCE.has(category.title)) continue;
 
   const categoryEntries = category.items
     .map((item) => resolveRegistry(item.slug))
@@ -176,7 +179,7 @@ for (const category of navConfig) {
       .flatMap((c) => c.items)
       .find((item) => resolveRegistry(item.slug)?.slug === meta.slug);
     const showcaseSlug = navItem?.slug ?? meta.slug;
-    const showcaseUrl = `/showcase/${showcaseSlug}`;
+    const showcaseUrl = `/showcase/${category.title === "Getting Started" ? "getting-started/" : ""}${showcaseSlug}`;
 
     lines.push(
       `#### ${meta.name}`,

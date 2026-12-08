@@ -303,9 +303,17 @@ const CHANGE_EVENT = 'ascendra:theme-settings-change';
  * Runs before first paint, so saved settings never flash the default theme. Render it inline in <head> or at the top
  * of the layout — only in an app that lets people choose a theme at runtime.
  */
-export const THEME_SETTINGS_SCRIPT = `(function(){try{var a=JSON.parse(localStorage.getItem('${STORAGE_KEY}')||'null');var p=a&&a.applied;if(!p||typeof p.css!=='string')return;var d=document,r=d.documentElement,s=d.getElementById('${STYLE_ID}');if(!s){s=d.createElement('style');s.id='${STYLE_ID}';d.head.appendChild(s)}s.textContent=p.css;r.removeAttribute('data-theme');for(var k in p.attrs)r.setAttribute(k,p.attrs[k])}catch(e){}})()`;
+const APPLY_CACHED = `var p=a&&a.applied;if(!p||typeof p.css!=='string')return;var d=document,r=d.documentElement,s=d.getElementById('${STYLE_ID}');if(!s){s=d.createElement('style');s.id='${STYLE_ID}';d.head.appendChild(s)}s.textContent=p.css;r.removeAttribute('data-theme');for(var k in p.attrs)r.setAttribute(k,p.attrs[k])`;
+
+export const THEME_SETTINGS_SCRIPT = `(function(){try{var a=JSON.parse(localStorage.getItem('${STORAGE_KEY}')||'null');${APPLY_CACHED}}catch(e){}})()`;
 
 const bothModes = (s: ThemeSettings): ThemeModes => ({ light: s, dark: s });
+
+/** Takes away a theme applied at runtime, so the app's own CSS shows again. */
+export function clearAppliedTheme(root: HTMLElement = document.documentElement): void {
+  root.ownerDocument.getElementById(STYLE_ID)?.remove();
+  for (const name of ATTRS) root.removeAttribute(name);
+}
 
 /** The mode on screen: dark when <html> has the .dark class next-themes sets. */
 export function currentThemeMode(): ThemeMode {
@@ -319,8 +327,8 @@ export function applyThemeSettings(s: ThemeSettings | ThemeModes, root: HTMLElem
 
 const withDefaults = (s: Partial<ThemeSettings> | undefined): ThemeSettings => ({ ...DEFAULT_THEME_SETTINGS, ...s });
 
-/** The saved settings for each mode; a mode never chosen has the library defaults. */
-function parseModes(raw: string | null): ThemeModes {
+/** The saved settings for each mode, a mode never chosen with the library defaults; null when nothing is saved. */
+function parseSavedModes(raw: string | null): ThemeModes | null {
   try {
     const saved = JSON.parse(raw ?? 'null');
     if (saved?.light || saved?.dark) return { light: withDefaults(saved.light), dark: withDefaults(saved.dark) };
@@ -328,14 +336,44 @@ function parseModes(raw: string | null): ThemeModes {
   } catch {
     // corrupt
   }
-  return bothModes(DEFAULT_THEME_SETTINGS);
+  return null;
 }
 
-function readKey(key: string): string | null {
+function parseModes(raw: string | null): ThemeModes {
+  return parseSavedModes(raw) ?? bothModes(DEFAULT_THEME_SETTINGS);
+}
+
+/** The part of Web Storage a theme store uses — localStorage, or anything with the same three methods. */
+export type ThemeStorage = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>;
+
+const NO_STORAGE: ThemeStorage = { getItem: () => null, setItem: () => {}, removeItem: () => {} };
+
+function deviceStorage(): ThemeStorage {
   try {
-    return localStorage.getItem(key);
+    return typeof localStorage === 'undefined' ? NO_STORAGE : localStorage;
+  } catch {
+    return NO_STORAGE;
+  }
+}
+
+function readKey(key: string, storage: ThemeStorage = deviceStorage()): string | null {
+  try {
+    return storage.getItem(key);
   } catch {
     return null;
+  }
+}
+
+function notifyChange() {
+  if (typeof window !== 'undefined') window.dispatchEvent(new Event(CHANGE_EVENT));
+}
+
+function storeModes(modes: ThemeModes | null, key: string, storage: ThemeStorage) {
+  try {
+    if (modes) storage.setItem(key, JSON.stringify({ ...modes, applied: resolve(modes) }));
+    else storage.removeItem(key);
+  } catch {
+    // storage blocked — the theme still applies until the page reloads
   }
 }
 
@@ -348,16 +386,10 @@ export function readThemeSettings(mode: ThemeMode = currentThemeMode()): ThemeSe
 }
 
 function writeModes(modes: ThemeModes) {
-  const applied = resolve(modes);
-  applyResolved(applied, document.documentElement);
-  try {
-    const isDefault = MODES.every((m) => sameThemeSettings(modes[m], DEFAULT_THEME_SETTINGS));
-    if (isDefault) localStorage.removeItem(STORAGE_KEY);
-    else localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...modes, applied }));
-  } catch {
-    // storage blocked — the theme still applies until the page reloads
-  }
-  window.dispatchEvent(new Event(CHANGE_EVENT));
+  applyResolved(resolve(modes), document.documentElement);
+  const isDefault = MODES.every((m) => sameThemeSettings(modes[m], DEFAULT_THEME_SETTINGS));
+  storeModes(isDefault ? null : modes, STORAGE_KEY, deviceStorage());
+  notifyChange();
 }
 
 /** Saves and applies these settings for one mode (the one on screen unless named); the other mode keeps its own. */
@@ -392,8 +424,8 @@ function parseSavedThemes(raw: string | null): SavedTheme[] {
   }
 }
 
-function readAllSavedThemes(): SavedTheme[] {
-  return parseSavedThemes(readKey(SAVED_KEY));
+function readAllSavedThemes(key: string = SAVED_KEY, storage: ThemeStorage = deviceStorage()): SavedTheme[] {
+  return parseSavedThemes(readKey(key, storage));
 }
 
 /** Themes saved on this device for one mode — light themes in light mode, dark themes in dark. */
@@ -401,19 +433,23 @@ export function readSavedThemes(mode: ThemeMode = currentThemeMode()): SavedThem
   return readAllSavedThemes().filter((t) => t.mode === mode);
 }
 
-function writeSavedThemes(themes: SavedTheme[]) {
+function writeSavedThemes(themes: SavedTheme[], key: string = SAVED_KEY, storage: ThemeStorage = deviceStorage()) {
   try {
-    localStorage.setItem(SAVED_KEY, JSON.stringify(themes));
+    storage.setItem(key, JSON.stringify(themes));
   } catch {
     // storage blocked
   }
-  window.dispatchEvent(new Event(CHANGE_EVENT));
+  notifyChange();
+}
+
+function namedTheme(name: string, s: ThemeSettings, mode: ThemeMode): SavedTheme {
+  const id = `saved-${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
+  return { id, name: name.trim(), mode, settings: { ...s, preset: id } };
 }
 
 /** Keeps these settings under a name for one mode, on this device; returns the saved theme, now that mode's theme. */
 export function saveNamedTheme(name: string, s: ThemeSettings, mode: ThemeMode = currentThemeMode()): SavedTheme {
-  const id = `saved-${Date.now().toString(36)}`;
-  const theme: SavedTheme = { id, name: name.trim(), mode, settings: { ...s, preset: id } };
+  const theme = namedTheme(name, s, mode);
   writeSavedThemes([...readAllSavedThemes(), theme]);
   saveThemeSettings(theme.settings, mode);
   return theme;
@@ -421,6 +457,51 @@ export function saveNamedTheme(name: string, s: ThemeSettings, mode: ThemeMode =
 
 export function removeSavedTheme(id: string): void {
   writeSavedThemes(readAllSavedThemes().filter((t) => t.id !== id));
+}
+
+/**
+ * Where one theme and its saved themes are kept. localThemeStore keeps them on this device; a project that keeps them
+ * elsewhere, such as its API, writes its own. A store only keeps: applying a theme is applyThemeSettings.
+ */
+export type ThemeStore = {
+  /** The theme chosen, both modes; null when none is, so the theme underneath shows. */
+  load(): Promise<ThemeModes | null>;
+  /** Keeps both modes' settings; null clears the choice. */
+  save(modes: ThemeModes | null): Promise<void>;
+  /** The saved themes, both modes'. */
+  listSaved(): Promise<SavedTheme[]>;
+  /** Keeps settings under a name for one mode and returns the saved theme; doesn't choose it. */
+  saveNamed(name: string, settings: ThemeSettings, mode: ThemeMode): Promise<SavedTheme>;
+  removeSaved(id: string): Promise<void>;
+};
+
+/**
+ * A ThemeStore on this device. With a scope, such as a signed-in person's id, each scope keeps its own theme and saved
+ * themes, so several people on one device keep theirs; without one, the keys the Theme Builder has always used.
+ */
+export function localThemeStore(scope?: string, storage: ThemeStorage = deviceStorage()): ThemeStore {
+  const themeKey = scope ? `${STORAGE_KEY}:${scope}` : STORAGE_KEY;
+  const savedKey = scope ? `${SAVED_KEY}:${scope}` : SAVED_KEY;
+  return {
+    async load() {
+      return parseSavedModes(readKey(themeKey, storage));
+    },
+    async save(modes) {
+      storeModes(modes, themeKey, storage);
+      notifyChange();
+    },
+    async listSaved() {
+      return readAllSavedThemes(savedKey, storage);
+    },
+    async saveNamed(name, settings, mode) {
+      const theme = namedTheme(name, settings, mode);
+      writeSavedThemes([...readAllSavedThemes(savedKey, storage), theme], savedKey, storage);
+      return theme;
+    },
+    async removeSaved(id) {
+      writeSavedThemes(readAllSavedThemes(savedKey, storage).filter((t) => t.id !== id), savedKey, storage);
+    },
+  };
 }
 
 /** Calls onChange when settings are saved and when the mode switches (the .dark class on <html> changes). */
@@ -552,4 +633,100 @@ export function checkThemeSettings(s: ThemeSettings, mode: ThemeMode = 'light'):
 function parseOklch(value: string): Rgb {
   const [l, c, h] = value.replace(/[^\d.\s]/g, ' ').trim().split(/\s+/).map(Number);
   return oklchToRgb({ l, c, h });
+}
+
+/** A tenant's theme and a user's own theme, each a whole theme or none. */
+export type ThemeLayers = { tenant?: ThemeModes | null; user?: ThemeModes | null };
+
+/** Who the cached theme belongs to on this device: the person signed in last, and their tenant. */
+export type ThemeCacheOwner = { userId: string; tenantId?: string };
+
+/** The theme to show: the user's own, else the tenant's, else null for the app's own CSS. */
+export function resolveTheme({ tenant, user }: ThemeLayers): ThemeModes | null {
+  return user ?? tenant ?? null;
+}
+
+const CACHE_OWNER_KEY = 'ascendra:theme:last';
+const cacheKey = (where: 'user' | 'tenant', id: string) => `ascendra:theme:${where}:${id}`;
+
+function writeCache(key: string, modes: ThemeModes | null, storage: ThemeStorage) {
+  try {
+    storage.setItem(key, JSON.stringify(modes ? { ...modes, applied: resolve(modes) } : { none: true }));
+  } catch {
+    // storage blocked
+  }
+}
+
+function readOwner(storage: ThemeStorage): ThemeCacheOwner | null {
+  try {
+    const owner = JSON.parse(readKey(CACHE_OWNER_KEY, storage) ?? 'null');
+    return typeof owner?.userId === 'string' ? owner : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Names who signs in on this device, so the pre-paint script picks their cached theme before the app knows more. */
+export function setThemeCacheOwner(owner: ThemeCacheOwner, storage: ThemeStorage = deviceStorage()): void {
+  try {
+    storage.setItem(CACHE_OWNER_KEY, JSON.stringify(owner));
+  } catch {
+    // storage blocked
+  }
+}
+
+/**
+ * Keeps on this device what the theme layers resolve to for this person, and the tenant's theme for the sign-in page,
+ * and makes them the device's last owner. Other people's cached themes stay as they are.
+ */
+export function cacheTheme(owner: ThemeCacheOwner, layers: ThemeLayers, storage: ThemeStorage = deviceStorage()): void {
+  writeCache(cacheKey('user', owner.userId), resolveTheme(layers), storage);
+  if (owner.tenantId) writeCache(cacheKey('tenant', owner.tenantId), layers.tenant ?? null, storage);
+  setThemeCacheOwner(owner, storage);
+}
+
+/**
+ * The cached theme of the device's last owner — 'user' for the app, 'tenant' for the sign-in page: null when it is the
+ * app's own CSS, undefined when nothing is cached.
+ */
+export function readCachedTheme(where: 'user' | 'tenant', storage: ThemeStorage = deviceStorage()): ThemeModes | null | undefined {
+  const owner = readOwner(storage);
+  const id = owner && (where === 'user' ? owner.userId : owner.tenantId);
+  if (!id) return undefined;
+  const raw = readKey(cacheKey(where, id), storage);
+  if (raw === null) return undefined;
+  try {
+    return JSON.parse(raw).none ? null : parseSavedModes(raw);
+  } catch {
+    return undefined;
+  }
+}
+
+/** Whether this device has a cached theme for its last owner, so the app can paint at once instead of waiting. */
+export function hasCachedTheme(storage: ThemeStorage = deviceStorage()): boolean {
+  return readCachedTheme('user', storage) !== undefined;
+}
+
+/**
+ * Runs before first paint and applies the cached theme of the device's last owner: 'user' in the app's pages, 'tenant'
+ * on the sign-in pages. Render it inline at the top of that part's layout. With nothing cached, the app's own CSS shows.
+ */
+export function cachedThemeScript(where: 'user' | 'tenant'): string {
+  const field = where === 'user' ? 'userId' : 'tenantId';
+  return `(function(){try{var o=JSON.parse(localStorage.getItem('${CACHE_OWNER_KEY}')||'null');var id=o&&o.${field};if(!id)return;var a=JSON.parse(localStorage.getItem('ascendra:theme:${where}:'+id)||'null');${APPLY_CACHED}}catch(e){}})()`;
+}
+
+/** A check a theme fails in one of its modes. */
+export type ThemeProblem = { mode: ThemeMode; check: ThemeCheck };
+
+/**
+ * The checks a theme fails, in either mode: text below the readable minimum. A theme with any is not to be kept.
+ * Borderline contrast and a status colour that looks like the brand are warnings, not problems.
+ */
+export function themeProblems(modes: ThemeModes): ThemeProblem[] {
+  return MODES.flatMap((mode) =>
+    checkThemeSettings(modes[mode], mode)
+      .filter((check) => check.level === 'fail')
+      .map((check) => ({ mode, check })),
+  );
 }

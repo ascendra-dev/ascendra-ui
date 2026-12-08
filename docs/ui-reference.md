@@ -7,7 +7,7 @@
 
 ## Overview
 
-**Primitive components:** 72  
+**Primitive components:** 73  
 **Composite forms:** 10  
 **Dialogs:** 12  
 **Sheets:** 10  
@@ -30,6 +30,7 @@
 | Tabs | Segment Control, Tabs |
 | Sidebar | Sidebar Menu |
 | Utilities | With Copy Text, Name Avatar, Theme Toggle, Pagination Button, Row Action Button, Scroll To Top, Export CSV Button, Date Time, With Empty Value, With Sheet Icon, With Tooltip, Id Text |
+| Getting Started | Theme Builder |
 | Date & Time | Calendar, Date Picker, Date Range Picker |
 
 ---
@@ -37,6 +38,31 @@
 ## Part 1 — Primitive Components
 
 > These are the individual building blocks. Import from `@/ascendra-ui` (or `@/ascendra-ui/shadcn` where noted).
+
+### Getting Started
+
+#### Theme Builder
+
+Presets, saved themes, fine-tuning, a preview and contrast checks for one theme, light and dark, kept in any ThemeStore. Changes show on the whole page as they are made and are kept only on Save (an UnsavedChangesBar); Cancel or leaving the page puts back what was kept. Save is refused while text fails its contrast check in either mode (themeProblems). For runtime themes in layers — a tenant's theme with each user's own on top: keep each in a ThemeStore (localThemeStore(scope) on the device, or the project's own over its API), pass the layer underneath as base, pick the theme to show with resolveTheme({ tenant, user }), and paint it before first paint with cacheTheme(owner, layers) and cachedThemeScript('user' | 'tenant'). A project's fixed default stays in app/globals.css.
+
+- **Import:** `import { ThemeBuilder, localThemeStore, resolveTheme, cacheTheme, cachedThemeScript } from "@/ascendra-ui"`
+- **Showcase:** [/showcase/getting-started/theme](/showcase/getting-started/theme)
+
+**Props**
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `store` | `ThemeStore` | — | Where the theme and its saved themes are kept: localThemeStore(scope?) on this device, or a project store with the same five async methods (load, save, listSaved, saveNamed, removeSaved). |
+| `base` | `ThemeModes \| null` | `null` | The theme underneath (e.g. the tenant's under a user's), shown when nothing is saved and restored by the Use button; null = the app's own CSS. |
+| `appDefault` | `ThemeModes` | — | What the app's own CSS looks like, as settings, so the builder starts from what's on screen when there's no base. |
+| `baseLabel` | `string` | `'the default theme'` | The name of the theme underneath, as in 'Use the default theme'. |
+| `presets` | `ThemePreset[]` | `[]` | A project's own presets, shown before the library's. |
+| `defaultSideBarImage` | `string` | `''` | The photo a sidebar starts from when the photo style is first chosen. |
+| `onSaved` | `(modes: ThemeModes \| null) => void` | — | Called after a save: the theme kept, or null when it went back to the theme underneath. |
+| `onChange` | `(modes: ThemeModes) => void` | — | Called whenever the theme on screen changes, saved or not. |
+| `className` | `string` | — | Classes on the outer wrapper. |
+
+---
 
 ### Feedback & Status
 

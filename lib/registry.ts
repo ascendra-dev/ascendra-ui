@@ -677,6 +677,25 @@ export const registry: Record<string, ComponentMeta> = {
     props: [],
   },
 
+  theme: {
+    slug: 'theme',
+    name: 'Theme Builder',
+    description: "Presets, saved themes, fine-tuning, a preview and contrast checks for one theme, light and dark, kept in any ThemeStore. Changes show on the whole page as they are made and are kept only on Save (an UnsavedChangesBar); Cancel or leaving the page puts back what was kept. Save is refused while text fails its contrast check in either mode (themeProblems). For runtime themes in layers — a tenant's theme with each user's own on top: keep each in a ThemeStore (localThemeStore(scope) on the device, or the project's own over its API), pass the layer underneath as base, pick the theme to show with resolveTheme({ tenant, user }), and paint it before first paint with cacheTheme(owner, layers) and cachedThemeScript('user' | 'tenant'). A project's fixed default stays in app/globals.css.",
+    importPath: '@/ascendra-ui',
+    importNames: ['ThemeBuilder', 'localThemeStore', 'resolveTheme', 'cacheTheme', 'cachedThemeScript'],
+    props: [
+      { name: 'store', type: 'ThemeStore', description: 'Where the theme and its saved themes are kept: localThemeStore(scope?) on this device, or a project store with the same five async methods (load, save, listSaved, saveNamed, removeSaved).' },
+      { name: 'base', type: 'ThemeModes | null', default: 'null', description: "The theme underneath (e.g. the tenant's under a user's), shown when nothing is saved and restored by the Use button; null = the app's own CSS." },
+      { name: 'appDefault', type: 'ThemeModes', description: "What the app's own CSS looks like, as settings, so the builder starts from what's on screen when there's no base." },
+      { name: 'baseLabel', type: 'string', default: "'the default theme'", description: "The name of the theme underneath, as in 'Use the default theme'." },
+      { name: 'presets', type: 'ThemePreset[]', default: '[]', description: "A project's own presets, shown before the library's." },
+      { name: 'defaultSideBarImage', type: 'string', default: "''", description: 'The photo a sidebar starts from when the photo style is first chosen.' },
+      { name: 'onSaved', type: '(modes: ThemeModes | null) => void', description: 'Called after a save: the theme kept, or null when it went back to the theme underneath.' },
+      { name: 'onChange', type: '(modes: ThemeModes) => void', description: 'Called whenever the theme on screen changes, saved or not.' },
+      { name: 'className', type: 'string', description: 'Classes on the outer wrapper.' },
+    ],
+  },
+
   'unsaved-changes-bar': {
     slug: 'unsaved-changes-bar',
     name: 'Unsaved Changes Bar',

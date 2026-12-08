@@ -53,6 +53,7 @@ Everything below is pre-installed and pre-configured. **Do not add packages** wi
 | **axios** | Pre-configured HTTP client at `@/ascendra-ui/lib/api/client.ts` — auth token injected automatically |
 | **recharts** | Chart primitives (`AreaChart`, `BarChart`, etc.) — always via `ChartContainer` from `@/ascendra-ui/shadcn` |
 | **next-themes** | `ThemeProvider` in root layout; all design tokens auto-adapt to dark/light |
+| **Runtime themes** | Only when people choose a theme at runtime: `ThemeBuilder` with a `ThemeStore` (a tenant's theme, each user's on top), `resolveTheme`, `cacheTheme` and `cachedThemeScript` to paint it before first paint. The fixed brand stays in `app/globals.css` |
 | **Auth (your choice)** | The axios client takes its token from `setAccessTokenProvider()` — register it once at startup, e.g. `setAccessTokenProvider(async () => (await getSession())?.accessToken)` with next-auth |
 | **react-icons/lu** | Lucide icons — always this package, never `lucide-react` directly or heroicons |
 | **sonner** | Toasts — `<Toaster />` already in root layout; call `toast()` to trigger |
