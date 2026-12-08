@@ -5,7 +5,7 @@ import {
   localThemeStore,
   type ThemeModes,
   type ThemeStorage,
-} from '../ascendra-ui/components/layout/theme-settings.ts';
+} from '../ascendra-ui/components/theme/theme-settings.ts';
 
 function memoryStorage(): ThemeStorage & { keys(): string[] } {
   const items = new Map<string, string>();

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { DEFAULT_THEME_SETTINGS, themeProblems, type ThemeModes } from '../ascendra-ui/components/layout/theme-settings.ts';
+import { DEFAULT_THEME_SETTINGS, themeProblems, type ThemeModes } from '../ascendra-ui/components/theme/theme-settings.ts';
 
 const both = (primary: string, extra = {}): ThemeModes => {
   const s = { ...DEFAULT_THEME_SETTINGS, preset: 'custom', primary, ...extra };

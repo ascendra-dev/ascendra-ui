@@ -4,7 +4,7 @@ import { createContext, useCallback, useContext, useMemo, useRef, useState, useS
 import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '@/ascendra-ui/shadcn';
 import { useOverlayScrollbars } from '@/ascendra-ui/hooks/use-overlay-scrollbars';
-import { readSideBarStyle, subscribeThemeSettings } from '../layout/theme-settings';
+import { readSideBarStyle, subscribeThemeSettings } from '../theme/theme-settings';
 import { readSideBarSize, subscribeLayoutMode } from '../layout/layout-mode';
 
 type SideBarContextValue = {
