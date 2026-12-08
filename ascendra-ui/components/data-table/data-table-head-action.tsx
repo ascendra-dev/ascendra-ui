@@ -10,7 +10,9 @@ import {
   DropdownMenuTrigger,
 } from "@/ascendra-ui/components/ui/dropdown-menu";
 import { RowActionButton } from "@/ascendra-ui/components/common-ui/row-action-button";
-import { useDataTableSelection } from "@/ascendra-ui/providers/data-table/data-table.provider";
+import { useDataTableColumns, useDataTableSelection } from "@/ascendra-ui/providers/data-table/data-table.provider";
+import { cn } from "@/ascendra-ui/shadcn";
+import { actionPin, pinnedCellProps } from "@/ascendra-ui/providers/data-table/data-table.pins";
 import { LuDownload, LuRefreshCw, LuSettings2, LuSquareCheck, LuSquareMinus, LuTrash2 } from "react-icons/lu";
 
 export type HeadActionVariant = "ghost" | "visible";
@@ -40,18 +42,20 @@ export function DataTableHeadAction({
   onAction,
 }: DataTableHeadActionProps) {
   const { selectedRows, selectionEnabled, isAllDataSelected, selectAllData, clearSelection } = useDataTableSelection();
+  const { pins } = useDataTableColumns();
+  const pinned = pinnedCellProps(actionPin(pins), true);
   const selectedRowIds = selectionEnabled ? [...selectedRows] : [];
   const selectionCount = selectionEnabled ? selectedRows.size : 0;
   const hasChildren = React.Children.count(children) > 0;
 
   // Nothing to offer (no selection, no items) — keep the column's header cell, but no menu.
   if (!selectionEnabled && !hasChildren) {
-    return <th data-slot="table-head" className="py-3 pr-6 pl-5 w-12" />;
+    return <th data-slot="table-head" {...pinned} className={cn("py-3 pr-6 pl-5 w-12", pinned.className)} />;
   }
 
   return (
     <HeadActionContext.Provider value={{ onAction, selectedRowIds }}>
-      <th data-slot="table-head" className="py-3 pr-6 pl-5 w-12">
+      <th data-slot="table-head" {...pinned} className={cn("py-3 pr-6 pl-5 w-12", pinned.className)}>
         <div className="flex justify-end">
           <DropdownMenu>
             <DropdownMenuTrigger asChild>

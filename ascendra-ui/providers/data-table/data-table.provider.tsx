@@ -8,6 +8,8 @@ import { useSelection } from './use-selection.hook';
 import { useSort } from './use-sort.hook';
 import { useOptionalQueryContext } from '@/ascendra-ui/providers/data-table-query/data-table-query.provider';
 import { useColumnPersistence } from '@/ascendra-ui/preferences/use-column-preferences.hook';
+import { useIsMobile } from '@/ascendra-ui/shadcn/hooks/use-mobile';
+import { applyPinRules, pinnedToEdges, resolvePins, type PinLayout } from './data-table.pins';
 import type {
   ColumnDef,
   SortConfig,
@@ -46,8 +48,15 @@ export function DataTableProvider<T extends object>({
   const data = dataProp ?? (queryCtx?.data as T[] | undefined) ?? [];
   const isLoading = isLoadingProp ?? queryCtx?.isLoading ?? false;
 
-  const [columns, setColumns] = useState<ColumnDef<T>[]>(() => initialColumns);
-  const { save: saveColumnPreferences, isDirty: isColumnPreferencesDirty } = useColumnPersistence<T>(tableId, columns, setColumns, initialColumns);
+  // Pinned columns are frozen and locked (data-table.pins.ts), fixed at mount like the rest of the column state.
+  const [baseColumns] = useState<ColumnDef<T>[]>(() => applyPinRules(initialColumns));
+  const [columnState, setColumns] = useState<ColumnDef<T>[]>(baseColumns);
+  const { save: saveColumnPreferences, isDirty: isColumnPreferencesDirty } = useColumnPersistence<T>(tableId, columnState, setColumns, baseColumns);
+  const pinKeys = useMemo(() => resolvePins(baseColumns), [baseColumns]);
+  // The pinned runs stay at their edges, even against an order saved before they were pinned.
+  const columns = useMemo(() => pinnedToEdges(columnState, pinKeys.left, pinKeys.right), [columnState, pinKeys]);
+  const isMobile = useIsMobile();
+  const pins = useMemo<PinLayout>(() => ({ enabled: !isMobile, left: pinKeys.left, right: pinKeys.right }), [isMobile, pinKeys]);
 
   const toggleColumnActive = useCallback((key: string) => {
     setColumns((prev) =>
@@ -132,10 +141,11 @@ export function DataTableProvider<T extends object>({
       toggleColumnActive,
       reorderColumns,
       isColSortable,
+      pins,
       saveColumnPreferences: tableId ? saveColumnPreferences : undefined,
       isColumnPreferencesDirty,
     }),
-    [columns, filterableColumns, toggleColumnActive, reorderColumns, isColSortable, tableId, saveColumnPreferences, isColumnPreferencesDirty]
+    [columns, filterableColumns, toggleColumnActive, reorderColumns, isColSortable, pins, tableId, saveColumnPreferences, isColumnPreferencesDirty]
   );
 
   const searchCtx = useMemo<DataTableSearchContextValue>(

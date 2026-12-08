@@ -1,5 +1,4 @@
 import axios, { type AxiosError } from 'axios';
-import { getSession } from 'next-auth/react';
 
 import { ApiError, type ApiErrorPayload } from './types';
 
@@ -11,10 +10,14 @@ function toApiError(err: AxiosError): ApiError {
     return new ApiError(code, 'Network request failed. Please check your connection.', status);
   }
 
+  const header = err.response.headers?.['x-request-id'];
+  const requestId = typeof header === 'string' && header ? header : undefined;
+
   const payload = err.response.data as Partial<ApiErrorPayload> | undefined;
   const message = Array.isArray(payload?.message) ? payload.message.join('; ') : payload?.message;
   if (message) {
-    return new ApiError(payload?.code ?? `HTTP_${status}`, message, status);
+    const messages = Array.isArray(payload?.message) ? payload.message : [message];
+    return new ApiError(payload?.code ?? `HTTP_${status}`, message, status, requestId, messages);
   }
 
   // No Rule 1 body (e.g. a proxy's HTML error page)
@@ -32,7 +35,8 @@ function toApiError(err: AxiosError): ApiError {
   return new ApiError(
     `HTTP_${status}`,
     fallbackMessages[status] ?? 'An unexpected error occurred.',
-    status
+    status,
+    requestId
   );
 }
 
@@ -42,13 +46,18 @@ const apiClient = axios.create({
   timeout: 15_000,
 });
 
+// The app registers how to get the signed-in user's token (next-auth, Supabase, anything); until it does,
+// requests go without one.
+type AccessTokenProvider = () => Promise<string | undefined> | string | undefined;
+let accessTokenProvider: AccessTokenProvider = () => undefined;
+
+export function setAccessTokenProvider(provider: AccessTokenProvider): void {
+  accessTokenProvider = provider;
+}
+
 apiClient.interceptors.request.use(async (config) => {
-  const session = await getSession();
-  if (session?.user) {
-    // @ts-expect-error — accessToken is added in next-auth callbacks
-    const token: string | undefined = session.accessToken;
-    if (token) config.headers.Authorization = `Bearer ${token}`;
-  }
+  const token = await accessTokenProvider();
+  if (token) config.headers.Authorization = `Bearer ${token}`;
   return config;
 });
 

@@ -995,6 +995,8 @@ Feature-rich data table with built-in search, filtering, sorting, column managem
 | `filter` | `boolean` | `false` | Whether the column appears in the filter picker. |
 | `align` | `'left' \| 'right'` | `'left'` | Right-aligns the header (label and sort icon) and every cell — for counts and amounts, so the digits line up. |
 | `displayValue` | `(raw: string) => string` | — | Converts raw data values to labels in filter chips and options. |
+| `pin` | `'left' \| 'right'` | — | Keeps the column in view at that edge while a wide table scrolls sideways. Pins run inward from an edge with no gap (a pin elsewhere is ignored, with a development warning); a pinned column is also frozen and locked. The selection checkbox joins the left pins; the row-action column is always pinned right. Off below 768 px. |
+| `placeholder (DataTableSearchInput)` | `string` | `'Search...'` | What the search box asks for — e.g. "Search staff". |
 
 ---
 
@@ -1258,7 +1260,7 @@ Auto-generated avatar from name initials with a deterministic background color d
 |---|---|---|---|
 | `name` | `string` | — | Full name to generate initials from. |
 | `size` | `number` | `28` | Avatar size in pixels. |
-| `href` | `string` | — | Optional URL — wraps avatar in a link. |
+| `href` | `string` | — | Optional URL. Given, the avatar is a focusable link; omitted, it renders a plain span — use that inside a button (a user-menu trigger) or a clickable row, where a nested link would be invalid. |
 
 ---
 

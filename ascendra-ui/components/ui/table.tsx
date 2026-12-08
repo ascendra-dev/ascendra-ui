@@ -587,6 +587,7 @@ function TableFoot({
                   disabled={atFirstBatch}
                   className="border-0 bg-transparent disabled:opacity-40"
                   onClick={batch.goPrevBatch}
+                  aria-label="Previous batch"
                   aria-busy={batch.loading === "prev"}
                 >
                   {prevBatchIcon}
@@ -596,6 +597,7 @@ function TableFoot({
                   disabled={atLastBatch}
                   className="border-0 bg-transparent disabled:opacity-40"
                   onClick={batch.goNextBatch}
+                  aria-label="Next batch"
                   aria-busy={batch.loading === "next"}
                 >
                   {nextBatchIcon}
@@ -635,6 +637,7 @@ function TableFoot({
               className="border-0 bg-transparent disabled:opacity-40"
               disabled={atFirst}
               onClick={pagination?.goFirst}
+              aria-label="First page"
             >
               <LuChevronFirst />
             </PaginationButton>
@@ -642,6 +645,7 @@ function TableFoot({
               disabled={atFirst}
               className="disabled:opacity-40"
               onClick={pagination?.goPrev}
+              aria-label="Previous page"
             >
               <LuChevronLeft />
             </PaginationButton>
@@ -654,6 +658,7 @@ function TableFoot({
               disabled={atLast}
               className="disabled:opacity-40"
               onClick={pagination?.goNext}
+              aria-label="Next page"
             >
               <LuChevronRight />
             </PaginationButton>
@@ -661,6 +666,7 @@ function TableFoot({
               className="border-0 bg-transparent disabled:opacity-40"
               disabled={atLast}
               onClick={pagination?.goLast}
+              aria-label="Last page"
             >
               <LuChevronLast />
             </PaginationButton>

@@ -4,6 +4,7 @@ import * as React from 'react';
 import { useDataTableColumns, useDataTableSort } from '@/ascendra-ui/providers/data-table/data-table.provider';
 import { cn } from '@/ascendra-ui/shadcn';
 import { DataTableSortIcon } from './data-table-sort-icon';
+import { columnPin, pinnedCellProps } from '@/ascendra-ui/providers/data-table/data-table.pins';
 
 interface DataTableHeadProps {
   column: string;
@@ -12,7 +13,7 @@ interface DataTableHeadProps {
 }
 
 export function DataTableHead({ column, children, className }: DataTableHeadProps) {
-  const { columns, isColSortable } = useDataTableColumns();
+  const { columns, isColSortable, pins } = useDataTableColumns();
   const { handleSort } = useDataTableSort();
   const col = columns.find((c) => String(c.key) === column);
   if (col?.active === false) return null;
@@ -22,12 +23,15 @@ export function DataTableHead({ column, children, className }: DataTableHeadProp
   // the icon goes before the label — after it, its (hover-only) space would hold the label off the column's edge,
   // out of line with the numbers under it.
   const alignRight = col?.align === 'right';
+  const pinned = pinnedCellProps(columnPin(pins, column), true);
 
   return (
     <th
       data-slot="table-head"
+      {...pinned}
       className={cn(
         'py-3 pr-5 pl-5 first:pl-6 whitespace-nowrap',
+        pinned.className,
         alignRight && 'text-right',
         sortable && 'group/sort cursor-pointer select-none',
         className

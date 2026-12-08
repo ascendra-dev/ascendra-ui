@@ -14,7 +14,10 @@ const AVATAR_COLORS = [
   '#EAB308', // yellow
 ];
 
-type NameAvatarProps = React.ComponentProps<typeof Link> & {
+type NameAvatarProps = (
+  | (React.ComponentProps<typeof Link> & { href: React.ComponentProps<typeof Link>['href'] })
+  | (React.ComponentProps<'span'> & { href?: undefined })
+) & {
   name: string;
   size?: number;
 };
@@ -22,34 +25,44 @@ type NameAvatarProps = React.ComponentProps<typeof Link> & {
 export function NameAvatar({
   name,
   size = 28,
-  href = '#',
   className,
   ...props
 }: NameAvatarProps) {
   const initials = getInitials(name);
   const backgroundColor = getAvatarColor(name);
 
+  const circle = (
+    <div
+      style={{
+        backgroundColor,
+        backgroundImage: 'linear-gradient(to bottom, rgba(255,255,255,0.08) 0%, rgba(0,0,0,0.04) 100%)',
+        width: size,
+        height: size,
+      }}
+      className="flex items-center justify-center rounded-full text-white font-normal select-none shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_0_0_1px_var(--umbra-6)]"
+    >
+      <span style={{ fontSize: size * 0.4 }}>{initials}</span>
+    </div>
+  );
+
+  if (props.href === undefined) {
+    const { href: _none, ...rest } = props as React.ComponentProps<'span'> & { href?: undefined };
+    return (
+      <span data-slot="name-avatar" className={cn('inline-flex rounded-full', className)} {...rest}>
+        {circle}
+      </span>
+    );
+  }
   return (
     <Link
       data-slot="name-avatar"
-      href={href}
       className={cn(
         'rounded-full focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2',
         className
       )}
-      {...props}
+      {...(props as React.ComponentProps<typeof Link>)}
     >
-      <div
-        style={{
-          backgroundColor,
-          backgroundImage: 'linear-gradient(to bottom, rgba(255,255,255,0.08) 0%, rgba(0,0,0,0.04) 100%)',
-          width: size,
-          height: size,
-        }}
-        className="flex items-center justify-center rounded-full text-white font-normal select-none shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_0_0_1px_var(--umbra-6)]"
-      >
-        <span style={{ fontSize: size * 0.4 }}>{initials}</span>
-      </div>
+      {circle}
     </Link>
   );
 }

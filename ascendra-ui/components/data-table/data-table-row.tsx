@@ -24,6 +24,9 @@ export function DataTableRow({ className, style, children, active, opensSheet, .
       aria-current={active || undefined}
       className={cn(
         'group/row transition-colors hover:bg-(--row-hover) data-active:bg-primary/8 data-active:hover:bg-primary/10',
+        'hover:[--row-tint:var(--row-hover)]',
+        'data-active:[--row-tint:color-mix(in_oklab,var(--color-primary)_8%,transparent)]',
+        'data-active:hover:[--row-tint:color-mix(in_oklab,var(--color-primary)_10%,transparent)]',
         ...rowLinkRowClasses,
         sheet.className,
         className

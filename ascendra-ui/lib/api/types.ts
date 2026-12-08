@@ -50,7 +50,17 @@ export class ApiError extends Error {
     /** The server's Rule 1 `code`, else `HTTP_<status>`, `TIMEOUT` or `NETWORK_ERROR`. */
     public readonly code: string,
     message: string,
-    public readonly status: number
+    public readonly status: number,
+    /**
+     * The failed response's `X-Request-Id` header, when there was a response, so a page can give support a
+     * reference. Absent when the server didn't answer or sent none.
+     */
+    public readonly requestId?: string,
+    /**
+     * Every message of a Rule 1 body, as sent, so a form can list a 400's messages one by one. `message` still
+     * joins them with "; ".
+     */
+    public readonly messages?: string[]
   ) {
     super(message);
     this.name = 'ApiError';

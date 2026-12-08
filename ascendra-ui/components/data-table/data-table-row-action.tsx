@@ -11,6 +11,9 @@ import { RowActionButton } from '@/ascendra-ui/components/common-ui/row-action-b
 import { LuCopy, LuEye, LuFilter, LuPencil, LuTrash2 } from 'react-icons/lu';
 import { copyToClipboard } from '@/ascendra-ui/utils/clipboard.util';
 import { useQueryContext } from '@/ascendra-ui/providers/data-table-query/data-table-query.provider';
+import { useDataTableColumns } from '@/ascendra-ui/providers/data-table/data-table.provider';
+import { cn } from '@/ascendra-ui/shadcn';
+import { actionPin, pinnedCellProps } from '@/ascendra-ui/providers/data-table/data-table.pins';
 import type { TriggerParams } from '@/ascendra-ui/providers/data-table-query/data-table-query.types';
 
 interface RowActionContextValue {
@@ -36,11 +39,15 @@ export function DataTableRowAction({
   variant = 'ghost',
   onAction,
 }: DataTableRowActionProps) {
+  // Always pinned right (above the mobile breakpoint), so ⋯ stays in reach on a table wider than its card.
+  const { pins } = useDataTableColumns();
+  const pinned = pinnedCellProps(actionPin(pins), false);
   return (
     <RowActionContext.Provider value={{ onAction }}>
       <td
         data-slot="table-cell"
-        className="px-5 py-4 last:pr-6 w-12"
+        {...pinned}
+        className={cn('px-5 py-4 last:pr-6 w-12', pinned.className)}
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex justify-end">

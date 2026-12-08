@@ -571,7 +571,7 @@ export const registry: Record<string, ComponentMeta> = {
     props: [
       { name: 'name', type: 'string', description: 'Full name to generate initials from.' },
       { name: 'size', type: 'number', default: '28', description: 'Avatar size in pixels.' },
-      { name: 'href', type: 'string', description: 'Optional URL — wraps avatar in a link.' },
+      { name: 'href', type: 'string', description: 'Optional URL. Given, the avatar is a focusable link; omitted, it renders a plain span — use that inside a button (a user-menu trigger) or a clickable row, where a nested link would be invalid.' },
     ],
   },
 
@@ -889,6 +889,8 @@ export const registry: Record<string, ComponentMeta> = {
       { name: 'filter',       type: 'boolean',                  default: 'false',   description: 'Whether the column appears in the filter picker.' },
       { name: 'align',        type: "'left' | 'right'",         default: "'left'",  description: 'Right-aligns the header (label and sort icon) and every cell — for counts and amounts, so the digits line up.' },
       { name: 'displayValue', type: '(raw: string) => string',  description: 'Converts raw data values to labels in filter chips and options.' },
+      { name: 'pin',          type: "'left' | 'right'",         description: 'Keeps the column in view at that edge while a wide table scrolls sideways. Pins run inward from an edge with no gap (a pin elsewhere is ignored, with a development warning); a pinned column is also frozen and locked. The selection checkbox joins the left pins; the row-action column is always pinned right. Off below 768 px.' },
+      { name: 'placeholder (DataTableSearchInput)', type: 'string', default: "'Search...'", description: 'What the search box asks for — e.g. "Search staff".' },
     ],
   },
 

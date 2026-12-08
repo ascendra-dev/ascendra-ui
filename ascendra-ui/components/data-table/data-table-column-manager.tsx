@@ -10,7 +10,7 @@ import {
   DropdownMenuTrigger,
 } from '@/ascendra-ui/components/ui/dropdown-menu';
 import { useDataTableColumns } from '@/ascendra-ui/providers/data-table/data-table.provider';
-import { LuCheck, LuLock, LuSave, LuSettings } from 'react-icons/lu';
+import { LuCheck, LuLock, LuPin, LuSave, LuSettings } from 'react-icons/lu';
 import { RiDraggable } from 'react-icons/ri';
 
 interface DataTableColumnManagerProps {
@@ -92,7 +92,10 @@ export function DataTableColumnManager({ icon = false }: DataTableColumnManagerP
                 />
                 <div className="mt-1">{col.label}</div>
               </div>
-              {col.active !== false && col.freeze ? (
+              {col.pin ? (
+                // Pinned: always shown and never moved (data-table.pins.ts).
+                <LuPin aria-label={`Pinned ${col.pin}`} className="text-muted-foreground size-3" />
+              ) : col.active !== false && col.freeze ? (
                 <LuLock className="text-muted-foreground size-2.5 stroke-3" />
               ) : col.active !== false ? (
                 <RiDraggable className="text-muted-foreground -mr-0.5 cursor-grab active:cursor-grabbing" />

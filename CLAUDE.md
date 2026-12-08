@@ -31,7 +31,7 @@ The `ascendra-ui/` folder is what a scaffolded project gets. The showcase (`app/
 | HTTP client | `axios` — pre-configured in `ascendra-ui/lib/api/client.ts` with auth + error interceptors |
 | Charts | `recharts` — always via `ChartContainer` from `@/ascendra-ui/shadcn` |
 | Dark mode | `next-themes` — `ThemeProvider` wraps the app; all tokens auto-adapt |
-| Auth (shipped) | `next-auth` — `getSession()` used in the API client interceptor |
+| Auth | Pluggable — the API client sends `Authorization: Bearer` from whatever the app registers with `setAccessTokenProvider()` (next-auth, Supabase, …); none registered, no header |
 
 **Do not add new npm packages** without explicit discussion. The library surface is intentionally narrow — check `ascendra-ui/shadcn/` and existing utilities before reaching for a new dependency.
 

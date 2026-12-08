@@ -30,6 +30,7 @@ export const api = {
 };
 
 export { ApiError, isApiError } from './types';
+export { setAccessTokenProvider } from './client';
 export { fetchExport } from './fetch-export';
 export type {
   ApiErrorPayload,

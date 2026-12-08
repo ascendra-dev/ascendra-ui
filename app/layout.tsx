@@ -3,7 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "next-themes";
 import { TooltipProvider } from "@/ascendra-ui";
-import { QueryProvider, ScrollToTop, Toaster } from "@/ascendra-ui";
+import { LAYOUT_MODE_SCRIPT, QueryProvider, ScrollToTop, Toaster } from "@/ascendra-ui";
 
 /* const inter = Inter({ subsets: ['latin'], variable: '--font-sans' }); */
 
@@ -29,6 +29,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: LAYOUT_MODE_SCRIPT }} />
+      </head>
       <body className="text-foreground font-sans text-sm font-normal tracking-normal antialiased">
         <ScrollToTop />
         <QueryProvider>

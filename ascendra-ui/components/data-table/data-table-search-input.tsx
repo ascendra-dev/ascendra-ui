@@ -12,7 +12,8 @@ import { useRef } from "react";
 import { LuSearch, LuX } from "react-icons/lu";
 import { VscSearchFuzzy } from "react-icons/vsc";
 
-export function DataTableSearchInput() {
+/** `placeholder`: what the box asks for, "Search staff"; "Search..." when not given. */
+export function DataTableSearchInput({ placeholder = "Search..." }: { placeholder?: string } = {}) {
   const { searchTerm, setSearchTerm, fuzzy, setFuzzy } = useDataTableContext();
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -37,7 +38,7 @@ export function DataTableSearchInput() {
       </InputGroupAddon>
       <InputGroupInput
         ref={inputRef}
-        placeholder="Search..."
+        placeholder={placeholder}
         autoComplete="off"
         // Narrower below sm, so the search and the bar's buttons fit a phone's width on one row.
         className="w-40 sm:w-65"

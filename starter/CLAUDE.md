@@ -53,7 +53,7 @@ Everything below is pre-installed and pre-configured. **Do not add packages** wi
 | **axios** | Pre-configured HTTP client at `@/ascendra-ui/lib/api/client.ts` — auth token injected automatically |
 | **recharts** | Chart primitives (`AreaChart`, `BarChart`, etc.) — always via `ChartContainer` from `@/ascendra-ui/shadcn` |
 | **next-themes** | `ThemeProvider` in root layout; all design tokens auto-adapt to dark/light |
-| **next-auth** | Session management; `getSession()` is used inside the axios client interceptor |
+| **Auth (your choice)** | The axios client takes its token from `setAccessTokenProvider()` — register it once at startup, e.g. `setAccessTokenProvider(async () => (await getSession())?.accessToken)` with next-auth |
 | **react-icons/lu** | Lucide icons — always this package, never `lucide-react` directly or heroicons |
 | **sonner** | Toasts — `<Toaster />` already in root layout; call `toast()` to trigger |
 | **jspdf + html-to-image** | PDF generation and DOM-to-image capture — already installed; no need to add a PDF library |
@@ -118,7 +118,7 @@ import { MyComponent } from "../../components/my-component"; // ✗
 
 **Provider tree:** `QueryProvider`, `ThemeProvider`, and `TooltipProvider` are already in `app/layout.tsx`. Do not re-wrap pages in these providers.
 
-**HTTP / data fetching:** Use the pre-configured `apiClient` from `@/ascendra-ui/lib/api/client.ts` for all API calls. It injects the next-auth Bearer token automatically. Pair it with `useQuery` / `useMutation` from `@tanstack/react-query`.
+**HTTP / data fetching:** Use the pre-configured `apiClient` from `@/ascendra-ui/lib/api/client.ts` for all API calls. It sends the Bearer token from the provider you registered with `setAccessTokenProvider()` (from `@/ascendra-ui/lib/api`), and its errors are `ApiError` — with `requestId` and per-field `messages` when the server sent them. Pair it with `useQuery` / `useMutation` from `@tanstack/react-query`.
 
 **Forms:** All forms use `react-hook-form` + `zod`. See existing form components under `ascendra-ui/components/forms/` for the pattern.
 

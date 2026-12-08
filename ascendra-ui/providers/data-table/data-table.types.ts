@@ -1,5 +1,6 @@
 import type { FilterChip } from './use-filter.hook';
 import type { PaginationState } from './use-pagination.hook';
+import type { ColumnPin, PinLayout } from './data-table.pins';
 
 export type ColumnType = 'string' | 'number' | 'date';
 export type SortDirection = 'asc' | 'desc';
@@ -13,6 +14,10 @@ export interface ColumnDef<T> {
   freeze?: boolean;
   /** Column position cannot be changed; shows lock icon instead of drag handle. */
   locked?: boolean;
+  /** Keeps the column in view at that edge while the table scrolls sideways. Pins run inward from an edge with no gap
+   *  (the first columns left, the last columns right); a pin elsewhere is ignored. Implies freeze and locked. Off
+   *  below the mobile breakpoint. See data-table.pins.ts. */
+  pin?: ColumnPin;
   /** Whether the column is currently visible. Defaults to true. */
   active?: boolean;
   /** Whether the column appears in the filter picker. Defaults to false. */
@@ -42,6 +47,8 @@ export interface DataTableColumnContextValue {
   toggleColumnActive: (key: string) => void;
   reorderColumns: (fromKey: string, toKey: string) => void;
   isColSortable: (key: string) => boolean;
+  /** The pins in use now (data-table.pins.ts). */
+  pins: PinLayout;
   /** Persist current column order and visibility to localStorage.
    *  Undefined when the provider was mounted without a tableId. */
   saveColumnPreferences: (() => void) | undefined;
