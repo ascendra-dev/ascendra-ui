@@ -1,6 +1,36 @@
 "use client";
 
-import { Button, Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemTitle, NameAvatar, Sheet, SheetBody, SheetClose, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetKey, SheetProperties, SheetSection, SheetSectionHeader, SheetSubHeader, SheetTabContent, SheetTabList, SheetTabs, SheetTabTrigger, SheetTitle, SheetTrigger, SheetValue, SimpleBadge, StatusDot } from "@/ascendra-ui";
+import {
+  Button,
+  Item,
+  ItemActions,
+  ItemContent,
+  ItemDescription,
+  ItemGroup,
+  ItemTitle,
+  NameAvatar,
+  Sheet,
+  SheetBody,
+  SheetClose,
+  SheetContent,
+  SheetDescription,
+  SheetFooter,
+  SheetHeader,
+  SheetKey,
+  SheetProperties,
+  SheetSection,
+  SheetSectionHeader,
+  SheetSubHeader,
+  SheetTabContent,
+  SheetTabList,
+  SheetTabs,
+  SheetTabTrigger,
+  SheetTitle,
+  SheetTrigger,
+  SheetValue,
+  SimpleBadge,
+  StatusDot,
+} from "@/ascendra-ui";
 
 const milestones = [
   { name: "Discovery & Research", status: "done", date: "Apr 10" },
@@ -73,20 +103,12 @@ export default function ProjectOverviewSheet() {
                   <Item key={m.name} className="px-0 first-of-type:pt-0">
                     <ItemContent>
                       <div className="flex items-center gap-2">
-                        <StatusDot
-                          variant={
-                            milestoneStatus[
-                              m.status as keyof typeof milestoneStatus
-                            ].dot
-                          }
-                        />
+                        <StatusDot variant={milestoneStatus[m.status as keyof typeof milestoneStatus].dot} />
                         <ItemTitle>{m.name}</ItemTitle>
                       </div>
                     </ItemContent>
                     <ItemActions>
-                      <span className="text-xs text-muted-foreground">
-                        {m.date}
-                      </span>
+                      <span className="text-xs text-muted-foreground">{m.date}</span>
                     </ItemActions>
                   </Item>
                 ))}
@@ -98,12 +120,7 @@ export default function ProjectOverviewSheet() {
                 <ItemGroup>
                   {members.map((m) => (
                     <Item key={m.name} variant="outline">
-                      <NameAvatar
-                        name={m.name}
-                        size={28}
-                        href="#"
-                        className="shrink-0"
-                      />
+                      <NameAvatar name={m.name} size={28} href="#" className="shrink-0" />
                       <ItemContent>
                         <ItemTitle>{m.name}</ItemTitle>
                         <ItemDescription>{m.role}</ItemDescription>

@@ -1,28 +1,28 @@
-'use client';
+"use client";
 
-import * as React from 'react';
+import * as React from "react";
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from '@/ascendra-ui/components/ui/dropdown-menu';
-import { RowActionButton } from '@/ascendra-ui/components/common-ui/row-action-button';
-import { LuCopy, LuEye, LuFilter, LuPencil, LuTrash2 } from 'react-icons/lu';
-import { copyToClipboard } from '@/ascendra-ui/utils/clipboard.util';
-import { useQueryContext } from '@/ascendra-ui/providers/data-table-query/data-table-query.provider';
-import { useDataTableColumns } from '@/ascendra-ui/providers/data-table/data-table.provider';
-import { cn } from '@/ascendra-ui/shadcn';
-import { actionPin, pinnedCellProps } from '@/ascendra-ui/providers/data-table/data-table.pins';
-import type { TriggerParams } from '@/ascendra-ui/providers/data-table-query/data-table-query.types';
+} from "@/ascendra-ui/components/ui/dropdown-menu";
+import { RowActionButton } from "@/ascendra-ui/components/common-ui/row-action-button";
+import { LuCopy, LuEye, LuFilter, LuPencil, LuTrash2 } from "react-icons/lu";
+import { copyToClipboard } from "@/ascendra-ui/utils/clipboard.util";
+import { useQueryContext } from "@/ascendra-ui/providers/data-table-query/data-table-query.provider";
+import { useDataTableColumns } from "@/ascendra-ui/providers/data-table/data-table.provider";
+import { cn } from "@/ascendra-ui/shadcn";
+import { actionPin, pinnedCellProps } from "@/ascendra-ui/providers/data-table/data-table.pins";
+import type { TriggerParams } from "@/ascendra-ui/providers/data-table-query/data-table-query.types";
 
 interface RowActionContextValue {
   onAction?: (actionId: string) => void;
 }
 const RowActionContext = React.createContext<RowActionContextValue>({});
 
-export type RowActionVariant = 'ghost' | 'visible';
-export type RowActionItemVariant = 'default' | 'destructive';
+export type RowActionVariant = "ghost" | "visible";
+export type RowActionItemVariant = "default" | "destructive";
 
 // ─── Container ────────────────────────────────────────────────────────────────
 
@@ -34,11 +34,7 @@ interface DataTableRowActionProps {
   onAction?: (actionId: string) => void;
 }
 
-export function DataTableRowAction({
-  children,
-  variant = 'ghost',
-  onAction,
-}: DataTableRowActionProps) {
+export function DataTableRowAction({ children, variant = "ghost", onAction }: DataTableRowActionProps) {
   // Always pinned right (above the mobile breakpoint), so ⋯ stays in reach on a table wider than its card.
   const { pins } = useDataTableColumns();
   const pinned = pinnedCellProps(actionPin(pins), false);
@@ -47,13 +43,13 @@ export function DataTableRowAction({
       <td
         data-slot="table-cell"
         {...pinned}
-        className={cn('px-5 py-4 last:pr-6 w-12', pinned.className)}
+        className={cn("px-5 py-4 last:pr-6 w-12", pinned.className)}
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex justify-end">
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <RowActionButton opaque={variant === 'visible'} />
+              <RowActionButton opaque={variant === "visible"} />
             </DropdownMenuTrigger>
             <DropdownMenuContent
               sideOffset={8}
@@ -84,17 +80,11 @@ export interface DataTableRowActionItemProps {
   disabled?: boolean;
 }
 
-export function DataTableRowActionItem({
-  id,
-  icon,
-  children,
-  variant,
-  disabled,
-}: DataTableRowActionItemProps) {
+export function DataTableRowActionItem({ id, icon, children, variant, disabled }: DataTableRowActionItemProps) {
   const { onAction } = React.useContext(RowActionContext);
   return (
     <DropdownMenuItem
-      variant={variant === 'destructive' ? 'destructive' : 'default'}
+      variant={variant === "destructive" ? "destructive" : "default"}
       disabled={disabled}
       onSelect={() => onAction?.(id)}
     >
@@ -106,32 +96,26 @@ export function DataTableRowActionItem({
 
 // ─── Standard presets ─────────────────────────────────────────────────────────
 
-export function DataTableViewRowAction(
-  props: Partial<DataTableRowActionItemProps>,
-) {
+export function DataTableViewRowAction(props: Partial<DataTableRowActionItemProps>) {
   return (
     <DataTableRowActionItem id="view" icon={<LuEye />} {...props}>
-      {props.children ?? 'View details'}
+      {props.children ?? "View details"}
     </DataTableRowActionItem>
   );
 }
 
-export function DataTableEditRowAction(
-  props: Partial<DataTableRowActionItemProps>,
-) {
+export function DataTableEditRowAction(props: Partial<DataTableRowActionItemProps>) {
   return (
     <DataTableRowActionItem id="edit" icon={<LuPencil />} {...props}>
-      {props.children ?? 'Edit'}
+      {props.children ?? "Edit"}
     </DataTableRowActionItem>
   );
 }
 
-export function DataTableDuplicateRowAction(
-  props: Partial<DataTableRowActionItemProps>,
-) {
+export function DataTableDuplicateRowAction(props: Partial<DataTableRowActionItemProps>) {
   return (
     <DataTableRowActionItem id="duplicate" icon={<LuCopy />} {...props}>
-      {props.children ?? 'Duplicate'}
+      {props.children ?? "Duplicate"}
     </DataTableRowActionItem>
   );
 }
@@ -145,17 +129,9 @@ export interface DataTableCopyValueActionProps {
   disabled?: boolean;
 }
 
-export function DataTableCopyValueAction({
-  title,
-  value,
-  icon = <LuCopy />,
-  disabled,
-}: DataTableCopyValueActionProps) {
+export function DataTableCopyValueAction({ title, value, icon = <LuCopy />, disabled }: DataTableCopyValueActionProps) {
   return (
-    <DropdownMenuItem
-      disabled={disabled}
-      onSelect={() => void copyToClipboard(value)}
-    >
+    <DropdownMenuItem disabled={disabled} onSelect={() => void copyToClipboard(value)}>
       {icon}
       {title}
     </DropdownMenuItem>
@@ -191,12 +167,10 @@ export function DataTableRunQueryAction({
   );
 }
 
-export function DataTableDeleteRowAction(
-  props: Partial<DataTableRowActionItemProps>,
-) {
+export function DataTableDeleteRowAction(props: Partial<DataTableRowActionItemProps>) {
   return (
     <DataTableRowActionItem id="delete" icon={<LuTrash2 />} variant="destructive" {...props}>
-      {props.children ?? 'Delete'}
+      {props.children ?? "Delete"}
     </DataTableRowActionItem>
   );
 }

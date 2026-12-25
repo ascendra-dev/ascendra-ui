@@ -40,7 +40,13 @@ function BackLinkFromUrl(props: BackLinkProps) {
   return <BackLinkView {...props} asLocation={crossLinked && props.label !== undefined} />;
 }
 
-function BackLinkView({ href, children, label, className, asLocation = false }: BackLinkProps & { asLocation?: boolean }) {
+function BackLinkView({
+  href,
+  children,
+  label,
+  className,
+  asLocation = false,
+}: BackLinkProps & { asLocation?: boolean }) {
   return (
     <Link
       href={href}

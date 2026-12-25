@@ -1,19 +1,19 @@
-'use client';
+"use client";
 
-import { useCallback, useMemo, useState } from 'react';
-import Fuse from 'fuse.js';
-import type { ColumnDef, ColumnType } from './data-table.types';
+import { useCallback, useMemo, useState } from "react";
+import Fuse from "fuse.js";
+import type { ColumnDef, ColumnType } from "./data-table.types";
 
 function defaultSearchValue(val: unknown, type: ColumnType): string {
-  if (type === 'date') {
-    return new Date(val as string).toLocaleDateString('en-GB', {
-      day: '2-digit',
-      month: 'short',
-      year: 'numeric',
+  if (type === "date") {
+    return new Date(val as string).toLocaleDateString("en-GB", {
+      day: "2-digit",
+      month: "short",
+      year: "numeric",
     });
   }
-  if (type === 'number') return (val as number).toLocaleString();
-  return String(val ?? '');
+  if (type === "number") return (val as number).toLocaleString();
+  return String(val ?? "");
 }
 
 /**
@@ -24,15 +24,11 @@ function defaultSearchValue(val: unknown, type: ColumnType): string {
 function resolveSearchValue<T extends object>(item: T, key: keyof T, columns?: ColumnDef<T>[]): string {
   const col = columns?.find((c) => c.key === key);
   if (col?.searchValue) return col.searchValue(item[key], item);
-  return defaultSearchValue(item[key], col?.type ?? 'string');
+  return defaultSearchValue(item[key], col?.type ?? "string");
 }
 
-export function useSearch<T extends object>(
-  data: T[],
-  columns?: ColumnDef<T>[],
-  keys?: (keyof T)[],
-) {
-  const [searchTerm, setSearchTerm] = useState('');
+export function useSearch<T extends object>(data: T[], columns?: ColumnDef<T>[], keys?: (keyof T)[]) {
+  const [searchTerm, setSearchTerm] = useState("");
   const [fuzzy, setFuzzy] = useState(false);
 
   const fuseKeys = useMemo(() => {
@@ -95,7 +91,7 @@ export function useSearch<T extends object>(
   const getRanges = useCallback(
     (item: unknown, key: PropertyKey): [number, number][] | undefined =>
       rangesMap?.get(item as object)?.get(String(key)),
-    [rangesMap]
+    [rangesMap],
   );
 
   return { searchTerm, setSearchTerm, fuzzy, setFuzzy, filteredData, getRanges };

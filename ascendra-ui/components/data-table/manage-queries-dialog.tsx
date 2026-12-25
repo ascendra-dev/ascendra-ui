@@ -41,22 +41,11 @@ interface ManageQueriesDialogProps {
   onOpenChange: (open: boolean) => void;
 }
 
-export function ManageQueriesDialog({
-  open,
-  onOpenChange,
-}: ManageQueriesDialogProps) {
-  const {
-    allQueries,
-    disabledQueryIds,
-    toggleQueryEnabled,
-    reorderQueriesInGroup,
-    removeUserQuery,
-    setActiveQueryId,
-  } = useQueryContext();
+export function ManageQueriesDialog({ open, onOpenChange }: ManageQueriesDialogProps) {
+  const { allQueries, disabledQueryIds, toggleQueryEnabled, reorderQueriesInGroup, removeUserQuery, setActiveQueryId } =
+    useQueryContext();
 
-  const [localGroups, setLocalGroups] = useState<
-    Record<ListedGroup, LocalItem[]>
-  >({
+  const [localGroups, setLocalGroups] = useState<Record<ListedGroup, LocalItem[]>>({
     query: [],
     "user-query": [],
     filter: [],
@@ -94,9 +83,7 @@ export function ManageQueriesDialog({
   function handleToggle(item: LocalItem) {
     setLocalGroups((prev) => ({
       ...prev,
-      [item.group]: prev[item.group].map((q) =>
-        q.id === item.id ? { ...q, enabled: !q.enabled } : q,
-      ),
+      [item.group]: prev[item.group].map((q) => (q.id === item.id ? { ...q, enabled: !q.enabled } : q)),
     }));
     toggleQueryEnabled(item.id);
   }
@@ -167,8 +154,7 @@ export function ManageQueriesDialog({
         <DialogHeader>
           <DialogTitle>Manage Queries</DialogTitle>
           <DialogDescription>
-            Run, reorder, or toggle queries. Drag to reorder within a group.
-            Remove is available for saved queries only.
+            Run, reorder, or toggle queries. Drag to reorder within a group. Remove is available for saved queries only.
           </DialogDescription>
         </DialogHeader>
 
@@ -201,17 +187,11 @@ export function ManageQueriesDialog({
                           <Switch
                             checked={item.enabled}
                             onCheckedChange={() => handleToggle(item)}
-                            aria-label={
-                              item.enabled ? "Disable query" : "Enable query"
-                            }
+                            aria-label={item.enabled ? "Disable query" : "Enable query"}
                           />
                           <div className="min-w-0 flex-1">
-                            <p className="text-sm font-medium leading-tight">
-                              {item.title}
-                            </p>
-                            <p className="text-muted-foreground truncate text-xs">
-                              {item.description}
-                            </p>
+                            <p className="text-sm font-medium leading-tight">{item.title}</p>
+                            <p className="text-muted-foreground truncate text-xs">{item.description}</p>
                           </div>
 
                           <div className="flex shrink-0 items-center gap-1">
@@ -229,11 +209,7 @@ export function ManageQueriesDialog({
                                   e.stopPropagation();
                                   handleDelete(item.id);
                                 }}
-                                aria-label={
-                                  pendingDeleteId === item.id
-                                    ? "Confirm delete"
-                                    : "Delete query"
-                                }
+                                aria-label={pendingDeleteId === item.id ? "Confirm delete" : "Delete query"}
                               >
                                 <LuSquareMinus className="size-3.5" />
                               </Button>

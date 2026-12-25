@@ -1,23 +1,46 @@
 "use client";
 
 import { useState } from "react";
-import { Button, Dialog, DialogBody, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger, Field, FieldGrid, FieldLabel, Input, Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/ascendra-ui";
+import {
+  Button,
+  Dialog,
+  DialogBody,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+  Field,
+  FieldGrid,
+  FieldLabel,
+  Input,
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/ascendra-ui";
 
 export default function InviteMemberDialog() {
   const [email, setEmail] = useState("");
   const [role, setRole] = useState("");
 
   return (
-    <Dialog onOpenChange={() => { setEmail(""); setRole(""); }}>
+    <Dialog
+      onOpenChange={() => {
+        setEmail("");
+        setRole("");
+      }}
+    >
       <DialogTrigger asChild>
         <Button>Invite Member</Button>
       </DialogTrigger>
       <DialogContent>
         <DialogHeader>
           <DialogTitle>Invite Member</DialogTitle>
-          <DialogDescription>
-            An invitation email will be sent to the address below.
-          </DialogDescription>
+          <DialogDescription>An invitation email will be sent to the address below.</DialogDescription>
         </DialogHeader>
         <DialogBody>
           <FieldGrid className="gap-4">

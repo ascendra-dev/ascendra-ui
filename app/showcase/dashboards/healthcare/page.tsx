@@ -1,12 +1,33 @@
 "use client";
 
-import { BackLink, Card, CardHeader, CardHeaderSubtitle, CardHeaderTitle, CardPanel, DashboardContent, KpiLabel, KpiTile, KpiTrend, KpiValue, PageHeader, PageHeaderAction, PageHeaderGroup, PageSubtitle, PageTitle, SimpleBadge, Table, TableBody, TableCell, TableHead, TableHeader, TableHeaderRow, TableRow, TableWrapper } from "@/ascendra-ui";
 import {
-  ChartContainer,
-  ChartTooltip,
-  ChartTooltipContent,
-  type ChartConfig,
-} from "@/ascendra-ui/shadcn";
+  BackLink,
+  Card,
+  CardHeader,
+  CardHeaderSubtitle,
+  CardHeaderTitle,
+  CardPanel,
+  DashboardContent,
+  KpiLabel,
+  KpiTile,
+  KpiTrend,
+  KpiValue,
+  PageHeader,
+  PageHeaderAction,
+  PageHeaderGroup,
+  PageSubtitle,
+  PageTitle,
+  SimpleBadge,
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableHeaderRow,
+  TableRow,
+  TableWrapper,
+} from "@/ascendra-ui";
+import { ChartContainer, ChartTooltip, ChartTooltipContent, type ChartConfig } from "@/ascendra-ui/shadcn";
 import { ChartSeriesLegend } from "@/components/charts/chart-series-legend";
 import { makeTooltipFormatter } from "@/components/charts/make-tooltip-formatter";
 import { useState } from "react";
@@ -30,10 +51,10 @@ import {
 // ─── KPIs ─────────────────────────────────────────────────────────────────────
 
 const kpis = [
-  { label: "Active Patients",  value: "1,284",  delta: "+4.2%",    up: true  },
-  { label: "Avg. Wait Time",   value: "18 min", delta: "−3 min",   up: true  },
-  { label: "Bed Occupancy",    value: "78.4%",  delta: "−1.8 pts", up: true  },
-  { label: "Recovery Rate",    value: "87.2%",  delta: "+0.9 pts", up: true  },
+  { label: "Active Patients", value: "1,284", delta: "+4.2%", up: true },
+  { label: "Avg. Wait Time", value: "18 min", delta: "−3 min", up: true },
+  { label: "Bed Occupancy", value: "78.4%", delta: "−1.8 pts", up: true },
+  { label: "Recovery Rate", value: "87.2%", delta: "+0.9 pts", up: true },
 ] as const;
 
 // ─── Admissions Trend ─────────────────────────────────────────────────────────
@@ -54,9 +75,9 @@ const admissionsData = [
 ];
 
 const admissionsConfig: ChartConfig = {
-  admissions:    { label: "Admissions",    color: "var(--chart-1)" },
-  discharges:    { label: "Discharges",    color: "var(--chart-2)" },
-  readmissions:  { label: "Readmissions",  color: "var(--chart-3)" },
+  admissions: { label: "Admissions", color: "var(--chart-1)" },
+  discharges: { label: "Discharges", color: "var(--chart-2)" },
+  readmissions: { label: "Readmissions", color: "var(--chart-3)" },
 };
 
 // ─── Bed Occupancy Gauge ──────────────────────────────────────────────────────
@@ -66,47 +87,47 @@ const occupancyData = [{ name: "Occupancy", value: 78.4, fill: "var(--chart-3)" 
 // ─── Conditions by Department ─────────────────────────────────────────────────
 
 const conditionsData = [
-  { condition: "Cardiac",       current: 84, avg: 78 },
-  { condition: "Respiratory",   current: 76, avg: 82 },
-  { condition: "Neurological",  current: 68, avg: 64 },
-  { condition: "Orthopedic",    current: 94, avg: 88 },
-  { condition: "Oncology",      current: 58, avg: 62 },
-  { condition: "Trauma",        current: 72, avg: 68 },
+  { condition: "Cardiac", current: 84, avg: 78 },
+  { condition: "Respiratory", current: 76, avg: 82 },
+  { condition: "Neurological", current: 68, avg: 64 },
+  { condition: "Orthopedic", current: 94, avg: 88 },
+  { condition: "Oncology", current: 58, avg: 62 },
+  { condition: "Trauma", current: 72, avg: 68 },
 ];
 
 const conditionsConfig: ChartConfig = {
-  current: { label: "This Month",    color: "var(--chart-1)" },
-  avg:     { label: "3-Month Avg",   color: "var(--chart-2)" },
+  current: { label: "This Month", color: "var(--chart-1)" },
+  avg: { label: "3-Month Avg", color: "var(--chart-2)" },
 };
 
 // ─── Department Scorecard (Radar) ────────────────────────────────────────────
 
 const deptRadarData = [
-  { axis: "Patient Sat.",        actual: 82, benchmark: 78 },
-  { axis: "Wait Time",           actual: 74, benchmark: 80 },
-  { axis: "Outcome Rate",        actual: 88, benchmark: 85 },
-  { axis: "Readmission",         actual: 79, benchmark: 74 },
-  { axis: "Capacity Util.",      actual: 72, benchmark: 76 },
-  { axis: "Staff Ratio",         actual: 84, benchmark: 80 },
+  { axis: "Patient Sat.", actual: 82, benchmark: 78 },
+  { axis: "Wait Time", actual: 74, benchmark: 80 },
+  { axis: "Outcome Rate", actual: 88, benchmark: 85 },
+  { axis: "Readmission", actual: 79, benchmark: 74 },
+  { axis: "Capacity Util.", actual: 72, benchmark: 76 },
+  { axis: "Staff Ratio", actual: 84, benchmark: 80 },
 ];
 
 const radarConfig: ChartConfig = {
-  actual:    { label: "Hospital",          color: "var(--chart-1)" },
-  benchmark: { label: "National Avg",      color: "var(--chart-3)" },
+  actual: { label: "Hospital", color: "var(--chart-1)" },
+  benchmark: { label: "National Avg", color: "var(--chart-3)" },
 };
 
 // ─── Patient Age Distribution ─────────────────────────────────────────────────
 
 const ageDistData = [
-  { bin: "0–10",  count: 62  },
-  { bin: "11–20", count: 84  },
+  { bin: "0–10", count: 62 },
+  { bin: "11–20", count: 84 },
   { bin: "21–30", count: 118 },
   { bin: "31–40", count: 156 },
   { bin: "41–50", count: 198 },
   { bin: "51–60", count: 248 },
   { bin: "61–70", count: 224 },
   { bin: "71–80", count: 168 },
-  { bin: "80+",   count: 126 },
+  { bin: "80+", count: 126 },
 ];
 
 const ageConfig: ChartConfig = {
@@ -116,22 +137,29 @@ const ageConfig: ChartConfig = {
 // ─── Recent Cases ─────────────────────────────────────────────────────────────
 
 const recentCases = [
-  { id: "C-4821", dept: "Cardiology",    date: "May 28", condition: "Atrial Fibrillation",  status: "Recovering", los: 4  },
-  { id: "C-4820", dept: "Neurology",     date: "May 28", condition: "Ischaemic Stroke",      status: "Critical",   los: 6  },
-  { id: "C-4819", dept: "Orthopaedics",  date: "May 27", condition: "Hip Replacement",       status: "Stable",     los: 3  },
-  { id: "C-4818", dept: "Oncology",      date: "May 27", condition: "Lung Cancer — Stage 3", status: "Stable",     los: 12 },
-  { id: "C-4817", dept: "Respiratory",   date: "May 26", condition: "COPD Exacerbation",     status: "Improving",  los: 5  },
-  { id: "C-4816", dept: "Trauma",        date: "May 26", condition: "Polytrauma",            status: "Critical",   los: 8  },
-  { id: "C-4815", dept: "Cardiology",    date: "May 25", condition: "Myocardial Infarction", status: "Recovering", los: 7  },
-  { id: "C-4814", dept: "Neurology",     date: "May 25", condition: "Epilepsy",              status: "Discharged", los: 2  },
+  { id: "C-4821", dept: "Cardiology", date: "May 28", condition: "Atrial Fibrillation", status: "Recovering", los: 4 },
+  { id: "C-4820", dept: "Neurology", date: "May 28", condition: "Ischaemic Stroke", status: "Critical", los: 6 },
+  { id: "C-4819", dept: "Orthopaedics", date: "May 27", condition: "Hip Replacement", status: "Stable", los: 3 },
+  { id: "C-4818", dept: "Oncology", date: "May 27", condition: "Lung Cancer — Stage 3", status: "Stable", los: 12 },
+  { id: "C-4817", dept: "Respiratory", date: "May 26", condition: "COPD Exacerbation", status: "Improving", los: 5 },
+  { id: "C-4816", dept: "Trauma", date: "May 26", condition: "Polytrauma", status: "Critical", los: 8 },
+  {
+    id: "C-4815",
+    dept: "Cardiology",
+    date: "May 25",
+    condition: "Myocardial Infarction",
+    status: "Recovering",
+    los: 7,
+  },
+  { id: "C-4814", dept: "Neurology", date: "May 25", condition: "Epilepsy", status: "Discharged", los: 2 },
 ];
 
 const statusVariant: Record<string, "green" | "red" | "amber" | "secondary"> = {
-  Recovering:  "green",
-  Stable:      "secondary",
-  Improving:   "green",
-  Critical:    "red",
-  Discharged:  "secondary",
+  Recovering: "green",
+  Stable: "secondary",
+  Improving: "green",
+  Critical: "red",
+  Discharged: "secondary",
 };
 
 // ─── Page ─────────────────────────────────────────────────────────────────────
@@ -139,7 +167,7 @@ const statusVariant: Record<string, "green" | "red" | "amber" | "secondary"> = {
 export default function HealthcarePage() {
   const [hiddenAdmissions, setHiddenAdmissions] = useState<Record<string, boolean>>({});
   const [hiddenConditions, setHiddenConditions] = useState<Record<string, boolean>>({});
-  const [hiddenRadar,      setHiddenRadar]      = useState<Record<string, boolean>>({});
+  const [hiddenRadar, setHiddenRadar] = useState<Record<string, boolean>>({});
 
   return (
     <>
@@ -149,8 +177,8 @@ export default function HealthcarePage() {
         <PageHeaderGroup>
           <PageTitle>Healthcare Analytics</PageTitle>
           <PageSubtitle>
-            Admissions trends, bed occupancy, department performance, and
-            patient demographics — clinical operations at a glance.
+            Admissions trends, bed occupancy, department performance, and patient demographics — clinical operations at
+            a glance.
           </PageSubtitle>
         </PageHeaderGroup>
         <PageHeaderAction className="w-fit">
@@ -170,9 +198,7 @@ export default function HealthcarePage() {
                   <KpiLabel>{kpi.label}</KpiLabel>
                   <div className="mt-auto flex flex-col items-start gap-1 pt-4 lg:flex-row lg:flex-wrap lg:items-center lg:justify-between lg:gap-2">
                     <KpiValue>{kpi.value}</KpiValue>
-                    <KpiTrend direction={kpi.up ? "up" : "down"}>
-                      {kpi.delta}
-                    </KpiTrend>
+                    <KpiTrend direction={kpi.up ? "up" : "down"}>{kpi.delta}</KpiTrend>
                   </div>
                 </KpiTile>
               </CardPanel>
@@ -194,20 +220,20 @@ export default function HealthcarePage() {
                   <ChartContainer config={admissionsConfig} className="h-64 w-full">
                     <LineChart data={admissionsData} margin={{ top: 4, right: 12, left: 0, bottom: 0 }}>
                       <CartesianGrid vertical={false} stroke="var(--border)" strokeOpacity={0.6} strokeWidth={0.5} />
-                      <XAxis
-                        dataKey="month"
-                        tickLine={false}
-                        axisLine={false}
-                        tick={{ fontSize: 11 }}
-                        dy={6}
+                      <XAxis dataKey="month" tickLine={false} axisLine={false} tick={{ fontSize: 11 }} dy={6} />
+                      <YAxis tickLine={false} axisLine={false} tick={{ fontSize: 11 }} width={36} />
+                      <ReferenceLine
+                        y={220}
+                        stroke="var(--border)"
+                        strokeDasharray="4 4"
+                        strokeOpacity={0.7}
+                        label={{
+                          value: "Capacity",
+                          position: "insideTopRight",
+                          fontSize: 10,
+                          fill: "var(--muted-foreground)",
+                        }}
                       />
-                      <YAxis
-                        tickLine={false}
-                        axisLine={false}
-                        tick={{ fontSize: 11 }}
-                        width={36}
-                      />
-                      <ReferenceLine y={220} stroke="var(--border)" strokeDasharray="4 4" strokeOpacity={0.7} label={{ value: "Capacity", position: "insideTopRight", fontSize: 10, fill: "var(--muted-foreground)" }} />
                       <ChartTooltip
                         content={
                           <ChartTooltipContent
@@ -266,10 +292,25 @@ export default function HealthcarePage() {
                         background={{ fill: "var(--muted)" }}
                         fill="var(--chart-3)"
                       />
-                      <text x="50%" y="44%" textAnchor="middle" dominantBaseline="middle" fontSize={22} fontWeight={700} className="fill-foreground">
+                      <text
+                        x="50%"
+                        y="44%"
+                        textAnchor="middle"
+                        dominantBaseline="middle"
+                        fontSize={22}
+                        fontWeight={700}
+                        className="fill-foreground"
+                      >
                         78.4%
                       </text>
-                      <text x="50%" y="60%" textAnchor="middle" dominantBaseline="middle" fontSize={9} className="fill-muted-foreground">
+                      <text
+                        x="50%"
+                        y="60%"
+                        textAnchor="middle"
+                        dominantBaseline="middle"
+                        fontSize={9}
+                        className="fill-muted-foreground"
+                      >
                         Bed Occupancy
                       </text>
                     </RadialBarChart>
@@ -296,19 +337,8 @@ export default function HealthcarePage() {
                     <ChartContainer config={conditionsConfig} className="h-52 w-full">
                       <BarChart data={conditionsData} margin={{ top: 4, right: 8, left: 0, bottom: 0 }}>
                         <CartesianGrid vertical={false} stroke="var(--border)" strokeOpacity={0.6} strokeWidth={0.5} />
-                        <XAxis
-                          dataKey="condition"
-                          tickLine={false}
-                          axisLine={false}
-                          tick={{ fontSize: 10 }}
-                          dy={6}
-                        />
-                        <YAxis
-                          tickLine={false}
-                          axisLine={false}
-                          tick={{ fontSize: 11 }}
-                          width={28}
-                        />
+                        <XAxis dataKey="condition" tickLine={false} axisLine={false} tick={{ fontSize: 10 }} dy={6} />
+                        <YAxis tickLine={false} axisLine={false} tick={{ fontSize: 11 }} width={28} />
                         <ChartTooltip
                           content={
                             <ChartTooltipContent
@@ -316,8 +346,20 @@ export default function HealthcarePage() {
                             />
                           }
                         />
-                        <Bar dataKey="current" fill="var(--chart-1)" fillOpacity={0.85} radius={[3, 3, 0, 0]} hide={hiddenConditions["current"]} />
-                        <Bar dataKey="avg"     fill="var(--chart-2)" fillOpacity={0.65} radius={[3, 3, 0, 0]} hide={hiddenConditions["avg"]}     />
+                        <Bar
+                          dataKey="current"
+                          fill="var(--chart-1)"
+                          fillOpacity={0.85}
+                          radius={[3, 3, 0, 0]}
+                          hide={hiddenConditions["current"]}
+                        />
+                        <Bar
+                          dataKey="avg"
+                          fill="var(--chart-2)"
+                          fillOpacity={0.65}
+                          radius={[3, 3, 0, 0]}
+                          hide={hiddenConditions["avg"]}
+                        />
                       </BarChart>
                     </ChartContainer>
                   </div>
@@ -339,21 +381,34 @@ export default function HealthcarePage() {
                 <div className="flex flex-1 flex-col p-5">
                   <p className="mb-2 text-sm font-medium">Department Scorecard</p>
                   <div className="flex-1 min-h-0">
-                  <ChartContainer config={radarConfig} className="h-full w-full">
-                    <RadarChart data={deptRadarData} cx="50%" cy="50%" outerRadius="72%">
-                      <PolarGrid stroke="var(--border)" strokeOpacity={0.5} />
-                      <PolarAngleAxis dataKey="axis" tick={{ fontSize: 10, fill: "var(--muted-foreground)" }} />
-                      <ChartTooltip
-                        content={
-                          <ChartTooltipContent
-                            formatter={makeTooltipFormatter(radarConfig, (v) => String(v))}
-                          />
-                        }
-                      />
-                      <Radar dataKey="actual"    stroke="var(--chart-1)" fill="var(--chart-1)" fillOpacity={0.2} strokeWidth={2} hide={hiddenRadar["actual"]}    />
-                      <Radar dataKey="benchmark" stroke="var(--chart-3)" fill="var(--chart-3)" fillOpacity={0.1} strokeWidth={2} strokeDasharray="4 4" hide={hiddenRadar["benchmark"]} />
-                    </RadarChart>
-                  </ChartContainer>
+                    <ChartContainer config={radarConfig} className="h-full w-full">
+                      <RadarChart data={deptRadarData} cx="50%" cy="50%" outerRadius="72%">
+                        <PolarGrid stroke="var(--border)" strokeOpacity={0.5} />
+                        <PolarAngleAxis dataKey="axis" tick={{ fontSize: 10, fill: "var(--muted-foreground)" }} />
+                        <ChartTooltip
+                          content={
+                            <ChartTooltipContent formatter={makeTooltipFormatter(radarConfig, (v) => String(v))} />
+                          }
+                        />
+                        <Radar
+                          dataKey="actual"
+                          stroke="var(--chart-1)"
+                          fill="var(--chart-1)"
+                          fillOpacity={0.2}
+                          strokeWidth={2}
+                          hide={hiddenRadar["actual"]}
+                        />
+                        <Radar
+                          dataKey="benchmark"
+                          stroke="var(--chart-3)"
+                          fill="var(--chart-3)"
+                          fillOpacity={0.1}
+                          strokeWidth={2}
+                          strokeDasharray="4 4"
+                          hide={hiddenRadar["benchmark"]}
+                        />
+                      </RadarChart>
+                    </ChartContainer>
                   </div>
                   <ChartSeriesLegend
                     config={radarConfig}
@@ -377,21 +432,14 @@ export default function HealthcarePage() {
                   <p className="mb-4 text-sm font-medium">Patient Age Distribution</p>
                   <div className="flex-1 min-h-0">
                     <ChartContainer config={ageConfig} className="h-full w-full">
-                      <BarChart data={ageDistData} barCategoryGap="6%" margin={{ top: 4, right: 8, left: 0, bottom: 0 }}>
+                      <BarChart
+                        data={ageDistData}
+                        barCategoryGap="6%"
+                        margin={{ top: 4, right: 8, left: 0, bottom: 0 }}
+                      >
                         <CartesianGrid vertical={false} stroke="var(--border)" strokeOpacity={0.6} strokeWidth={0.5} />
-                        <XAxis
-                          dataKey="bin"
-                          tickLine={false}
-                          axisLine={false}
-                          tick={{ fontSize: 10 }}
-                          dy={6}
-                        />
-                        <YAxis
-                          tickLine={false}
-                          axisLine={false}
-                          tick={{ fontSize: 11 }}
-                          width={32}
-                        />
+                        <XAxis dataKey="bin" tickLine={false} axisLine={false} tick={{ fontSize: 10 }} dy={6} />
+                        <YAxis tickLine={false} axisLine={false} tick={{ fontSize: 11 }} width={32} />
                         <ChartTooltip
                           content={
                             <ChartTooltipContent
@@ -434,9 +482,7 @@ export default function HealthcarePage() {
                       <TableCell className="text-muted-foreground">{row.date}</TableCell>
                       <TableCell className="text-muted-foreground">{row.condition}</TableCell>
                       <TableCell>
-                        <SimpleBadge variant={statusVariant[row.status] ?? "secondary"}>
-                          {row.status}
-                        </SimpleBadge>
+                        <SimpleBadge variant={statusVariant[row.status] ?? "secondary"}>{row.status}</SimpleBadge>
                       </TableCell>
                       <TableCell className="text-right tabular-nums">{row.los}</TableCell>
                     </TableRow>

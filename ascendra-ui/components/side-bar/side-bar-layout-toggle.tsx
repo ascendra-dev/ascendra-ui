@@ -1,21 +1,21 @@
-'use client';
+"use client";
 
-import { useSyncExternalStore } from 'react';
-import { createPortal } from 'react-dom';
-import { cn } from '@/ascendra-ui/shadcn';
+import { useSyncExternalStore } from "react";
+import { createPortal } from "react-dom";
+import { cn } from "@/ascendra-ui/shadcn";
 import {
   readLayoutMode,
   readSideBarSize,
   setLayoutMode,
   setSideBarSize,
   subscribeLayoutMode,
-} from '../layout/layout-mode';
-import { useSideBar } from './side-bar';
+} from "../layout/layout-mode";
+import { useSideBar } from "./side-bar";
 
 const handleClass = cn(
-  'absolute inset-y-0 z-10 hidden w-3 outline-none lg:block',
+  "absolute inset-y-0 z-10 hidden w-3 outline-none lg:block",
   "after:absolute after:inset-y-3 after:left-1/2 after:w-0.5 after:-translate-x-1/2 after:rounded-full after:transition-colors after:content-['']",
-  'focus-visible:after:bg-primary'
+  "focus-visible:after:bg-primary",
 );
 
 /**
@@ -27,34 +27,34 @@ const handleClass = cn(
  */
 export function SideBarLayoutToggle({ className }: { className?: string }) {
   const { edges } = useSideBar();
-  const mode = useSyncExternalStore(subscribeLayoutMode, readLayoutMode, () => 'centered' as const);
-  const size = useSyncExternalStore(subscribeLayoutMode, readSideBarSize, () => 'expanded' as const);
+  const mode = useSyncExternalStore(subscribeLayoutMode, readLayoutMode, () => "centered" as const);
+  const size = useSyncExternalStore(subscribeLayoutMode, readSideBarSize, () => "expanded" as const);
   if (!edges) return null;
 
-  const full = mode === 'full-width';
-  const rail = size === 'rail';
+  const full = mode === "full-width";
+  const rail = size === "rail";
 
   return createPortal(
-    <div data-slot="side-bar-layout-toggle" className={cn('contents', className)}>
+    <div data-slot="side-bar-layout-toggle" className={cn("contents", className)}>
       <button
         type="button"
         data-slot="side-bar-edge"
         data-edge="left"
-        aria-label={full ? 'Restore page margins' : 'Use full width'}
-        onClick={() => setLayoutMode(full ? 'centered' : 'full-width')}
-        className={cn(handleClass, '-left-2.5', full ? 'cursor-e-resize' : 'cursor-w-resize')}
+        aria-label={full ? "Restore page margins" : "Use full width"}
+        onClick={() => setLayoutMode(full ? "centered" : "full-width")}
+        className={cn(handleClass, "-left-2.5", full ? "cursor-e-resize" : "cursor-w-resize")}
       />
       <button
         type="button"
         data-slot="side-bar-edge"
         data-edge="right"
-        aria-label={rail ? 'Expand sidebar' : 'Collapse sidebar to icons'}
+        aria-label={rail ? "Expand sidebar" : "Collapse sidebar to icons"}
         aria-expanded={!rail}
         aria-controls="sidebar-root"
-        onClick={() => setSideBarSize(rail ? 'expanded' : 'rail')}
-        className={cn(handleClass, '-right-2.5', rail ? 'cursor-e-resize' : 'cursor-w-resize')}
+        onClick={() => setSideBarSize(rail ? "expanded" : "rail")}
+        className={cn(handleClass, "-right-2.5", rail ? "cursor-e-resize" : "cursor-w-resize")}
       />
     </div>,
-    edges
+    edges,
   );
 }

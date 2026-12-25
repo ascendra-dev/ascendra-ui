@@ -30,12 +30,7 @@ import {
   TableRow,
   TableWrapper,
 } from "@/ascendra-ui";
-import {
-  ChartContainer,
-  ChartTooltip,
-  ChartTooltipContent,
-  type ChartConfig,
-} from "@/ascendra-ui/shadcn";
+import { ChartContainer, ChartTooltip, ChartTooltipContent, type ChartConfig } from "@/ascendra-ui/shadcn";
 import { ChartSeriesLegend } from "@/components/charts/chart-series-legend";
 import { makeTooltipFormatter } from "@/components/charts/make-tooltip-formatter";
 import { useState } from "react";
@@ -152,13 +147,7 @@ const priceData: Candle[] = [
 const GREEN = "var(--chart-2)";
 const BEAR = "var(--destructive)";
 
-function OHLCTooltip({
-  payload,
-  label,
-}: {
-  payload?: Array<{ payload: Candle }>;
-  label?: string;
-}) {
+function OHLCTooltip({ payload, label }: { payload?: Array<{ payload: Candle }>; label?: string }) {
   if (!payload?.length) return null;
   const d = payload[0].payload;
   const color = d.bullish ? GREEN : BEAR;
@@ -173,10 +162,7 @@ function OHLCTooltip({
           ["Close", d.close],
         ] as [string, number][]
       ).map(([k, v]) => (
-        <div
-          key={k}
-          className="flex justify-between gap-4 text-muted-foreground"
-        >
+        <div key={k} className="flex justify-between gap-4 text-muted-foreground">
           {k}
           <span className="font-medium" style={{ color }}>
             ${v.toFixed(2)}
@@ -346,9 +332,8 @@ export default function TradingPortfolioPage() {
         <PageHeaderGroup>
           <PageTitle>Trading &amp; Portfolio</PageTitle>
           <PageSubtitle>
-            OHLC price action, return distribution, risk-adjusted returns, and
-            position-level P&amp;L — the core view for a quantitative equity
-            portfolio.
+            OHLC price action, return distribution, risk-adjusted returns, and position-level P&amp;L — the core view
+            for a quantitative equity portfolio.
           </PageSubtitle>
         </PageHeaderGroup>
         <PageHeaderAction className="w-fit">
@@ -368,9 +353,7 @@ export default function TradingPortfolioPage() {
                   <KpiLabel>{kpi.label}</KpiLabel>
                   <div className="mt-auto flex flex-col items-start gap-1 pt-4 lg:flex-row lg:flex-wrap lg:items-center lg:justify-between lg:gap-2">
                     <KpiValue>{kpi.value}</KpiValue>
-                    <KpiTrend direction={kpi.up ? "up" : "down"}>
-                      {kpi.delta}
-                    </KpiTrend>
+                    <KpiTrend direction={kpi.up ? "up" : "down"}>{kpi.delta}</KpiTrend>
                   </div>
                 </KpiTile>
               </CardPanel>
@@ -385,23 +368,14 @@ export default function TradingPortfolioPage() {
               <CardHeader>
                 <CardHeaderTitle>Price Action</CardHeaderTitle>
                 <CardHeaderSubtitle>
-                  40 trading days · OHLC candlestick with 20-day moving average
-                  overlay
+                  40 trading days · OHLC candlestick with 20-day moving average overlay
                 </CardHeaderSubtitle>
               </CardHeader>
               <CardPanel>
                 <div className="p-5">
                   <ChartContainer config={priceConfig} className="h-80 w-full">
-                    <ComposedChart
-                      data={priceData}
-                      margin={{ top: 4, right: 12, left: 0, bottom: 0 }}
-                    >
-                      <CartesianGrid
-                        vertical={false}
-                        stroke="var(--border)"
-                        strokeOpacity={0.6}
-                        strokeWidth={0.5}
-                      />
+                    <ComposedChart data={priceData} margin={{ top: 4, right: 12, left: 0, bottom: 0 }}>
+                      <CartesianGrid vertical={false} stroke="var(--border)" strokeOpacity={0.6} strokeWidth={0.5} />
                       <XAxis
                         dataKey="date"
                         tickLine={false}
@@ -447,11 +421,7 @@ export default function TradingPortfolioPage() {
                         isAnimationActive={false}
                       >
                         {priceData.map((d, i) => (
-                          <Cell
-                            key={i}
-                            fill={d.bullish ? GREEN : BEAR}
-                            fillOpacity={0.55}
-                          />
+                          <Cell key={i} fill={d.bullish ? GREEN : BEAR} fillOpacity={0.55} />
                         ))}
                       </Bar>
                       {/* Body: transparent base + colored body */}
@@ -491,15 +461,10 @@ export default function TradingPortfolioPage() {
                       Bullish close
                     </ChartLegend>
                     <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
-                      <span
-                        className="h-2 w-2 shrink-0 rounded-full"
-                        style={{ background: BEAR }}
-                      />
+                      <span className="h-2 w-2 shrink-0 rounded-full" style={{ background: BEAR }} />
                       Bearish close
                     </div>
-                    <ChartTargetLegend variant="chart-4">
-                      20-day MA
-                    </ChartTargetLegend>
+                    <ChartTargetLegend variant="chart-4">20-day MA</ChartTargetLegend>
                   </ChartLegendGroup>
                 </div>
               </CardPanel>
@@ -514,25 +479,15 @@ export default function TradingPortfolioPage() {
             <Card className="h-full">
               <CardPanel>
                 <div className="flex flex-1 flex-col p-5">
-                  <p className="mb-4 text-sm font-medium">
-                    Return Distribution
-                  </p>
+                  <p className="mb-4 text-sm font-medium">Return Distribution</p>
                   <div className="flex-1 min-h-0">
-                    <ChartContainer
-                      config={returnConfig}
-                      className="h-52 w-full"
-                    >
+                    <ChartContainer config={returnConfig} className="h-52 w-full">
                       <ComposedChart
                         data={returnDistData}
                         barCategoryGap="4%"
                         margin={{ top: 4, right: 8, left: 0, bottom: 0 }}
                       >
-                        <CartesianGrid
-                          vertical={false}
-                          stroke="var(--border)"
-                          strokeOpacity={0.6}
-                          strokeWidth={0.5}
-                        />
+                        <CartesianGrid vertical={false} stroke="var(--border)" strokeOpacity={0.6} strokeWidth={0.5} />
                         <XAxis
                           dataKey="bin"
                           tickLine={false}
@@ -541,20 +496,10 @@ export default function TradingPortfolioPage() {
                           dy={6}
                           interval={1}
                         />
-                        <YAxis
-                          tickLine={false}
-                          axisLine={false}
-                          tick={{ fontSize: 10 }}
-                          width={28}
-                        />
+                        <YAxis tickLine={false} axisLine={false} tick={{ fontSize: 10 }} width={28} />
                         <ChartTooltip
                           content={
-                            <ChartTooltipContent
-                              formatter={makeTooltipFormatter(
-                                returnConfig,
-                                (v) => String(v),
-                              )}
-                            />
+                            <ChartTooltipContent formatter={makeTooltipFormatter(returnConfig, (v) => String(v))} />
                           }
                         />
                         <Bar
@@ -578,9 +523,7 @@ export default function TradingPortfolioPage() {
                   <ChartSeriesLegend
                     config={returnConfig}
                     hidden={hiddenReturn}
-                    onToggle={(k) =>
-                      setHiddenReturn((p) => ({ ...p, [k]: !p[k] }))
-                    }
+                    onToggle={(k) => setHiddenReturn((p) => ({ ...p, [k]: !p[k] }))}
                     className="mt-3 w-full"
                   />
                 </div>
@@ -593,24 +536,13 @@ export default function TradingPortfolioPage() {
             <Card className="h-full">
               <CardHeader>
                 <CardHeaderTitle>Risk vs Return</CardHeaderTitle>
-                <CardHeaderSubtitle>
-                  Annualised vol vs YTD return · bubble = position size
-                </CardHeaderSubtitle>
+                <CardHeaderSubtitle>Annualised vol vs YTD return · bubble = position size</CardHeaderSubtitle>
               </CardHeader>
               <CardPanel>
                 <div className="p-5">
-                  <ChartContainer
-                    config={scatterConfig}
-                    className="h-52 w-full"
-                  >
-                    <ScatterChart
-                      margin={{ top: 4, right: 12, left: 0, bottom: 16 }}
-                    >
-                      <CartesianGrid
-                        stroke="var(--border)"
-                        strokeOpacity={0.6}
-                        strokeWidth={0.5}
-                      />
+                  <ChartContainer config={scatterConfig} className="h-52 w-full">
+                    <ScatterChart margin={{ top: 4, right: 12, left: 0, bottom: 16 }}>
+                      <CartesianGrid stroke="var(--border)" strokeOpacity={0.6} strokeWidth={0.5} />
                       <XAxis
                         dataKey="vol"
                         type="number"
@@ -642,34 +574,21 @@ export default function TradingPortfolioPage() {
                       <ChartTooltip
                         content={({ active, payload }) => {
                           if (!active || !payload?.length) return null;
-                          const d = payload[0]
-                            .payload as (typeof riskReturnData)[0];
+                          const d = payload[0].payload as (typeof riskReturnData)[0];
                           return (
                             <div className="rounded-lg border bg-background px-3 py-2 text-xs shadow-md">
-                              <div className="mb-1 font-semibold">
-                                {d.ticker}
+                              <div className="mb-1 font-semibold">{d.ticker}</div>
+                              <div className="text-muted-foreground">
+                                Vol: <span className="text-foreground font-medium">{d.vol}%</span>
                               </div>
                               <div className="text-muted-foreground">
-                                Vol:{" "}
-                                <span className="text-foreground font-medium">
-                                  {d.vol}%
-                                </span>
-                              </div>
-                              <div className="text-muted-foreground">
-                                YTD:{" "}
-                                <span className="text-foreground font-medium">
-                                  +{d.ret}%
-                                </span>
+                                YTD: <span className="text-foreground font-medium">+{d.ret}%</span>
                               </div>
                             </div>
                           );
                         }}
                       />
-                      <Scatter
-                        data={riskReturnData}
-                        fill="var(--chart-1)"
-                        fillOpacity={0.7}
-                      />
+                      <Scatter data={riskReturnData} fill="var(--chart-1)" fillOpacity={0.7} />
                     </ScatterChart>
                   </ChartContainer>
                 </div>
@@ -682,17 +601,12 @@ export default function TradingPortfolioPage() {
             <Card className="h-full">
               <CardHeader>
                 <CardHeaderTitle>Price + Volume</CardHeaderTitle>
-                <CardHeaderSubtitle>
-                  Last 20 sessions · candles with volume pane
-                </CardHeaderSubtitle>
+                <CardHeaderSubtitle>Last 20 sessions · candles with volume pane</CardHeaderSubtitle>
               </CardHeader>
               <CardPanel>
                 <div className="p-5 flex flex-col gap-1">
                   <ChartContainer config={{}} className="h-36 w-full">
-                    <ComposedChart
-                      data={miniData}
-                      margin={{ top: 4, right: 8, left: 0, bottom: 0 }}
-                    >
+                    <ComposedChart data={miniData} margin={{ top: 4, right: 8, left: 0, bottom: 0 }}>
                       <XAxis dataKey="date" hide />
                       <YAxis
                         tickLine={false}
@@ -721,19 +635,9 @@ export default function TradingPortfolioPage() {
                         legendType="none"
                         isAnimationActive={false}
                       />
-                      <Bar
-                        dataKey="wickTop"
-                        stackId="c"
-                        barSize={2}
-                        legendType="none"
-                        isAnimationActive={false}
-                      >
+                      <Bar dataKey="wickTop" stackId="c" barSize={2} legendType="none" isAnimationActive={false}>
                         {miniData.map((d, i) => (
-                          <Cell
-                            key={i}
-                            fill={d.bullish ? GREEN : BEAR}
-                            fillOpacity={0.5}
-                          />
+                          <Cell key={i} fill={d.bullish ? GREEN : BEAR} fillOpacity={0.5} />
                         ))}
                       </Bar>
                       <Bar
@@ -758,10 +662,7 @@ export default function TradingPortfolioPage() {
                     </ComposedChart>
                   </ChartContainer>
                   <ChartContainer config={{}} className="h-16 w-full">
-                    <BarChart
-                      data={miniData}
-                      margin={{ top: 0, right: 8, left: 0, bottom: 0 }}
-                    >
+                    <BarChart data={miniData} margin={{ top: 0, right: 8, left: 0, bottom: 0 }}>
                       <XAxis dataKey="date" hide />
                       <YAxis
                         tickLine={false}
@@ -771,17 +672,9 @@ export default function TradingPortfolioPage() {
                         tickFormatter={(v) => `${(v / 1000).toFixed(0)}k`}
                         tickCount={2}
                       />
-                      <Bar
-                        dataKey="volume"
-                        radius={[2, 2, 0, 0]}
-                        isAnimationActive={false}
-                      >
+                      <Bar dataKey="volume" radius={[2, 2, 0, 0]} isAnimationActive={false}>
                         {miniData.map((d, i) => (
-                          <Cell
-                            key={i}
-                            fill={d.bullish ? GREEN : BEAR}
-                            fillOpacity={0.45}
-                          />
+                          <Cell key={i} fill={d.bullish ? GREEN : BEAR} fillOpacity={0.45} />
                         ))}
                       </Bar>
                     </BarChart>
@@ -797,9 +690,7 @@ export default function TradingPortfolioPage() {
           <div className="col-span-12">
             <CardHeader>
               <CardHeaderTitle>Positions</CardHeaderTitle>
-              <CardHeaderSubtitle>
-                8 holdings · sorted by portfolio weight
-              </CardHeaderSubtitle>
+              <CardHeaderSubtitle>8 holdings · sorted by portfolio weight</CardHeaderSubtitle>
             </CardHeader>
             <TableWrapper>
               <Table scrollable horizontal visibleRows={5}>
@@ -819,35 +710,19 @@ export default function TradingPortfolioPage() {
                 <TableBody>
                   {positions.map((row) => (
                     <TableRow key={row.ticker}>
-                      <TableCell className="font-mono font-semibold">
-                        {row.ticker}
-                      </TableCell>
-                      <TableCell className="text-muted-foreground">
-                        {row.name}
-                      </TableCell>
-                      <TableCell className="text-right tabular-nums">
-                        {row.shares}
-                      </TableCell>
-                      <TableCell className="text-right font-mono tabular-nums">
-                        ${row.avgCost.toFixed(2)}
-                      </TableCell>
-                      <TableCell className="text-right font-mono tabular-nums">
-                        ${row.current.toFixed(2)}
-                      </TableCell>
+                      <TableCell className="font-mono font-semibold">{row.ticker}</TableCell>
+                      <TableCell className="text-muted-foreground">{row.name}</TableCell>
+                      <TableCell className="text-right tabular-nums">{row.shares}</TableCell>
+                      <TableCell className="text-right font-mono tabular-nums">${row.avgCost.toFixed(2)}</TableCell>
+                      <TableCell className="text-right font-mono tabular-nums">${row.current.toFixed(2)}</TableCell>
                       <TableCell className="text-right font-mono tabular-nums text-emerald-600 dark:text-emerald-400">
                         +${row.pnl.toLocaleString()}
                       </TableCell>
                       <TableCell className="text-right tabular-nums">
-                        <SimpleBadge variant="green">
-                          +{row.pnlPct}%
-                        </SimpleBadge>
+                        <SimpleBadge variant="green">+{row.pnlPct}%</SimpleBadge>
                       </TableCell>
-                      <TableCell className="text-right tabular-nums">
-                        {row.weight}%
-                      </TableCell>
-                      <TableCell className="text-right tabular-nums">
-                        {row.beta}
-                      </TableCell>
+                      <TableCell className="text-right tabular-nums">{row.weight}%</TableCell>
+                      <TableCell className="text-right tabular-nums">{row.beta}</TableCell>
                     </TableRow>
                   ))}
                 </TableBody>

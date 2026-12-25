@@ -21,13 +21,7 @@ import {
   SimpleBadge,
   ThemeToggle,
 } from "@/ascendra-ui";
-import {
-  LuBookOpen,
-  LuFolderTree,
-  LuLayers,
-  LuRefreshCw,
-  LuRocket,
-} from "react-icons/lu";
+import { LuBookOpen, LuFolderTree, LuLayers, LuRefreshCw, LuRocket } from "react-icons/lu";
 
 export default function StarterLayout({ children }: { children: ReactNode }) {
   return (

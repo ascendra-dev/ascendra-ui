@@ -1,4 +1,4 @@
-import { type Matcher } from 'react-day-picker';
+import { type Matcher } from "react-day-picker";
 
 /** Calendar matchers that disable days outside [minDate, maxDate]. */
 export function boundsMatchers(minDate?: Date, maxDate?: Date): Matcher[] {

@@ -141,13 +141,15 @@ function setup() {
     build: "next build",
     start: "next start",
     lint: "eslint",
+    format: 'prettier --write "**/*.{ts,tsx,mts}"',
+    "format:check": 'prettier --check "**/*.{ts,tsx,mts}"',
     "ascendra-ui:update": "node ascendra.js update",
   };
   // setup and gen:ui-docs are deliberately dropped — setup is one-time (and now refuses to
   // re-run anyway), and gen:ui-docs depends on lib/registry.ts and the other showcase-only
   // config files just deleted above.
   fs.writeFileSync(pkgPath, JSON.stringify(pkg, null, 2) + "\n");
-  console.log("  ✓ Trimmed package.json scripts to dev/build/start/lint/ascendra-ui:update");
+  console.log("  ✓ Trimmed package.json scripts to dev/build/start/lint/format/format:check/ascendra-ui:update");
 
   console.log("\n✓ Setup complete.");
   console.log("  Run `npm install && npm run dev`, then open http://localhost:3000/starter\n");

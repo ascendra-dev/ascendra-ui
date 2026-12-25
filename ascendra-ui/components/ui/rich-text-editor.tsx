@@ -5,14 +5,7 @@ import { useEditor, EditorContent } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
 import Link from "@tiptap/extension-link";
 import Placeholder from "@tiptap/extension-placeholder";
-import {
-  Bold,
-  Italic,
-  Link2,
-  List,
-  ListOrdered,
-  Strikethrough,
-} from "lucide-react";
+import { Bold, Italic, Link2, List, ListOrdered, Strikethrough } from "lucide-react";
 import { cn } from "@/ascendra-ui/shadcn";
 import { OverlayScroll } from "./overlay-scroll";
 
@@ -124,12 +117,7 @@ export function RichTextEditor({
     if (url === "") {
       editor.chain().focus().extendMarkRange("link").unsetLink().run();
     } else {
-      editor
-        .chain()
-        .focus()
-        .extendMarkRange("link")
-        .setLink({ href: url })
-        .run();
+      editor.chain().focus().extendMarkRange("link").setLink({ href: url }).run();
     }
   }
 
@@ -144,8 +132,7 @@ export function RichTextEditor({
         "dark:[&:focus-within:not(:has(*:focus-visible))]:shadow-[0_0_0_3px_rgba(61,61,74,0.4),0_4px_4px_-1px_rgba(0,0,0,0.08),0_4px_4px_-2px_rgba(0,0,0,0.16)] dark:[&:focus-within:not(:has(*:focus-visible))]:ring-black/88",
         "has-focus-visible:outline-2 has-focus-visible:outline-primary has-focus-visible:outline-offset-1",
         "bg-white dark:bg-secondary",
-        readOnly &&
-          "bg-gray-100 dark:bg-white/5 ring-gray-300 dark:ring-white/10 shadow-none",
+        readOnly && "bg-gray-100 dark:bg-white/5 ring-gray-300 dark:ring-white/10 shadow-none",
         className,
       )}
     >
@@ -201,11 +188,7 @@ export function RichTextEditor({
           <div className="mx-1 h-4 w-px bg-border" />
 
           {/* Link */}
-          <ToolbarButton
-            title="Link"
-            active={activeMarks.link}
-            onClick={handleLink}
-          >
+          <ToolbarButton title="Link" active={activeMarks.link} onClick={handleLink}>
             <Link2 className="size-3.5" />
           </ToolbarButton>
         </div>

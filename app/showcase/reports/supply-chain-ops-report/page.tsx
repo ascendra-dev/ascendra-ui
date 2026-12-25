@@ -37,29 +37,16 @@ import {
   KpiLabel,
   KpiValue,
 } from "@/ascendra-ui";
-import {
-  ChartContainer,
-  ChartTooltip,
-  ChartTooltipContent,
-  type ChartConfig,
-} from "@/ascendra-ui/shadcn";
-import {
-  Area,
-  AreaChart,
-  Bar,
-  BarChart,
-  CartesianGrid,
-  XAxis,
-  YAxis,
-} from "recharts";
+import { ChartContainer, ChartTooltip, ChartTooltipContent, type ChartConfig } from "@/ascendra-ui/shadcn";
+import { Area, AreaChart, Bar, BarChart, CartesianGrid, XAxis, YAxis } from "recharts";
 
 // ─── KPIs ─────────────────────────────────────────────────────────────────────
 
 const kpis = [
-  { label: "On-time Delivery",  value: "91.4%",  sub: "–1.8 pp vs target 93%",  warn: true  },
-  { label: "Inventory Value",   value: "$12.8M", sub: "+$0.4M vs prior month",   warn: false },
-  { label: "Stockout Events",   value: "7",      sub: "+3 vs prior month",       warn: true  },
-  { label: "Avg. Lead Time",    value: "11.2d",  sub: "–0.6 days vs prior month",warn: false },
+  { label: "On-time Delivery", value: "91.4%", sub: "–1.8 pp vs target 93%", warn: true },
+  { label: "Inventory Value", value: "$12.8M", sub: "+$0.4M vs prior month", warn: false },
+  { label: "Stockout Events", value: "7", sub: "+3 vs prior month", warn: true },
+  { label: "Avg. Lead Time", value: "11.2d", sub: "–0.6 days vs prior month", warn: false },
 ];
 
 // ─── Inventory trend ──────────────────────────────────────────────────────────
@@ -75,8 +62,8 @@ const inventoryTrend = [
 
 const inventoryConfig: ChartConfig = {
   rawMaterials: { label: "Raw Materials ($M)", color: "var(--chart-1)" },
-  wip:          { label: "Work-in-Progress ($M)", color: "var(--chart-2)" },
-  finished:     { label: "Finished Goods ($M)",   color: "var(--chart-3)" },
+  wip: { label: "Work-in-Progress ($M)", color: "var(--chart-2)" },
+  finished: { label: "Finished Goods ($M)", color: "var(--chart-3)" },
 };
 
 // ─── Supplier scorecard ───────────────────────────────────────────────────────
@@ -96,22 +83,22 @@ const scoreCell: Record<PerfLevel, string> = {
 };
 
 const suppliers = [
-  { name: "Apex Components Ltd.",     onTime: 96.2, quality: 4.7, leadTime: 8,  defectRate: 0.4  },
-  { name: "Meridian Plastics Co.",    onTime: 91.8, quality: 4.2, leadTime: 12, defectRate: 1.1  },
-  { name: "Northgate Steel Works",    onTime: 88.4, quality: 3.9, leadTime: 14, defectRate: 1.8  },
-  { name: "Pacific Logistics Hub",    onTime: 93.5, quality: 4.4, leadTime: 10, defectRate: 0.7  },
-  { name: "Vertex Electronics Corp.", onTime: 85.1, quality: 3.6, leadTime: 18, defectRate: 2.4  },
-  { name: "Solaris Raw Materials",    onTime: 97.0, quality: 4.8, leadTime: 7,  defectRate: 0.3  },
+  { name: "Apex Components Ltd.", onTime: 96.2, quality: 4.7, leadTime: 8, defectRate: 0.4 },
+  { name: "Meridian Plastics Co.", onTime: 91.8, quality: 4.2, leadTime: 12, defectRate: 1.1 },
+  { name: "Northgate Steel Works", onTime: 88.4, quality: 3.9, leadTime: 14, defectRate: 1.8 },
+  { name: "Pacific Logistics Hub", onTime: 93.5, quality: 4.4, leadTime: 10, defectRate: 0.7 },
+  { name: "Vertex Electronics Corp.", onTime: 85.1, quality: 3.6, leadTime: 18, defectRate: 2.4 },
+  { name: "Solaris Raw Materials", onTime: 97.0, quality: 4.8, leadTime: 7, defectRate: 0.3 },
 ];
 
 // ─── Regional shipment ────────────────────────────────────────────────────────
 
 const regions = [
   { region: "North America", shipments: 1_840 },
-  { region: "Europe",        shipments: 1_220 },
-  { region: "Asia-Pacific",  shipments:   980 },
-  { region: "Middle East",   shipments:   440 },
-  { region: "Latin America", shipments:   320 },
+  { region: "Europe", shipments: 1_220 },
+  { region: "Asia-Pacific", shipments: 980 },
+  { region: "Middle East", shipments: 440 },
+  { region: "Latin America", shipments: 320 },
 ];
 
 const regionConfig: ChartConfig = {
@@ -131,19 +118,58 @@ const criticalOrders: {
   delayDays: number | null;
   status: OrderStatus;
 }[] = [
-  { orderId: "PO-2024-4812", product: "Drive Assembly Unit A",     qty: 240,  supplier: "Vertex Electronics", dueDate: "Sep 2",  delayDays: 6,    status: "Critical"  },
-  { orderId: "PO-2024-4901", product: "Structural Steel Frame",    qty: 80,   supplier: "Northgate Steel",    dueDate: "Sep 5",  delayDays: 3,    status: "At Risk"   },
-  { orderId: "PO-2024-5014", product: "Housing Polymer Kit",       qty: 1_200,supplier: "Meridian Plastics",  dueDate: "Sep 8",  delayDays: null, status: "On Track"  },
-  { orderId: "PO-2024-4788", product: "Sensor Array Module",       qty: 600,  supplier: "Apex Components",    dueDate: "Sep 10", delayDays: 8,    status: "Critical"  },
-  { orderId: "PO-2024-5102", product: "Capacitor Bundle (2200µF)", qty: 5_000,supplier: "Solaris Raw Mat.",   dueDate: "Sep 15", delayDays: null, status: "On Track"  },
+  {
+    orderId: "PO-2024-4812",
+    product: "Drive Assembly Unit A",
+    qty: 240,
+    supplier: "Vertex Electronics",
+    dueDate: "Sep 2",
+    delayDays: 6,
+    status: "Critical",
+  },
+  {
+    orderId: "PO-2024-4901",
+    product: "Structural Steel Frame",
+    qty: 80,
+    supplier: "Northgate Steel",
+    dueDate: "Sep 5",
+    delayDays: 3,
+    status: "At Risk",
+  },
+  {
+    orderId: "PO-2024-5014",
+    product: "Housing Polymer Kit",
+    qty: 1_200,
+    supplier: "Meridian Plastics",
+    dueDate: "Sep 8",
+    delayDays: null,
+    status: "On Track",
+  },
+  {
+    orderId: "PO-2024-4788",
+    product: "Sensor Array Module",
+    qty: 600,
+    supplier: "Apex Components",
+    dueDate: "Sep 10",
+    delayDays: 8,
+    status: "Critical",
+  },
+  {
+    orderId: "PO-2024-5102",
+    product: "Capacitor Bundle (2200µF)",
+    qty: 5_000,
+    supplier: "Solaris Raw Mat.",
+    dueDate: "Sep 15",
+    delayDays: null,
+    status: "On Track",
+  },
 ];
 
 const orderStatusCls: Record<OrderStatus, string> = {
   Critical: "bg-rose-500/10 text-rose-700 ring-1 ring-rose-500/20 dark:text-rose-400",
-  "At Risk":"bg-amber-500/10 text-amber-700 ring-1 ring-amber-500/20 dark:text-amber-400",
-  "On Track":"bg-emerald-500/10 text-emerald-700 ring-1 ring-emerald-500/20 dark:text-emerald-400",
+  "At Risk": "bg-amber-500/10 text-amber-700 ring-1 ring-amber-500/20 dark:text-amber-400",
+  "On Track": "bg-emerald-500/10 text-emerald-700 ring-1 ring-emerald-500/20 dark:text-emerald-400",
 };
-
 
 // ─── Page ──────────────────────────────────────────────────────────────────────
 
@@ -153,7 +179,6 @@ export default function SupplyChainOpsReportPage() {
       <BackLink href="/showcase/reports">Report Gallery</BackLink>
 
       <ReportDocumentWrapper>
-
         {/* ── Document Header ──────────────────────────────────────────────── */}
         <Card>
           <CardPanel border={{ color: "amber" }}>
@@ -183,11 +208,7 @@ export default function SupplyChainOpsReportPage() {
               className={`rounded-lg border bg-card p-5 ${k.warn ? "border-amber-300/60 dark:border-amber-700/40" : ""}`}
             >
               <KpiLabel>{k.label}</KpiLabel>
-              <KpiValue
-                size="3xl"
-                variant={k.warn ? "warning" : "default"}
-                className="mt-1.5"
-              >
+              <KpiValue size="3xl" variant={k.warn ? "warning" : "default"} className="mt-1.5">
                 {k.value}
               </KpiValue>
               <KpiCaption className="mt-1">{k.sub}</KpiCaption>
@@ -204,21 +225,24 @@ export default function SupplyChainOpsReportPage() {
           <CardPanel>
             <div className="p-6">
               <ChartContainer config={inventoryConfig} className="h-56 w-full">
-                <AreaChart
-                  data={inventoryTrend}
-                  margin={{ top: 4, right: 16, left: 0, bottom: 0 }}
-                >
+                <AreaChart data={inventoryTrend} margin={{ top: 4, right: 16, left: 0, bottom: 0 }}>
                   <defs>
                     {(["rawMaterials", "wip", "finished"] as const).map((key, i) => (
                       <linearGradient key={key} id={`grad-${key}`} x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="5%"  stopColor={`var(--chart-${i + 1})`} stopOpacity={0.35} />
+                        <stop offset="5%" stopColor={`var(--chart-${i + 1})`} stopOpacity={0.35} />
                         <stop offset="95%" stopColor={`var(--chart-${i + 1})`} stopOpacity={0.04} />
                       </linearGradient>
                     ))}
                   </defs>
                   <CartesianGrid vertical={false} stroke="var(--border)" strokeOpacity={0.6} strokeWidth={0.5} />
                   <XAxis dataKey="month" tickLine={false} axisLine={false} tick={{ fontSize: 11 }} dy={6} />
-                  <YAxis tickLine={false} axisLine={false} tick={{ fontSize: 11 }} tickFormatter={(v: number) => `$${v}M`} width={40} />
+                  <YAxis
+                    tickLine={false}
+                    axisLine={false}
+                    tick={{ fontSize: 11 }}
+                    tickFormatter={(v: number) => `$${v}M`}
+                    width={40}
+                  />
                   <ChartTooltip
                     content={
                       <ChartTooltipContent
@@ -229,14 +253,26 @@ export default function SupplyChainOpsReportPage() {
                       />
                     }
                   />
-                  <Area dataKey="rawMaterials" stroke="var(--chart-1)" fill="url(#grad-rawMaterials)" strokeWidth={2} dot={false} />
-                  <Area dataKey="wip"          stroke="var(--chart-2)" fill="url(#grad-wip)"          strokeWidth={2} dot={false} />
-                  <Area dataKey="finished"     stroke="var(--chart-3)" fill="url(#grad-finished)"     strokeWidth={2} dot={false} />
+                  <Area
+                    dataKey="rawMaterials"
+                    stroke="var(--chart-1)"
+                    fill="url(#grad-rawMaterials)"
+                    strokeWidth={2}
+                    dot={false}
+                  />
+                  <Area dataKey="wip" stroke="var(--chart-2)" fill="url(#grad-wip)" strokeWidth={2} dot={false} />
+                  <Area
+                    dataKey="finished"
+                    stroke="var(--chart-3)"
+                    fill="url(#grad-finished)"
+                    strokeWidth={2}
+                    dot={false}
+                  />
                 </AreaChart>
               </ChartContainer>
               <ChartLegendGroup align="left" className="mt-3">
                 {(["rawMaterials", "wip", "finished"] as const).map((key, i) => (
-                  <ChartLegend key={key} variant={(['chart-1', 'chart-2', 'chart-3'] as const)[i]} shape="square">
+                  <ChartLegend key={key} variant={(["chart-1", "chart-2", "chart-3"] as const)[i]} shape="square">
                     {inventoryConfig[key].label}
                   </ChartLegend>
                 ))}
@@ -249,7 +285,9 @@ export default function SupplyChainOpsReportPage() {
         <div>
           <ReportSectionHeader>
             <CardHeaderTitle>Supplier Performance Scorecard</CardHeaderTitle>
-            <CardHeaderSubtitle>Color-coded by threshold — Green ≥ target · Amber approaching · Red below threshold</CardHeaderSubtitle>
+            <CardHeaderSubtitle>
+              Color-coded by threshold — Green ≥ target · Amber approaching · Red below threshold
+            </CardHeaderSubtitle>
           </ReportSectionHeader>
           <TableWrapper>
             <Table horizontal vertical scrollable>
@@ -264,30 +302,38 @@ export default function SupplyChainOpsReportPage() {
               </TableHeader>
               <TableBody border={{}} bg={{}}>
                 {suppliers.map((s) => {
-                  const otLevel   = scoreLevel(s.onTime,    [93, 88]);
-                  const qLevel    = scoreLevel(s.quality,   [4.3, 3.8]);
-                  const ltLevel   = scoreLevel(18 - s.leadTime, [6, 2]);
-                  const defLevel  = scoreLevel(3 - s.defectRate, [2, 0.5]);
+                  const otLevel = scoreLevel(s.onTime, [93, 88]);
+                  const qLevel = scoreLevel(s.quality, [4.3, 3.8]);
+                  const ltLevel = scoreLevel(18 - s.leadTime, [6, 2]);
+                  const defLevel = scoreLevel(3 - s.defectRate, [2, 0.5]);
                   return (
                     <TableRow key={s.name}>
                       <TableCell className="font-medium">{s.name}</TableCell>
                       <TableCell className="text-right">
-                        <span className={`inline-block rounded px-2 py-0.5 text-xs font-semibold tabular-nums ${scoreCell[otLevel]}`}>
+                        <span
+                          className={`inline-block rounded px-2 py-0.5 text-xs font-semibold tabular-nums ${scoreCell[otLevel]}`}
+                        >
                           {s.onTime.toFixed(1)}%
                         </span>
                       </TableCell>
                       <TableCell className="text-right">
-                        <span className={`inline-block rounded px-2 py-0.5 text-xs font-semibold tabular-nums ${scoreCell[qLevel]}`}>
+                        <span
+                          className={`inline-block rounded px-2 py-0.5 text-xs font-semibold tabular-nums ${scoreCell[qLevel]}`}
+                        >
                           {s.quality.toFixed(1)}/5
                         </span>
                       </TableCell>
                       <TableCell className="text-right">
-                        <span className={`inline-block rounded px-2 py-0.5 text-xs font-semibold tabular-nums ${scoreCell[ltLevel]}`}>
+                        <span
+                          className={`inline-block rounded px-2 py-0.5 text-xs font-semibold tabular-nums ${scoreCell[ltLevel]}`}
+                        >
                           {s.leadTime}d
                         </span>
                       </TableCell>
                       <TableCell className="text-right">
-                        <span className={`inline-block rounded px-2 py-0.5 text-xs font-semibold tabular-nums ${scoreCell[defLevel]}`}>
+                        <span
+                          className={`inline-block rounded px-2 py-0.5 text-xs font-semibold tabular-nums ${scoreCell[defLevel]}`}
+                        >
                           {s.defectRate.toFixed(1)}%
                         </span>
                       </TableCell>
@@ -336,7 +382,9 @@ export default function SupplyChainOpsReportPage() {
         <div>
           <ReportSectionHeader>
             <CardHeaderTitle>Critical Open Orders</CardHeaderTitle>
-            <CardHeaderSubtitle>Orders flagged as Critical or At Risk — requiring immediate attention</CardHeaderSubtitle>
+            <CardHeaderSubtitle>
+              Orders flagged as Critical or At Risk — requiring immediate attention
+            </CardHeaderSubtitle>
           </ReportSectionHeader>
           <TableWrapper>
             <Table horizontal vertical scrollable>
@@ -359,7 +407,9 @@ export default function SupplyChainOpsReportPage() {
                   >
                     <TableCell className="font-mono text-xs text-muted-foreground">{o.orderId}</TableCell>
                     <TableCell className="font-medium">{o.product}</TableCell>
-                    <TableCell className="text-right tabular-nums text-muted-foreground">{o.qty.toLocaleString()}</TableCell>
+                    <TableCell className="text-right tabular-nums text-muted-foreground">
+                      {o.qty.toLocaleString()}
+                    </TableCell>
                     <TableCell className="text-sm text-muted-foreground">{o.supplier}</TableCell>
                     <TableCell className="text-sm">{o.dueDate}</TableCell>
                     <TableCell className="text-right tabular-nums">
@@ -370,7 +420,9 @@ export default function SupplyChainOpsReportPage() {
                       )}
                     </TableCell>
                     <TableCell>
-                      <span className={`inline-flex items-center rounded-full px-2 py-0.5 text-[0.6875rem] font-medium ${orderStatusCls[o.status]}`}>
+                      <span
+                        className={`inline-flex items-center rounded-full px-2 py-0.5 text-[0.6875rem] font-medium ${orderStatusCls[o.status]}`}
+                      >
                         {o.status}
                       </span>
                     </TableCell>
@@ -394,7 +446,6 @@ export default function SupplyChainOpsReportPage() {
             </ReportDocumentFooterLineRight>
           </ReportDocumentFooterLine>
         </ReportDocumentFooter>
-
       </ReportDocumentWrapper>
       <ReportPdfExportButton fileName="supply-chain-ops-report" />
     </>

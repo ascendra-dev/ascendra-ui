@@ -1,15 +1,15 @@
-'use client';
+"use client";
 
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
-import { useFilter } from './use-filter.hook';
-import { usePagination } from './use-pagination.hook';
-import { useSearch } from './use-search.hook';
-import { useSelection } from './use-selection.hook';
-import { useSort } from './use-sort.hook';
-import { useOptionalQueryContext } from '@/ascendra-ui/providers/data-table-query/data-table-query.provider';
-import { useColumnPersistence } from '@/ascendra-ui/preferences/use-column-preferences.hook';
-import { useIsMobile } from '@/ascendra-ui/shadcn/hooks/use-mobile';
-import { applyPinRules, pinnedToEdges, resolvePins, type PinLayout } from './data-table.pins';
+import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import { useFilter } from "./use-filter.hook";
+import { usePagination } from "./use-pagination.hook";
+import { useSearch } from "./use-search.hook";
+import { useSelection } from "./use-selection.hook";
+import { useSort } from "./use-sort.hook";
+import { useOptionalQueryContext } from "@/ascendra-ui/providers/data-table-query/data-table-query.provider";
+import { useColumnPersistence } from "@/ascendra-ui/preferences/use-column-preferences.hook";
+import { useIsMobile } from "@/ascendra-ui/shadcn/hooks/use-mobile";
+import { applyPinRules, pinnedToEdges, resolvePins, type PinLayout } from "./data-table.pins";
 import type {
   ColumnDef,
   SortConfig,
@@ -22,7 +22,7 @@ import type {
   DataTableSortContextValue,
   DataTableDataContextValue,
   DataTableSelectionContextValue,
-} from './data-table.types';
+} from "./data-table.types";
 
 // --- Contexts ---
 
@@ -51,18 +51,24 @@ export function DataTableProvider<T extends object>({
   // Pinned columns are frozen and locked (data-table.pins.ts), fixed at mount like the rest of the column state.
   const [baseColumns] = useState<ColumnDef<T>[]>(() => applyPinRules(initialColumns));
   const [columnState, setColumns] = useState<ColumnDef<T>[]>(baseColumns);
-  const { save: saveColumnPreferences, isDirty: isColumnPreferencesDirty } = useColumnPersistence<T>(tableId, columnState, setColumns, baseColumns);
+  const { save: saveColumnPreferences, isDirty: isColumnPreferencesDirty } = useColumnPersistence<T>(
+    tableId,
+    columnState,
+    setColumns,
+    baseColumns,
+  );
   const pinKeys = useMemo(() => resolvePins(baseColumns), [baseColumns]);
   // The pinned runs stay at their edges, even against an order saved before they were pinned.
   const columns = useMemo(() => pinnedToEdges(columnState, pinKeys.left, pinKeys.right), [columnState, pinKeys]);
   const isMobile = useIsMobile();
-  const pins = useMemo<PinLayout>(() => ({ enabled: !isMobile, left: pinKeys.left, right: pinKeys.right }), [isMobile, pinKeys]);
+  const pins = useMemo<PinLayout>(
+    () => ({ enabled: !isMobile, left: pinKeys.left, right: pinKeys.right }),
+    [isMobile, pinKeys],
+  );
 
   const toggleColumnActive = useCallback((key: string) => {
     setColumns((prev) =>
-      prev.map((col) =>
-        String(col.key) === key ? { ...col, active: col.active === false ? true : false } : col
-      )
+      prev.map((col) => (String(col.key) === key ? { ...col, active: col.active === false ? true : false } : col)),
     );
   }, []);
 
@@ -80,13 +86,10 @@ export function DataTableProvider<T extends object>({
 
   const isColSortable = useCallback(
     (key: string) => columns.find((c) => String(c.key) === key)?.sortable !== false,
-    [columns]
+    [columns],
   );
 
-  const filterableColumns = useMemo(
-    () => columns.filter((col) => col.filter === true),
-    [columns]
-  );
+  const filterableColumns = useMemo(() => columns.filter((col) => col.filter === true), [columns]);
 
   const {
     searchTerm,
@@ -97,15 +100,8 @@ export function DataTableProvider<T extends object>({
     filteredData: searchedData,
   } = useSearch(data, columns);
 
-  const {
-    filters,
-    addFilter,
-    setFilterValue,
-    removeFilter,
-    clearFilters,
-    getOptionsFor,
-    filteredData,
-  } = useFilter(searchedData);
+  const { filters, addFilter, setFilterValue, removeFilter, clearFilters, getOptionsFor, filteredData } =
+    useFilter(searchedData);
 
   const { sortConfig, handleSort, clearSort, sortedData } = useSort(filteredData, columns);
 
@@ -145,7 +141,17 @@ export function DataTableProvider<T extends object>({
       saveColumnPreferences: tableId ? saveColumnPreferences : undefined,
       isColumnPreferencesDirty,
     }),
-    [columns, filterableColumns, toggleColumnActive, reorderColumns, isColSortable, pins, tableId, saveColumnPreferences, isColumnPreferencesDirty]
+    [
+      columns,
+      filterableColumns,
+      toggleColumnActive,
+      reorderColumns,
+      isColSortable,
+      pins,
+      tableId,
+      saveColumnPreferences,
+      isColumnPreferencesDirty,
+    ],
   );
 
   const searchCtx = useMemo<DataTableSearchContextValue>(
@@ -154,23 +160,23 @@ export function DataTableProvider<T extends object>({
       setSearchTerm,
       fuzzy,
       setFuzzy,
-      getRanges: getRanges as unknown as DataTableSearchContextValue['getRanges'],
+      getRanges: getRanges as unknown as DataTableSearchContextValue["getRanges"],
     }),
-    [searchTerm, setSearchTerm, fuzzy, setFuzzy, getRanges]
+    [searchTerm, setSearchTerm, fuzzy, setFuzzy, getRanges],
   );
 
   const filterCtx = useMemo<DataTableFilterContextValue>(
     () => ({ filters, addFilter, setFilterValue, removeFilter, clearFilters, getOptionsFor }),
-    [filters, addFilter, setFilterValue, removeFilter, clearFilters, getOptionsFor]
+    [filters, addFilter, setFilterValue, removeFilter, clearFilters, getOptionsFor],
   );
 
   const sortCtx = useMemo<DataTableSortContextValue>(
     () => ({
       sortConfig: sortConfig as unknown as SortConfig<unknown> | null,
-      handleSort: handleSort as unknown as DataTableSortContextValue['handleSort'],
+      handleSort: handleSort as unknown as DataTableSortContextValue["handleSort"],
       clearSort,
     }),
-    [sortConfig, handleSort, clearSort]
+    [sortConfig, handleSort, clearSort],
   );
 
   const dataCtx = useMemo<DataTableDataContextValue>(
@@ -179,14 +185,40 @@ export function DataTableProvider<T extends object>({
       totalFiltered: sortedData.length,
       pagination,
       isLoading,
-      getRowId: getRowId as DataTableDataContextValue['getRowId'],
+      getRowId: getRowId as DataTableDataContextValue["getRowId"],
     }),
-    [pagedData, sortedData.length, pagination, isLoading, getRowId]
+    [pagedData, sortedData.length, pagination, isLoading, getRowId],
   );
 
   const selectionCtx = useMemo<DataTableSelectionContextValue>(
-    () => ({ selectedRows, selectedData, isAllSelected, isAllDataSelected, isIndeterminate, isRowSelected, toggleRow, selectAll, selectAllData, clearSelection, clearPage, selectionEnabled }),
-    [selectedRows, selectedData, isAllSelected, isAllDataSelected, isIndeterminate, isRowSelected, toggleRow, selectAll, selectAllData, clearSelection, clearPage, selectionEnabled]
+    () => ({
+      selectedRows,
+      selectedData,
+      isAllSelected,
+      isAllDataSelected,
+      isIndeterminate,
+      isRowSelected,
+      toggleRow,
+      selectAll,
+      selectAllData,
+      clearSelection,
+      clearPage,
+      selectionEnabled,
+    }),
+    [
+      selectedRows,
+      selectedData,
+      isAllSelected,
+      isAllDataSelected,
+      isIndeterminate,
+      isRowSelected,
+      toggleRow,
+      selectAll,
+      selectAllData,
+      clearSelection,
+      clearPage,
+      selectionEnabled,
+    ],
   );
 
   return (
@@ -195,9 +227,7 @@ export function DataTableProvider<T extends object>({
         <DataTableFilterContext.Provider value={filterCtx}>
           <DataTableSortContext.Provider value={sortCtx}>
             <DataTableDataContext.Provider value={dataCtx}>
-              <DataTableSelectionContext.Provider value={selectionCtx}>
-                {children}
-              </DataTableSelectionContext.Provider>
+              <DataTableSelectionContext.Provider value={selectionCtx}>{children}</DataTableSelectionContext.Provider>
             </DataTableDataContext.Provider>
           </DataTableSortContext.Provider>
         </DataTableFilterContext.Provider>
@@ -210,31 +240,31 @@ export function DataTableProvider<T extends object>({
 
 export function useDataTableColumns(): DataTableColumnContextValue {
   const ctx = useContext(DataTableColumnContext);
-  if (!ctx) throw new Error('useDataTableColumns must be used within DataTableProvider');
+  if (!ctx) throw new Error("useDataTableColumns must be used within DataTableProvider");
   return ctx;
 }
 
 export function useDataTableSearch(): DataTableSearchContextValue {
   const ctx = useContext(DataTableSearchContext);
-  if (!ctx) throw new Error('useDataTableSearch must be used within DataTableProvider');
+  if (!ctx) throw new Error("useDataTableSearch must be used within DataTableProvider");
   return ctx;
 }
 
 export function useDataTableFilter(): DataTableFilterContextValue {
   const ctx = useContext(DataTableFilterContext);
-  if (!ctx) throw new Error('useDataTableFilter must be used within DataTableProvider');
+  if (!ctx) throw new Error("useDataTableFilter must be used within DataTableProvider");
   return ctx;
 }
 
 export function useDataTableSort(): DataTableSortContextValue {
   const ctx = useContext(DataTableSortContext);
-  if (!ctx) throw new Error('useDataTableSort must be used within DataTableProvider');
+  if (!ctx) throw new Error("useDataTableSort must be used within DataTableProvider");
   return ctx;
 }
 
 export function useDataTableData(): DataTableDataContextValue {
   const ctx = useContext(DataTableDataContext);
-  if (!ctx) throw new Error('useDataTableData must be used within DataTableProvider');
+  if (!ctx) throw new Error("useDataTableData must be used within DataTableProvider");
   return ctx;
 }
 
@@ -244,7 +274,7 @@ export function useOptionalDataTableData(): DataTableDataContextValue | null {
 
 export function useDataTableSelection(): DataTableSelectionContextValue {
   const ctx = useContext(DataTableSelectionContext);
-  if (!ctx) throw new Error('useDataTableSelection must be used within DataTableProvider');
+  if (!ctx) throw new Error("useDataTableSelection must be used within DataTableProvider");
   return ctx;
 }
 
@@ -258,7 +288,7 @@ export function useDataTableContext(): DataTableContextValue {
   const data = useContext(DataTableDataContext);
   const selection = useContext(DataTableSelectionContext);
   if (!col || !search || !filter || !sort || !data || !selection)
-    throw new Error('useDataTableContext must be used within DataTableProvider');
+    throw new Error("useDataTableContext must be used within DataTableProvider");
   return { ...col, ...search, ...filter, ...sort, ...data, ...selection };
 }
 

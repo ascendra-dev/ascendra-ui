@@ -1,9 +1,13 @@
-'use client';
+"use client";
 
-import { DataTableQueryProvider } from '@/ascendra-ui/providers/data-table-query/data-table-query.provider';
-import { DataTableProvider } from '@/ascendra-ui/providers/data-table/data-table.provider';
-import type { QueryDef, QueryFunctionMap, FieldOptionsMap } from '@/ascendra-ui/providers/data-table-query/data-table-query.types';
-import type { ColumnDef } from '@/ascendra-ui/providers/data-table/data-table.types';
+import { DataTableQueryProvider } from "@/ascendra-ui/providers/data-table-query/data-table-query.provider";
+import { DataTableProvider } from "@/ascendra-ui/providers/data-table/data-table.provider";
+import type {
+  QueryDef,
+  QueryFunctionMap,
+  FieldOptionsMap,
+} from "@/ascendra-ui/providers/data-table-query/data-table-query.types";
+import type { ColumnDef } from "@/ascendra-ui/providers/data-table/data-table.types";
 
 export interface DataTableWithQueryProviderProps<T extends object> {
   queries: QueryDef[];
@@ -45,7 +49,14 @@ export function DataTableWithQueryProvider<T extends object>({
       tableId={tableId}
       urlKey={urlKey}
     >
-      <DataTableProvider columns={columns} data={data} isLoading={isLoading} getRowId={getRowId} selectable={selectable} tableId={tableId}>
+      <DataTableProvider
+        columns={columns}
+        data={data}
+        isLoading={isLoading}
+        getRowId={getRowId}
+        selectable={selectable}
+        tableId={tableId}
+      >
         {children}
       </DataTableProvider>
     </DataTableQueryProvider>

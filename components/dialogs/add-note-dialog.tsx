@@ -1,7 +1,22 @@
 "use client";
 
 import { useState } from "react";
-import { Button, Dialog, DialogBody, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger, Field, FieldLabel, InputGroup, InputGroupTextarea } from "@/ascendra-ui";
+import {
+  Button,
+  Dialog,
+  DialogBody,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+  Field,
+  FieldLabel,
+  InputGroup,
+  InputGroupTextarea,
+} from "@/ascendra-ui";
 
 export default function AddNoteDialog() {
   const [note, setNote] = useState("");
@@ -14,9 +29,7 @@ export default function AddNoteDialog() {
       <DialogContent>
         <DialogHeader>
           <DialogTitle>Add Note</DialogTitle>
-          <DialogDescription>
-            Notes are visible to all team members on this project.
-          </DialogDescription>
+          <DialogDescription>Notes are visible to all team members on this project.</DialogDescription>
         </DialogHeader>
         <DialogBody>
           <Field>

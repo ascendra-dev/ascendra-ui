@@ -1,8 +1,8 @@
-import type { DateRange } from 'react-day-picker';
-import type { QueryParamValues, SavedUserQuery } from '@/ascendra-ui/providers/data-table-query/data-table-query.types';
-import type { PresetQueryPrefs, StoredSavedUserQuery, TablePreferences, UserPreferences } from './preferences.types';
+import type { DateRange } from "react-day-picker";
+import type { QueryParamValues, SavedUserQuery } from "@/ascendra-ui/providers/data-table-query/data-table-query.types";
+import type { PresetQueryPrefs, StoredSavedUserQuery, TablePreferences, UserPreferences } from "./preferences.types";
 
-const STORAGE_KEY = 'ascendra:user-preferences';
+const STORAGE_KEY = "ascendra:user-preferences";
 
 function read(): UserPreferences {
   try {
@@ -36,11 +36,11 @@ export function serializeParamValues(values: QueryParamValues): Record<string, u
   const result: Record<string, unknown> = {};
   for (const [key, val] of Object.entries(values)) {
     if (val instanceof Date) {
-      result[key] = { __type: 'Date', value: val.toISOString() };
-    } else if (val && typeof val === 'object' && !Array.isArray(val) && 'from' in val) {
+      result[key] = { __type: "Date", value: val.toISOString() };
+    } else if (val && typeof val === "object" && !Array.isArray(val) && "from" in val) {
       const range = val as DateRange;
       result[key] = {
-        __type: 'DateRange',
+        __type: "DateRange",
         from: range.from?.toISOString(),
         to: range.to?.toISOString(),
       };
@@ -54,11 +54,11 @@ export function serializeParamValues(values: QueryParamValues): Record<string, u
 export function deserializeParamValues(raw: Record<string, unknown>): QueryParamValues {
   const result: QueryParamValues = {};
   for (const [key, val] of Object.entries(raw)) {
-    if (val && typeof val === 'object' && '__type' in val) {
+    if (val && typeof val === "object" && "__type" in val) {
       const typed = val as Record<string, unknown>;
-      if (typed.__type === 'Date') {
+      if (typed.__type === "Date") {
         result[key] = new Date(typed.value as string);
-      } else if (typed.__type === 'DateRange') {
+      } else if (typed.__type === "DateRange") {
         result[key] = {
           from: typed.from ? new Date(typed.from as string) : undefined,
           to: typed.to ? new Date(typed.to as string) : undefined,
@@ -106,11 +106,7 @@ export function writeSavedUserQueries(tableId: string, queries: SavedUserQuery[]
 }
 
 /** Deep-merges a single query run into the table's queryState without clobbering other keys. */
-export function writeQueryRunPreferences(
-  tableId: string,
-  queryId: string,
-  params: QueryParamValues
-): void {
+export function writeQueryRunPreferences(tableId: string, queryId: string, params: QueryParamValues): void {
   const prefs = read();
   const table = prefs.tables[tableId] ?? {};
   const existing = table.queryState ?? {};

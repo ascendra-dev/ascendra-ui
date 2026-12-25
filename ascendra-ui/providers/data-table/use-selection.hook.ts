@@ -1,6 +1,6 @@
-'use client';
+"use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 export function useSelection<T>(
   pagedData: T[],
@@ -12,13 +12,19 @@ export function useSelection<T>(
 
   // Read data and getRowId via refs so callbacks stay stable.
   const pagedDataRef = useRef(pagedData);
-  useEffect(() => { pagedDataRef.current = pagedData; }, [pagedData]);
+  useEffect(() => {
+    pagedDataRef.current = pagedData;
+  }, [pagedData]);
 
   const allDataRef = useRef(allData);
-  useEffect(() => { allDataRef.current = allData; }, [allData]);
+  useEffect(() => {
+    allDataRef.current = allData;
+  }, [allData]);
 
   const getRowIdRef = useRef(getRowId);
-  useEffect(() => { getRowIdRef.current = getRowId; }, [getRowId]);
+  useEffect(() => {
+    getRowIdRef.current = getRowId;
+  }, [getRowId]);
 
   const toggleRow = useCallback((id: string) => {
     setSelectedRows((prev) => {
@@ -68,10 +74,7 @@ export function useSelection<T>(
     [allData, selectedRows, getRowId],
   );
 
-  const isRowSelected = useCallback(
-    (id: string) => selectedRows.has(id),
-    [selectedRows],
-  );
+  const isRowSelected = useCallback((id: string) => selectedRows.has(id), [selectedRows]);
 
   // True when every row on the current page is selected.
   const isAllSelected = useMemo(() => {

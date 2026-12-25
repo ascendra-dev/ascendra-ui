@@ -3,7 +3,16 @@
 import { ComponentPreview } from "../component-preview";
 import { SectionHeader } from "../section-header";
 import { PropsTable } from "../props-table";
-import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectSeparator, SelectTrigger, SelectValue } from "@/ascendra-ui";
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectLabel,
+  SelectSeparator,
+  SelectTrigger,
+  SelectValue,
+} from "@/ascendra-ui";
 import { registry } from "@/lib/registry";
 
 const meta = registry["select"];
@@ -45,24 +54,13 @@ export function SelectDocContent() {
 
         {/* With clear button */}
         <div className="space-y-3">
-          <h3 className="text-sm font-medium text-foreground">
-            With clear button
-          </h3>
+          <h3 className="text-sm font-medium text-foreground">With clear button</h3>
           <p className="text-xs text-muted-foreground">
-            Set{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              showClear
-            </code>{" "}
-            on{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              SelectTrigger
-            </code>{" "}
-            to replace the chevron with a × button while a value is selected —
-            the same behavior as{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              ComboboxInput
-            </code>
-            . Backspace or Delete on the focused trigger also clears it.
+            Set <code className="rounded bg-muted px-1 font-mono text-xs">showClear</code> on{" "}
+            <code className="rounded bg-muted px-1 font-mono text-xs">SelectTrigger</code> to replace the chevron with a
+            × button while a value is selected — the same behavior as{" "}
+            <code className="rounded bg-muted px-1 font-mono text-xs">ComboboxInput</code>. Backspace or Delete on the
+            focused trigger also clears it.
           </p>
           <ComponentPreview
             code={`<Select>
@@ -91,9 +89,7 @@ export function SelectDocContent() {
 
         <div className="space-y-3">
           <h3 className="text-sm font-medium text-foreground">Sizes</h3>
-          <p className="text-xs text-muted-foreground">
-            Default (h-8) and small (h-5) trigger sizes.
-          </p>
+          <p className="text-xs text-muted-foreground">Default (h-8) and small (h-5) trigger sizes.</p>
           <ComponentPreview
             code={`<Select>
   <SelectTrigger size="default">
@@ -137,19 +133,10 @@ export function SelectDocContent() {
         </div>
 
         <div className="space-y-3">
-          <h3 className="text-sm font-medium text-foreground">
-            Grouped Options
-          </h3>
+          <h3 className="text-sm font-medium text-foreground">Grouped Options</h3>
           <p className="text-xs text-muted-foreground">
-            Use{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              SelectGroup
-            </code>{" "}
-            and{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              SelectLabel
-            </code>{" "}
-            to organize related items.
+            Use <code className="rounded bg-muted px-1 font-mono text-xs">SelectGroup</code> and{" "}
+            <code className="rounded bg-muted px-1 font-mono text-xs">SelectLabel</code> to organize related items.
           </p>
           <ComponentPreview
             code={`<Select>
@@ -197,11 +184,8 @@ export function SelectDocContent() {
         <div className="space-y-3">
           <h3 className="text-sm font-medium text-foreground">Disabled</h3>
           <p className="text-xs text-muted-foreground">
-            Pass{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              disabled
-            </code>{" "}
-            to the trigger to prevent interaction.
+            Pass <code className="rounded bg-muted px-1 font-mono text-xs">disabled</code> to the trigger to prevent
+            interaction.
           </p>
           <ComponentPreview
             code={`<Select disabled>
@@ -227,15 +211,9 @@ export function SelectDocContent() {
         <div className="space-y-3">
           <h3 className="text-sm font-medium text-foreground">Invalid state</h3>
           <p className="text-xs text-muted-foreground">
-            Pass{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              aria-invalid={"{true}"}
-            </code>{" "}
-            on{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              SelectTrigger
-            </code>{" "}
-            to apply a destructive outline.
+            Pass <code className="rounded bg-muted px-1 font-mono text-xs">aria-invalid={"{true}"}</code> on{" "}
+            <code className="rounded bg-muted px-1 font-mono text-xs">SelectTrigger</code> to apply a destructive
+            outline.
           </p>
           <ComponentPreview
             code={`<Select>

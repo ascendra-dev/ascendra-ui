@@ -36,11 +36,7 @@ interface DataTableHeadActionProps {
   onAction?: (actionId: string, selectedRowIds: string[]) => void;
 }
 
-export function DataTableHeadAction({
-  children,
-  variant = "ghost",
-  onAction,
-}: DataTableHeadActionProps) {
+export function DataTableHeadAction({ children, variant = "ghost", onAction }: DataTableHeadActionProps) {
   const { selectedRows, selectionEnabled, isAllDataSelected, selectAllData, clearSelection } = useDataTableSelection();
   const { pins } = useDataTableColumns();
   const pinned = pinnedCellProps(actionPin(pins), true);
@@ -70,21 +66,14 @@ export function DataTableHeadAction({
               {selectionEnabled && (
                 <>
                   <DropdownMenuLabel>
-                    {selectionCount} {selectionCount === 1 ? "row" : "rows"}{" "}
-                    selected
+                    {selectionCount} {selectionCount === 1 ? "row" : "rows"} selected
                   </DropdownMenuLabel>
                   <DropdownMenuSeparator />
-                  <DropdownMenuItem
-                    disabled={isAllDataSelected}
-                    onSelect={selectAllData}
-                  >
+                  <DropdownMenuItem disabled={isAllDataSelected} onSelect={selectAllData}>
                     <LuSquareCheck />
                     Select all
                   </DropdownMenuItem>
-                  <DropdownMenuItem
-                    disabled={selectionCount === 0}
-                    onSelect={clearSelection}
-                  >
+                  <DropdownMenuItem disabled={selectionCount === 0} onSelect={clearSelection}>
                     <LuSquareMinus />
                     Clear all
                   </DropdownMenuItem>
@@ -140,9 +129,7 @@ export function DataTableHeadActionItem({
 
 // ─── Standard presets ─────────────────────────────────────────────────────────
 
-export function DataTableExportHeadAction(
-  props: Partial<DataTableHeadActionItemProps>,
-) {
+export function DataTableExportHeadAction(props: Partial<DataTableHeadActionItemProps>) {
   return (
     <DataTableHeadActionItem id="export" icon={<LuDownload />} {...props}>
       {props.children ?? "Export"}
@@ -150,9 +137,7 @@ export function DataTableExportHeadAction(
   );
 }
 
-export function DataTableRefreshHeadAction(
-  props: Partial<DataTableHeadActionItemProps>,
-) {
+export function DataTableRefreshHeadAction(props: Partial<DataTableHeadActionItemProps>) {
   return (
     <DataTableHeadActionItem id="refresh" icon={<LuRefreshCw />} {...props}>
       {props.children ?? "Refresh"}
@@ -160,23 +145,15 @@ export function DataTableRefreshHeadAction(
   );
 }
 
-export function DataTableManageColumnsHeadAction(
-  props: Partial<DataTableHeadActionItemProps>,
-) {
+export function DataTableManageColumnsHeadAction(props: Partial<DataTableHeadActionItemProps>) {
   return (
-    <DataTableHeadActionItem
-      id="manage-columns"
-      icon={<LuSettings2 />}
-      {...props}
-    >
+    <DataTableHeadActionItem id="manage-columns" icon={<LuSettings2 />} {...props}>
       {props.children ?? "Manage columns"}
     </DataTableHeadActionItem>
   );
 }
 
-export function DataTableBulkExportHeadAction(
-  props: Partial<DataTableHeadActionItemProps>,
-) {
+export function DataTableBulkExportHeadAction(props: Partial<DataTableHeadActionItemProps>) {
   return (
     <DataTableHeadActionItem id="bulk-export" icon={<LuDownload />} {...props}>
       {props.children ?? "Export selected rows"}
@@ -184,16 +161,9 @@ export function DataTableBulkExportHeadAction(
   );
 }
 
-export function DataTableBulkDeleteHeadAction(
-  props: Partial<DataTableHeadActionItemProps>,
-) {
+export function DataTableBulkDeleteHeadAction(props: Partial<DataTableHeadActionItemProps>) {
   return (
-    <DataTableHeadActionItem
-      id="bulk-delete"
-      icon={<LuTrash2 />}
-      variant="destructive"
-      {...props}
-    >
+    <DataTableHeadActionItem id="bulk-delete" icon={<LuTrash2 />} variant="destructive" {...props}>
       {props.children ?? "Delete selected rows"}
     </DataTableHeadActionItem>
   );

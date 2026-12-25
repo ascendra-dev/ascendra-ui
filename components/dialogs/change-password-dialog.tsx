@@ -1,7 +1,21 @@
 "use client";
 
 import { useState } from "react";
-import { Button, Dialog, DialogBody, DialogClose, DialogContent, DialogFooter, DialogHeader, DialogTitle, DialogTrigger, Field, FieldGrid, FieldLabel, Input } from "@/ascendra-ui";
+import {
+  Button,
+  Dialog,
+  DialogBody,
+  DialogClose,
+  DialogContent,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+  Field,
+  FieldGrid,
+  FieldLabel,
+  Input,
+} from "@/ascendra-ui";
 
 export default function ChangePasswordDialog() {
   const [current, setCurrent] = useState("");
@@ -11,7 +25,13 @@ export default function ChangePasswordDialog() {
   const canSubmit = current.trim() && next.trim() && next === confirm;
 
   return (
-    <Dialog onOpenChange={() => { setCurrent(""); setNext(""); setConfirm(""); }}>
+    <Dialog
+      onOpenChange={() => {
+        setCurrent("");
+        setNext("");
+        setConfirm("");
+      }}
+    >
       <DialogTrigger asChild>
         <Button variant="secondary">Change Password</Button>
       </DialogTrigger>

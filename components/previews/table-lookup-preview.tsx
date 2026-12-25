@@ -205,11 +205,7 @@ const mockOnSearch = async (query: string, field?: string): Promise<Port[]> => {
   return ALL_PORTS.filter((p) => {
     const col = field as keyof Port | undefined;
     if (col && col in p) return String(p[col]).toLowerCase().includes(q);
-    return (
-      p.code.toLowerCase().includes(q) ||
-      p.name.toLowerCase().includes(q) ||
-      p.country.toLowerCase().includes(q)
-    );
+    return p.code.toLowerCase().includes(q) || p.name.toLowerCase().includes(q) || p.country.toLowerCase().includes(q);
   });
 };
 
@@ -347,17 +343,11 @@ const [value, setValue] = useState<Port | null>(null);
 
         {/* Multiple selection */}
         <div className="space-y-3">
-          <h3 className="text-sm font-medium text-foreground">
-            Multiple selection
-          </h3>
+          <h3 className="text-sm font-medium text-foreground">Multiple selection</h3>
           <p className="text-xs text-muted-foreground">
-            Set{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              mode=&quot;multiple&quot;
-            </code>{" "}
-            to accumulate selections as removable chips in the trigger. The
-            dialog stays open between picks so you can select multiple rows in
-            one session.
+            Set <code className="rounded bg-muted px-1 font-mono text-xs">mode=&quot;multiple&quot;</code> to accumulate
+            selections as removable chips in the trigger. The dialog stays open between picks so you can select multiple
+            rows in one session.
           </p>
           <ComponentPreview
             code={`<TableLookup<Port>
@@ -379,13 +369,8 @@ const [value, setValue] = useState<Port | null>(null);
         <div className="space-y-3">
           <h3 className="text-sm font-medium text-foreground">Disabled</h3>
           <p className="text-xs text-muted-foreground">
-            Pass{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              disabled
-            </code>{" "}
-            to prevent the dialog from opening. Applies to both single and
-            multiple modes — chips remain visible but the remove button is
-            inactive.
+            Pass <code className="rounded bg-muted px-1 font-mono text-xs">disabled</code> to prevent the dialog from
+            opening. Applies to both single and multiple modes — chips remain visible but the remove button is inactive.
           </p>
           <ComponentPreview
             code={`<TableLookup<Port>
@@ -405,12 +390,8 @@ const [value, setValue] = useState<Port | null>(null);
       <div className="space-y-3">
         <h3 className="text-sm font-medium text-foreground">Invalid state</h3>
         <p className="text-xs text-muted-foreground">
-          Pass{" "}
-          <code className="rounded bg-muted px-1 font-mono text-xs">
-            invalid
-          </code>{" "}
-          to apply a destructive outline to the trigger, signalling a validation
-          error. Works for both single and multiple modes.
+          Pass <code className="rounded bg-muted px-1 font-mono text-xs">invalid</code> to apply a destructive outline
+          to the trigger, signalling a validation error. Works for both single and multiple modes.
         </p>
         <ComponentPreview
           code={`<TableLookup<Port>

@@ -44,12 +44,7 @@ import {
   KpiTile,
   KpiValue,
 } from "@/ascendra-ui";
-import {
-  ChartContainer,
-  ChartTooltip,
-  ChartTooltipContent,
-  type ChartConfig,
-} from "@/ascendra-ui/shadcn";
+import { ChartContainer, ChartTooltip, ChartTooltipContent, type ChartConfig } from "@/ascendra-ui/shadcn";
 import { Bar, BarChart, CartesianGrid, XAxis, YAxis } from "recharts";
 
 // ─── Project meta ──────────────────────────────────────────────────────────────
@@ -208,11 +203,7 @@ function MilestoneTimeline() {
                 ].join(" ")}
               >
                 {m.state === "complete" && (
-                  <svg
-                    className="size-3 text-primary-foreground"
-                    viewBox="0 0 12 12"
-                    fill="none"
-                  >
+                  <svg className="size-3 text-primary-foreground" viewBox="0 0 12 12" fill="none">
                     <path
                       d="M2 6l3 3 5-5"
                       stroke="currentColor"
@@ -222,21 +213,15 @@ function MilestoneTimeline() {
                     />
                   </svg>
                 )}
-                {m.state === "in-progress" && (
-                  <div className="h-2 w-2 rounded-full bg-primary" />
-                )}
+                {m.state === "in-progress" && <div className="h-2 w-2 rounded-full bg-primary" />}
               </div>
 
               {/* Labels */}
               <div
                 className={`mt-3 flex flex-col gap-0.5 ${isFirst ? "items-start" : isLast ? "items-end" : "items-center text-center"}`}
               >
-                <span className="text-[0.6875rem] font-medium leading-snug text-foreground">
-                  {m.label}
-                </span>
-                <span className="text-[0.625rem] text-muted-foreground">
-                  {m.date}
-                </span>
+                <span className="text-[0.6875rem] font-medium leading-snug text-foreground">{m.label}</span>
+                <span className="text-[0.625rem] text-muted-foreground">{m.date}</span>
                 <span
                   className={[
                     "text-[0.625rem] font-medium",
@@ -247,11 +232,7 @@ function MilestoneTimeline() {
                         : "text-muted-foreground/40",
                   ].join(" ")}
                 >
-                  {m.state === "complete"
-                    ? "Complete"
-                    : m.state === "in-progress"
-                      ? "In Progress"
-                      : "Upcoming"}
+                  {m.state === "complete" ? "Complete" : m.state === "in-progress" ? "In Progress" : "Upcoming"}
                 </span>
               </div>
             </div>
@@ -283,15 +264,9 @@ export default function ProjectStatusReportPage() {
                 <SimpleBadge variant={"blue"}>Weekly Update</SimpleBadge>
               </ReportHeaderBody>
               <ReportHeaderFooter>
-                <ReportHeaderField label="Client">
-                  {project.client}
-                </ReportHeaderField>
-                <ReportHeaderField label="Project Manager">
-                  {project.pm}
-                </ReportHeaderField>
-                <ReportHeaderField label="Go-Live Target">
-                  {project.deadline}
-                </ReportHeaderField>
+                <ReportHeaderField label="Client">{project.client}</ReportHeaderField>
+                <ReportHeaderField label="Project Manager">{project.pm}</ReportHeaderField>
+                <ReportHeaderField label="Go-Live Target">{project.deadline}</ReportHeaderField>
               </ReportHeaderFooter>
             </ReportHeaderContent>
           </CardPanel>
@@ -302,9 +277,7 @@ export default function ProjectStatusReportPage() {
           <StatusDot variant="amber" className="mt-1 size-5 shrink-0" />
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-xs font-bold uppercase tracking-widest">
-                {rag.status}
-              </span>
+              <span className="text-xs font-bold uppercase tracking-widest">{rag.status}</span>
               <span className="text-sm font-semibold">— {rag.label}</span>
             </div>
             <p className="mt-1 text-sm opacity-80">{rag.summary}</p>
@@ -331,9 +304,7 @@ export default function ProjectStatusReportPage() {
         <div>
           <ReportSectionHeader>
             <CardHeaderTitle>Milestone Timeline</CardHeaderTitle>
-            <CardHeaderSubtitle>
-              Six project phases — complete, in progress, and upcoming
-            </CardHeaderSubtitle>
+            <CardHeaderSubtitle>Six project phases — complete, in progress, and upcoming</CardHeaderSubtitle>
           </ReportSectionHeader>
           <MilestoneTimeline />
         </div>
@@ -342,9 +313,7 @@ export default function ProjectStatusReportPage() {
         <Card>
           <CardHeader>
             <CardHeaderTitle>Budget vs. Actual Spend by Phase</CardHeaderTitle>
-            <CardHeaderSubtitle>
-              In thousands USD ($K) · Testing and Deployment not yet started
-            </CardHeaderSubtitle>
+            <CardHeaderSubtitle>In thousands USD ($K) · Testing and Deployment not yet started</CardHeaderSubtitle>
           </CardHeader>
           <CardPanel>
             <div className="p-6">
@@ -355,19 +324,8 @@ export default function ProjectStatusReportPage() {
                   barCategoryGap="28%"
                   barGap={3}
                 >
-                  <CartesianGrid
-                    vertical={false}
-                    stroke="var(--border)"
-                    strokeOpacity={0.6}
-                    strokeWidth={0.5}
-                  />
-                  <XAxis
-                    dataKey="phase"
-                    tickLine={false}
-                    axisLine={false}
-                    tick={{ fontSize: 11 }}
-                    dy={6}
-                  />
+                  <CartesianGrid vertical={false} stroke="var(--border)" strokeOpacity={0.6} strokeWidth={0.5} />
+                  <XAxis dataKey="phase" tickLine={false} axisLine={false} tick={{ fontSize: 11 }} dy={6} />
                   <YAxis
                     tickLine={false}
                     axisLine={false}
@@ -379,32 +337,23 @@ export default function ProjectStatusReportPage() {
                     content={
                       <ChartTooltipContent
                         formatter={(v, k) => [
-                          v === 0
-                            ? "Not started"
-                            : `$${Number(v).toLocaleString()}K`,
-                          budgetConfig[k as keyof typeof budgetConfig]?.label ??
-                            k,
+                          v === 0 ? "Not started" : `$${Number(v).toLocaleString()}K`,
+                          budgetConfig[k as keyof typeof budgetConfig]?.label ?? k,
                         ]}
                       />
                     }
                   />
-                  <Bar
-                    dataKey="budget"
-                    fill="var(--chart-2)"
-                    fillOpacity={0.5}
-                    radius={[3, 3, 0, 0]}
-                  />
-                  <Bar
-                    dataKey="actual"
-                    fill="var(--chart-1)"
-                    fillOpacity={0.85}
-                    radius={[3, 3, 0, 0]}
-                  />
+                  <Bar dataKey="budget" fill="var(--chart-2)" fillOpacity={0.5} radius={[3, 3, 0, 0]} />
+                  <Bar dataKey="actual" fill="var(--chart-1)" fillOpacity={0.85} radius={[3, 3, 0, 0]} />
                 </BarChart>
               </ChartContainer>
               <ChartLegendGroup align="left" className="mt-3">
-                <ChartLegend variant="chart-1" shape="square">Actual</ChartLegend>
-                <ChartLegend variant="chart-2" shape="square">Budget</ChartLegend>
+                <ChartLegend variant="chart-1" shape="square">
+                  Actual
+                </ChartLegend>
+                <ChartLegend variant="chart-2" shape="square">
+                  Budget
+                </ChartLegend>
               </ChartLegendGroup>
             </div>
           </CardPanel>
@@ -414,9 +363,7 @@ export default function ProjectStatusReportPage() {
         <div>
           <ReportSectionHeader>
             <CardHeaderTitle>Risk Register</CardHeaderTitle>
-            <CardHeaderSubtitle>
-              Active risks as of report date
-            </CardHeaderSubtitle>
+            <CardHeaderSubtitle>Active risks as of report date</CardHeaderSubtitle>
           </ReportSectionHeader>
           <TableWrapper>
             <Table horizontal vertical scrollable>
@@ -433,25 +380,13 @@ export default function ProjectStatusReportPage() {
               <TableBody border={{}} bg={{}}>
                 {risks.map((r, i) => (
                   <TableRow key={i}>
-                    <TableCell className="font-medium">
-                      {r.description}
-                    </TableCell>
-                    <TableCell className={riskLevelCls[r.probability]}>
-                      {r.probability}
-                    </TableCell>
-                    <TableCell className={riskLevelCls[r.impact]}>
-                      {r.impact}
-                    </TableCell>
-                    <TableCell className="text-muted-foreground">
-                      {r.owner}
-                    </TableCell>
-                    <TableCell className="text-muted-foreground tabular-nums">
-                      {r.due}
-                    </TableCell>
+                    <TableCell className="font-medium">{r.description}</TableCell>
+                    <TableCell className={riskLevelCls[r.probability]}>{r.probability}</TableCell>
+                    <TableCell className={riskLevelCls[r.impact]}>{r.impact}</TableCell>
+                    <TableCell className="text-muted-foreground">{r.owner}</TableCell>
+                    <TableCell className="text-muted-foreground tabular-nums">{r.due}</TableCell>
                     <TableCell>
-                      <SimpleBadge variant={riskStatusVariant[r.status]}>
-                        {r.status}
-                      </SimpleBadge>
+                      <SimpleBadge variant={riskStatusVariant[r.status]}>{r.status}</SimpleBadge>
                     </TableCell>
                   </TableRow>
                 ))}
@@ -467,21 +402,13 @@ export default function ProjectStatusReportPage() {
           </ReportSectionHeader>
           <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
             {team.map((t) => (
-              <Item
-                key={t.name}
-                variant="outline"
-                className="bg-muted/20 px-4 py-3"
-              >
+              <Item key={t.name} variant="outline" className="bg-muted/20 px-4 py-3">
                 <ItemContent>
                   <ItemTitle>{t.name}</ItemTitle>
-                  <ItemDescription className="text-xs">
-                    {t.role}
-                  </ItemDescription>
+                  <ItemDescription className="text-xs">{t.role}</ItemDescription>
                 </ItemContent>
                 <ItemActions>
-                  <span className="text-sm font-semibold text-muted-foreground">
-                    {t.allocation}
-                  </span>
+                  <span className="text-sm font-semibold text-muted-foreground">{t.allocation}</span>
                 </ItemActions>
               </Item>
             ))}
@@ -491,9 +418,7 @@ export default function ProjectStatusReportPage() {
         {/* ── Report Footer ─────────────────────────────────────────────────── */}
         <ReportDocumentFooter>
           <ReportDocumentFooterLine>
-            <ReportDocumentFooterLineLeft>
-              {project.name}
-            </ReportDocumentFooterLineLeft>
+            <ReportDocumentFooterLineLeft>{project.name}</ReportDocumentFooterLineLeft>
             <ReportDocumentFooterLineRight>
               <span>{project.period}</span>
               <span>·</span>

@@ -28,7 +28,7 @@ export type NavCategory = {
   items: NavItem[];
 };
 
-export type FormComplexity = 'Simple' | 'Medium' | 'Complex';
+export type FormComplexity = "Simple" | "Medium" | "Complex";
 
 export type FormMeta = {
   slug: string;
@@ -41,7 +41,7 @@ export type FormMeta = {
   hasEditMode?: boolean;
 };
 
-export type DialogType = 'Confirmation' | 'Destructive' | 'Input' | 'Alert' | 'Feature';
+export type DialogType = "Confirmation" | "Destructive" | "Input" | "Alert" | "Feature";
 
 export type DialogMeta = {
   slug: string;
@@ -51,9 +51,9 @@ export type DialogMeta = {
   components: string[];
 };
 
-export type SheetType = 'Detail' | 'Preview' | 'Activity' | 'Settings';
+export type SheetType = "Detail" | "Preview" | "Activity" | "Settings";
 
-export type DrawerType = 'Action' | 'Panel' | 'Preview' | 'Input';
+export type DrawerType = "Action" | "Panel" | "Preview" | "Input";
 
 export type SheetMeta = {
   slug: string;
@@ -73,10 +73,10 @@ export type DrawerMeta = {
   components: string[];
 };
 
-export type ReportComplexity = 'Simple' | 'Medium' | 'Complex';
-export type ReportLayout = 'Document' | 'Wide' | 'Mixed';
-export type ReportType = 'Executive' | 'Financial' | 'Operational' | 'Performance' | 'Clinical' | 'Compliance';
-export type ReportStatus = 'available' | 'coming-soon';
+export type ReportComplexity = "Simple" | "Medium" | "Complex";
+export type ReportLayout = "Document" | "Wide" | "Mixed";
+export type ReportType = "Executive" | "Financial" | "Operational" | "Performance" | "Clinical" | "Compliance";
+export type ReportStatus = "available" | "coming-soon";
 
 export type ReportMeta = {
   slug: string;
@@ -91,10 +91,10 @@ export type ReportMeta = {
   status: ReportStatus;
 };
 
-export type LayoutCellHeight = 'sm' | 'md' | 'lg' | 'xl';
+export type LayoutCellHeight = "sm" | "md" | "lg" | "xl";
 
 export type LayoutCell = {
-  type: 'chart' | 'table';
+  type: "chart" | "table";
   cols: number;
   title: string;
   height?: LayoutCellHeight;

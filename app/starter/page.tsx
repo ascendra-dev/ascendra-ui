@@ -32,12 +32,14 @@ export default function StarterPage() {
         <section id="welcome" className="scroll-mt-20 space-y-4">
           <h2 className="text-lg font-medium">Welcome</h2>
           <p className="text-sm text-muted-foreground">
-            This page, its sidebar, and this whole <code className="rounded bg-muted px-1 font-mono">/starter</code> route
-            are built entirely from real Ascendra UI components — <code className="rounded bg-muted px-1 font-mono">PageLayout</code>,{" "}
-            <code className="rounded bg-muted px-1 font-mono">Card</code>, <code className="rounded bg-muted px-1 font-mono">SideBar</code>,{" "}
-            same as everything else in <code className="rounded bg-muted px-1 font-mono">ascendra-ui/</code>. It&apos;s a working
-            example, not a mockup — read its source at{" "}
-            <code className="rounded bg-muted px-1 font-mono">app/starter/page.tsx</code> to see the patterns in context.
+            This page, its sidebar, and this whole <code className="rounded bg-muted px-1 font-mono">/starter</code>{" "}
+            route are built entirely from real Ascendra UI components —{" "}
+            <code className="rounded bg-muted px-1 font-mono">PageLayout</code>,{" "}
+            <code className="rounded bg-muted px-1 font-mono">Card</code>,{" "}
+            <code className="rounded bg-muted px-1 font-mono">SideBar</code>, same as everything else in{" "}
+            <code className="rounded bg-muted px-1 font-mono">ascendra-ui/</code>. It&apos;s a working example, not a
+            mockup — read its source at <code className="rounded bg-muted px-1 font-mono">app/starter/page.tsx</code> to
+            see the patterns in context.
           </p>
           <p className="text-sm text-muted-foreground">
             Delete this route whenever you&apos;re ready — it&apos;s a demo, not a dependency.
@@ -53,7 +55,8 @@ export default function StarterPage() {
             <CardHeader>
               <CardHeaderTitle>What&apos;s yours vs. what&apos;s managed</CardHeaderTitle>
               <CardHeaderSubtitle>
-                Only <code className="rounded bg-muted px-1 font-mono">ascendra-ui/</code> is ever touched by tooling again.
+                Only <code className="rounded bg-muted px-1 font-mono">ascendra-ui/</code> is ever touched by tooling
+                again.
               </CardHeaderSubtitle>
             </CardHeader>
             <div className="grid gap-3 px-6 pb-6 text-sm sm:grid-cols-2">
@@ -70,7 +73,8 @@ export default function StarterPage() {
                   app/ <SimpleBadge variant="secondary">yours</SimpleBadge>
                 </div>
                 <p className="text-xs text-muted-foreground">
-                  Your routes. <code>app/layout.tsx</code> and <code>app/globals.css</code> already wire up theming and providers.
+                  Your routes. <code>app/layout.tsx</code> and <code>app/globals.css</code> already wire up theming and
+                  providers.
                 </p>
               </div>
               <div className="space-y-1">
@@ -96,8 +100,8 @@ export default function StarterPage() {
         <section id="docs" className="scroll-mt-20 space-y-4">
           <h2 className="text-lg font-medium">Check the library first</h2>
           <p className="text-sm text-muted-foreground">
-            Before building any UI, check whether the library already has what you need — this is what your AI
-            assistant checks too:
+            Before building any UI, check whether the library already has what you need — this is what your AI assistant
+            checks too:
           </p>
           <ul className="space-y-2 text-sm text-muted-foreground">
             <li>

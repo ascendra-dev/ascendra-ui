@@ -94,16 +94,9 @@ export function UnsavedChangesBar({
         ref={barRef}
         className="flex min-h-10 items-center justify-between gap-6 rounded-md bg-[#1c1c1f] bg-linear-to-b from-white/12 to-white/0 py-2 pr-2 pl-3 shadow-[inset_0_0_0_1px_#2f3037,inset_0_2px_0_theme(--color-white/0.12),inset_0_0_2px_2px_theme(--color-white/0.06),0_16px_36px_-6px_theme(--color-black/0.36),0_6px_16px_-2px_theme(--color-black/0.2)] dark:shadow-[inset_0_0_0_1px_theme(--color-black/0.8),inset_0_2px_0_theme(--color-white/0.12),inset_0_0_2px_2px_theme(--color-white/0.06),0_16px_36px_-6px_theme(--color-black/0.36),0_6px_16px_-2px_theme(--color-black/0.2)]"
       >
-        <span
-          className={cn(
-            "flex items-center gap-1.5 text-sm font-normal whitespace-nowrap",
-            "text-white",
-          )}
-        >
+        <span className={cn("flex items-center gap-1.5 text-sm font-normal whitespace-nowrap", "text-white")}>
           {isSaving && <Loader2 className="size-3.5 shrink-0 animate-spin" />}
-          {!isSaving && (
-            <InfoIcon className={cn("size-3.5 shrink-0 stroke-3", iconClass)} />
-          )}
+          {!isSaving && <InfoIcon className={cn("size-3.5 shrink-0 stroke-3", iconClass)} />}
           {title}
         </span>
 

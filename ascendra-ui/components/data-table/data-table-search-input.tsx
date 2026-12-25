@@ -29,11 +29,7 @@ export function DataTableSearchInput({ placeholder = "Search..." }: { placeholde
             inputRef.current?.focus();
           }}
         >
-          {fuzzy ? (
-            <VscSearchFuzzy className="size-3.5 rotate-y-180" />
-          ) : (
-            <LuSearch className="size-3.5" />
-          )}
+          {fuzzy ? <VscSearchFuzzy className="size-3.5 rotate-y-180" /> : <LuSearch className="size-3.5" />}
         </InputGroupButton>
       </InputGroupAddon>
       <InputGroupInput
@@ -47,10 +43,7 @@ export function DataTableSearchInput({ placeholder = "Search..." }: { placeholde
       />
       <InputGroupAddon
         align="inline-end"
-        className={cn(
-          "transition-opacity",
-          searchTerm ? "opacity-100" : "pointer-events-none opacity-0",
-        )}
+        className={cn("transition-opacity", searchTerm ? "opacity-100" : "pointer-events-none opacity-0")}
       >
         <InputGroupButton onClick={() => setSearchTerm("")}>
           <LuX className="text-muted-foreground size-3.5" />

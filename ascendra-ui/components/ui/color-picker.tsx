@@ -10,17 +10,37 @@ import { OverlayScroll } from "./overlay-scroll";
 
 const DEFAULT_PRESETS = [
   // Neutrals
-  "#111827", "#374151", "#6b7280", "#d1d5db", "#f9fafb",
+  "#111827",
+  "#374151",
+  "#6b7280",
+  "#d1d5db",
+  "#f9fafb",
   // Brand / primary family
-  "#1d4ed8", "#2563eb", "#3b82f6", "#93c5fd", "#dbeafe",
+  "#1d4ed8",
+  "#2563eb",
+  "#3b82f6",
+  "#93c5fd",
+  "#dbeafe",
   // Greens
-  "#15803d", "#16a34a", "#4ade80", "#bbf7d0",
+  "#15803d",
+  "#16a34a",
+  "#4ade80",
+  "#bbf7d0",
   // Reds / Destructive
-  "#b91c1c", "#dc2626", "#f87171", "#fecaca",
+  "#b91c1c",
+  "#dc2626",
+  "#f87171",
+  "#fecaca",
   // Ambers / Warning
-  "#b45309", "#d97706", "#fbbf24", "#fde68a",
+  "#b45309",
+  "#d97706",
+  "#fbbf24",
+  "#fde68a",
   // Purples
-  "#7c3aed", "#8b5cf6", "#c4b5fd", "#ede9fe",
+  "#7c3aed",
+  "#8b5cf6",
+  "#c4b5fd",
+  "#ede9fe",
 ];
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
@@ -38,9 +58,15 @@ function hexToHsl(hex: string): { h: number; s: number; l: number } {
     const d = max - min;
     s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
     switch (max) {
-      case r: h = ((g - b) / d + (g < b ? 6 : 0)) / 6; break;
-      case g: h = ((b - r) / d + 2) / 6; break;
-      case b: h = ((r - g) / d + 4) / 6; break;
+      case r:
+        h = ((g - b) / d + (g < b ? 6 : 0)) / 6;
+        break;
+      case g:
+        h = ((b - r) / d + 2) / 6;
+        break;
+      case b:
+        h = ((r - g) / d + 4) / 6;
+        break;
     }
   }
   return { h: Math.round(h * 360), s: Math.round(s * 100), l: Math.round(l * 100) };
@@ -52,7 +78,10 @@ function hslToHex(h: number, s: number, l: number): string {
   const k = (n: number) => (n + h / 30) % 12;
   const a = sn * Math.min(ln, 1 - ln);
   const f = (n: number) => ln - a * Math.max(-1, Math.min(k(n) - 3, Math.min(9 - k(n), 1)));
-  const toHex = (v: number) => Math.round(v * 255).toString(16).padStart(2, "0");
+  const toHex = (v: number) =>
+    Math.round(v * 255)
+      .toString(16)
+      .padStart(2, "0");
   return `#${toHex(f(0))}${toHex(f(8))}${toHex(f(4))}`;
 }
 
@@ -94,10 +123,7 @@ function HslSlider({
         <span className="text-[0.6875rem] text-muted-foreground">{label}</span>
         <span className="text-[0.6875rem] tabular-nums text-muted-foreground">{value}</span>
       </div>
-      <div
-        className="relative h-3 rounded-full overflow-hidden"
-        style={{ background: gradient }}
-      >
+      <div className="relative h-3 rounded-full overflow-hidden" style={{ background: gradient }}>
         <input
           type="range"
           min={min}
@@ -262,7 +288,8 @@ export function ColorPicker({
                         )}
                         style={{
                           backgroundColor: preset,
-                          backgroundImage: "linear-gradient(to bottom, rgba(255,255,255,0.25) 0%, rgba(0,0,0,0.1) 100%)",
+                          backgroundImage:
+                            "linear-gradient(to bottom, rgba(255,255,255,0.25) 0%, rgba(0,0,0,0.1) 100%)",
                         }}
                       >
                         {isSelected && (

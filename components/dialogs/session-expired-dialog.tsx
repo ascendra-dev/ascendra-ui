@@ -1,6 +1,16 @@
 "use client";
 
-import { Button, Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/ascendra-ui";
+import {
+  Button,
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/ascendra-ui";
 
 export default function SessionExpiredDialog() {
   return (
@@ -12,8 +22,7 @@ export default function SessionExpiredDialog() {
         <DialogHeader>
           <DialogTitle>Session Expired</DialogTitle>
           <DialogDescription>
-            Your session timed out due to inactivity. Sign in again to continue
-            where you left off.
+            Your session timed out due to inactivity. Sign in again to continue where you left off.
           </DialogDescription>
         </DialogHeader>
         <DialogFooter>

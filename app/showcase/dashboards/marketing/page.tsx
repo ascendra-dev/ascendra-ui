@@ -1,12 +1,35 @@
 "use client";
 
-import { BackLink, Card, CardFooter, CardHeader, CardHeaderSubtitle, CardHeaderTitle, CardPanel, ChartLegend, DashboardContent, KpiLabel, KpiTile, KpiTrend, KpiValue, PageHeader, PageHeaderAction, PageHeaderGroup, PageSubtitle, PageTitle, SimpleBadge, Table, TableBody, TableCell, TableHead, TableHeader, TableHeaderRow, TableRow, TableWrapper } from "@/ascendra-ui";
 import {
-  ChartContainer,
-  ChartTooltip,
-  ChartTooltipContent,
-  type ChartConfig,
-} from "@/ascendra-ui/shadcn";
+  BackLink,
+  Card,
+  CardFooter,
+  CardHeader,
+  CardHeaderSubtitle,
+  CardHeaderTitle,
+  CardPanel,
+  ChartLegend,
+  DashboardContent,
+  KpiLabel,
+  KpiTile,
+  KpiTrend,
+  KpiValue,
+  PageHeader,
+  PageHeaderAction,
+  PageHeaderGroup,
+  PageSubtitle,
+  PageTitle,
+  SimpleBadge,
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableHeaderRow,
+  TableRow,
+  TableWrapper,
+} from "@/ascendra-ui";
+import { ChartContainer, ChartTooltip, ChartTooltipContent, type ChartConfig } from "@/ascendra-ui/shadcn";
 import { ChartSeriesLegend } from "@/components/charts/chart-series-legend";
 import { makeTooltipFormatter } from "@/components/charts/make-tooltip-formatter";
 import { useState } from "react";
@@ -186,10 +209,10 @@ const trafficConfig: ChartConfig = {
 const spendAllocationData = [
   { name: "Paid Search", value: 35, fill: "var(--chart-1)", variant: "chart-1" as const },
   { name: "Paid Social", value: 28, fill: "var(--chart-2)", variant: "chart-2" as const },
-  { name: "Display",     value: 12, fill: "var(--chart-3)", variant: "chart-3" as const },
-  { name: "Affiliate",   value: 10, fill: "var(--chart-4)", variant: "chart-4" as const },
-  { name: "Email",       value: 8,  fill: "var(--chart-1)", variant: "chart-1" as const },
-  { name: "Influencer",  value: 7,  fill: "var(--chart-2)", variant: "chart-2" as const },
+  { name: "Display", value: 12, fill: "var(--chart-3)", variant: "chart-3" as const },
+  { name: "Affiliate", value: 10, fill: "var(--chart-4)", variant: "chart-4" as const },
+  { name: "Email", value: 8, fill: "var(--chart-1)", variant: "chart-1" as const },
+  { name: "Influencer", value: 7, fill: "var(--chart-2)", variant: "chart-2" as const },
 ];
 
 const TOTAL_SPEND = 128000;
@@ -219,10 +242,10 @@ const spendRevConfig: ChartConfig = {
 // ─── Campaign Status ──────────────────────────────────────────────────────────
 
 const campaignStatuses = [
-  { status: "Active",    count: 5, fill: "var(--chart-2)", variant: "chart-2" as const },
-  { status: "Paused",    count: 2, fill: "var(--chart-4)", variant: "chart-4" as const },
+  { status: "Active", count: 5, fill: "var(--chart-2)", variant: "chart-2" as const },
+  { status: "Paused", count: 2, fill: "var(--chart-4)", variant: "chart-4" as const },
   { status: "Completed", count: 1, fill: "var(--chart-1)", variant: "chart-1" as const },
-  { status: "Draft",     count: 3, fill: "var(--border)" },
+  { status: "Draft", count: 3, fill: "var(--border)" },
 ];
 
 const BUDGET_TOTAL = 128000;
@@ -309,12 +332,8 @@ const campaigns = [
 
 export default function MarketingPage() {
   const [hiddenRadar, setHiddenRadar] = useState<Record<string, boolean>>({});
-  const [hiddenTraffic, setHiddenTraffic] = useState<Record<string, boolean>>(
-    {},
-  );
-  const [hiddenSpendRev, setHiddenSpendRev] = useState<Record<string, boolean>>(
-    {},
-  );
+  const [hiddenTraffic, setHiddenTraffic] = useState<Record<string, boolean>>({});
+  const [hiddenSpendRev, setHiddenSpendRev] = useState<Record<string, boolean>>({});
 
   const budgetPct = Math.round((BUDGET_DEPLOYED / BUDGET_TOTAL) * 100);
 
@@ -326,8 +345,8 @@ export default function MarketingPage() {
         <PageHeaderGroup>
           <PageTitle>Marketing Performance</PageTitle>
           <PageSubtitle>
-            Channel ROAS, traffic mix, spend efficiency, and campaign
-            performance — the growth view for a performance marketing team.
+            Channel ROAS, traffic mix, spend efficiency, and campaign performance — the growth view for a performance
+            marketing team.
           </PageSubtitle>
         </PageHeaderGroup>
         <PageHeaderAction className="w-fit">
@@ -347,9 +366,7 @@ export default function MarketingPage() {
                   <KpiLabel>{kpi.label}</KpiLabel>
                   <div className="mt-auto flex flex-col items-start gap-1 pt-4 lg:flex-row lg:flex-wrap lg:items-center lg:justify-between lg:gap-2">
                     <KpiValue>{kpi.value}</KpiValue>
-                    <KpiTrend direction={kpi.up ? "up" : "down"}>
-                      {kpi.delta}
-                    </KpiTrend>
+                    <KpiTrend direction={kpi.up ? "up" : "down"}>{kpi.delta}</KpiTrend>
                   </div>
                 </KpiTile>
               </CardPanel>
@@ -366,10 +383,7 @@ export default function MarketingPage() {
                 <div className="flex flex-1 flex-col p-5">
                   <p className="mb-4 text-sm font-medium">Channel ROAS</p>
                   <div className="flex-1 min-h-0">
-                    <ChartContainer
-                      config={roasConfig}
-                      className="h-full w-full"
-                    >
+                    <ChartContainer config={roasConfig} className="h-full w-full">
                       <BarChart
                         data={channelRoasData}
                         layout="vertical"
@@ -409,24 +423,13 @@ export default function MarketingPage() {
                           }}
                         />
                         <ChartTooltip
-                          content={
-                            <ChartTooltipContent
-                              formatter={makeTooltipFormatter(
-                                roasConfig,
-                                (v) => `${v}×`,
-                              )}
-                            />
-                          }
+                          content={<ChartTooltipContent formatter={makeTooltipFormatter(roasConfig, (v) => `${v}×`)} />}
                         />
                         <Bar dataKey="roas" radius={[0, 3, 3, 0]}>
                           {channelRoasData.map((entry, i) => (
                             <Cell
                               key={i}
-                              fill={
-                                entry.roas >= ROAS_TARGET
-                                  ? "var(--chart-1)"
-                                  : "var(--chart-4)"
-                              }
+                              fill={entry.roas >= ROAS_TARGET ? "var(--chart-1)" : "var(--chart-4)"}
                               fillOpacity={0.85}
                             />
                           ))}
@@ -436,10 +439,7 @@ export default function MarketingPage() {
                   </div>
                 </div>
               </CardPanel>
-              <CardFooter>
-                Coloured by target · green = above {ROAS_TARGET}× · orange =
-                below
-              </CardFooter>
+              <CardFooter>Coloured by target · green = above {ROAS_TARGET}× · orange = below</CardFooter>
             </Card>
           </div>
 
@@ -448,32 +448,17 @@ export default function MarketingPage() {
             <Card className="h-full">
               <CardHeader>
                 <CardHeaderTitle>Channel Scorecard</CardHeaderTitle>
-                <CardHeaderSubtitle>
-                  Actual performance vs benchmark across 6 dimensions
-                </CardHeaderSubtitle>
+                <CardHeaderSubtitle>Actual performance vs benchmark across 6 dimensions</CardHeaderSubtitle>
               </CardHeader>
               <CardPanel>
                 <div className="flex flex-1 flex-col p-5">
                   <div className="flex-1 min-h-0">
-                    <ChartContainer
-                      config={radarConfig}
-                      className="h-full w-full"
-                    >
-                      <RadarChart
-                        data={radarData}
-                        margin={{ top: 10, right: 20, bottom: 10, left: 20 }}
-                      >
+                    <ChartContainer config={radarConfig} className="h-full w-full">
+                      <RadarChart data={radarData} margin={{ top: 10, right: 20, bottom: 10, left: 20 }}>
                         <PolarGrid stroke="var(--border)" strokeOpacity={0.6} strokeWidth={0.5} />
                         <PolarAngleAxis dataKey="dim" tick={{ fontSize: 11 }} />
                         <ChartTooltip
-                          content={
-                            <ChartTooltipContent
-                              formatter={makeTooltipFormatter(
-                                radarConfig,
-                                (v) => `${v}`,
-                              )}
-                            />
-                          }
+                          content={<ChartTooltipContent formatter={makeTooltipFormatter(radarConfig, (v) => `${v}`)} />}
                         />
                         <Radar
                           name="actual"
@@ -500,9 +485,7 @@ export default function MarketingPage() {
                   <ChartSeriesLegend
                     config={radarConfig}
                     hidden={hiddenRadar}
-                    onToggle={(k) =>
-                      setHiddenRadar((p) => ({ ...p, [k]: !p[k] }))
-                    }
+                    onToggle={(k) => setHiddenRadar((p) => ({ ...p, [k]: !p[k] }))}
                     className="mt-3 w-full"
                   />
                 </div>
@@ -518,62 +501,33 @@ export default function MarketingPage() {
             <Card className="h-full">
               <CardHeader>
                 <CardHeaderTitle>Traffic by Source</CardHeaderTitle>
-                <CardHeaderSubtitle>
-                  Normalised channel mix · 12-month rolling share
-                </CardHeaderSubtitle>
+                <CardHeaderSubtitle>Normalised channel mix · 12-month rolling share</CardHeaderSubtitle>
               </CardHeader>
               <CardPanel>
                 <div className="p-5">
-                  <ChartContainer
-                    config={trafficConfig}
-                    className="h-56 w-full"
-                  >
+                  <ChartContainer config={trafficConfig} className="h-56 w-full">
                     <AreaChart
                       data={trafficData}
                       stackOffset="expand"
                       margin={{ top: 4, right: 12, left: 0, bottom: 0 }}
                     >
-                      <CartesianGrid
-                        vertical={false}
-                        stroke="var(--border)"
-                        strokeOpacity={0.6}
-                        strokeWidth={0.5}
-                      />
-                      <XAxis
-                        dataKey="month"
-                        tickLine={false}
-                        axisLine={false}
-                        tick={{ fontSize: 11 }}
-                        dy={6}
-                      />
+                      <CartesianGrid vertical={false} stroke="var(--border)" strokeOpacity={0.6} strokeWidth={0.5} />
+                      <XAxis dataKey="month" tickLine={false} axisLine={false} tick={{ fontSize: 11 }} dy={6} />
                       <YAxis
                         tickLine={false}
                         axisLine={false}
                         tick={{ fontSize: 11 }}
-                        tickFormatter={(v: number) =>
-                          `${(v * 100).toFixed(0)}%`
-                        }
+                        tickFormatter={(v: number) => `${(v * 100).toFixed(0)}%`}
                         width={38}
                       />
                       <ChartTooltip
                         content={
                           <ChartTooltipContent
-                            formatter={makeTooltipFormatter(
-                              trafficConfig,
-                              (v) => `${(Number(v) * 100).toFixed(1)}%`,
-                            )}
+                            formatter={makeTooltipFormatter(trafficConfig, (v) => `${(Number(v) * 100).toFixed(1)}%`)}
                           />
                         }
                       />
-                      {(
-                        [
-                          "organic",
-                          "paid",
-                          "email",
-                          "direct",
-                          "referral",
-                        ] as const
-                      ).map((key) => (
+                      {(["organic", "paid", "email", "direct", "referral"] as const).map((key) => (
                         <Area
                           key={key}
                           type="monotone"
@@ -591,9 +545,7 @@ export default function MarketingPage() {
                   <ChartSeriesLegend
                     config={trafficConfig}
                     hidden={hiddenTraffic}
-                    onToggle={(k) =>
-                      setHiddenTraffic((p) => ({ ...p, [k]: !p[k] }))
-                    }
+                    onToggle={(k) => setHiddenTraffic((p) => ({ ...p, [k]: !p[k] }))}
                     className="mt-3 w-full"
                   />
                 </div>
@@ -609,9 +561,7 @@ export default function MarketingPage() {
                   <p className="text-sm font-medium">Spend Allocation</p>
                   <div className="mt-auto">
                     <ChartContainer config={{}} className="h-36 w-full">
-                      <PieChart
-                        margin={{ top: 0, right: 0, bottom: 0, left: 0 }}
-                      >
+                      <PieChart margin={{ top: 0, right: 0, bottom: 0, left: 0 }}>
                         <Pie
                           data={spendAllocationData}
                           cx="50%"
@@ -623,33 +573,19 @@ export default function MarketingPage() {
                           nameKey="name"
                         />
                         <ChartTooltip
-                          content={
-                            <ChartTooltipContent
-                              formatter={(v) => [`${v}%`, ""]}
-                              nameKey="name"
-                            />
-                          }
+                          content={<ChartTooltipContent formatter={(v) => [`${v}%`, ""]} nameKey="name" />}
                         />
                       </PieChart>
                     </ChartContainer>
                     <div className="mt-4 flex flex-col gap-2">
                       {spendAllocationData.map((d) => (
-                        <div
-                          key={d.name}
-                          className="flex items-center justify-between gap-2 text-xs"
-                        >
-                          <ChartLegend variant={d.variant} shape="square">{d.name}</ChartLegend>
+                        <div key={d.name} className="flex items-center justify-between gap-2 text-xs">
+                          <ChartLegend variant={d.variant} shape="square">
+                            {d.name}
+                          </ChartLegend>
                           <div className="flex items-center gap-2 tabular-nums">
-                            <span className="text-muted-foreground/60">
-                              {d.value}%
-                            </span>
-                            <span className="font-medium">
-                              $
-                              {(((d.value / 100) * TOTAL_SPEND) / 1000).toFixed(
-                                1,
-                              )}
-                              k
-                            </span>
+                            <span className="text-muted-foreground/60">{d.value}%</span>
+                            <span className="font-medium">${(((d.value / 100) * TOTAL_SPEND) / 1000).toFixed(1)}k</span>
                           </div>
                         </div>
                       ))}
@@ -668,41 +604,20 @@ export default function MarketingPage() {
             <Card className="h-full">
               <CardHeader>
                 <CardHeaderTitle>Spend vs Revenue</CardHeaderTitle>
-                <CardHeaderSubtitle>
-                  Monthly ad spend vs attributed revenue · trailing 12 months
-                </CardHeaderSubtitle>
+                <CardHeaderSubtitle>Monthly ad spend vs attributed revenue · trailing 12 months</CardHeaderSubtitle>
               </CardHeader>
               <CardPanel>
                 <div className="p-5">
-                  <ChartContainer
-                    config={spendRevConfig}
-                    className="h-56 w-full"
-                  >
-                    <ComposedChart
-                      data={spendRevenueData}
-                      margin={{ top: 4, right: 12, left: 0, bottom: 0 }}
-                    >
-                      <CartesianGrid
-                        vertical={false}
-                        stroke="var(--border)"
-                        strokeOpacity={0.6}
-                        strokeWidth={0.5}
-                      />
-                      <XAxis
-                        dataKey="month"
-                        tickLine={false}
-                        axisLine={false}
-                        tick={{ fontSize: 11 }}
-                        dy={6}
-                      />
+                  <ChartContainer config={spendRevConfig} className="h-56 w-full">
+                    <ComposedChart data={spendRevenueData} margin={{ top: 4, right: 12, left: 0, bottom: 0 }}>
+                      <CartesianGrid vertical={false} stroke="var(--border)" strokeOpacity={0.6} strokeWidth={0.5} />
+                      <XAxis dataKey="month" tickLine={false} axisLine={false} tick={{ fontSize: 11 }} dy={6} />
                       <YAxis
                         yAxisId="left"
                         tickLine={false}
                         axisLine={false}
                         tick={{ fontSize: 11 }}
-                        tickFormatter={(v: number) =>
-                          `$${(v / 1000).toFixed(0)}k`
-                        }
+                        tickFormatter={(v: number) => `$${(v / 1000).toFixed(0)}k`}
                         width={44}
                       />
                       <YAxis
@@ -711,18 +626,13 @@ export default function MarketingPage() {
                         tickLine={false}
                         axisLine={false}
                         tick={{ fontSize: 11 }}
-                        tickFormatter={(v: number) =>
-                          `$${(v / 1000).toFixed(0)}k`
-                        }
+                        tickFormatter={(v: number) => `$${(v / 1000).toFixed(0)}k`}
                         width={44}
                       />
                       <ChartTooltip
                         content={
                           <ChartTooltipContent
-                            formatter={makeTooltipFormatter(
-                              spendRevConfig,
-                              (v) => `$${(v / 1000).toFixed(1)}k`,
-                            )}
+                            formatter={makeTooltipFormatter(spendRevConfig, (v) => `$${(v / 1000).toFixed(1)}k`)}
                           />
                         }
                       />
@@ -749,9 +659,7 @@ export default function MarketingPage() {
                   <ChartSeriesLegend
                     config={spendRevConfig}
                     hidden={hiddenSpendRev}
-                    onToggle={(k) =>
-                      setHiddenSpendRev((p) => ({ ...p, [k]: !p[k] }))
-                    }
+                    onToggle={(k) => setHiddenSpendRev((p) => ({ ...p, [k]: !p[k] }))}
                     className="mt-3 w-full"
                   />
                 </div>
@@ -768,33 +676,26 @@ export default function MarketingPage() {
 
                   <div className="flex flex-col gap-3">
                     {campaignStatuses.map(({ status, count, fill, variant }) => (
-                      <div
-                        key={status}
-                        className="flex items-center justify-between text-xs"
-                      >
+                      <div key={status} className="flex items-center justify-between text-xs">
                         {variant ? (
-                          <ChartLegend variant={variant} shape="round">{status}</ChartLegend>
+                          <ChartLegend variant={variant} shape="round">
+                            {status}
+                          </ChartLegend>
                         ) : (
                           <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
                             <span className="h-2 w-2 shrink-0 rounded-full" style={{ background: fill }} />
                             {status}
                           </div>
                         )}
-                        <span className="font-medium tabular-nums">
-                          {count}
-                        </span>
+                        <span className="font-medium tabular-nums">{count}</span>
                       </div>
                     ))}
                   </div>
 
                   <div className="mt-auto pt-6">
                     <div className="mb-2 flex items-baseline justify-between text-xs">
-                      <span className="text-muted-foreground">
-                        Monthly Budget
-                      </span>
-                      <span className="font-medium">
-                        ${(BUDGET_TOTAL / 1000).toFixed(0)}k
-                      </span>
+                      <span className="text-muted-foreground">Monthly Budget</span>
+                      <span className="font-medium">${(BUDGET_TOTAL / 1000).toFixed(0)}k</span>
                     </div>
                     <div className="h-1.5 w-full overflow-hidden rounded-full bg-muted">
                       <div
@@ -806,9 +707,7 @@ export default function MarketingPage() {
                       />
                     </div>
                     <div className="mt-1.5 flex items-center justify-between text-xs text-muted-foreground">
-                      <span>
-                        ${(BUDGET_DEPLOYED / 1000).toFixed(1)}k deployed
-                      </span>
+                      <span>${(BUDGET_DEPLOYED / 1000).toFixed(1)}k deployed</span>
                       <span>{budgetPct}%</span>
                     </div>
                   </div>
@@ -823,9 +722,7 @@ export default function MarketingPage() {
           <div className="col-span-12">
             <CardHeader>
               <CardHeaderTitle>Active Campaigns</CardHeaderTitle>
-              <CardHeaderSubtitle>
-                All campaigns this month · sorted by spend
-              </CardHeaderSubtitle>
+              <CardHeaderSubtitle>All campaigns this month · sorted by spend</CardHeaderSubtitle>
             </CardHeader>
             <TableWrapper>
               <Table scrollable horizontal visibleRows={5}>
@@ -844,30 +741,16 @@ export default function MarketingPage() {
                   {campaigns.map((row) => (
                     <TableRow key={row.name}>
                       <TableCell className="font-medium">{row.name}</TableCell>
-                      <TableCell className="text-muted-foreground">
-                        {row.channel}
-                      </TableCell>
-                      <TableCell className="text-right font-mono tabular-nums">
-                        ${row.spend.toLocaleString()}
-                      </TableCell>
+                      <TableCell className="text-muted-foreground">{row.channel}</TableCell>
+                      <TableCell className="text-right font-mono tabular-nums">${row.spend.toLocaleString()}</TableCell>
                       <TableCell className="text-right font-mono tabular-nums">
                         ${row.revenue.toLocaleString()}
                       </TableCell>
-                      <TableCell className="text-right tabular-nums">
-                        {row.roas}×
-                      </TableCell>
-                      <TableCell className="text-right tabular-nums">
-                        {row.ctr}%
-                      </TableCell>
+                      <TableCell className="text-right tabular-nums">{row.roas}×</TableCell>
+                      <TableCell className="text-right tabular-nums">{row.ctr}%</TableCell>
                       <TableCell>
                         <SimpleBadge
-                          variant={
-                            row.status === "Active"
-                              ? "green"
-                              : row.status === "Paused"
-                                ? "amber"
-                                : "secondary"
-                          }
+                          variant={row.status === "Active" ? "green" : row.status === "Paused" ? "amber" : "secondary"}
                         >
                           {row.status}
                         </SimpleBadge>

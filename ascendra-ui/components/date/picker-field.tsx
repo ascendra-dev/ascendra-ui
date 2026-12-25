@@ -4,10 +4,7 @@ import * as React from "react";
 import { Popover as PopoverPrimitive } from "radix-ui";
 import { LuCalendar } from "react-icons/lu";
 import { cn } from "@/ascendra-ui/shadcn";
-import {
-  clearOnKey,
-  PickerClearButton,
-} from "@/ascendra-ui/components/date/picker-clear-button";
+import { clearOnKey, PickerClearButton } from "@/ascendra-ui/components/date/picker-clear-button";
 import { MdOutlineEditNote } from "react-icons/md";
 
 /** The field look shared by both pickers' triggers — the button form and the editable form. */
@@ -116,8 +113,7 @@ export function EditableDateField({
   };
 
   const finish = (commit: boolean) => {
-    if (commit && draft !== null && draft !== committedText)
-      onCommitText(draft);
+    if (commit && draft !== null && draft !== committedText) onCommitText(draft);
     setDraft(null);
   };
 
@@ -179,13 +175,7 @@ export function EditableDateField({
                 disabled={disabled}
                 onKeyDown={(e) => {
                   // A digit typed on the focused field starts edit mode with it.
-                  if (
-                    !readOnly &&
-                    /^\d$/.test(e.key) &&
-                    !e.altKey &&
-                    !e.ctrlKey &&
-                    !e.metaKey
-                  ) {
+                  if (!readOnly && /^\d$/.test(e.key) && !e.altKey && !e.ctrlKey && !e.metaKey) {
                     e.preventDefault();
                     startEditing(e.key, false);
                     return;
@@ -212,9 +202,7 @@ export function EditableDateField({
                 <MdOutlineEditNote className="size-3.5" />
               </button>
             )}
-            {clearVisible && (
-              <PickerClearButton onClear={onClear} className="ml-0" />
-            )}
+            {clearVisible && <PickerClearButton onClear={onClear} className="ml-0" />}
           </>
         )}
       </div>

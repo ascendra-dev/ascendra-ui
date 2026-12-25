@@ -2,20 +2,17 @@
 
 import Link from "next/link";
 import { LuArrowLeft } from "react-icons/lu";
+import { ScatterChart, Scatter, XAxis, YAxis, ZAxis, CartesianGrid } from "recharts";
+import { ChartContainer, ChartTooltip, type ChartConfig } from "@/ascendra-ui/shadcn";
 import {
-  ScatterChart,
-  Scatter,
-  XAxis,
-  YAxis,
-  ZAxis,
-  CartesianGrid,
-} from "recharts";
-import {
-  ChartContainer,
-  ChartTooltip,
-  type ChartConfig,
-} from "@/ascendra-ui/shadcn";
-import { Card, CardFooter, CardHeader, CardHeaderSubtitle, CardHeaderTitle, CardPanel, SimpleBadge } from "@/ascendra-ui";
+  Card,
+  CardFooter,
+  CardHeader,
+  CardHeaderSubtitle,
+  CardHeaderTitle,
+  CardPanel,
+  SimpleBadge,
+} from "@/ascendra-ui";
 
 // ─── Data ─────────────────────────────────────────────────────────────────────
 
@@ -120,13 +117,10 @@ export default function ScatterChartsPage() {
           <span className="h-1.5 w-1.5 rounded-full bg-primary" />
           Charts
         </div>
-        <h1 className="mb-3 text-2xl font-semibold tracking-tight text-foreground">
-          Scatter & Bubble Charts
-        </h1>
+        <h1 className="mb-3 text-2xl font-semibold tracking-tight text-foreground">Scatter & Bubble Charts</h1>
         <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground">
-          Scatter charts reveal correlations between two continuous variables.
-          Bubble charts add a third dimension via dot size — useful for
-          surfacing trade-offs across multiple attributes simultaneously.
+          Scatter charts reveal correlations between two continuous variables. Bubble charts add a third dimension via
+          dot size — useful for surfacing trade-offs across multiple attributes simultaneously.
         </p>
       </div>
 
@@ -138,9 +132,8 @@ export default function ScatterChartsPage() {
               <div>
                 <CardHeaderTitle>Scatter Plot</CardHeaderTitle>
                 <CardHeaderSubtitle>
-                  Ad spend (hours) vs revenue generated. Each dot is one
-                  campaign — the upward trend shows a clear positive
-                  correlation.
+                  Ad spend (hours) vs revenue generated. Each dot is one campaign — the upward trend shows a clear
+                  positive correlation.
                 </CardHeaderSubtitle>
               </div>
               <SimpleBadge variant="default" className="shrink-0 mt-px">
@@ -150,13 +143,8 @@ export default function ScatterChartsPage() {
           </CardHeader>
           <CardPanel>
             <div className="p-5">
-              <ChartContainer
-                config={correlationConfig}
-                className="h-72 w-full"
-              >
-                <ScatterChart
-                  margin={{ top: 4, right: 20, left: 0, bottom: 0 }}
-                >
+              <ChartContainer config={correlationConfig} className="h-72 w-full">
+                <ScatterChart margin={{ top: 4, right: 20, left: 0, bottom: 0 }}>
                   <CartesianGrid stroke="var(--border)" strokeOpacity={0.6} strokeWidth={0.5} />
                   <XAxis
                     type="number"
@@ -191,26 +179,16 @@ export default function ScatterChartsPage() {
                       return (
                         <div className="rounded-lg border bg-background px-3 py-2 text-xs shadow-md">
                           <div className="text-muted-foreground">
-                            Ad spend:{" "}
-                            <span className="text-foreground font-medium">
-                              {d.x} hrs
-                            </span>
+                            Ad spend: <span className="text-foreground font-medium">{d.x} hrs</span>
                           </div>
                           <div className="text-muted-foreground">
-                            Revenue:{" "}
-                            <span className="text-foreground font-medium">
-                              {fmtDollar(d.y)}
-                            </span>
+                            Revenue: <span className="text-foreground font-medium">{fmtDollar(d.y)}</span>
                           </div>
                         </div>
                       );
                     }}
                   />
-                  <Scatter
-                    data={correlationData}
-                    fill="var(--chart-1)"
-                    fillOpacity={0.75}
-                  />
+                  <Scatter data={correlationData} fill="var(--chart-1)" fillOpacity={0.75} />
                 </ScatterChart>
               </ChartContainer>
             </div>
@@ -224,9 +202,8 @@ export default function ScatterChartsPage() {
               <div>
                 <CardHeaderTitle>Bubble Chart</CardHeaderTitle>
                 <CardHeaderSubtitle>
-                  CTR vs conversion rate for 8 campaigns — bubble size encodes
-                  total spend. Larger bubbles top-right are the highest-ROI
-                  opportunities.
+                  CTR vs conversion rate for 8 campaigns — bubble size encodes total spend. Larger bubbles top-right are
+                  the highest-ROI opportunities.
                 </CardHeaderSubtitle>
               </div>
               <SimpleBadge variant="blue" className="shrink-0 mt-px">
@@ -237,9 +214,7 @@ export default function ScatterChartsPage() {
           <CardPanel>
             <div className="p-5">
               <ChartContainer config={bubbleConfig} className="h-72 w-full">
-                <ScatterChart
-                  margin={{ top: 4, right: 20, left: 0, bottom: 16 }}
-                >
+                <ScatterChart margin={{ top: 4, right: 20, left: 0, bottom: 16 }}>
                   <CartesianGrid stroke="var(--border)" strokeOpacity={0.6} strokeWidth={0.5} />
                   <XAxis
                     type="number"
@@ -280,31 +255,21 @@ export default function ScatterChartsPage() {
                       };
                       return (
                         <div className="rounded-lg border bg-background px-3 py-2 text-xs shadow-md">
-                          <div className="font-medium text-foreground mb-1">
-                            {d.label}
-                          </div>
+                          <div className="font-medium text-foreground mb-1">{d.label}</div>
                           <div className="text-muted-foreground">
                             CTR: <span className="text-foreground">{d.x}%</span>
                           </div>
                           <div className="text-muted-foreground">
-                            Conversion:{" "}
-                            <span className="text-foreground">{d.y}%</span>
+                            Conversion: <span className="text-foreground">{d.y}%</span>
                           </div>
                           <div className="text-muted-foreground">
-                            Spend:{" "}
-                            <span className="text-foreground">
-                              ${d.z.toLocaleString()}
-                            </span>
+                            Spend: <span className="text-foreground">${d.z.toLocaleString()}</span>
                           </div>
                         </div>
                       );
                     }}
                   />
-                  <Scatter
-                    data={bubbleData}
-                    fill="var(--chart-2)"
-                    fillOpacity={0.65}
-                  />
+                  <Scatter data={bubbleData} fill="var(--chart-2)" fillOpacity={0.65} />
                 </ScatterChart>
               </ChartContainer>
             </div>
@@ -316,13 +281,10 @@ export default function ScatterChartsPage() {
           <CardHeader>
             <div className="flex items-start justify-between gap-3">
               <div>
-                <CardHeaderTitle>
-                  Multi-Series Scatter
-                </CardHeaderTitle>
+                <CardHeaderTitle>Multi-Series Scatter</CardHeaderTitle>
                 <CardHeaderSubtitle>
-                  Three customer segments plotted on the same axes — tenure
-                  (months) vs lifetime value. Colour separation makes cluster
-                  boundaries immediately visible.
+                  Three customer segments plotted on the same axes — tenure (months) vs lifetime value. Colour
+                  separation makes cluster boundaries immediately visible.
                 </CardHeaderSubtitle>
               </div>
               <SimpleBadge variant="green" className="shrink-0 mt-px">
@@ -333,9 +295,7 @@ export default function ScatterChartsPage() {
           <CardPanel>
             <div className="p-5">
               <ChartContainer config={multiConfig} className="h-72 w-full">
-                <ScatterChart
-                  margin={{ top: 4, right: 20, left: 0, bottom: 0 }}
-                >
+                <ScatterChart margin={{ top: 4, right: 20, left: 0, bottom: 0 }}>
                   <CartesianGrid stroke="var(--border)" strokeOpacity={0.6} strokeWidth={0.5} />
                   <XAxis
                     type="number"
@@ -365,39 +325,18 @@ export default function ScatterChartsPage() {
                       return (
                         <div className="rounded-lg border bg-background px-3 py-2 text-xs shadow-md">
                           <div className="text-muted-foreground">
-                            Tenure:{" "}
-                            <span className="text-foreground font-medium">
-                              {d.x} mo
-                            </span>
+                            Tenure: <span className="text-foreground font-medium">{d.x} mo</span>
                           </div>
                           <div className="text-muted-foreground">
-                            LTV:{" "}
-                            <span className="text-foreground font-medium">
-                              {fmtDollar(d.y)}
-                            </span>
+                            LTV: <span className="text-foreground font-medium">{fmtDollar(d.y)}</span>
                           </div>
                         </div>
                       );
                     }}
                   />
-                  <Scatter
-                    name="premium"
-                    data={series1}
-                    fill="var(--chart-1)"
-                    fillOpacity={0.8}
-                  />
-                  <Scatter
-                    name="standard"
-                    data={series2}
-                    fill="var(--chart-2)"
-                    fillOpacity={0.8}
-                  />
-                  <Scatter
-                    name="enterprise"
-                    data={series3}
-                    fill="var(--chart-3)"
-                    fillOpacity={0.8}
-                  />
+                  <Scatter name="premium" data={series1} fill="var(--chart-1)" fillOpacity={0.8} />
+                  <Scatter name="standard" data={series2} fill="var(--chart-2)" fillOpacity={0.8} />
+                  <Scatter name="enterprise" data={series3} fill="var(--chart-3)" fillOpacity={0.8} />
                 </ScatterChart>
               </ChartContainer>
             </div>
@@ -405,14 +344,8 @@ export default function ScatterChartsPage() {
           <CardFooter>
             <div className="flex justify-center gap-6 w-full">
               {(["premium", "standard", "enterprise"] as const).map((key) => (
-                <div
-                  key={key}
-                  className="flex items-center gap-1.5 text-xs text-muted-foreground"
-                >
-                  <span
-                    className="h-2.5 w-2.5 rounded-full shrink-0"
-                    style={{ background: multiConfig[key].color }}
-                  />
+                <div key={key} className="flex items-center gap-1.5 text-xs text-muted-foreground">
+                  <span className="h-2.5 w-2.5 rounded-full shrink-0" style={{ background: multiConfig[key].color }} />
                   {multiConfig[key].label}
                 </div>
               ))}

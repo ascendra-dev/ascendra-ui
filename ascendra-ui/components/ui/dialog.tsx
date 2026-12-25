@@ -9,10 +9,7 @@ import { OverlayPopupLayer } from "./popup-layer";
 
 /* ── Overlay ──────────────────────────────────────────────────────────────── */
 
-function DialogOverlay({
-  className,
-  ...props
-}: React.ComponentProps<typeof DialogPrimitive.Overlay>) {
+function DialogOverlay({ className, ...props }: React.ComponentProps<typeof DialogPrimitive.Overlay>) {
   return (
     <DialogPrimitive.Overlay
       data-slot="dialog-overlay"
@@ -29,21 +26,15 @@ function DialogOverlay({
 
 /* ── Root ─────────────────────────────────────────────────────────────────── */
 
-function Dialog({
-  ...props
-}: React.ComponentProps<typeof DialogPrimitive.Root>) {
+function Dialog({ ...props }: React.ComponentProps<typeof DialogPrimitive.Root>) {
   return <DialogPrimitive.Root data-slot="dialog" {...props} />;
 }
 
-function DialogTrigger({
-  ...props
-}: React.ComponentProps<typeof DialogPrimitive.Trigger>) {
+function DialogTrigger({ ...props }: React.ComponentProps<typeof DialogPrimitive.Trigger>) {
   return <DialogPrimitive.Trigger data-slot="dialog-trigger" {...props} />;
 }
 
-function DialogClose({
-  ...props
-}: React.ComponentProps<typeof DialogPrimitive.Close>) {
+function DialogClose({ ...props }: React.ComponentProps<typeof DialogPrimitive.Close>) {
   return <DialogPrimitive.Close data-slot="dialog-close" {...props} />;
 }
 
@@ -86,9 +77,10 @@ function DialogContent({
           if (event.defaultPrevented) return;
           event.preventDefault();
           const panel = event.currentTarget as HTMLElement;
-          const field = focusField && window.matchMedia("(pointer: fine)").matches
-            ? panel.querySelector<HTMLElement>(TEXT_FIELD)
-            : null;
+          const field =
+            focusField && window.matchMedia("(pointer: fine)").matches
+              ? panel.querySelector<HTMLElement>(TEXT_FIELD)
+              : null;
           (field ?? panel).focus();
         }}
         className={cn(
@@ -142,19 +134,13 @@ function DialogHeader({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="dialog-header"
-      className={cn(
-        "border-border flex flex-col gap-0.5 border-b px-5 py-4",
-        className,
-      )}
+      className={cn("border-border flex flex-col gap-0.5 border-b px-5 py-4", className)}
       {...props}
     />
   );
 }
 
-function DialogTitle({
-  className,
-  ...props
-}: React.ComponentProps<typeof DialogPrimitive.Title>) {
+function DialogTitle({ className, ...props }: React.ComponentProps<typeof DialogPrimitive.Title>) {
   return (
     <DialogPrimitive.Title
       data-slot="dialog-title"
@@ -164,10 +150,7 @@ function DialogTitle({
   );
 }
 
-function DialogDescription({
-  className,
-  ...props
-}: React.ComponentProps<typeof DialogPrimitive.Description>) {
+function DialogDescription({ className, ...props }: React.ComponentProps<typeof DialogPrimitive.Description>) {
   return (
     <DialogPrimitive.Description
       data-slot="dialog-description"
@@ -180,13 +163,7 @@ function DialogDescription({
 /* ── Body ─────────────────────────────────────────────────────────────────── */
 
 function DialogBody({ className, ...props }: React.ComponentProps<"div">) {
-  return (
-    <div
-      data-slot="dialog-body"
-      className={cn("p-5 text-sm", className)}
-      {...props}
-    />
-  );
+  return <div data-slot="dialog-body" className={cn("p-5 text-sm", className)} {...props} />;
 }
 
 /* ── Footer — button grid, rendered outside the raised card in the gray shell */
@@ -196,11 +173,7 @@ function DialogFooter({ className, ...props }: React.ComponentProps<"div">) {
   const footer = (
     <div
       data-slot="dialog-footer"
-      className={cn(
-        "grid auto-cols-fr grid-flow-col gap-3",
-        "[&_button]:justify-center",
-        className,
-      )}
+      className={cn("grid auto-cols-fr grid-flow-col gap-3", "[&_button]:justify-center", className)}
       {...props}
     />
   );

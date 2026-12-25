@@ -1,9 +1,9 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
-import { LuDownload, LuLoader } from 'react-icons/lu';
-import { toast } from '@/ascendra-ui/components/common-ui/toast';
-import { Button } from '@/ascendra-ui/components/ui/button';
+import { useState } from "react";
+import { LuDownload, LuLoader } from "react-icons/lu";
+import { toast } from "@/ascendra-ui/components/common-ui/toast";
+import { Button } from "@/ascendra-ui/components/ui/button";
 import {
   Dialog,
   DialogContent,
@@ -11,14 +11,16 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from '@/ascendra-ui/components/ui/dialog';
-import type { ExportResult } from '@/ascendra-ui/lib/api/types';
-import { useQueryContext } from '@/ascendra-ui/providers/data-table-query/data-table-query.provider';
-import type { QueryParamValues } from '@/ascendra-ui/providers/data-table-query/data-table-query.types';
-import { downloadBlob, timestampFilename } from '@/ascendra-ui/utils/common.util';
+} from "@/ascendra-ui/components/ui/dialog";
+import type { ExportResult } from "@/ascendra-ui/lib/api/types";
+import { useQueryContext } from "@/ascendra-ui/providers/data-table-query/data-table-query.provider";
+import type { QueryParamValues } from "@/ascendra-ui/providers/data-table-query/data-table-query.types";
+import { downloadBlob, timestampFilename } from "@/ascendra-ui/utils/common.util";
 
-export interface DataTableExportButtonProps
-  extends Omit<React.ComponentProps<typeof Button>, 'onClick' | 'children' | 'title'> {
+export interface DataTableExportButtonProps extends Omit<
+  React.ComponentProps<typeof Button>,
+  "onClick" | "children" | "title"
+> {
   /** Fetches the full export for the table's confirmed query — not just the loaded batch. See `fetchExport`. */
   exportFn: (params: QueryParamValues, queryId: string) => Promise<ExportResult>;
   /** Button label, and the confirmation dialog's title. Ignored (used as the accessible name instead) when iconOnly is true. */
@@ -33,11 +35,11 @@ const spinner = <LuLoader className="size-3.5 animate-spin" />;
 
 export function DataTableExportButton({
   exportFn,
-  title = 'Export CSV',
-  filename = 'export.csv',
+  title = "Export CSV",
+  filename = "export.csv",
   iconOnly = false,
   icon = <LuDownload className="size-3.5" />,
-  variant = 'secondary',
+  variant = "secondary",
   disabled,
   ...props
 }: DataTableExportButtonProps) {
@@ -57,7 +59,7 @@ export function DataTableExportButton({
       toastResult(result);
       setOpen(false);
     } catch (err) {
-      toast.error('Export failed', { description: err instanceof Error ? err.message : String(err) });
+      toast.error("Export failed", { description: err instanceof Error ? err.message : String(err) });
     } finally {
       setExporting(false);
     }
@@ -81,8 +83,8 @@ export function DataTableExportButton({
           <DialogHeader>
             <DialogTitle>{title}</DialogTitle>
             <DialogDescription>
-              Exports every record matching the current query, not just the rows loaded in the table. Search and
-              column filters applied in the table are not included.
+              Exports every record matching the current query, not just the rows loaded in the table. Search and column
+              filters applied in the table are not included.
             </DialogDescription>
           </DialogHeader>
           <DialogFooter>
@@ -103,13 +105,13 @@ export function DataTableExportButton({
 function toastResult({ rowCount, truncated, limit }: ExportResult) {
   if (truncated) {
     toast.warning(`Exported the first ${records(limit ?? rowCount ?? 0)}`, {
-      description: 'More records match this query than the export limit allows. Narrow the filter to export the rest.',
+      description: "More records match this query than the export limit allows. Narrow the filter to export the rest.",
     });
     return;
   }
-  toast.success(rowCount === undefined ? 'Export complete' : `Exported ${records(rowCount)}`);
+  toast.success(rowCount === undefined ? "Export complete" : `Exported ${records(rowCount)}`);
 }
 
 function records(count: number) {
-  return `${count.toLocaleString()} ${count === 1 ? 'record' : 'records'}`;
+  return `${count.toLocaleString()} ${count === 1 ? "record" : "records"}`;
 }

@@ -3,7 +3,20 @@
 import { ComponentPreview } from "../component-preview";
 import { SectionHeader } from "../section-header";
 import { PropsTable } from "../props-table";
-import { Button, DropdownMenu, DropdownMenuCheckboxItem, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuShortcut, DropdownMenuSub, DropdownMenuSubContent, DropdownMenuSubTrigger, DropdownMenuTrigger } from "@/ascendra-ui";
+import {
+  Button,
+  DropdownMenu,
+  DropdownMenuCheckboxItem,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuShortcut,
+  DropdownMenuSub,
+  DropdownMenuSubContent,
+  DropdownMenuSubTrigger,
+  DropdownMenuTrigger,
+} from "@/ascendra-ui";
 import { registry } from "@/lib/registry";
 import { LuPencil, LuTrash2, LuEye, LuEllipsis } from "react-icons/lu";
 
@@ -48,12 +61,8 @@ export function DropdownMenuDocContent() {
         <SectionHeader>Examples</SectionHeader>
 
         <div className="space-y-3">
-          <h3 className="text-sm font-medium text-foreground">
-            With Icons and Shortcuts
-          </h3>
-          <p className="text-xs text-muted-foreground">
-            Add icons and keyboard shortcut hints to menu items.
-          </p>
+          <h3 className="text-sm font-medium text-foreground">With Icons and Shortcuts</h3>
+          <p className="text-xs text-muted-foreground">Add icons and keyboard shortcut hints to menu items.</p>
           <ComponentPreview
             code={`<DropdownMenu>
   <DropdownMenuTrigger asChild>
@@ -102,15 +111,10 @@ export function DropdownMenuDocContent() {
         </div>
 
         <div className="space-y-3">
-          <h3 className="text-sm font-medium text-foreground">
-            Checkbox Items
-          </h3>
+          <h3 className="text-sm font-medium text-foreground">Checkbox Items</h3>
           <p className="text-xs text-muted-foreground">
-            Use{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              DropdownMenuCheckboxItem
-            </code>{" "}
-            for multi-select filter menus.
+            Use <code className="rounded bg-muted px-1 font-mono text-xs">DropdownMenuCheckboxItem</code> for
+            multi-select filter menus.
           </p>
           <ComponentPreview
             code={`<DropdownMenu>
@@ -133,12 +137,8 @@ export function DropdownMenuDocContent() {
               <DropdownMenuContent>
                 <DropdownMenuLabel>Toggle Columns</DropdownMenuLabel>
                 <DropdownMenuSeparator />
-                <DropdownMenuCheckboxItem checked>
-                  Name
-                </DropdownMenuCheckboxItem>
-                <DropdownMenuCheckboxItem checked>
-                  Amount
-                </DropdownMenuCheckboxItem>
+                <DropdownMenuCheckboxItem checked>Name</DropdownMenuCheckboxItem>
+                <DropdownMenuCheckboxItem checked>Amount</DropdownMenuCheckboxItem>
                 <DropdownMenuCheckboxItem>Due Date</DropdownMenuCheckboxItem>
               </DropdownMenuContent>
             </DropdownMenu>
@@ -147,9 +147,7 @@ export function DropdownMenuDocContent() {
 
         <div className="space-y-3">
           <h3 className="text-sm font-medium text-foreground">Sub-menu</h3>
-          <p className="text-xs text-muted-foreground">
-            Nest additional options inside a sub-menu trigger.
-          </p>
+          <p className="text-xs text-muted-foreground">Nest additional options inside a sub-menu trigger.</p>
           <ComponentPreview
             code={`<DropdownMenu>
   <DropdownMenuTrigger asChild>
@@ -189,9 +187,7 @@ export function DropdownMenuDocContent() {
                   </DropdownMenuSubContent>
                 </DropdownMenuSub>
                 <DropdownMenuSeparator />
-                <DropdownMenuItem variant="destructive">
-                  Delete
-                </DropdownMenuItem>
+                <DropdownMenuItem variant="destructive">Delete</DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
           </ComponentPreview>

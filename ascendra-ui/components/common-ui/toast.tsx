@@ -13,16 +13,12 @@ export function Toaster() {
       closeButton
       toastOptions={{
         classNames: {
-          toast:
-            "font-sans text-xs! rounded-lg! shadow-md! border! bg-background! text-foreground! border-border!",
+          toast: "font-sans text-xs! rounded-lg! shadow-md! border! bg-background! text-foreground! border-border!",
           title: "font-medium! text-xs!",
           description: "text-muted-foreground! text-xs!",
-          actionButton:
-            "bg-primary! text-primary-foreground! text-xs! font-medium! rounded-md! px-2! py-1!",
-          cancelButton:
-            "bg-muted! text-muted-foreground! text-xs! font-medium! rounded-md! px-2! py-1!",
-          closeButton:
-            "border! border-border! bg-background! text-muted-foreground! hover:text-foreground!",
+          actionButton: "bg-primary! text-primary-foreground! text-xs! font-medium! rounded-md! px-2! py-1!",
+          cancelButton: "bg-muted! text-muted-foreground! text-xs! font-medium! rounded-md! px-2! py-1!",
+          closeButton: "border! border-border! bg-background! text-muted-foreground! hover:text-foreground!",
           success:
             "border-positive/20! bg-linear-to-r! from-positive/5 to-positive/5 text-positive! dark:from-positive/10 dark:to-positive/10",
           error:

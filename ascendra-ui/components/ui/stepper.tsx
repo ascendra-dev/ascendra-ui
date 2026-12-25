@@ -24,31 +24,20 @@ export interface StepperProps {
 
 // ─── Step indicator ───────────────────────────────────────────────────────────
 
-function StepIndicator({
-  index,
-  status,
-}: {
-  index: number;
-  status: StepStatus;
-}) {
+function StepIndicator({ index, status }: { index: number; status: StepStatus }) {
   return (
     <div
       className={cn(
         "relative z-10 flex size-7 shrink-0 items-center justify-center rounded-full border-2 text-xs font-semibold transition-colors duration-200",
-        status === "completed" &&
-          "border-primary bg-primary text-primary-foreground",
+        status === "completed" && "border-primary bg-primary text-primary-foreground",
         status === "active" && "border-primary bg-background text-primary-text",
-        status === "error" &&
-          "border-destructive bg-destructive text-destructive-foreground",
-        status === "pending" &&
-          "border-border bg-background text-muted-foreground",
+        status === "error" && "border-destructive bg-destructive text-destructive-foreground",
+        status === "pending" && "border-border bg-background text-muted-foreground",
       )}
     >
       {status === "completed" && <Check className="size-3.5 stroke-[2.5]" />}
       {status === "error" && <X className="size-3.5 stroke-[2.5]" />}
-      {(status === "active" || status === "pending") && (
-        <span>{index + 1}</span>
-      )}
+      {(status === "active" || status === "pending") && <span>{index + 1}</span>}
     </div>
   );
 }
@@ -71,18 +60,10 @@ function StepConnector({ filled }: { filled: boolean }) {
 
 // ─── Stepper ─────────────────────────────────────────────────────────────────
 
-export function Stepper({
-  steps: stepsProp,
-  currentStep: currentStepProp,
-  onStepClick,
-  className,
-}: StepperProps) {
+export function Stepper({ steps: stepsProp, currentStep: currentStepProp, onStepClick, className }: StepperProps) {
   const ctx = useStepperContextSafe();
 
-  const steps: StepperItem[] =
-    stepsProp ??
-    ctx?.steps.map(({ label, description }) => ({ label, description })) ??
-    [];
+  const steps: StepperItem[] = stepsProp ?? ctx?.steps.map(({ label, description }) => ({ label, description })) ?? [];
   const currentStep = currentStepProp ?? ctx?.currentStep;
   const handleStepClick =
     onStepClick ??
@@ -101,10 +82,7 @@ export function Stepper({
   });
 
   return (
-    <div
-      data-slot="stepper"
-      className={cn("w-full overflow-x-auto no-scrollbar", className)}
-    >
+    <div data-slot="stepper" className={cn("w-full overflow-x-auto no-scrollbar", className)}>
       <div className="flex min-w-max items-start">
         {resolved.map((step, i) => {
           const status = step.status ?? "pending";
@@ -115,10 +93,7 @@ export function Stepper({
             <React.Fragment key={i}>
               {/* Step */}
               <div
-                className={cn(
-                  "flex flex-col items-center gap-1.5",
-                  clickable && "cursor-pointer",
-                )}
+                className={cn("flex flex-col items-center gap-1.5", clickable && "cursor-pointer")}
                 onClick={clickable ? () => handleStepClick(i) : undefined}
               >
                 <StepIndicator index={i} status={status} />
@@ -136,9 +111,7 @@ export function Stepper({
                     {step.label}
                   </span>
                   {step.description && (
-                    <span className="text-[0.6875rem] text-muted-foreground">
-                      {step.description}
-                    </span>
+                    <span className="text-[0.6875rem] text-muted-foreground">{step.description}</span>
                   )}
                 </div>
               </div>

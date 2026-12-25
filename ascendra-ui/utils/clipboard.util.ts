@@ -22,15 +22,15 @@ export async function copyToClipboard(text: string): Promise<boolean> {
  * (the page behind started scrolling).
  */
 function legacyCopy(text: string): boolean {
-  const span = document.createElement('span');
+  const span = document.createElement("span");
   span.textContent = text;
-  span.style.position = 'fixed';
-  span.style.top = '0';
-  span.style.clip = 'rect(0, 0, 0, 0)';
-  span.style.whiteSpace = 'pre';
+  span.style.position = "fixed";
+  span.style.top = "0";
+  span.style.clip = "rect(0, 0, 0, 0)";
+  span.style.whiteSpace = "pre";
   // A copy target is often `select-none` (WithCopyText is) — the span must stay selectable.
-  span.style.userSelect = 'text';
-  span.style.webkitUserSelect = 'text';
+  span.style.userSelect = "text";
+  span.style.webkitUserSelect = "text";
   // Inside an open dialog / sheet, so the selection sits in what its scroll lock and focus trap allow.
   const host = document.activeElement?.closest('[role="dialog"]') ?? document.body;
   host.appendChild(span);
@@ -41,7 +41,7 @@ function legacyCopy(text: string): boolean {
   selection?.removeAllRanges();
   selection?.addRange(range);
   try {
-    return document.execCommand('copy');
+    return document.execCommand("copy");
   } catch {
     return false;
   } finally {

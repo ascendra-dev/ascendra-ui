@@ -59,17 +59,11 @@ import {
 // ─── Schema ────────────────────────────────────────────────────────────────────
 
 const schema = z.object({
-  summary: z
-    .string()
-    .min(1, "Summary is required")
-    .max(120, "Summary must be 120 characters or fewer"),
+  summary: z.string().min(1, "Summary is required").max(120, "Summary must be 120 characters or fewer"),
   product: z.string().min(1, "Please select a product"),
   priority: z.string().min(1, "Priority is required"),
   issueType: z.string().min(1, "Please select an issue type"),
-  description: z
-    .string()
-    .min(1, "Please describe the issue")
-    .min(30, "Description must be at least 30 characters"),
+  description: z.string().min(1, "Please describe the issue").min(30, "Description must be at least 30 characters"),
   attachLogs: z.boolean(),
   affectedUsers: z.string(),
   stepsToReproduce: z.string(),
@@ -116,13 +110,7 @@ const AFFECTED_USERS = [
   { value: "unknown", label: "Unknown" },
 ];
 
-const OS_OPTIONS = [
-  "Windows 11",
-  "macOS Sonoma",
-  "macOS Ventura",
-  "Ubuntu 22",
-  "Other",
-];
+const OS_OPTIONS = ["Windows 11", "macOS Sonoma", "macOS Ventura", "Ubuntu 22", "Other"];
 
 const BROWSERS = [
   { value: "chrome", label: "Chrome" },
@@ -181,9 +169,7 @@ export default function SupportTicketForm() {
       <PageHeader>
         <PageHeaderGroup>
           <PageTitle>Submit a Support Ticket</PageTitle>
-          <PageSubtitle>
-            Our support team will respond based on the priority level selected.
-          </PageSubtitle>
+          <PageSubtitle>Our support team will respond based on the priority level selected.</PageSubtitle>
         </PageHeaderGroup>
       </PageHeader>
 
@@ -193,10 +179,8 @@ export default function SupportTicketForm() {
             <MainContent>
               <SimpleAlert>
                 <span>
-                  Response SLAs: <strong>Critical → 2 h</strong> &middot;{" "}
-                  <strong>High → 8 h</strong> &middot;{" "}
-                  <strong>Medium → 24 h</strong> &middot;{" "}
-                  <strong>Low → 72 h</strong>
+                  Response SLAs: <strong>Critical → 2 h</strong> &middot; <strong>High → 8 h</strong> &middot;{" "}
+                  <strong>Medium → 24 h</strong> &middot; <strong>Low → 72 h</strong>
                 </span>
               </SimpleAlert>
 
@@ -205,8 +189,7 @@ export default function SupportTicketForm() {
                 <CardHeader>
                   <CardHeaderTitle>Issue Details</CardHeaderTitle>
                   <CardHeaderSubtitle>
-                    Describe the problem you&apos;re experiencing as clearly as
-                    possible.
+                    Describe the problem you&apos;re experiencing as clearly as possible.
                   </CardHeaderSubtitle>
                 </CardHeader>
 
@@ -215,9 +198,7 @@ export default function SupportTicketForm() {
                   <CardPanelItem>
                     <FieldGroup>
                       <Field>
-                        <FieldLabel htmlFor="summary">
-                          Summary / Title
-                        </FieldLabel>
+                        <FieldLabel htmlFor="summary">Summary / Title</FieldLabel>
                         <Controller
                           name="summary"
                           control={control}
@@ -233,16 +214,11 @@ export default function SupportTicketForm() {
                             />
                           )}
                         />
-                        <FieldHint
-                          error={errors.summary as { message?: string }}
-                          mandatory
-                        />
+                        <FieldHint error={errors.summary as { message?: string }} mandatory />
                       </Field>
 
                       <Field>
-                        <FieldLabel htmlFor="product">
-                          Product / Module
-                        </FieldLabel>
+                        <FieldLabel htmlFor="product">Product / Module</FieldLabel>
                         <Controller
                           name="product"
                           control={control}
@@ -273,10 +249,7 @@ export default function SupportTicketForm() {
                             </Select>
                           )}
                         />
-                        <FieldHint
-                          error={errors.product as { message?: string }}
-                          mandatory
-                        />
+                        <FieldHint error={errors.product as { message?: string }} mandatory />
                       </Field>
                     </FieldGroup>
                   </CardPanelItem>
@@ -294,30 +267,14 @@ export default function SupportTicketForm() {
                               value={f.value}
                               onValueChange={f.onChange}
                               onBlurCapture={(e: React.FocusEvent) => {
-                                if (
-                                  !e.currentTarget.contains(
-                                    e.relatedTarget as Node,
-                                  )
-                                )
-                                  f.onBlur();
+                                if (!e.currentTarget.contains(e.relatedTarget as Node)) f.onBlur();
                               }}
                               className="grid-cols-2 gap-y-1.5"
                             >
                               {PRIORITIES.map((opt) => (
-                                <Field
-                                  key={opt.value}
-                                  orientation="horizontal"
-                                  className="items-center"
-                                >
-                                  <RadioGroupItem
-                                    value={opt.value}
-                                    id={`priority-${opt.value}`}
-                                    className="mb-1"
-                                  />
-                                  <FieldLabel
-                                    htmlFor={`priority-${opt.value}`}
-                                    className="cursor-pointer font-normal"
-                                  >
+                                <Field key={opt.value} orientation="horizontal" className="items-center">
+                                  <RadioGroupItem value={opt.value} id={`priority-${opt.value}`} className="mb-1" />
+                                  <FieldLabel htmlFor={`priority-${opt.value}`} className="cursor-pointer font-normal">
                                     {opt.label}
                                   </FieldLabel>
                                 </Field>
@@ -325,10 +282,7 @@ export default function SupportTicketForm() {
                             </RadioGroup>
                           )}
                         />
-                        <FieldHint
-                          error={errors.priority as { message?: string }}
-                          mandatory
-                        />
+                        <FieldHint error={errors.priority as { message?: string }} mandatory />
                       </FieldSet>
 
                       <Field>
@@ -363,10 +317,7 @@ export default function SupportTicketForm() {
                             </Select>
                           )}
                         />
-                        <FieldHint
-                          error={errors.issueType as { message?: string }}
-                          mandatory
-                        />
+                        <FieldHint error={errors.issueType as { message?: string }} mandatory />
                       </Field>
                     </FieldGroup>
                   </CardPanelItem>
@@ -375,9 +326,7 @@ export default function SupportTicketForm() {
                   <CardPanelItem>
                     <FieldGroup>
                       <Field>
-                        <FieldLabel htmlFor="description">
-                          Description
-                        </FieldLabel>
+                        <FieldLabel htmlFor="description">Description</FieldLabel>
                         <Controller
                           name="description"
                           control={control}
@@ -396,32 +345,22 @@ export default function SupportTicketForm() {
                             </InputGroup>
                           )}
                         />
-                        <FieldHint
-                          error={errors.description as { message?: string }}
-                          mandatory
-                        />
+                        <FieldHint error={errors.description as { message?: string }} mandatory />
                       </Field>
 
                       <Controller
                         name="attachLogs"
                         control={control}
                         render={({ field: f }) => (
-                          <Field
-                            orientation="horizontal"
-                            className="items-baseline"
-                          >
+                          <Field orientation="horizontal" className="items-baseline">
                             <Checkbox
                               id="attach-logs"
                               checked={f.value}
                               onCheckedChange={f.onChange}
                               onBlur={f.onBlur}
                             />
-                            <FieldLabel
-                              htmlFor="attach-logs"
-                              className="cursor-pointer font-normal"
-                            >
-                              I have log files to attach (link them in the
-                              description)
+                            <FieldLabel htmlFor="attach-logs" className="cursor-pointer font-normal">
+                              I have log files to attach (link them in the description)
                             </FieldLabel>
                           </Field>
                         )}
@@ -433,9 +372,7 @@ export default function SupportTicketForm() {
                   <CardPanelItem>
                     <FieldGroup>
                       <Field>
-                        <FieldLabel htmlFor="affected-users">
-                          Affected users
-                        </FieldLabel>
+                        <FieldLabel htmlFor="affected-users">Affected users</FieldLabel>
                         <Controller
                           name="affectedUsers"
                           control={control}
@@ -447,10 +384,7 @@ export default function SupportTicketForm() {
                                 if (!open) f.onBlur();
                               }}
                             >
-                              <SelectTrigger
-                                id="affected-users"
-                                className="w-full"
-                              >
+                              <SelectTrigger id="affected-users" className="w-full">
                                 <SelectValue placeholder="Who is affected?" />
                               </SelectTrigger>
                               <SelectContent>
@@ -469,9 +403,7 @@ export default function SupportTicketForm() {
                       </Field>
 
                       <Field>
-                        <FieldLabel htmlFor="steps-to-reproduce">
-                          Steps to reproduce
-                        </FieldLabel>
+                        <FieldLabel htmlFor="steps-to-reproduce">Steps to reproduce</FieldLabel>
                         <Controller
                           name="stepsToReproduce"
                           control={control}
@@ -480,9 +412,7 @@ export default function SupportTicketForm() {
                               <InputGroupTextarea
                                 id="steps-to-reproduce"
                                 rows={3}
-                                placeholder={
-                                  "1. Go to…\n2. Click on…\n3. Observe…"
-                                }
+                                placeholder={"1. Go to…\n2. Click on…\n3. Observe…"}
                                 value={f.value}
                                 onChange={f.onChange}
                                 onBlur={f.onBlur}
@@ -499,10 +429,7 @@ export default function SupportTicketForm() {
 
                 <CardFooter>
                   <CardFooterIcon icon={LuInfo} />
-                  <span>
-                    Do not include passwords, personal data, or payment details
-                    in your ticket.
-                  </span>
+                  <span>Do not include passwords, personal data, or payment details in your ticket.</span>
                 </CardFooter>
               </Card>
 
@@ -510,13 +437,8 @@ export default function SupportTicketForm() {
               <Card>
                 <CardHeader>
                   <div className="flex items-center gap-2">
-                    <Switch
-                      checked={includeSystemInfo}
-                      onCheckedChange={setIncludeSystemInfo}
-                    />
-                    <CardHeaderTitle>
-                      Include system information
-                    </CardHeaderTitle>
+                    <Switch checked={includeSystemInfo} onCheckedChange={setIncludeSystemInfo} />
+                    <CardHeaderTitle>Include system information</CardHeaderTitle>
                   </div>
                   <CardHeaderSubtitle className="ml-8">
                     Helps our team diagnose environment-specific issues faster.
@@ -534,22 +456,11 @@ export default function SupportTicketForm() {
                             name="os"
                             control={control}
                             render={({ field: f }) => (
-                              <Combobox
-                                items={OS_OPTIONS}
-                                value={f.value}
-                                onValueChange={(v) => f.onChange(v)}
-                              >
-                                <ComboboxInput
-                                  id="os"
-                                  placeholder="Search OS…"
-                                  onBlur={f.onBlur}
-                                  className="w-full"
-                                />
+                              <Combobox items={OS_OPTIONS} value={f.value} onValueChange={(v) => f.onChange(v)}>
+                                <ComboboxInput id="os" placeholder="Search OS…" onBlur={f.onBlur} className="w-full" />
                                 <ComboboxContent>
                                   <ComboboxList>
-                                    <ComboboxEmpty>
-                                      No results found.
-                                    </ComboboxEmpty>
+                                    <ComboboxEmpty>No results found.</ComboboxEmpty>
                                     <ComboboxCollection>
                                       {(os: string) => (
                                         <ComboboxItem key={os} value={os}>
@@ -597,9 +508,7 @@ export default function SupportTicketForm() {
                         </Field>
 
                         <Field>
-                          <FieldLabel htmlFor="app-version">
-                            App Version
-                          </FieldLabel>
+                          <FieldLabel htmlFor="app-version">App Version</FieldLabel>
                           <Controller
                             name="appVersion"
                             control={control}
@@ -618,9 +527,7 @@ export default function SupportTicketForm() {
                         </Field>
 
                         <Field>
-                          <FieldLabel htmlFor="screen-resolution">
-                            Screen Resolution
-                          </FieldLabel>
+                          <FieldLabel htmlFor="screen-resolution">Screen Resolution</FieldLabel>
                           <Controller
                             name="screenResolution"
                             control={control}
@@ -645,9 +552,7 @@ export default function SupportTicketForm() {
                   <CardPanelItem>
                     <FieldGroup>
                       <Field>
-                        <FieldLabel htmlFor="error-code">
-                          Error code / message
-                        </FieldLabel>
+                        <FieldLabel htmlFor="error-code">Error code / message</FieldLabel>
                         <Controller
                           name="errorCode"
                           control={control}
@@ -666,9 +571,7 @@ export default function SupportTicketForm() {
                       </Field>
 
                       <Field>
-                        <FieldLabel htmlFor="first-occurred">
-                          First occurred
-                        </FieldLabel>
+                        <FieldLabel htmlFor="first-occurred">First occurred</FieldLabel>
                         <Controller
                           name="firstOccurred"
                           control={control}

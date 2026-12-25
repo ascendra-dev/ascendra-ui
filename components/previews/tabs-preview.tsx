@@ -38,15 +38,10 @@ export function TabsDocContent() {
         <SectionHeader>Examples</SectionHeader>
 
         <div className="space-y-3">
-          <h3 className="text-sm font-medium text-foreground">
-            With Tab Content
-          </h3>
+          <h3 className="text-sm font-medium text-foreground">With Tab Content</h3>
           <p className="text-xs text-muted-foreground">
-            Pair with{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              TabContent
-            </code>{" "}
-            to render panel content for each tab.
+            Pair with <code className="rounded bg-muted px-1 font-mono text-xs">TabContent</code> to render panel
+            content for each tab.
           </p>
           <ComponentPreview
             align="start"
@@ -70,14 +65,10 @@ export function TabsDocContent() {
                   <TabTrigger value="invoices">Invoices</TabTrigger>
                 </TabList>
                 <TabContent value="overview">
-                  <p className="mt-4 text-sm text-muted-foreground">
-                    Overview content goes here.
-                  </p>
+                  <p className="mt-4 text-sm text-muted-foreground">Overview content goes here.</p>
                 </TabContent>
                 <TabContent value="invoices">
-                  <p className="mt-4 text-sm text-muted-foreground">
-                    Invoice list goes here.
-                  </p>
+                  <p className="mt-4 text-sm text-muted-foreground">Invoice list goes here.</p>
                 </TabContent>
               </Tabs>
             </div>
@@ -85,15 +76,10 @@ export function TabsDocContent() {
         </div>
 
         <div className="space-y-3">
-          <h3 className="text-sm font-medium text-foreground">
-            Dirty Indicator
-          </h3>
+          <h3 className="text-sm font-medium text-foreground">Dirty Indicator</h3>
           <p className="text-xs text-muted-foreground">
-            Pass{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              dirty
-            </code>{" "}
-            to show an orange dot indicating unsaved changes on that tab.
+            Pass <code className="rounded bg-muted px-1 font-mono text-xs">dirty</code> to show an orange dot indicating
+            unsaved changes on that tab.
           </p>
           <ComponentPreview
             align="start"
@@ -122,11 +108,8 @@ export function TabsDocContent() {
         <div className="space-y-3">
           <h3 className="text-sm font-medium text-foreground">Disabled Tab</h3>
           <p className="text-xs text-muted-foreground">
-            Pass{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              disabled
-            </code>{" "}
-            to prevent a tab from being selected.
+            Pass <code className="rounded bg-muted px-1 font-mono text-xs">disabled</code> to prevent a tab from being
+            selected.
           </p>
           <ComponentPreview
             align="start"

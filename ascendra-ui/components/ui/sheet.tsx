@@ -6,17 +6,11 @@ import { X } from "lucide-react";
 import { cn } from "@/ascendra-ui/shadcn";
 import { useOverlayScrollbars } from "@/ascendra-ui/hooks/use-overlay-scrollbars";
 import { OverlayPopupLayer } from "./popup-layer";
-import {
-  TabsContext,
-  useTabs,
-} from "@/ascendra-ui/providers/tabs/tabs.provider";
+import { TabsContext, useTabs } from "@/ascendra-ui/providers/tabs/tabs.provider";
 
 /* ── Overlay ──────────────────────────────────────────────────────────────── */
 
-function SheetOverlay({
-  className,
-  ...props
-}: React.ComponentProps<typeof SheetPrimitive.Overlay>) {
+function SheetOverlay({ className, ...props }: React.ComponentProps<typeof SheetPrimitive.Overlay>) {
   return (
     <SheetPrimitive.Overlay
       data-slot="sheet-overlay"
@@ -53,15 +47,11 @@ function Sheet({
   );
 }
 
-function SheetTrigger({
-  ...props
-}: React.ComponentProps<typeof SheetPrimitive.Trigger>) {
+function SheetTrigger({ ...props }: React.ComponentProps<typeof SheetPrimitive.Trigger>) {
   return <SheetPrimitive.Trigger data-slot="sheet-trigger" {...props} />;
 }
 
-function SheetClose({
-  ...props
-}: React.ComponentProps<typeof SheetPrimitive.Close>) {
+function SheetClose({ ...props }: React.ComponentProps<typeof SheetPrimitive.Close>) {
   return <SheetPrimitive.Close data-slot="sheet-close" {...props} />;
 }
 
@@ -88,16 +78,11 @@ function SheetContent({
   const lockScroll = React.useContext(SheetLockScrollContext);
   // Without a focus trap, focus leaving the sheet (e.g. a menu returning focus to its trigger) would
   // close it; with lockScroll off, only a press outside should.
-  const handleFocusOutside =
-    onFocusOutside ?? (lockScroll ? undefined : (event: Event) => event.preventDefault());
+  const handleFocusOutside = onFocusOutside ?? (lockScroll ? undefined : (event: Event) => event.preventDefault());
 
   return (
     <SheetPrimitive.Portal>
-      {lockScroll ? (
-        <SheetOverlay />
-      ) : (
-        <div data-slot="sheet-overlay" aria-hidden className="fixed inset-0 z-200" />
-      )}
+      {lockScroll ? <SheetOverlay /> : <div data-slot="sheet-overlay" aria-hidden className="fixed inset-0 z-200" />}
       <SheetPrimitive.Content
         data-slot="sheet-content"
         onOpenAutoFocus={onOpenAutoFocus}
@@ -172,29 +157,17 @@ function SheetHeader({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="sheet-header"
-      className={cn(
-        "flex flex-col gap-1 bg-gray-50 px-6 py-5 dark:bg-(--color-gray-1500)",
-        className,
-      )}
+      className={cn("flex flex-col gap-1 bg-gray-50 px-6 py-5 dark:bg-(--color-gray-1500)", className)}
       {...props}
     />
   );
 }
 
 function SheetSubHeader({ className, ...props }: React.ComponentProps<"div">) {
-  return (
-    <div
-      data-slot="sheet-sub-header"
-      className={cn("px-6", className)}
-      {...props}
-    />
-  );
+  return <div data-slot="sheet-sub-header" className={cn("px-6", className)} {...props} />;
 }
 
-function SheetTitle({
-  className,
-  ...props
-}: React.ComponentProps<typeof SheetPrimitive.Title>) {
+function SheetTitle({ className, ...props }: React.ComponentProps<typeof SheetPrimitive.Title>) {
   return (
     <SheetPrimitive.Title
       data-slot="sheet-title"
@@ -204,10 +177,7 @@ function SheetTitle({
   );
 }
 
-function SheetDescription({
-  className,
-  ...props
-}: React.ComponentProps<typeof SheetPrimitive.Description>) {
+function SheetDescription({ className, ...props }: React.ComponentProps<typeof SheetPrimitive.Description>) {
   return (
     <SheetPrimitive.Description
       data-slot="sheet-description"
@@ -239,23 +209,14 @@ function SheetBody({ className, ref, ...props }: React.ComponentProps<"div">) {
 }
 
 function SheetSubFooter({ className, ...props }: React.ComponentProps<"div">) {
-  return (
-    <div
-      data-slot="sheet-sub-footer"
-      className={cn("px-6", className)}
-      {...props}
-    />
-  );
+  return <div data-slot="sheet-sub-footer" className={cn("px-6", className)} {...props} />;
 }
 
 function SheetFooter({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="sheet-footer"
-      className={cn(
-        "border-border flex items-center justify-end gap-3 border-t px-6 py-4",
-        className,
-      )}
+      className={cn("border-border flex items-center justify-end gap-3 border-t px-6 py-4", className)}
       {...props}
     />
   );
@@ -263,37 +224,16 @@ function SheetFooter({ className, ...props }: React.ComponentProps<"div">) {
 
 /* ── Tabs ─────────────────────────────────────────────────────────────────── */
 
-function SheetTabs({
-  defaultTab,
-  children,
-}: {
-  defaultTab: string;
-  children: React.ReactNode;
-}) {
+function SheetTabs({ defaultTab, children }: { defaultTab: string; children: React.ReactNode }) {
   const [active, setActive] = React.useState(defaultTab);
-  return (
-    <TabsContext.Provider value={{ active, setActive }}>
-      {children}
-    </TabsContext.Provider>
-  );
+  return <TabsContext.Provider value={{ active, setActive }}>{children}</TabsContext.Provider>;
 }
 
 function SheetTabList({ className, ...props }: React.ComponentProps<"div">) {
-  return (
-    <div
-      data-slot="sheet-tab-list"
-      className={cn("flex border-b border-border", className)}
-      {...props}
-    />
-  );
+  return <div data-slot="sheet-tab-list" className={cn("flex border-b border-border", className)} {...props} />;
 }
 
-function SheetTabTrigger({
-  value,
-  className,
-  children,
-  ...props
-}: React.ComponentProps<"button"> & { value: string }) {
+function SheetTabTrigger({ value, className, children, ...props }: React.ComponentProps<"button"> & { value: string }) {
   const { active, setActive } = useTabs();
   const isActive = active === value;
   return (
@@ -315,16 +255,10 @@ function SheetTabTrigger({
   );
 }
 
-function SheetTabContent({
-  value,
-  className,
-  ...props
-}: React.ComponentProps<"div"> & { value: string }) {
+function SheetTabContent({ value, className, ...props }: React.ComponentProps<"div"> & { value: string }) {
   const { active } = useTabs();
   if (active !== value) return null;
-  return (
-    <div data-slot="sheet-tab-content" className={cn(className)} {...props} />
-  );
+  return <div data-slot="sheet-tab-content" className={cn(className)} {...props} />;
 }
 
 /* ── Section ──────────────────────────────────────────────────────────────── */
@@ -333,26 +267,17 @@ function SheetSection({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="sheet-section"
-      className={cn(
-        "not-first:mt-5 not-first:border-t not-first:border-border not-first:pt-5",
-        className,
-      )}
+      className={cn("not-first:mt-5 not-first:border-t not-first:border-border not-first:pt-5", className)}
       {...props}
     />
   );
 }
 
-function SheetSectionHeader({
-  className,
-  ...props
-}: React.ComponentProps<"p">) {
+function SheetSectionHeader({ className, ...props }: React.ComponentProps<"p">) {
   return (
     <p
       data-slot="sheet-section-header"
-      className={cn(
-        "mb-4 text-xs tracking-wide text-muted-foreground",
-        className,
-      )}
+      className={cn("mb-4 text-xs tracking-wide text-muted-foreground", className)}
       {...props}
     />
   );
@@ -382,23 +307,11 @@ function SheetProperties({
 }
 
 function SheetKey({ className, ...props }: React.ComponentProps<"dt">) {
-  return (
-    <dt
-      data-slot="sheet-key"
-      className={cn("text-sm text-muted-foreground", className)}
-      {...props}
-    />
-  );
+  return <dt data-slot="sheet-key" className={cn("text-sm text-muted-foreground", className)} {...props} />;
 }
 
 function SheetValue({ className, ...props }: React.ComponentProps<"dd">) {
-  return (
-    <dd
-      data-slot="sheet-value"
-      className={cn("text-sm text-foreground", className)}
-      {...props}
-    />
-  );
+  return <dd data-slot="sheet-value" className={cn("text-sm text-foreground", className)} {...props} />;
 }
 
 export {

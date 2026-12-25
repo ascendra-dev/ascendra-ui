@@ -26,8 +26,7 @@ export function SimpleAlertDocContent() {
         <div className="space-y-3">
           <h3 className="text-sm font-medium text-foreground">Variants</h3>
           <p className="text-xs text-muted-foreground">
-            Seven severity variants: default, secondary, destructive, success,
-            warning, amber, and primary.
+            Seven severity variants: default, secondary, destructive, success, warning, amber, and primary.
           </p>
           <ComponentPreview
             align="start"
@@ -40,27 +39,13 @@ export function SimpleAlertDocContent() {
 <SimpleAlert variant="primary">This is a primary alert.</SimpleAlert>`}
           >
             <div className="flex w-full flex-col gap-3">
-              <SimpleAlert variant="default">
-                This is an informational alert.
-              </SimpleAlert>
-              <SimpleAlert variant="secondary">
-                This is a secondary note.
-              </SimpleAlert>
-              <SimpleAlert variant="destructive">
-                This action cannot be undone.
-              </SimpleAlert>
-              <SimpleAlert variant="success">
-                Your changes have been saved.
-              </SimpleAlert>
-              <SimpleAlert variant="warning">
-                Payment is overdue by 3 days.
-              </SimpleAlert>
-              <SimpleAlert variant="amber">
-                TLP:AMBER — Restricted to authorised recipients only.
-              </SimpleAlert>
-              <SimpleAlert variant="primary">
-                This is a primary alert.
-              </SimpleAlert>
+              <SimpleAlert variant="default">This is an informational alert.</SimpleAlert>
+              <SimpleAlert variant="secondary">This is a secondary note.</SimpleAlert>
+              <SimpleAlert variant="destructive">This action cannot be undone.</SimpleAlert>
+              <SimpleAlert variant="success">Your changes have been saved.</SimpleAlert>
+              <SimpleAlert variant="warning">Payment is overdue by 3 days.</SimpleAlert>
+              <SimpleAlert variant="amber">TLP:AMBER — Restricted to authorised recipients only.</SimpleAlert>
+              <SimpleAlert variant="primary">This is a primary alert.</SimpleAlert>
             </div>
           </ComponentPreview>
         </div>
@@ -68,11 +53,8 @@ export function SimpleAlertDocContent() {
         <div className="space-y-3">
           <h3 className="text-sm font-medium text-foreground">Custom Icon</h3>
           <p className="text-xs text-muted-foreground">
-            Pass any icon component via the{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              icon
-            </code>{" "}
-            prop to override the default InfoIcon.
+            Pass any icon component via the <code className="rounded bg-muted px-1 font-mono text-xs">icon</code> prop
+            to override the default InfoIcon.
           </p>
           <ComponentPreview
             align="start"

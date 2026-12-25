@@ -8,11 +8,7 @@ export function generateStaticParams() {
 }
 
 // ─── Page ──────────────────────────────────────────────────────────────────────
-export default async function FormPage({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
+export default async function FormPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const form = getFormBySlug(slug);
   if (!form) notFound();

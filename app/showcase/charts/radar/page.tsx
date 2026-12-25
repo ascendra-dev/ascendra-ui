@@ -2,20 +2,17 @@
 
 import Link from "next/link";
 import { LuArrowLeft } from "react-icons/lu";
+import { RadarChart, Radar, PolarGrid, PolarAngleAxis, PolarRadiusAxis } from "recharts";
+import { ChartContainer, ChartTooltip, ChartTooltipContent, type ChartConfig } from "@/ascendra-ui/shadcn";
 import {
-  RadarChart,
-  Radar,
-  PolarGrid,
-  PolarAngleAxis,
-  PolarRadiusAxis,
-} from "recharts";
-import {
-  ChartContainer,
-  ChartTooltip,
-  ChartTooltipContent,
-  type ChartConfig,
-} from "@/ascendra-ui/shadcn";
-import { Card, CardFooter, CardHeader, CardHeaderSubtitle, CardHeaderTitle, CardPanel, SimpleBadge } from "@/ascendra-ui";
+  Card,
+  CardFooter,
+  CardHeader,
+  CardHeaderSubtitle,
+  CardHeaderTitle,
+  CardPanel,
+  SimpleBadge,
+} from "@/ascendra-ui";
 
 // ─── Data ─────────────────────────────────────────────────────────────────────
 
@@ -80,13 +77,10 @@ export default function RadarChartsPage() {
           <span className="h-1.5 w-1.5 rounded-full bg-primary" />
           Charts
         </div>
-        <h1 className="mb-3 text-2xl font-semibold tracking-tight text-foreground">
-          Radar Charts
-        </h1>
+        <h1 className="mb-3 text-2xl font-semibold tracking-tight text-foreground">Radar Charts</h1>
         <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground">
-          Radar (spider) charts reveal multivariate profiles at a glance — ideal
-          for skill assessments, team comparisons, and period-over-period
-          performance across several dimensions simultaneously.
+          Radar (spider) charts reveal multivariate profiles at a glance — ideal for skill assessments, team
+          comparisons, and period-over-period performance across several dimensions simultaneously.
         </p>
       </div>
 
@@ -98,9 +92,8 @@ export default function RadarChartsPage() {
               <div>
                 <CardHeaderTitle>Basic Radar</CardHeaderTitle>
                 <CardHeaderSubtitle>
-                  Single-series skill profile across six dimensions. Each axis
-                  is independent — the filled polygon shows relative strengths
-                  at a glance.
+                  Single-series skill profile across six dimensions. Each axis is independent — the filled polygon shows
+                  relative strengths at a glance.
                 </CardHeaderSubtitle>
               </div>
               <SimpleBadge variant="secondary" className="shrink-0 mt-px">
@@ -110,21 +103,11 @@ export default function RadarChartsPage() {
           </CardHeader>
           <CardPanel>
             <div className="p-5 flex justify-center">
-              <ChartContainer
-                config={skillConfig}
-                className="h-[300px] w-[340px]"
-              >
-                <RadarChart
-                  data={skillData}
-                  margin={{ top: 10, right: 20, left: 20, bottom: 10 }}
-                >
+              <ChartContainer config={skillConfig} className="h-[300px] w-[340px]">
+                <RadarChart data={skillData} margin={{ top: 10, right: 20, left: 20, bottom: 10 }}>
                   <PolarGrid stroke="var(--border)" strokeOpacity={0.4} />
                   <PolarAngleAxis dataKey="skill" tick={{ fontSize: 11 }} />
-                  <PolarRadiusAxis
-                    domain={[0, 100]}
-                    tick={false}
-                    axisLine={false}
-                  />
+                  <PolarRadiusAxis domain={[0, 100]} tick={false} axisLine={false} />
                   <Radar
                     name="Score"
                     dataKey="value"
@@ -134,11 +117,7 @@ export default function RadarChartsPage() {
                     strokeWidth={2}
                     dot={{ r: 3, fill: "var(--chart-1)" }}
                   />
-                  <ChartTooltip
-                    content={
-                      <ChartTooltipContent formatter={(v) => `${v}/100`} />
-                    }
-                  />
+                  <ChartTooltip content={<ChartTooltipContent formatter={(v) => `${v}/100`} />} />
                 </RadarChart>
               </ChartContainer>
             </div>
@@ -150,12 +129,10 @@ export default function RadarChartsPage() {
           <CardHeader>
             <div className="flex items-start justify-between gap-3">
               <div>
-                <CardHeaderTitle>
-                  Multi-Series Radar
-                </CardHeaderTitle>
+                <CardHeaderTitle>Multi-Series Radar</CardHeaderTitle>
                 <CardHeaderSubtitle>
-                  Two teams plotted on the same axes — overlapping polygons make
-                  it immediately clear where each team leads or lags.
+                  Two teams plotted on the same axes — overlapping polygons make it immediately clear where each team
+                  leads or lags.
                 </CardHeaderSubtitle>
               </div>
               <SimpleBadge variant="default" className="shrink-0 mt-px">
@@ -165,21 +142,11 @@ export default function RadarChartsPage() {
           </CardHeader>
           <CardPanel>
             <div className="p-5 flex justify-center">
-              <ChartContainer
-                config={teamConfig}
-                className="h-[300px] w-[340px]"
-              >
-                <RadarChart
-                  data={teamCompareData}
-                  margin={{ top: 10, right: 20, left: 20, bottom: 10 }}
-                >
+              <ChartContainer config={teamConfig} className="h-[300px] w-[340px]">
+                <RadarChart data={teamCompareData} margin={{ top: 10, right: 20, left: 20, bottom: 10 }}>
                   <PolarGrid stroke="var(--border)" strokeOpacity={0.4} />
                   <PolarAngleAxis dataKey="dimension" tick={{ fontSize: 11 }} />
-                  <PolarRadiusAxis
-                    domain={[0, 100]}
-                    tick={false}
-                    axisLine={false}
-                  />
+                  <PolarRadiusAxis domain={[0, 100]} tick={false} axisLine={false} />
                   <Radar
                     name="teamA"
                     dataKey="teamA"
@@ -196,11 +163,7 @@ export default function RadarChartsPage() {
                     strokeWidth={2}
                     dot={{ r: 3, fill: "var(--chart-2)" }}
                   />
-                  <ChartTooltip
-                    content={
-                      <ChartTooltipContent formatter={(v) => `${v}/100`} />
-                    }
-                  />
+                  <ChartTooltip content={<ChartTooltipContent formatter={(v) => `${v}/100`} />} />
                 </RadarChart>
               </ChartContainer>
             </div>
@@ -208,14 +171,8 @@ export default function RadarChartsPage() {
           <CardFooter>
             <div className="flex justify-center gap-6 w-full">
               {(["teamA", "teamB"] as const).map((key) => (
-                <div
-                  key={key}
-                  className="flex items-center gap-1.5 text-xs text-muted-foreground"
-                >
-                  <span
-                    className="h-2.5 w-2.5 rounded-full shrink-0"
-                    style={{ background: teamConfig[key].color }}
-                  />
+                <div key={key} className="flex items-center gap-1.5 text-xs text-muted-foreground">
+                  <span className="h-2.5 w-2.5 rounded-full shrink-0" style={{ background: teamConfig[key].color }} />
                   {teamConfig[key].label}
                 </div>
               ))}
@@ -230,9 +187,8 @@ export default function RadarChartsPage() {
               <div>
                 <CardHeaderTitle>Filled Radar</CardHeaderTitle>
                 <CardHeaderSubtitle>
-                  Current vs previous period with semi-transparent fills — the
-                  overlap area shows retained performance while gaps reveal
-                  gains or regressions.
+                  Current vs previous period with semi-transparent fills — the overlap area shows retained performance
+                  while gaps reveal gains or regressions.
                 </CardHeaderSubtitle>
               </div>
               <SimpleBadge variant="blue" className="shrink-0 mt-px">
@@ -242,21 +198,11 @@ export default function RadarChartsPage() {
           </CardHeader>
           <CardPanel>
             <div className="p-5 flex justify-center">
-              <ChartContainer
-                config={filledConfig}
-                className="h-[300px] w-[340px]"
-              >
-                <RadarChart
-                  data={filledData}
-                  margin={{ top: 10, right: 20, left: 20, bottom: 10 }}
-                >
+              <ChartContainer config={filledConfig} className="h-[300px] w-[340px]">
+                <RadarChart data={filledData} margin={{ top: 10, right: 20, left: 20, bottom: 10 }}>
                   <PolarGrid stroke="var(--border)" strokeOpacity={0.4} />
                   <PolarAngleAxis dataKey="axis" tick={{ fontSize: 11 }} />
-                  <PolarRadiusAxis
-                    domain={[0, 100]}
-                    tick={false}
-                    axisLine={false}
-                  />
+                  <PolarRadiusAxis domain={[0, 100]} tick={false} axisLine={false} />
                   <Radar
                     name="previous"
                     dataKey="previous"
@@ -273,11 +219,7 @@ export default function RadarChartsPage() {
                     fillOpacity={0.25}
                     strokeWidth={2}
                   />
-                  <ChartTooltip
-                    content={
-                      <ChartTooltipContent formatter={(v) => `${v}/100`} />
-                    }
-                  />
+                  <ChartTooltip content={<ChartTooltipContent formatter={(v) => `${v}/100`} />} />
                 </RadarChart>
               </ChartContainer>
             </div>
@@ -285,14 +227,8 @@ export default function RadarChartsPage() {
           <CardFooter>
             <div className="flex justify-center gap-6 w-full">
               {(["current", "previous"] as const).map((key) => (
-                <div
-                  key={key}
-                  className="flex items-center gap-1.5 text-xs text-muted-foreground"
-                >
-                  <span
-                    className="h-2.5 w-2.5 rounded-full shrink-0"
-                    style={{ background: filledConfig[key].color }}
-                  />
+                <div key={key} className="flex items-center gap-1.5 text-xs text-muted-foreground">
+                  <span className="h-2.5 w-2.5 rounded-full shrink-0" style={{ background: filledConfig[key].color }} />
                   {filledConfig[key].label}
                 </div>
               ))}

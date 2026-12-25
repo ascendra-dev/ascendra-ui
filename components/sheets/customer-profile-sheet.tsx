@@ -1,6 +1,29 @@
 "use client";
 
-import { Button, Item, ItemActions, ItemContent, ItemTitle, NameAvatar, Sheet, SheetBody, SheetClose, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetKey, SheetProperties, SheetSection, SheetSectionHeader, SheetTitle, SheetTrigger, SheetValue, SimpleBadge, StatusDot } from "@/ascendra-ui";
+import {
+  Button,
+  Item,
+  ItemActions,
+  ItemContent,
+  ItemTitle,
+  NameAvatar,
+  Sheet,
+  SheetBody,
+  SheetClose,
+  SheetContent,
+  SheetDescription,
+  SheetFooter,
+  SheetHeader,
+  SheetKey,
+  SheetProperties,
+  SheetSection,
+  SheetSectionHeader,
+  SheetTitle,
+  SheetTrigger,
+  SheetValue,
+  SimpleBadge,
+  StatusDot,
+} from "@/ascendra-ui";
 
 const recentActivity = [
   { event: "Upgraded to Pro plan", time: "3 days ago" },
@@ -66,9 +89,7 @@ export default function CustomerProfileSheet() {
                   <ItemTitle>{item.event}</ItemTitle>
                 </ItemContent>
                 <ItemActions>
-                  <span className="shrink-0 text-xs text-muted-foreground">
-                    {item.time}
-                  </span>
+                  <span className="shrink-0 text-xs text-muted-foreground">{item.time}</span>
                 </ItemActions>
               </Item>
             ))}

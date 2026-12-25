@@ -7,12 +7,9 @@ import type { FormComplexity } from "@/lib/types";
 import { LuArrowLeft, LuArrowRight } from "react-icons/lu";
 
 const complexityColor: Record<FormComplexity, string> = {
-  Simple:
-    "bg-green-500/10 text-green-700 ring-green-500/20 dark:text-green-400 dark:ring-green-500/30",
-  Medium:
-    "bg-amber-500/10 text-amber-700 ring-amber-500/20 dark:text-amber-400 dark:ring-amber-500/30",
-  Complex:
-    "bg-purple-500/10 text-purple-700 ring-purple-500/20 dark:text-purple-400 dark:ring-purple-500/30",
+  Simple: "bg-green-500/10 text-green-700 ring-green-500/20 dark:text-green-400 dark:ring-green-500/30",
+  Medium: "bg-amber-500/10 text-amber-700 ring-amber-500/20 dark:text-amber-400 dark:ring-amber-500/30",
+  Complex: "bg-purple-500/10 text-purple-700 ring-purple-500/20 dark:text-purple-400 dark:ring-purple-500/30",
 };
 
 const ALL_COMPLEXITIES: FormComplexity[] = ["Simple", "Medium", "Complex"];
@@ -21,9 +18,7 @@ export default function FormsGalleryPage() {
   const [activeComplexity, setActiveComplexity] = useState<FormComplexity | "All">("All");
 
   const filtered =
-    activeComplexity === "All"
-      ? formsConfig
-      : formsConfig.filter((f) => f.complexity === activeComplexity);
+    activeComplexity === "All" ? formsConfig : formsConfig.filter((f) => f.complexity === activeComplexity);
 
   return (
     <>
@@ -42,17 +37,12 @@ export default function FormsGalleryPage() {
           <span className="h-1.5 w-1.5 rounded-full bg-primary" />
           Sample Forms
         </div>
-        <h1 className="mb-3 text-2xl font-semibold tracking-tight text-foreground">
-          Form Gallery
-        </h1>
+        <h1 className="mb-3 text-2xl font-semibold tracking-tight text-foreground">Form Gallery</h1>
         <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground">
           A curated set of{" "}
-          <span className="text-foreground font-medium">
-            {formsConfig.length} production-grade forms
-          </span>{" "}
-          spanning multiple business domains and layouts — from a simple contact
-          form to a multi-step onboarding stepper. Each form is fully interactive
-          and built exclusively with components from this design system.
+          <span className="text-foreground font-medium">{formsConfig.length} production-grade forms</span> spanning
+          multiple business domains and layouts — from a simple contact form to a multi-step onboarding stepper. Each
+          form is fully interactive and built exclusively with components from this design system.
         </p>
       </div>
 
@@ -74,9 +64,7 @@ export default function FormsGalleryPage() {
           },
         ].map(({ label, value }) => (
           <div key={label} className="flex flex-col gap-0.5">
-            <span className="text-2xl font-semibold text-foreground">
-              {value}
-            </span>
+            <span className="text-2xl font-semibold text-foreground">{value}</span>
             <span className="text-xs text-muted-foreground">{label}</span>
           </div>
         ))}
@@ -111,9 +99,7 @@ export default function FormsGalleryPage() {
             <div className="flex items-start justify-between gap-3">
               <div className="flex flex-col gap-1">
                 <span className="font-medium text-foreground">{form.name}</span>
-                <span className="text-xs text-muted-foreground">
-                  {form.domain}
-                </span>
+                <span className="text-xs text-muted-foreground">{form.domain}</span>
               </div>
               <div className="flex shrink-0 items-center gap-2">
                 <span
@@ -125,14 +111,10 @@ export default function FormsGalleryPage() {
             </div>
 
             {/* Description */}
-            <p className="text-xs leading-relaxed text-muted-foreground line-clamp-2">
-              {form.description}
-            </p>
+            <p className="text-xs leading-relaxed text-muted-foreground line-clamp-2">{form.description}</p>
 
             {/* Layout tag */}
-            <p className="text-[0.6875rem] text-muted-foreground/70 italic">
-              {form.layout}
-            </p>
+            <p className="text-[0.6875rem] text-muted-foreground/70 italic">{form.layout}</p>
 
             {/* Components */}
             <div className="flex flex-wrap gap-1.5">

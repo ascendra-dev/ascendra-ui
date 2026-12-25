@@ -104,14 +104,7 @@ const PRIORITIES = [
   { value: "critical", label: "Critical" },
 ];
 
-const CLIENTS = [
-  "Acme Corp",
-  "Globex Corporation",
-  "Initech",
-  "Umbrella Ltd",
-  "Stark Industries",
-  "Wayne Enterprises",
-];
+const CLIENTS = ["Acme Corp", "Globex Corporation", "Initech", "Umbrella Ltd", "Stark Industries", "Wayne Enterprises"];
 
 const VISIBILITY_OPTIONS = [
   { value: "public", label: "Public" },
@@ -119,14 +112,7 @@ const VISIBILITY_OPTIONS = [
   { value: "team-only", label: "Team only" },
 ];
 
-const TEAM_MEMBERS = [
-  "Alice Chen",
-  "Bob Martinez",
-  "Carol Lee",
-  "David Kim",
-  "Emily Watson",
-  "Frank Zhou",
-];
+const TEAM_MEMBERS = ["Alice Chen", "Bob Martinez", "Carol Lee", "David Kim", "Emily Watson", "Frank Zhou"];
 
 const BUDGET_TYPES = [
   { value: "fixed-price", label: "Fixed price" },
@@ -197,9 +183,7 @@ export default function ProjectKickoffForm() {
       <PageHeader>
         <PageHeaderGroup>
           <PageTitle>New Project</PageTitle>
-          <PageSubtitle>
-            Set up a new project. You can update these details at any time.
-          </PageSubtitle>
+          <PageSubtitle>Set up a new project. You can update these details at any time.</PageSubtitle>
         </PageHeaderGroup>
       </PageHeader>
 
@@ -208,17 +192,15 @@ export default function ProjectKickoffForm() {
           <PageContent>
             <MainContent>
               <SimpleAlert>
-                Projects are visible to all members of your organization by
-                default. Change visibility in Section 1 to restrict access.
+                Projects are visible to all members of your organization by default. Change visibility in Section 1 to
+                restrict access.
               </SimpleAlert>
 
               {/* ── Section 1: Project Basics ──────────────────────────── */}
               <Card>
                 <CardHeader>
                   <CardHeaderTitle>Project Basics</CardHeaderTitle>
-                  <CardHeaderSubtitle>
-                    Define the core identity and classification of this project.
-                  </CardHeaderSubtitle>
+                  <CardHeaderSubtitle>Define the core identity and classification of this project.</CardHeaderSubtitle>
                 </CardHeader>
 
                 <CardPanel>
@@ -227,9 +209,7 @@ export default function ProjectKickoffForm() {
                     <FieldSet>
                       <FieldGrid>
                         <Field>
-                          <FieldLabel htmlFor="project-name">
-                            Project Name
-                          </FieldLabel>
+                          <FieldLabel htmlFor="project-name">Project Name</FieldLabel>
                           <Controller
                             name="name"
                             control={control}
@@ -245,16 +225,11 @@ export default function ProjectKickoffForm() {
                               />
                             )}
                           />
-                          <FieldHint
-                            error={errors.name as { message?: string }}
-                            mandatory
-                          />
+                          <FieldHint error={errors.name as { message?: string }} mandatory />
                         </Field>
 
                         <Field>
-                          <FieldLabel htmlFor="project-code">
-                            Project Code
-                          </FieldLabel>
+                          <FieldLabel htmlFor="project-code">Project Code</FieldLabel>
                           <Controller
                             name="code"
                             control={control}
@@ -336,16 +311,11 @@ export default function ProjectKickoffForm() {
                               </Select>
                             )}
                           />
-                          <FieldHint
-                            error={errors.status as { message?: string }}
-                            mandatory
-                          />
+                          <FieldHint error={errors.status as { message?: string }} mandatory />
                         </Field>
 
                         <Field>
-                          <FieldLabel htmlFor="proj-priority">
-                            Priority
-                          </FieldLabel>
+                          <FieldLabel htmlFor="proj-priority">Priority</FieldLabel>
                           <Controller
                             name="priority"
                             control={control}
@@ -376,10 +346,7 @@ export default function ProjectKickoffForm() {
                               </Select>
                             )}
                           />
-                          <FieldHint
-                            error={errors.priority as { message?: string }}
-                            mandatory
-                          />
+                          <FieldHint error={errors.priority as { message?: string }} mandatory />
                         </Field>
                       </FieldGrid>
                     </FieldSet>
@@ -391,18 +358,12 @@ export default function ProjectKickoffForm() {
                       <FieldSet>
                         <FieldGrid>
                           <Field>
-                            <FieldLabel htmlFor="client">
-                              Client / Company
-                            </FieldLabel>
+                            <FieldLabel htmlFor="client">Client / Company</FieldLabel>
                             <Controller
                               name="client"
                               control={control}
                               render={({ field: f }) => (
-                                <Combobox
-                                  items={CLIENTS}
-                                  value={f.value}
-                                  onValueChange={(v) => f.onChange(v)}
-                                >
+                                <Combobox items={CLIENTS} value={f.value} onValueChange={(v) => f.onChange(v)}>
                                   <ComboboxInput
                                     id="client"
                                     placeholder="Search client…"
@@ -411,9 +372,7 @@ export default function ProjectKickoffForm() {
                                   />
                                   <ComboboxContent>
                                     <ComboboxList>
-                                      <ComboboxEmpty>
-                                        No results found.
-                                      </ComboboxEmpty>
+                                      <ComboboxEmpty>No results found.</ComboboxEmpty>
                                       <ComboboxCollection>
                                         {(c: string) => (
                                           <ComboboxItem key={c} value={c}>
@@ -441,30 +400,14 @@ export default function ProjectKickoffForm() {
                               value={f.value}
                               onValueChange={f.onChange}
                               onBlurCapture={(e: React.FocusEvent) => {
-                                if (
-                                  !e.currentTarget.contains(
-                                    e.relatedTarget as Node,
-                                  )
-                                )
-                                  f.onBlur();
+                                if (!e.currentTarget.contains(e.relatedTarget as Node)) f.onBlur();
                               }}
                               className="flex gap-4"
                             >
                               {VISIBILITY_OPTIONS.map((opt) => (
-                                <Field
-                                  key={opt.value}
-                                  orientation="horizontal"
-                                  className="w-auto items-center"
-                                >
-                                  <RadioGroupItem
-                                    value={opt.value}
-                                    id={`vis-${opt.value}`}
-                                    className="mb-1"
-                                  />
-                                  <FieldLabel
-                                    htmlFor={`vis-${opt.value}`}
-                                    className="cursor-pointer font-normal"
-                                  >
+                                <Field key={opt.value} orientation="horizontal" className="w-auto items-center">
+                                  <RadioGroupItem value={opt.value} id={`vis-${opt.value}`} className="mb-1" />
+                                  <FieldLabel htmlFor={`vis-${opt.value}`} className="cursor-pointer font-normal">
                                     {opt.label}
                                   </FieldLabel>
                                 </Field>
@@ -472,10 +415,7 @@ export default function ProjectKickoffForm() {
                             </RadioGroup>
                           )}
                         />
-                        <FieldHint
-                          error={errors.visibility as { message?: string }}
-                          mandatory
-                        />
+                        <FieldHint error={errors.visibility as { message?: string }} mandatory />
                       </FieldSet>
                     </FieldGroup>
                   </CardPanelItem>
@@ -486,9 +426,7 @@ export default function ProjectKickoffForm() {
               <Card>
                 <CardHeader>
                   <CardHeaderTitle>Team</CardHeaderTitle>
-                  <CardHeaderSubtitle>
-                    Assign an owner and invite team members to collaborate.
-                  </CardHeaderSubtitle>
+                  <CardHeaderSubtitle>Assign an owner and invite team members to collaborate.</CardHeaderSubtitle>
                 </CardHeader>
 
                 <CardPanel>
@@ -500,11 +438,7 @@ export default function ProjectKickoffForm() {
                         name="owner"
                         control={control}
                         render={({ field: f }) => (
-                          <Combobox
-                            items={TEAM_MEMBERS}
-                            value={f.value}
-                            onValueChange={(v) => f.onChange(v)}
-                          >
+                          <Combobox items={TEAM_MEMBERS} value={f.value} onValueChange={(v) => f.onChange(v)}>
                             <ComboboxInput
                               id="owner"
                               placeholder="Search team member…"
@@ -526,10 +460,7 @@ export default function ProjectKickoffForm() {
                           </Combobox>
                         )}
                       />
-                      <FieldHint
-                        error={errors.owner as { message?: string }}
-                        mandatory
-                      />
+                      <FieldHint error={errors.owner as { message?: string }} mandatory />
                     </Field>
                   </CardPanelItem>
 
@@ -558,9 +489,7 @@ export default function ProjectKickoffForm() {
                   {/* Panel Item 3 — External */}
                   <CardPanelItem>
                     <Field>
-                      <FieldLabel htmlFor="external-stakeholders">
-                        External Stakeholders
-                      </FieldLabel>
+                      <FieldLabel htmlFor="external-stakeholders">External Stakeholders</FieldLabel>
                       <Controller
                         name="externalStakeholders"
                         control={control}
@@ -580,28 +509,21 @@ export default function ProjectKickoffForm() {
                   </CardPanelItem>
                 </CardPanel>
 
-                <CardFooter>
-                  Team members will receive an email invitation when the project
-                  is created.
-                </CardFooter>
+                <CardFooter>Team members will receive an email invitation when the project is created.</CardFooter>
               </Card>
 
               {/* ── Section 3: Timeline & Budget ───────────────────────── */}
               <Card>
                 <CardHeader>
                   <CardHeaderTitle>Timeline &amp; Budget</CardHeaderTitle>
-                  <CardHeaderSubtitle>
-                    Set project dates, budget, and define key milestones.
-                  </CardHeaderSubtitle>
+                  <CardHeaderSubtitle>Set project dates, budget, and define key milestones.</CardHeaderSubtitle>
                 </CardHeader>
 
                 <CardPanel>
                   {/* Panel Item 1 — Timeline */}
                   <CardPanelItem>
                     <Field>
-                      <FieldLabel htmlFor="project-dates">
-                        Project Dates
-                      </FieldLabel>
+                      <FieldLabel htmlFor="project-dates">Project Dates</FieldLabel>
                       <Controller
                         name="dateRange"
                         control={control}
@@ -615,10 +537,7 @@ export default function ProjectKickoffForm() {
                           />
                         )}
                       />
-                      <FieldHint
-                        error={errors.dateRange as { message?: string }}
-                        mandatory
-                      />
+                      <FieldHint error={errors.dateRange as { message?: string }} mandatory />
                     </Field>
                   </CardPanelItem>
 
@@ -651,9 +570,7 @@ export default function ProjectKickoffForm() {
                         </Field>
 
                         <Field>
-                          <FieldLabel htmlFor="budget-type">
-                            Budget Type
-                          </FieldLabel>
+                          <FieldLabel htmlFor="budget-type">Budget Type</FieldLabel>
                           <Controller
                             name="budgetType"
                             control={control}
@@ -665,10 +582,7 @@ export default function ProjectKickoffForm() {
                                   if (!open) f.onBlur();
                                 }}
                               >
-                                <SelectTrigger
-                                  id="budget-type"
-                                  className="w-full"
-                                >
+                                <SelectTrigger id="budget-type" className="w-full">
                                   <SelectValue placeholder="Select type…" />
                                 </SelectTrigger>
                                 <SelectContent>
@@ -693,9 +607,7 @@ export default function ProjectKickoffForm() {
                   <CardPanelItem>
                     <FieldSet>
                       <Field>
-                        <FieldLabel htmlFor="hourly-rate">
-                          Hourly Rate
-                        </FieldLabel>
+                        <FieldLabel htmlFor="hourly-rate">Hourly Rate</FieldLabel>
                         <Controller
                           name="hourlyRate"
                           control={control}
@@ -725,20 +637,9 @@ export default function ProjectKickoffForm() {
                         name="billable"
                         control={control}
                         render={({ field: f }) => (
-                          <Field
-                            orientation="horizontal"
-                            className="items-baseline"
-                          >
-                            <Checkbox
-                              id="billable"
-                              checked={f.value}
-                              onCheckedChange={f.onChange}
-                              onBlur={f.onBlur}
-                            />
-                            <FieldLabel
-                              htmlFor="billable"
-                              className="cursor-pointer font-normal"
-                            >
+                          <Field orientation="horizontal" className="items-baseline">
+                            <Checkbox id="billable" checked={f.value} onCheckedChange={f.onChange} onBlur={f.onBlur} />
+                            <FieldLabel htmlFor="billable" className="cursor-pointer font-normal">
                               This project is billable to the client
                             </FieldLabel>
                           </Field>
@@ -757,20 +658,14 @@ export default function ProjectKickoffForm() {
                           name={name}
                           control={control}
                           render={({ field: f }) => (
-                            <Field
-                              orientation="horizontal"
-                              className="items-baseline"
-                            >
+                            <Field orientation="horizontal" className="items-baseline">
                               <Checkbox
                                 id={`milestone-${name}`}
                                 checked={f.value}
                                 onCheckedChange={f.onChange}
                                 onBlur={f.onBlur}
                               />
-                              <FieldLabel
-                                htmlFor={`milestone-${name}`}
-                                className="cursor-pointer font-normal"
-                              >
+                              <FieldLabel htmlFor={`milestone-${name}`} className="cursor-pointer font-normal">
                                 {label}
                               </FieldLabel>
                             </Field>
@@ -784,8 +679,8 @@ export default function ProjectKickoffForm() {
                 <CardFooter>
                   <CardFooterIcon icon={LuInfo} />
                   <span>
-                    Budget alerts are sent when spending reaches{" "}
-                    <strong>80%</strong> and <strong>100%</strong> of the total.
+                    Budget alerts are sent when spending reaches <strong>80%</strong> and <strong>100%</strong> of the
+                    total.
                   </span>
                 </CardFooter>
               </Card>

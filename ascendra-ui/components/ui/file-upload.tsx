@@ -132,16 +132,24 @@ function FileUploadDropzone({
         role="button"
         tabIndex={disabled ? -1 : 0}
         aria-disabled={disabled}
-        onDragOver={(e) => { e.preventDefault(); if (!disabled) setState("dragover"); }}
+        onDragOver={(e) => {
+          e.preventDefault();
+          if (!disabled) setState("dragover");
+        }}
         onDragLeave={() => setState("idle")}
         onDrop={handleDrop}
         onClick={() => !disabled && inputRef.current?.click()}
-        onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") inputRef.current?.click(); }}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" || e.key === " ") inputRef.current?.click();
+        }}
         className={cn(
           "relative flex h-full cursor-pointer flex-col items-center justify-start gap-3 rounded-xl border border-dashed p-8 text-center transition-all duration-150 outline-none",
           "bg-white dark:bg-transparent",
           // Idle
-          !isDragover && !isSuccess && !isError && "border-border dark:border-foreground/15 hover:border-foreground/40 dark:hover:border-foreground/30 hover:bg-muted/30 focus-visible:border-primary",
+          !isDragover &&
+            !isSuccess &&
+            !isError &&
+            "border-border dark:border-foreground/15 hover:border-foreground/40 dark:hover:border-foreground/30 hover:bg-muted/30 focus-visible:border-primary",
           // Dragover
           isDragover && "border-primary bg-primary/5 scale-[1.01]",
           // Success
@@ -157,21 +165,20 @@ function FileUploadDropzone({
           disabled && "cursor-not-allowed",
         )}
       >
-        <div
-          className={cn(
-            "flex flex-col items-center gap-3",
-            disabled && "opacity-50",
-          )}
-        >
+        <div className={cn("flex flex-col items-center gap-3", disabled && "opacity-50")}>
           {isSuccess ? (
             <CheckCircle2 className="size-8 text-positive" />
           ) : isError ? (
             <AlertCircle className="size-8 text-destructive" />
           ) : (
-            <div className={cn(
-              "flex size-12 items-center justify-center rounded-lg ring-1 ring-inset transition-colors",
-              isDragover ? "ring-primary/40 bg-primary/10 text-primary-text" : "ring-border bg-gray-700/4 text-foreground",
-            )}>
+            <div
+              className={cn(
+                "flex size-12 items-center justify-center rounded-lg ring-1 ring-inset transition-colors",
+                isDragover
+                  ? "ring-primary/40 bg-primary/10 text-primary-text"
+                  : "ring-border bg-gray-700/4 text-foreground",
+              )}
+            >
               <Upload className="size-5" />
             </div>
           )}
@@ -180,10 +187,7 @@ function FileUploadDropzone({
             {isSuccess ? (
               <>
                 <p className="text-sm font-medium text-positive dark:text-emerald-400">
-                  {successLabel ??
-                    (files.length === 1
-                      ? files[0].name
-                      : `${files.length} files uploaded`)}
+                  {successLabel ?? (files.length === 1 ? files[0].name : `${files.length} files uploaded`)}
                 </p>
                 <p className="text-xs text-muted-foreground">Upload complete</p>
               </>
@@ -221,7 +225,10 @@ function FileUploadDropzone({
         {isSuccess && onSuccessDownload && (
           <button
             type="button"
-            onClick={(e) => { e.stopPropagation(); onSuccessDownload(); }}
+            onClick={(e) => {
+              e.stopPropagation();
+              onSuccessDownload();
+            }}
             className="cursor-pointer text-xs text-muted-foreground underline-offset-2 hover:text-foreground hover:underline"
           >
             Download
@@ -288,7 +295,10 @@ function FileUploadButton({
     if (!incoming) return;
     const arr = Array.from(incoming);
     const errs = validateFiles(arr, accept, maxSize);
-    if (errs.length) { setError(errs[0]); return; }
+    if (errs.length) {
+      setError(errs[0]);
+      return;
+    }
     setFiles(arr);
     setError(null);
     onFiles?.(arr);
@@ -312,17 +322,16 @@ function FileUploadButton({
         </Button>
 
         <span className="text-sm text-muted-foreground">
-          {isSuccess
-            ? files.length === 1
-              ? files[0].name
-              : `${files.length} files selected`
-            : "No file chosen"}
+          {isSuccess ? (files.length === 1 ? files[0].name : `${files.length} files selected`) : "No file chosen"}
         </span>
 
         {isSuccess && (
           <button
             type="button"
-            onClick={() => { setFiles([]); if (inputRef.current) inputRef.current.value = ""; }}
+            onClick={() => {
+              setFiles([]);
+              if (inputRef.current) inputRef.current.value = "";
+            }}
             className="text-muted-foreground hover:text-foreground transition-colors"
             aria-label="Clear selection"
           >
@@ -331,9 +340,7 @@ function FileUploadButton({
         )}
       </div>
 
-      {isError && (
-        <p className="text-xs text-destructive">{effectiveError}</p>
-      )}
+      {isError && <p className="text-xs text-destructive">{effectiveError}</p>}
 
       <input
         ref={inputRef}
@@ -370,7 +377,10 @@ function FileUploadInline({
     if (!incoming) return;
     const arr = Array.from(incoming);
     const errs = validateFiles(arr, accept, maxSize);
-    if (errs.length) { setError(errs[0]); return; }
+    if (errs.length) {
+      setError(errs[0]);
+      return;
+    }
     setFiles(arr);
     setError(null);
     onFiles?.(arr);
@@ -397,10 +407,7 @@ function FileUploadInline({
         )}
       >
         {files.map((f, i) => (
-          <span
-            key={i}
-            className="inline-flex items-center gap-1 rounded-md bg-muted px-1.5 py-0.5 text-xs"
-          >
+          <span key={i} className="inline-flex items-center gap-1 rounded-md bg-muted px-1.5 py-0.5 text-xs">
             <FileIcon className="size-3 text-muted-foreground shrink-0" />
             <span className="max-w-30 truncate">{f.name}</span>
             <button
@@ -424,9 +431,7 @@ function FileUploadInline({
         </button>
       </div>
 
-      {isError && (
-        <p className="text-xs text-destructive">{effectiveError}</p>
-      )}
+      {isError && <p className="text-xs text-destructive">{effectiveError}</p>}
 
       <input
         ref={inputRef}

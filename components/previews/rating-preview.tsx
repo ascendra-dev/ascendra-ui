@@ -15,9 +15,7 @@ function InteractiveRating() {
     <div className="flex flex-col items-center gap-3">
       <Rating rating={value} onChange={setValue} size="lg" color="amber" />
       <p className="text-xs text-muted-foreground">
-        {value > 0
-          ? `You rated this ${value} star${value !== 1 ? "s" : ""}`
-          : "Click a star to rate"}
+        {value > 0 ? `You rated this ${value} star${value !== 1 ? "s" : ""}` : "Click a star to rate"}
       </p>
     </div>
   );
@@ -42,9 +40,7 @@ export function RatingDocContent() {
         <div className="space-y-3">
           <h3 className="text-sm font-medium text-foreground">Sizes</h3>
           <p className="text-xs text-muted-foreground">
-            Five sizes from{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">xs</code>{" "}
-            to{" "}
+            Five sizes from <code className="rounded bg-muted px-1 font-mono text-xs">xs</code> to{" "}
             <code className="rounded bg-muted px-1 font-mono text-xs">xl</code>.
           </p>
           <ComponentPreview
@@ -69,9 +65,8 @@ export function RatingDocContent() {
         <div className="space-y-3">
           <h3 className="text-sm font-medium text-foreground">Colors</h3>
           <p className="text-xs text-muted-foreground">
-            Seven color options — the{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">default</code>{" "}
-            variant uses the theme&apos;s chart accent color.
+            Seven color options — the <code className="rounded bg-muted px-1 font-mono text-xs">default</code> variant
+            uses the theme&apos;s chart accent color.
           </p>
           <ComponentPreview
             align="start"
@@ -120,14 +115,9 @@ export function RatingDocContent() {
         <div className="space-y-3">
           <h3 className="text-sm font-medium text-foreground">Precision</h3>
           <p className="text-xs text-muted-foreground">
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              half
-            </code>{" "}
-            renders fractional values as half-filled stars.{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              full
-            </code>{" "}
-            snaps to whole stars.
+            <code className="rounded bg-muted px-1 font-mono text-xs">half</code> renders fractional values as
+            half-filled stars. <code className="rounded bg-muted px-1 font-mono text-xs">full</code> snaps to whole
+            stars.
           </p>
           <ComponentPreview
             align="start"
@@ -137,15 +127,11 @@ export function RatingDocContent() {
             <div className="flex flex-col gap-3">
               <div className="flex items-center gap-3">
                 <Rating rating={3.5} precision="half" />
-                <span className="text-xs text-muted-foreground">
-                  3.5 — half precision
-                </span>
+                <span className="text-xs text-muted-foreground">3.5 — half precision</span>
               </div>
               <div className="flex items-center gap-3">
                 <Rating rating={3.5} precision="full" />
-                <span className="text-xs text-muted-foreground">
-                  3.5 — full precision
-                </span>
+                <span className="text-xs text-muted-foreground">3.5 — full precision</span>
               </div>
             </div>
           </ComponentPreview>
@@ -156,10 +142,7 @@ export function RatingDocContent() {
           <h3 className="text-sm font-medium text-foreground">Show value</h3>
           <p className="text-xs text-muted-foreground">
             Add a numeric label alongside the stars with{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              showValue
-            </code>
-            .
+            <code className="rounded bg-muted px-1 font-mono text-xs">showValue</code>.
           </p>
           <ComponentPreview
             code={`<Rating rating={4.2} showValue />
@@ -176,9 +159,9 @@ export function RatingDocContent() {
         <div className="space-y-3">
           <h3 className="text-sm font-medium text-foreground">Stacked layout</h3>
           <p className="text-xs text-muted-foreground">
-            <code className="rounded bg-muted px-1 font-mono text-xs">layout=&quot;stacked&quot;</code>{" "}
-            places a large numeric value above the stars — useful for scorecards,
-            performance reviews, and any prominent rating display.
+            <code className="rounded bg-muted px-1 font-mono text-xs">layout=&quot;stacked&quot;</code> places a large
+            numeric value above the stars — useful for scorecards, performance reviews, and any prominent rating
+            display.
           </p>
           <ComponentPreview
             code={`<Rating rating={4.2} layout="stacked" showValue size="xl" />
@@ -228,9 +211,8 @@ export function RatingDocContent() {
         <div className="space-y-3">
           <h3 className="text-sm font-medium text-foreground">Custom max</h3>
           <p className="text-xs text-muted-foreground">
-            Use{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">max</code>{" "}
-            to change the total number of stars.
+            Use <code className="rounded bg-muted px-1 font-mono text-xs">max</code> to change the total number of
+            stars.
           </p>
           <ComponentPreview
             code={`<Rating rating={3} max={3} color="green" showValue />
@@ -245,12 +227,8 @@ export function RatingDocContent() {
 
         {/* Fractional showcase */}
         <div className="space-y-3">
-          <h3 className="text-sm font-medium text-foreground">
-            Fractional values
-          </h3>
-          <p className="text-xs text-muted-foreground">
-            Any fractional value is supported, not just 0.5 increments.
-          </p>
+          <h3 className="text-sm font-medium text-foreground">Fractional values</h3>
+          <p className="text-xs text-muted-foreground">Any fractional value is supported, not just 0.5 increments.</p>
           <ComponentPreview
             align="start"
             code={`<Rating rating={1.0} showValue />
@@ -271,16 +249,10 @@ export function RatingDocContent() {
         <div className="space-y-3">
           <h3 className="text-sm font-medium text-foreground">Interactive</h3>
           <p className="text-xs text-muted-foreground">
-            Pass{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              onChange
-            </code>{" "}
-            to enable click-to-rate. Hover previews the selection before
-            committing. Add{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              readOnly
-            </code>{" "}
-            to disable interaction without removing the handler.
+            Pass <code className="rounded bg-muted px-1 font-mono text-xs">onChange</code> to enable click-to-rate.
+            Hover previews the selection before committing. Add{" "}
+            <code className="rounded bg-muted px-1 font-mono text-xs">readOnly</code> to disable interaction without
+            removing the handler.
           </p>
           <ComponentPreview
             code={`const [value, setValue] = useState(0);
@@ -295,33 +267,21 @@ export function RatingDocContent() {
         <div className="space-y-3">
           <h3 className="text-sm font-medium text-foreground">Read-only</h3>
           <p className="text-xs text-muted-foreground">
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              readOnly
-            </code>{" "}
-            disables hover and click even when an{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              onChange
-            </code>{" "}
-            handler is present — useful for conditionally toggling edit mode.
+            <code className="rounded bg-muted px-1 font-mono text-xs">readOnly</code> disables hover and click even when
+            an <code className="rounded bg-muted px-1 font-mono text-xs">onChange</code> handler is present — useful for
+            conditionally toggling edit mode.
           </p>
-          <ComponentPreview
-            code={`<Rating rating={4} onChange={() => {}} readOnly />`}
-          >
+          <ComponentPreview code={`<Rating rating={4} onChange={() => {}} readOnly />`}>
             <Rating rating={4} onChange={() => {}} readOnly />
           </ComponentPreview>
         </div>
 
         {/* In context — e.g. review card */}
         <div className="space-y-3">
-          <h3 className="text-sm font-medium text-foreground">
-            In context — review cards
-          </h3>
+          <h3 className="text-sm font-medium text-foreground">In context — review cards</h3>
           <p className="text-xs text-muted-foreground">
-            Combining{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              showValue
-            </code>{" "}
-            and a compact size for typical review list layouts.
+            Combining <code className="rounded bg-muted px-1 font-mono text-xs">showValue</code> and a compact size for
+            typical review list layouts.
           </p>
           <ComponentPreview
             align="start"

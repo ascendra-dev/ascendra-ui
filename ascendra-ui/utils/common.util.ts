@@ -1,9 +1,8 @@
-import { differenceInCalendarDays, formatDistanceToNow, parseISO } from 'date-fns';
+import { differenceInCalendarDays, formatDistanceToNow, parseISO } from "date-fns";
 
-export const sleep = (ms: number) =>
-  new Promise((resolve) => setTimeout(resolve, ms));
+export const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
-export type DateFormatStyle = 'short' | 'medium' | 'long' | 'month' | 'relative';
+export type DateFormatStyle = "short" | "medium" | "long" | "month" | "relative";
 
 export interface FormatDateTimeOptions {
   /**
@@ -18,17 +17,17 @@ export interface FormatDateTimeOptions {
   relativeFallbackDays?: number;
 }
 
-function formatAbsolute(date: Date, style: Exclude<DateFormatStyle, 'relative'>, time: boolean): string {
+function formatAbsolute(date: Date, style: Exclude<DateFormatStyle, "relative">, time: boolean): string {
   const dateParts: Intl.DateTimeFormatOptions =
-    style === 'short'
-      ? { month: 'short', day: '2-digit' }
-      : style === 'long'
-        ? { month: 'long', day: '2-digit', year: 'numeric' }
-        : style === 'month'
-          ? { month: 'short', year: 'numeric' }
-          : { month: 'short', day: '2-digit', year: 'numeric' };
-  const timeParts: Intl.DateTimeFormatOptions = time ? { hour: 'numeric', minute: '2-digit' } : {};
-  return date.toLocaleString('en-US', { ...dateParts, ...timeParts });
+    style === "short"
+      ? { month: "short", day: "2-digit" }
+      : style === "long"
+        ? { month: "long", day: "2-digit", year: "numeric" }
+        : style === "month"
+          ? { month: "short", year: "numeric" }
+          : { month: "short", day: "2-digit", year: "numeric" };
+  const timeParts: Intl.DateTimeFormatOptions = time ? { hour: "numeric", minute: "2-digit" } : {};
+  return date.toLocaleString("en-US", { ...dateParts, ...timeParts });
 }
 
 /**
@@ -42,18 +41,18 @@ const DATE_ONLY = /^\d{4}-\d{2}-\d{2}$/;
 /** A string as a Date — a date-only one (`YYYY-MM-DD`) is a calendar day, read as local midnight: `new Date()` reads
  *  it as UTC midnight, which west of UTC is the evening before (so "Sep 20" would show as Sep 19). */
 function toDate(value: string | Date): Date {
-  if (typeof value !== 'string') return value;
+  if (typeof value !== "string") return value;
   return DATE_ONLY.test(value) ? parseISO(value) : new Date(value);
 }
 
 export function formatDateTime(value: string | Date, options: FormatDateTimeOptions = {}): string {
-  const { style = 'medium', time = false, relativeFallbackDays = 7 } = options;
+  const { style = "medium", time = false, relativeFallbackDays = 7 } = options;
   const date = toDate(value);
 
-  if (style === 'relative') {
+  if (style === "relative") {
     const daysOld = Math.abs(differenceInCalendarDays(new Date(), date));
     if (daysOld > relativeFallbackDays) {
-      return formatAbsolute(date, 'medium', time);
+      return formatAbsolute(date, "medium", time);
     }
     return formatDistanceToNow(date, { addSuffix: true });
   }
@@ -63,12 +62,12 @@ export function formatDateTime(value: string | Date, options: FormatDateTimeOpti
 
 /** @deprecated Use `formatDateTime(value, { style: 'medium' })` instead. */
 export function formatDate(iso: string): string {
-  return formatDateTime(iso, { style: 'medium' });
+  return formatDateTime(iso, { style: "medium" });
 }
 
-export function formatAmount(amount: number, currency = 'PKR'): string {
-  return new Intl.NumberFormat('en-PK', {
-    style: 'currency',
+export function formatAmount(amount: number, currency = "PKR"): string {
+  return new Intl.NumberFormat("en-PK", {
+    style: "currency",
     currency,
     minimumFractionDigits: 0,
   }).format(amount);
@@ -76,38 +75,34 @@ export function formatAmount(amount: number, currency = 'PKR'): string {
 
 export function formatCount(value: number, compactThreshold = 10_000): string {
   if (value >= compactThreshold) {
-    return new Intl.NumberFormat('en-US', {
-      notation: 'compact',
+    return new Intl.NumberFormat("en-US", {
+      notation: "compact",
       maximumFractionDigits: 1,
     }).format(value);
   }
-  return value.toLocaleString('en-US');
+  return value.toLocaleString("en-US");
 }
 
 export function formatSignedPercent(value: number, decimals = 1): string {
-  const sign = value >= 0 ? '+' : '';
+  const sign = value >= 0 ? "+" : "";
   return `${sign}${value.toFixed(decimals)}%`;
 }
 
 /** @deprecated Use `formatDateTime(value, { style: 'short' })` instead. */
 export function formatShortDate(iso: string): string {
-  return formatDateTime(iso, { style: 'short' });
+  return formatDateTime(iso, { style: "short" });
 }
 
 /** @deprecated Use `formatDateTime(value, { style: 'medium' })` on each endpoint instead. */
 export function formatDateRange(startIso: string, endIso: string): string {
-  if (!startIso || !endIso) return '';
-  return `${formatDateTime(startIso, { style: 'medium' })} – ${formatDateTime(endIso, { style: 'medium' })}`;
+  if (!startIso || !endIso) return "";
+  return `${formatDateTime(startIso, { style: "medium" })} – ${formatDateTime(endIso, { style: "medium" })}`;
 }
 
 function csvCell(value: unknown): string {
-  if (value === null || value === undefined) return '';
+  if (value === null || value === undefined) return "";
   const text =
-    value instanceof Date
-      ? value.toISOString()
-      : typeof value === 'object'
-        ? JSON.stringify(value)
-        : String(value);
+    value instanceof Date ? value.toISOString() : typeof value === "object" ? JSON.stringify(value) : String(value);
   return /[",\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
 }
 
@@ -124,16 +119,13 @@ export interface ObjectsToCsvOptions<T> {
  * `String()`) rather than a type locked in from the first row, so a
  * nullable column still renders correctly across rows.
  */
-export function objectsToCsv<T extends object>(
-  data: T[],
-  options: ObjectsToCsvOptions<T> = {},
-): string {
-  if (!data.length) return '';
+export function objectsToCsv<T extends object>(data: T[], options: ObjectsToCsvOptions<T> = {}): string {
+  if (!data.length) return "";
   const exclude = new Set(options.exclude ?? []);
   const keys = (Object.keys(data[0]) as (keyof T)[]).filter((k) => !exclude.has(k));
   const header = keys.map((k) => csvCell(String(k)));
   const rows = data.map((row) => keys.map((k) => csvCell(row[k])));
-  return [header, ...rows].map((r) => r.join(',')).join('\n');
+  return [header, ...rows].map((r) => r.join(",")).join("\n");
 }
 
 export interface DownloadCsvOptions<T> extends ObjectsToCsvOptions<T> {
@@ -148,25 +140,22 @@ export interface DownloadCsvOptions<T> extends ObjectsToCsvOptions<T> {
 
 /** Inserts a timestamp before the extension, or appends one if there is none. */
 export function timestampFilename(name: string): string {
-  const stamp = new Date().toISOString().replace(/[:.]/g, '-');
-  const dot = name.lastIndexOf('.');
+  const stamp = new Date().toISOString().replace(/[:.]/g, "-");
+  const dot = name.lastIndexOf(".");
   return dot > 0 ? `${name.slice(0, dot)}-${stamp}${name.slice(dot)}` : `${name}-${stamp}`;
 }
 
 /** Builds CSV via `objectsToCsv` and triggers a browser file download. No-ops on an empty array. */
-export function downloadCsv<T extends object>(
-  data: T[],
-  options: DownloadCsvOptions<T> = {},
-): void {
+export function downloadCsv<T extends object>(data: T[], options: DownloadCsvOptions<T> = {}): void {
   if (!data.length) return;
   const csv = objectsToCsv(data, options);
-  downloadBlob(new Blob([csv], { type: 'text/csv' }), timestampFilename(options.filename ?? 'export.csv'));
+  downloadBlob(new Blob([csv], { type: "text/csv" }), timestampFilename(options.filename ?? "export.csv"));
 }
 
 /** Triggers a browser download of `blob` under `filename`. */
 export function downloadBlob(blob: Blob, filename: string): void {
   const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
+  const a = document.createElement("a");
   a.href = url;
   a.download = filename;
   a.click();

@@ -75,7 +75,11 @@ function subscribeTopBars(listener: () => void) {
  */
 function usePopupTopInset() {
   const aboveTopBars = usePopupZIndex() >= TOP_BAR_POPUP_Z;
-  const inset = React.useSyncExternalStore(subscribeTopBars, () => topBarsBottom, () => 0);
+  const inset = React.useSyncExternalStore(
+    subscribeTopBars,
+    () => topBarsBottom,
+    () => 0,
+  );
   return aboveTopBars || inset === 0 ? 0 : inset + TOP_BAR_GAP;
 }
 
@@ -100,7 +104,9 @@ function OverlayPopupLayer({ children }: { children?: React.ReactNode }) {
  */
 function MaximizedPopupLayer({ active, children }: { active: boolean; children?: React.ReactNode }) {
   const inherited = usePopupZIndex();
-  return <PopupLayerContext.Provider value={active ? OVERLAY_POPUP_Z : inherited}>{children}</PopupLayerContext.Provider>;
+  return (
+    <PopupLayerContext.Provider value={active ? OVERLAY_POPUP_Z : inherited}>{children}</PopupLayerContext.Provider>
+  );
 }
 
 export { MaximizedPopupLayer, OverlayPopupLayer, PopupLayer, TopBarPopupLayer, usePopupTopInset, usePopupZIndex };

@@ -31,7 +31,7 @@ const components: ComponentRow[] = [
     keyboard: "na",
     aria: "fail",
     contrast: "na",
-    gap: "Renders as a plain <span> with no aria-label. Screen readers see a colored dot with no meaning. Needs aria-label prop (e.g. aria-label=\"Active\").",
+    gap: 'Renders as a plain <span> with no aria-label. Screen readers see a colored dot with no meaning. Needs aria-label prop (e.g. aria-label="Active").',
     priority: "fix-now",
   },
   {
@@ -56,7 +56,7 @@ const components: ComponentRow[] = [
     keyboard: "na",
     aria: "partial",
     contrast: "pass",
-    gap: "No role=\"alert\" attribute. Screen readers won't announce dynamically inserted alerts automatically.",
+    gap: 'No role="alert" attribute. Screen readers won\'t announce dynamically inserted alerts automatically.',
     priority: "backlog",
   },
   {
@@ -208,7 +208,7 @@ const components: ComponentRow[] = [
     keyboard: "pass",
     aria: "partial",
     contrast: "pass",
-    gap: "Previous/Next icon buttons need aria-label. Current page should have aria-current=\"page\".",
+    gap: 'Previous/Next icon buttons need aria-label. Current page should have aria-current="page".',
     priority: "backlog",
   },
 ];
@@ -243,10 +243,7 @@ export default function AccessibilityPage() {
     <>
       {/* Breadcrumb */}
       <p className="mb-8 text-xs text-muted-foreground">
-        <Link
-          href="/showcase"
-          className="hover:text-foreground transition-colors"
-        >
+        <Link href="/showcase" className="hover:text-foreground transition-colors">
           Overview
         </Link>
         <span className="mx-1.5">/</span>
@@ -257,12 +254,10 @@ export default function AccessibilityPage() {
 
       {/* Heading */}
       <div className="mb-8">
-        <h1 className="mb-1.5 text-2xl font-semibold tracking-tight text-foreground">
-          Accessibility
-        </h1>
+        <h1 className="mb-1.5 text-2xl font-semibold tracking-tight text-foreground">Accessibility</h1>
         <p className="text-sm text-muted-foreground">
-          WCAG 2.1 AA compliance status per component. This is a living document
-          — update it when gaps are fixed or new components are added.
+          WCAG 2.1 AA compliance status per component. This is a living document — update it when gaps are fixed or new
+          components are added.
         </p>
       </div>
 
@@ -274,25 +269,21 @@ export default function AccessibilityPage() {
             <div className="rounded-lg border p-4 space-y-1.5">
               <p className="text-sm font-medium text-foreground">WCAG Target</p>
               <p className="text-sm text-muted-foreground">
-                WCAG 2.1 Level AA. This covers keyboard navigability, sufficient
-                color contrast (4.5:1 for text, 3:1 for UI components), and
-                programmatic labels for all interactive elements.
+                WCAG 2.1 Level AA. This covers keyboard navigability, sufficient color contrast (4.5:1 for text, 3:1 for
+                UI components), and programmatic labels for all interactive elements.
               </p>
             </div>
             <div className="rounded-lg border p-4 space-y-2">
               <p className="text-sm font-medium text-foreground">Column guide</p>
               <ul className="space-y-1 text-xs text-muted-foreground">
                 <li>
-                  <span className="font-medium">Keyboard</span> — focusable,
-                  operable without a mouse
+                  <span className="font-medium">Keyboard</span> — focusable, operable without a mouse
                 </li>
                 <li>
-                  <span className="font-medium">ARIA</span> — correct roles,
-                  labels, and live regions
+                  <span className="font-medium">ARIA</span> — correct roles, labels, and live regions
                 </li>
                 <li>
-                  <span className="font-medium">Contrast</span> — meets 4.5:1
-                  text / 3:1 UI minimum
+                  <span className="font-medium">Contrast</span> — meets 4.5:1 text / 3:1 UI minimum
                 </li>
               </ul>
               <div className="flex flex-wrap gap-2 pt-1">
@@ -309,14 +300,10 @@ export default function AccessibilityPage() {
           <div className="space-y-3">
             <SectionHeader>Fix Now</SectionHeader>
             <p className="text-xs text-muted-foreground">
-              These gaps have the highest impact and lowest fix cost. Address
-              them before shipping to consumers.
+              These gaps have the highest impact and lowest fix cost. Address them before shipping to consumers.
             </p>
             {fixNow.map((item) => (
-              <div
-                key={item.component}
-                className="rounded-lg border border-negative/20 bg-negative/5 p-4"
-              >
+              <div key={item.component} className="rounded-lg border border-negative/20 bg-negative/5 p-4">
                 <div className="flex items-start gap-3">
                   <div className="flex-1">
                     <Link
@@ -368,9 +355,7 @@ export default function AccessibilityPage() {
                 {item.gap && (
                   <div className="border-b bg-muted/30 px-4 pb-3 -mt-px last:border-0">
                     <p className="text-xs text-muted-foreground pl-0">
-                      <span className="font-medium text-foreground/70">
-                        Gap:{" "}
-                      </span>
+                      <span className="font-medium text-foreground/70">Gap: </span>
                       {item.gap}
                       {item.priority === "backlog" && (
                         <span className="ml-2 inline-flex items-center rounded bg-muted px-1.5 py-0.5 font-mono text-[0.6rem] text-muted-foreground">
@@ -391,43 +376,23 @@ export default function AccessibilityPage() {
           <div className="rounded-lg border p-4 space-y-2 text-sm text-muted-foreground">
             <p>
               When you fix a gap, update the component&apos;s row from{" "}
-              <code className="rounded bg-muted px-1 font-mono text-xs">
-                fail
-              </code>{" "}
-              or{" "}
-              <code className="rounded bg-muted px-1 font-mono text-xs">
-                partial
-              </code>{" "}
-              to{" "}
-              <code className="rounded bg-muted px-1 font-mono text-xs">
-                pass
-              </code>{" "}
-              and remove the <code className="rounded bg-muted px-1 font-mono text-xs">gap</code> string.
+              <code className="rounded bg-muted px-1 font-mono text-xs">fail</code> or{" "}
+              <code className="rounded bg-muted px-1 font-mono text-xs">partial</code> to{" "}
+              <code className="rounded bg-muted px-1 font-mono text-xs">pass</code> and remove the{" "}
+              <code className="rounded bg-muted px-1 font-mono text-xs">gap</code> string.
             </p>
             <p>
               When you add a new component, add a row to the{" "}
-              <code className="rounded bg-muted px-1 font-mono text-xs">
-                components
-              </code>{" "}
-              array in{" "}
-              <code className="rounded bg-muted px-1 font-mono text-xs">
-                app/showcase/accessibility/page.tsx
-              </code>
-              . Default to{" "}
-              <code className="rounded bg-muted px-1 font-mono text-xs">
-                partial
-              </code>{" "}
-              for ARIA until it&apos;s been reviewed — don&apos;t leave it blank.
+              <code className="rounded bg-muted px-1 font-mono text-xs">components</code> array in{" "}
+              <code className="rounded bg-muted px-1 font-mono text-xs">app/showcase/accessibility/page.tsx</code>.
+              Default to <code className="rounded bg-muted px-1 font-mono text-xs">partial</code> for ARIA until
+              it&apos;s been reviewed — don&apos;t leave it blank.
             </p>
             <p>
-              For components built on Radix primitives (Dialog, Select, Combobox,
-              DropdownMenu, Tabs), ARIA and keyboard support are provided by
-              Radix and can be marked{" "}
-              <code className="rounded bg-muted px-1 font-mono text-xs">
-                pass
-              </code>{" "}
-              by default unless you&apos;ve overridden the trigger or content
-              structure.
+              For components built on Radix primitives (Dialog, Select, Combobox, DropdownMenu, Tabs), ARIA and keyboard
+              support are provided by Radix and can be marked{" "}
+              <code className="rounded bg-muted px-1 font-mono text-xs">pass</code> by default unless you&apos;ve
+              overridden the trigger or content structure.
             </p>
           </div>
         </div>

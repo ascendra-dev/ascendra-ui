@@ -5,15 +5,12 @@ import { useQueryContext } from "@/ascendra-ui/providers/data-table-query/data-t
 import { PaginationButton } from "@/ascendra-ui/components/common-ui/pagination-button";
 
 export function BatchNavigator() {
-  const { currentBatch, totalBatches, totalBatchesExact, batchLoading, goNextBatch, goPrevBatch } =
-    useQueryContext();
+  const { currentBatch, totalBatches, totalBatchesExact, batchLoading, goNextBatch, goPrevBatch } = useQueryContext();
 
   const atFirst = currentBatch === 1 || !!batchLoading;
   const atLast = (totalBatches !== null && currentBatch >= totalBatches) || !!batchLoading;
   const label =
-    totalBatches !== null && totalBatchesExact
-      ? `Batch ${currentBatch} of ${totalBatches}`
-      : `Batch ${currentBatch}`;
+    totalBatches !== null && totalBatchesExact ? `Batch ${currentBatch} of ${totalBatches}` : `Batch ${currentBatch}`;
   const spinner = <LuLoaderCircle className="size-3.5 animate-spin" />;
   const prevIcon = batchLoading === "prev" ? spinner : <LuChevronLeft className="size-3.5" />;
   const nextIcon = batchLoading === "next" ? spinner : <LuChevronRight className="size-3.5" />;

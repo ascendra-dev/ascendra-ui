@@ -3,19 +3,12 @@
 import Link from "next/link";
 import { LuArrowLeft } from "react-icons/lu";
 import { RadialBarChart, RadialBar, PolarAngleAxis } from "recharts";
-import {
-  ChartContainer,
-  ChartTooltip,
-  ChartTooltipContent,
-  type ChartConfig,
-} from "@/ascendra-ui/shadcn";
+import { ChartContainer, ChartTooltip, ChartTooltipContent, type ChartConfig } from "@/ascendra-ui/shadcn";
 import { Card, CardHeader, CardHeaderSubtitle, CardHeaderTitle, CardPanel, SimpleBadge } from "@/ascendra-ui";
 
 // ─── Data ─────────────────────────────────────────────────────────────────────
 
-const singleProgressData = [
-  { name: "Progress", value: 73, fill: "var(--chart-1)" },
-];
+const singleProgressData = [{ name: "Progress", value: 73, fill: "var(--chart-1)" }];
 
 const multiKpiData = [
   { name: "Revenue", value: 88, fill: "var(--chart-1)" },
@@ -87,12 +80,10 @@ export default function RadialChartsPage() {
           <span className="h-1.5 w-1.5 rounded-full bg-primary" />
           Charts
         </div>
-        <h1 className="mb-3 text-2xl font-semibold tracking-tight text-foreground">
-          Radial & Gauge Charts
-        </h1>
+        <h1 className="mb-3 text-2xl font-semibold tracking-tight text-foreground">Radial & Gauge Charts</h1>
         <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground">
-          Radial charts communicate progress and KPI attainment at a glance.
-          Gauge charts add directional context for health or performance scores.
+          Radial charts communicate progress and KPI attainment at a glance. Gauge charts add directional context for
+          health or performance scores.
         </p>
       </div>
 
@@ -102,12 +93,10 @@ export default function RadialChartsPage() {
           <CardHeader>
             <div className="flex items-start justify-between gap-3">
               <div>
-                <CardHeaderTitle>
-                  Single Progress Ring
-                </CardHeaderTitle>
+                <CardHeaderTitle>Single Progress Ring</CardHeaderTitle>
                 <CardHeaderSubtitle>
-                  One KPI displayed as an arc fill against a track — ideal for
-                  compact dashboard widgets showing goal completion.
+                  One KPI displayed as an arc fill against a track — ideal for compact dashboard widgets showing goal
+                  completion.
                 </CardHeaderSubtitle>
               </div>
               <SimpleBadge variant="default" className="shrink-0 mt-px">
@@ -129,21 +118,9 @@ export default function RadialChartsPage() {
                     data={singleProgressData}
                     barSize={14}
                   >
-                    <PolarAngleAxis
-                      type="number"
-                      domain={[0, 100]}
-                      tick={false}
-                    />
-                    <RadialBar
-                      dataKey="value"
-                      cornerRadius={7}
-                      background={{ fill: "var(--muted)" }}
-                    />
-                    <ChartTooltip
-                      content={
-                        <ChartTooltipContent formatter={(v) => `${v}%`} />
-                      }
-                    />
+                    <PolarAngleAxis type="number" domain={[0, 100]} tick={false} />
+                    <RadialBar dataKey="value" cornerRadius={7} background={{ fill: "var(--muted)" }} />
+                    <ChartTooltip content={<ChartTooltipContent formatter={(v) => `${v}%`} />} />
                     <text
                       x="50%"
                       y="46%"
@@ -179,12 +156,10 @@ export default function RadialChartsPage() {
           <CardHeader>
             <div className="flex items-start justify-between gap-3">
               <div>
-                <CardHeaderTitle>
-                  Multi-Series Radial
-                </CardHeaderTitle>
+                <CardHeaderTitle>Multi-Series Radial</CardHeaderTitle>
                 <CardHeaderSubtitle>
-                  Four KPIs on concentric arcs — Revenue, Users, Retention, and
-                  Satisfaction scores compared in a compact layout.
+                  Four KPIs on concentric arcs — Revenue, Users, Retention, and Satisfaction scores compared in a
+                  compact layout.
                 </CardHeaderSubtitle>
               </div>
               <SimpleBadge variant="blue" className="shrink-0 mt-px">
@@ -195,10 +170,7 @@ export default function RadialChartsPage() {
           <CardPanel>
             <div className="p-5">
               <div className="flex flex-col sm:flex-row items-center gap-6">
-                <ChartContainer
-                  config={multiConfig}
-                  className="h-65 w-65 shrink-0"
-                >
+                <ChartContainer config={multiConfig} className="h-65 w-65 shrink-0">
                   <RadialBarChart
                     cx="50%"
                     cy="50%"
@@ -210,37 +182,17 @@ export default function RadialChartsPage() {
                     barSize={12}
                     barGap={4}
                   >
-                    <PolarAngleAxis
-                      type="number"
-                      domain={[0, 100]}
-                      tick={false}
-                    />
-                    <RadialBar
-                      dataKey="value"
-                      cornerRadius={6}
-                      background={{ fill: "var(--muted)" }}
-                    />
-                    <ChartTooltip
-                      content={
-                        <ChartTooltipContent
-                          formatter={(v) => `${v}%`}
-                          nameKey="name"
-                        />
-                      }
-                    />
+                    <PolarAngleAxis type="number" domain={[0, 100]} tick={false} />
+                    <RadialBar dataKey="value" cornerRadius={6} background={{ fill: "var(--muted)" }} />
+                    <ChartTooltip content={<ChartTooltipContent formatter={(v) => `${v}%`} nameKey="name" />} />
                   </RadialBarChart>
                 </ChartContainer>
 
                 <div className="flex flex-col gap-3 w-full">
                   {multiKpiData.map((d) => (
                     <div key={d.name} className="flex items-center gap-3">
-                      <span
-                        className="h-2.5 w-2.5 rounded-full shrink-0"
-                        style={{ background: d.fill }}
-                      />
-                      <span className="text-xs text-foreground font-medium flex-1">
-                        {d.name}
-                      </span>
+                      <span className="h-2.5 w-2.5 rounded-full shrink-0" style={{ background: d.fill }} />
+                      <span className="text-xs text-foreground font-medium flex-1">{d.name}</span>
                       <div className="flex items-center gap-2 text-xs">
                         <div className="h-1.5 w-24 rounded-full bg-muted overflow-hidden">
                           <div
@@ -248,9 +200,7 @@ export default function RadialChartsPage() {
                             style={{ width: `${d.value}%`, background: d.fill }}
                           />
                         </div>
-                        <span className="text-muted-foreground w-8 text-right">
-                          {d.value}%
-                        </span>
+                        <span className="text-muted-foreground w-8 text-right">{d.value}%</span>
                       </div>
                     </div>
                   ))}
@@ -265,12 +215,9 @@ export default function RadialChartsPage() {
           <CardHeader>
             <div className="flex items-start justify-between gap-3">
               <div>
-                <CardHeaderTitle>
-                  Gauge / Speedometer
-                </CardHeaderTitle>
+                <CardHeaderTitle>Gauge / Speedometer</CardHeaderTitle>
                 <CardHeaderSubtitle>
-                  Health or performance score displayed on a 270° arc with
-                  colour zones — green/yellow/red at a glance.
+                  Health or performance score displayed on a 270° arc with colour zones — green/yellow/red at a glance.
                 </CardHeaderSubtitle>
               </div>
               <SimpleBadge variant="orange" className="shrink-0 mt-px">
@@ -292,11 +239,7 @@ export default function RadialChartsPage() {
                     data={gaugeData}
                     barSize={16}
                   >
-                    <PolarAngleAxis
-                      type="number"
-                      domain={[0, 100]}
-                      tick={false}
-                    />
+                    <PolarAngleAxis type="number" domain={[0, 100]} tick={false} />
                     <RadialBar
                       dataKey={() => 100}
                       cornerRadius={8}
@@ -321,26 +264,14 @@ export default function RadialChartsPage() {
                       background={false}
                       isAnimationActive={false}
                     />
-                    <RadialBar
-                      dataKey="value"
-                      cornerRadius={8}
-                      fill="var(--chart-1)"
-                    />
-                    <ChartTooltip
-                      content={
-                        <ChartTooltipContent formatter={(v) => `${v}/100`} />
-                      }
-                    />
+                    <RadialBar dataKey="value" cornerRadius={8} fill="var(--chart-1)" />
+                    <ChartTooltip content={<ChartTooltipContent formatter={(v) => `${v}/100`} />} />
                   </RadialBarChart>
                 </ChartContainer>
 
                 <div className="flex flex-col items-center -mt-6">
-                  <span className="text-4xl font-bold text-foreground">
-                    {GAUGE_VALUE}
-                  </span>
-                  <span className="text-xs text-muted-foreground mt-1">
-                    Performance score
-                  </span>
+                  <span className="text-4xl font-bold text-foreground">{GAUGE_VALUE}</span>
+                  <span className="text-xs text-muted-foreground mt-1">Performance score</span>
                 </div>
                 <div className="mt-4 flex flex-wrap justify-center gap-x-4 gap-y-1.5 text-xs text-muted-foreground">
                   {[
@@ -349,14 +280,8 @@ export default function RadialChartsPage() {
                     { label: "Good", color: "var(--chart-3)" },
                     { label: "Score", color: "var(--chart-1)" },
                   ].map((item) => (
-                    <span
-                      key={item.label}
-                      className="flex items-center gap-1.5"
-                    >
-                      <span
-                        className="h-2 w-2 rounded-full shrink-0"
-                        style={{ background: item.color }}
-                      />
+                    <span key={item.label} className="flex items-center gap-1.5">
+                      <span className="h-2 w-2 rounded-full shrink-0" style={{ background: item.color }} />
                       {item.label}
                     </span>
                   ))}
@@ -373,9 +298,8 @@ export default function RadialChartsPage() {
               <div>
                 <CardHeaderTitle>Comparison Ring</CardHeaderTitle>
                 <CardHeaderSubtitle>
-                  Actual vs target for three KPIs on paired concentric rings —
-                  the inner track shows the target threshold, the outer arc
-                  shows attainment.
+                  Actual vs target for three KPIs on paired concentric rings — the inner track shows the target
+                  threshold, the outer arc shows attainment.
                 </CardHeaderSubtitle>
               </div>
               <SimpleBadge variant="green" className="shrink-0 mt-px">
@@ -388,10 +312,7 @@ export default function RadialChartsPage() {
               <div className="flex flex-col sm:flex-row items-center gap-6">
                 <div className="flex gap-4">
                   {comparisonKpis.map((kpi) => (
-                    <div
-                      key={kpi.name}
-                      className="flex flex-col items-center gap-1"
-                    >
+                    <div key={kpi.name} className="flex flex-col items-center gap-1">
                       <ChartContainer config={{}} className="h-36 w-36">
                         <RadialBarChart
                           cx="50%"
@@ -407,16 +328,8 @@ export default function RadialChartsPage() {
                           barSize={10}
                           barGap={2}
                         >
-                          <PolarAngleAxis
-                            type="number"
-                            domain={[0, 100]}
-                            tick={false}
-                          />
-                          <RadialBar
-                            dataKey="value"
-                            cornerRadius={5}
-                            background={{ fill: "var(--muted)" }}
-                          />
+                          <PolarAngleAxis type="number" domain={[0, 100]} tick={false} />
+                          <RadialBar dataKey="value" cornerRadius={5} background={{ fill: "var(--muted)" }} />
                           <text
                             x="50%"
                             y="46%"
@@ -440,22 +353,15 @@ export default function RadialChartsPage() {
                           </text>
                         </RadialBarChart>
                       </ChartContainer>
-                      <span className="text-xs font-medium text-foreground">
-                        {kpi.name}
-                      </span>
+                      <span className="text-xs font-medium text-foreground">{kpi.name}</span>
                     </div>
                   ))}
                 </div>
                 <div className="flex flex-col gap-3 w-full max-w-xs">
                   {comparisonKpis.map((kpi) => (
                     <div key={kpi.name} className="flex items-center gap-3">
-                      <span
-                        className="h-2.5 w-2.5 rounded-full shrink-0"
-                        style={{ background: kpi.fillActual }}
-                      />
-                      <span className="text-xs text-foreground font-medium flex-1">
-                        {kpi.name}
-                      </span>
+                      <span className="h-2.5 w-2.5 rounded-full shrink-0" style={{ background: kpi.fillActual }} />
+                      <span className="text-xs text-foreground font-medium flex-1">{kpi.name}</span>
                       <div className="flex items-center gap-2 text-xs text-muted-foreground">
                         <div className="h-1.5 w-24 rounded-full bg-muted overflow-hidden">
                           <div

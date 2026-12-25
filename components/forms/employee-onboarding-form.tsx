@@ -69,10 +69,7 @@ const schema = z.object({
   lastName: z.string().min(1, "Last name is required"),
   dateOfBirth: z.date({ error: "Date of birth is required" }),
   nationalId: z.string().min(1, "National ID is required"),
-  personalEmail: z
-    .string()
-    .min(1, "Email is required")
-    .email("Enter a valid email"),
+  personalEmail: z.string().min(1, "Email is required").email("Enter a valid email"),
   personalPhone: z.string().min(1, "Phone is required"),
   street: z.string().min(1, "Street address is required"),
   city: z.string().min(1, "City is required"),
@@ -127,32 +124,11 @@ const STATES = [
   "Washington",
 ];
 
-const COUNTRIES = [
-  "United States",
-  "United Kingdom",
-  "Canada",
-  "Germany",
-  "Australia",
-  "India",
-];
+const COUNTRIES = ["United States", "United Kingdom", "Canada", "Germany", "Australia", "India"];
 
-const DEPARTMENTS = [
-  "Engineering",
-  "Product",
-  "Design",
-  "HR",
-  "Finance",
-  "Operations",
-  "Sales",
-];
+const DEPARTMENTS = ["Engineering", "Product", "Design", "HR", "Finance", "Operations", "Sales"];
 
-const MANAGERS = [
-  "Alice Chen",
-  "Bob Martinez",
-  "Carol Lee",
-  "David Kim",
-  "Emily Watson",
-];
+const MANAGERS = ["Alice Chen", "Bob Martinez", "Carol Lee", "David Kim", "Emily Watson"];
 
 const OFFICE_LOCATIONS = [
   { value: "hq", label: "HQ" },
@@ -217,14 +193,7 @@ const STEP_FIELDS: (keyof OnboardingValues)[][] = [
     "zip",
     "country",
   ],
-  [
-    "jobTitle",
-    "department",
-    "manager",
-    "officeLocation",
-    "startDate",
-    "employmentType",
-  ],
+  ["jobTitle", "department", "manager", "officeLocation", "startDate", "employmentType"],
   ["baseSalary", "payFrequency"],
   ["laptopType", "operatingSystem", "licenseTier", "accessLevel"],
 ];
@@ -319,10 +288,7 @@ export default function EmployeeOnboardingForm() {
         <PageHeader>
           <PageHeaderGroup>
             <PageTitle>Employee Onboarding</PageTitle>
-            <PageSubtitle>
-              Complete all four steps to set up the new employee&apos;s profile
-              and access.
-            </PageSubtitle>
+            <PageSubtitle>Complete all four steps to set up the new employee&apos;s profile and access.</PageSubtitle>
           </PageHeaderGroup>
         </PageHeader>
         <PageMain>
@@ -333,12 +299,9 @@ export default function EmployeeOnboardingForm() {
                 {/* ── Step 1: Personal Information ──────────────────────── */}
                 <Card step={0}>
                   <CardHeader>
-                    <CardHeaderTitle>
-                      Step 1 — Personal Information
-                    </CardHeaderTitle>
+                    <CardHeaderTitle>Step 1 — Personal Information</CardHeaderTitle>
                     <CardHeaderSubtitle>
-                      Enter the employee&apos;s personal details and home
-                      address.
+                      Enter the employee&apos;s personal details and home address.
                     </CardHeaderSubtitle>
                   </CardHeader>
                   <CardPanel>
@@ -346,9 +309,7 @@ export default function EmployeeOnboardingForm() {
                       <FieldSet>
                         <FieldGrid>
                           <Field>
-                            <FieldLabel htmlFor="s1-first-name">
-                              First Name
-                            </FieldLabel>
+                            <FieldLabel htmlFor="s1-first-name">First Name</FieldLabel>
                             <Controller
                               name="firstName"
                               control={control}
@@ -364,15 +325,10 @@ export default function EmployeeOnboardingForm() {
                                 />
                               )}
                             />
-                            <FieldHint
-                              error={errors.firstName as { message?: string }}
-                              optional={false}
-                            />
+                            <FieldHint error={errors.firstName as { message?: string }} optional={false} />
                           </Field>
                           <Field>
-                            <FieldLabel htmlFor="s1-last-name">
-                              Last Name
-                            </FieldLabel>
+                            <FieldLabel htmlFor="s1-last-name">Last Name</FieldLabel>
                             <Controller
                               name="lastName"
                               control={control}
@@ -388,14 +344,10 @@ export default function EmployeeOnboardingForm() {
                                 />
                               )}
                             />
-                            <FieldHint
-                              error={errors.lastName as { message?: string }}
-                            />
+                            <FieldHint error={errors.lastName as { message?: string }} />
                           </Field>
                           <Field>
-                            <FieldLabel htmlFor="s1-dob">
-                              Date of Birth
-                            </FieldLabel>
+                            <FieldLabel htmlFor="s1-dob">Date of Birth</FieldLabel>
                             <Controller
                               name="dateOfBirth"
                               control={control}
@@ -411,14 +363,10 @@ export default function EmployeeOnboardingForm() {
                                 />
                               )}
                             />
-                            <FieldHint
-                              error={errors.dateOfBirth as { message?: string }}
-                            />
+                            <FieldHint error={errors.dateOfBirth as { message?: string }} />
                           </Field>
                           <Field>
-                            <FieldLabel htmlFor="s1-national-id">
-                              National ID / SSN
-                            </FieldLabel>
+                            <FieldLabel htmlFor="s1-national-id">National ID / SSN</FieldLabel>
                             <Controller
                               name="nationalId"
                               control={control}
@@ -434,9 +382,7 @@ export default function EmployeeOnboardingForm() {
                                 />
                               )}
                             />
-                            <FieldHint
-                              error={errors.nationalId as { message?: string }}
-                            />
+                            <FieldHint error={errors.nationalId as { message?: string }} />
                           </Field>
                         </FieldGrid>
                       </FieldSet>
@@ -446,9 +392,7 @@ export default function EmployeeOnboardingForm() {
                       <FieldSet>
                         <FieldGrid>
                           <Field>
-                            <FieldLabel htmlFor="s1-email">
-                              Personal Email
-                            </FieldLabel>
+                            <FieldLabel htmlFor="s1-email">Personal Email</FieldLabel>
                             <Controller
                               name="personalEmail"
                               control={control}
@@ -465,16 +409,10 @@ export default function EmployeeOnboardingForm() {
                                 />
                               )}
                             />
-                            <FieldHint
-                              error={
-                                errors.personalEmail as { message?: string }
-                              }
-                            />
+                            <FieldHint error={errors.personalEmail as { message?: string }} />
                           </Field>
                           <Field>
-                            <FieldLabel htmlFor="s1-phone">
-                              Personal Phone
-                            </FieldLabel>
+                            <FieldLabel htmlFor="s1-phone">Personal Phone</FieldLabel>
                             <Controller
                               name="personalPhone"
                               control={control}
@@ -491,11 +429,7 @@ export default function EmployeeOnboardingForm() {
                                 />
                               )}
                             />
-                            <FieldHint
-                              error={
-                                errors.personalPhone as { message?: string }
-                              }
-                            />
+                            <FieldHint error={errors.personalPhone as { message?: string }} />
                           </Field>
                         </FieldGrid>
                       </FieldSet>
@@ -504,9 +438,7 @@ export default function EmployeeOnboardingForm() {
                     <CardPanelItem>
                       <FieldGroup>
                         <Field>
-                          <FieldLabel htmlFor="s1-street">
-                            Street Address
-                          </FieldLabel>
+                          <FieldLabel htmlFor="s1-street">Street Address</FieldLabel>
                           <Controller
                             name="street"
                             control={control}
@@ -522,9 +454,7 @@ export default function EmployeeOnboardingForm() {
                               />
                             )}
                           />
-                          <FieldHint
-                            error={errors.street as { message?: string }}
-                          />
+                          <FieldHint error={errors.street as { message?: string }} />
                         </Field>
                         <FieldSet>
                           <FieldGrid>
@@ -545,14 +475,10 @@ export default function EmployeeOnboardingForm() {
                                   />
                                 )}
                               />
-                              <FieldHint
-                                error={errors.city as { message?: string }}
-                              />
+                              <FieldHint error={errors.city as { message?: string }} />
                             </Field>
                             <Field>
-                              <FieldLabel htmlFor="s1-zip">
-                                ZIP / Postal Code
-                              </FieldLabel>
+                              <FieldLabel htmlFor="s1-zip">ZIP / Postal Code</FieldLabel>
                               <Controller
                                 name="zip"
                                 control={control}
@@ -568,23 +494,15 @@ export default function EmployeeOnboardingForm() {
                                   />
                                 )}
                               />
-                              <FieldHint
-                                error={errors.zip as { message?: string }}
-                              />
+                              <FieldHint error={errors.zip as { message?: string }} />
                             </Field>
                             <Field>
-                              <FieldLabel htmlFor="s1-state">
-                                State / Province
-                              </FieldLabel>
+                              <FieldLabel htmlFor="s1-state">State / Province</FieldLabel>
                               <Controller
                                 name="state"
                                 control={control}
                                 render={({ field: f }) => (
-                                  <Combobox
-                                    items={STATES}
-                                    value={f.value}
-                                    onValueChange={(v) => f.onChange(v)}
-                                  >
+                                  <Combobox items={STATES} value={f.value} onValueChange={(v) => f.onChange(v)}>
                                     <ComboboxInput
                                       id="s1-state"
                                       placeholder="Search state…"
@@ -593,9 +511,7 @@ export default function EmployeeOnboardingForm() {
                                     />
                                     <ComboboxContent>
                                       <ComboboxList>
-                                        <ComboboxEmpty>
-                                          No results found.
-                                        </ComboboxEmpty>
+                                        <ComboboxEmpty>No results found.</ComboboxEmpty>
                                         <ComboboxCollection>
                                           {(s: string) => (
                                             <ComboboxItem key={s} value={s}>
@@ -608,23 +524,15 @@ export default function EmployeeOnboardingForm() {
                                   </Combobox>
                                 )}
                               />
-                              <FieldHint
-                                error={errors.state as { message?: string }}
-                              />
+                              <FieldHint error={errors.state as { message?: string }} />
                             </Field>
                             <Field>
-                              <FieldLabel htmlFor="s1-country">
-                                Country
-                              </FieldLabel>
+                              <FieldLabel htmlFor="s1-country">Country</FieldLabel>
                               <Controller
                                 name="country"
                                 control={control}
                                 render={({ field: f }) => (
-                                  <Combobox
-                                    items={COUNTRIES}
-                                    value={f.value}
-                                    onValueChange={(v) => f.onChange(v)}
-                                  >
+                                  <Combobox items={COUNTRIES} value={f.value} onValueChange={(v) => f.onChange(v)}>
                                     <ComboboxInput
                                       id="s1-country"
                                       placeholder="Search country…"
@@ -633,9 +541,7 @@ export default function EmployeeOnboardingForm() {
                                     />
                                     <ComboboxContent>
                                       <ComboboxList>
-                                        <ComboboxEmpty>
-                                          No results found.
-                                        </ComboboxEmpty>
+                                        <ComboboxEmpty>No results found.</ComboboxEmpty>
                                         <ComboboxCollection>
                                           {(c: string) => (
                                             <ComboboxItem key={c} value={c}>
@@ -648,9 +554,7 @@ export default function EmployeeOnboardingForm() {
                                   </Combobox>
                                 )}
                               />
-                              <FieldHint
-                                error={errors.country as { message?: string }}
-                              />
+                              <FieldHint error={errors.country as { message?: string }} />
                             </Field>
                           </FieldGrid>
                         </FieldSet>
@@ -662,12 +566,8 @@ export default function EmployeeOnboardingForm() {
                 {/* ── Step 2: Employment Details ─────────────────────────── */}
                 <Card step={1}>
                   <CardHeader>
-                    <CardHeaderTitle>
-                      Step 2 — Employment Details
-                    </CardHeaderTitle>
-                    <CardHeaderSubtitle>
-                      Define the role, reporting structure, and start date.
-                    </CardHeaderSubtitle>
+                    <CardHeaderTitle>Step 2 — Employment Details</CardHeaderTitle>
+                    <CardHeaderSubtitle>Define the role, reporting structure, and start date.</CardHeaderSubtitle>
                   </CardHeader>
 
                   <CardPanel>
@@ -675,9 +575,7 @@ export default function EmployeeOnboardingForm() {
                       <FieldSet>
                         <FieldGrid>
                           <Field>
-                            <FieldLabel htmlFor="s2-job-title">
-                              Job Title
-                            </FieldLabel>
+                            <FieldLabel htmlFor="s2-job-title">Job Title</FieldLabel>
                             <Controller
                               name="jobTitle"
                               control={control}
@@ -693,23 +591,15 @@ export default function EmployeeOnboardingForm() {
                                 />
                               )}
                             />
-                            <FieldHint
-                              error={errors.jobTitle as { message?: string }}
-                            />
+                            <FieldHint error={errors.jobTitle as { message?: string }} />
                           </Field>
                           <Field>
-                            <FieldLabel htmlFor="s2-department">
-                              Department
-                            </FieldLabel>
+                            <FieldLabel htmlFor="s2-department">Department</FieldLabel>
                             <Controller
                               name="department"
                               control={control}
                               render={({ field: f }) => (
-                                <Combobox
-                                  items={DEPARTMENTS}
-                                  value={f.value}
-                                  onValueChange={(v) => f.onChange(v)}
-                                >
+                                <Combobox items={DEPARTMENTS} value={f.value} onValueChange={(v) => f.onChange(v)}>
                                   <ComboboxInput
                                     id="s2-department"
                                     placeholder="Search department…"
@@ -718,9 +608,7 @@ export default function EmployeeOnboardingForm() {
                                   />
                                   <ComboboxContent>
                                     <ComboboxList>
-                                      <ComboboxEmpty>
-                                        No results found.
-                                      </ComboboxEmpty>
+                                      <ComboboxEmpty>No results found.</ComboboxEmpty>
                                       <ComboboxCollection>
                                         {(d: string) => (
                                           <ComboboxItem key={d} value={d}>
@@ -733,23 +621,15 @@ export default function EmployeeOnboardingForm() {
                                 </Combobox>
                               )}
                             />
-                            <FieldHint
-                              error={errors.department as { message?: string }}
-                            />
+                            <FieldHint error={errors.department as { message?: string }} />
                           </Field>
                           <Field>
-                            <FieldLabel htmlFor="s2-manager">
-                              Manager
-                            </FieldLabel>
+                            <FieldLabel htmlFor="s2-manager">Manager</FieldLabel>
                             <Controller
                               name="manager"
                               control={control}
                               render={({ field: f }) => (
-                                <Combobox
-                                  items={MANAGERS}
-                                  value={f.value}
-                                  onValueChange={(v) => f.onChange(v)}
-                                >
+                                <Combobox items={MANAGERS} value={f.value} onValueChange={(v) => f.onChange(v)}>
                                   <ComboboxInput
                                     id="s2-manager"
                                     placeholder="Search manager…"
@@ -758,9 +638,7 @@ export default function EmployeeOnboardingForm() {
                                   />
                                   <ComboboxContent>
                                     <ComboboxList>
-                                      <ComboboxEmpty>
-                                        No results found.
-                                      </ComboboxEmpty>
+                                      <ComboboxEmpty>No results found.</ComboboxEmpty>
                                       <ComboboxCollection>
                                         {(m: string) => (
                                           <ComboboxItem key={m} value={m}>
@@ -773,14 +651,10 @@ export default function EmployeeOnboardingForm() {
                                 </Combobox>
                               )}
                             />
-                            <FieldHint
-                              error={errors.manager as { message?: string }}
-                            />
+                            <FieldHint error={errors.manager as { message?: string }} />
                           </Field>
                           <Field>
-                            <FieldLabel htmlFor="s2-office">
-                              Office Location
-                            </FieldLabel>
+                            <FieldLabel htmlFor="s2-office">Office Location</FieldLabel>
                             <Controller
                               name="officeLocation"
                               control={control}
@@ -795,19 +669,14 @@ export default function EmployeeOnboardingForm() {
                                   <SelectTrigger
                                     id="s2-office"
                                     className="w-full"
-                                    aria-invalid={
-                                      !!errors.officeLocation || undefined
-                                    }
+                                    aria-invalid={!!errors.officeLocation || undefined}
                                   >
                                     <SelectValue placeholder="Select location…" />
                                   </SelectTrigger>
                                   <SelectContent>
                                     <SelectGroup>
                                       {OFFICE_LOCATIONS.map((l) => (
-                                        <SelectItem
-                                          key={l.value}
-                                          value={l.value}
-                                        >
+                                        <SelectItem key={l.value} value={l.value}>
                                           {l.label}
                                         </SelectItem>
                                       ))}
@@ -816,16 +685,10 @@ export default function EmployeeOnboardingForm() {
                                 </Select>
                               )}
                             />
-                            <FieldHint
-                              error={
-                                errors.officeLocation as { message?: string }
-                              }
-                            />
+                            <FieldHint error={errors.officeLocation as { message?: string }} />
                           </Field>
                           <Field>
-                            <FieldLabel htmlFor="s2-start-date">
-                              Start Date
-                            </FieldLabel>
+                            <FieldLabel htmlFor="s2-start-date">Start Date</FieldLabel>
                             <Controller
                               name="startDate"
                               control={control}
@@ -840,14 +703,10 @@ export default function EmployeeOnboardingForm() {
                                 />
                               )}
                             />
-                            <FieldHint
-                              error={errors.startDate as { message?: string }}
-                            />
+                            <FieldHint error={errors.startDate as { message?: string }} />
                           </Field>
                           <Field>
-                            <FieldLabel htmlFor="s2-employment-type">
-                              Employment Type
-                            </FieldLabel>
+                            <FieldLabel htmlFor="s2-employment-type">Employment Type</FieldLabel>
                             <Controller
                               name="employmentType"
                               control={control}
@@ -862,19 +721,14 @@ export default function EmployeeOnboardingForm() {
                                   <SelectTrigger
                                     id="s2-employment-type"
                                     className="w-full"
-                                    aria-invalid={
-                                      !!errors.employmentType || undefined
-                                    }
+                                    aria-invalid={!!errors.employmentType || undefined}
                                   >
                                     <SelectValue placeholder="Select type…" />
                                   </SelectTrigger>
                                   <SelectContent>
                                     <SelectGroup>
                                       {EMPLOYMENT_TYPES.map((t) => (
-                                        <SelectItem
-                                          key={t.value}
-                                          value={t.value}
-                                        >
+                                        <SelectItem key={t.value} value={t.value}>
                                           {t.label}
                                         </SelectItem>
                                       ))}
@@ -883,11 +737,7 @@ export default function EmployeeOnboardingForm() {
                                 </Select>
                               )}
                             />
-                            <FieldHint
-                              error={
-                                errors.employmentType as { message?: string }
-                              }
-                            />
+                            <FieldHint error={errors.employmentType as { message?: string }} />
                           </Field>
                         </FieldGrid>
                       </FieldSet>
@@ -897,9 +747,7 @@ export default function EmployeeOnboardingForm() {
                       <FieldSet>
                         <FieldGrid>
                           <Field>
-                            <FieldLabel htmlFor="s2-work-email">
-                              Work Email
-                            </FieldLabel>
+                            <FieldLabel htmlFor="s2-work-email">Work Email</FieldLabel>
                             <Controller
                               name="workEmail"
                               control={control}
@@ -916,15 +764,10 @@ export default function EmployeeOnboardingForm() {
                                 />
                               )}
                             />
-                            <FieldHint
-                              description="Assigned automatically."
-                              optional
-                            />
+                            <FieldHint description="Assigned automatically." optional />
                           </Field>
                           <Field>
-                            <FieldLabel htmlFor="s2-employee-id">
-                              Employee ID
-                            </FieldLabel>
+                            <FieldLabel htmlFor="s2-employee-id">Employee ID</FieldLabel>
                             <Controller
                               name="employeeId"
                               control={control}
@@ -940,16 +783,12 @@ export default function EmployeeOnboardingForm() {
                                 />
                               )}
                             />
-                            <FieldHint
-                              description="Assigned automatically."
-                              optional
-                            />
+                            <FieldHint description="Assigned automatically." optional />
                           </Field>
                         </FieldGrid>
                       </FieldSet>
                       <SimpleAlert variant="secondary">
-                        A welcome email with login instructions will be sent to
-                        the personal email on the start date.
+                        A welcome email with login instructions will be sent to the personal email on the start date.
                       </SimpleAlert>
                     </CardPanelItem>
                   </CardPanel>
@@ -958,12 +797,8 @@ export default function EmployeeOnboardingForm() {
                 {/* ── Step 3: Compensation & Benefits ───────────────────── */}
                 <Card step={2}>
                   <CardHeader>
-                    <CardHeaderTitle>
-                      Step 3 — Compensation &amp; Benefits
-                    </CardHeaderTitle>
-                    <CardHeaderSubtitle>
-                      Set salary, equity, and benefits enrollment.
-                    </CardHeaderSubtitle>
+                    <CardHeaderTitle>Step 3 — Compensation &amp; Benefits</CardHeaderTitle>
+                    <CardHeaderSubtitle>Set salary, equity, and benefits enrollment.</CardHeaderSubtitle>
                   </CardHeader>
 
                   <CardPanel>
@@ -971,9 +806,7 @@ export default function EmployeeOnboardingForm() {
                       <FieldSet>
                         <FieldGrid>
                           <Field>
-                            <FieldLabel htmlFor="s3-salary">
-                              Base Salary
-                            </FieldLabel>
+                            <FieldLabel htmlFor="s3-salary">Base Salary</FieldLabel>
                             <Controller
                               name="baseSalary"
                               control={control}
@@ -989,21 +822,15 @@ export default function EmployeeOnboardingForm() {
                                     value={f.value}
                                     onChange={f.onChange}
                                     onBlur={f.onBlur}
-                                    aria-invalid={
-                                      !!errors.baseSalary || undefined
-                                    }
+                                    aria-invalid={!!errors.baseSalary || undefined}
                                   />
                                 </InputGroup>
                               )}
                             />
-                            <FieldHint
-                              error={errors.baseSalary as { message?: string }}
-                            />
+                            <FieldHint error={errors.baseSalary as { message?: string }} />
                           </Field>
                           <Field>
-                            <FieldLabel htmlFor="s3-pay-frequency">
-                              Pay Frequency
-                            </FieldLabel>
+                            <FieldLabel htmlFor="s3-pay-frequency">Pay Frequency</FieldLabel>
                             <Controller
                               name="payFrequency"
                               control={control}
@@ -1018,19 +845,14 @@ export default function EmployeeOnboardingForm() {
                                   <SelectTrigger
                                     id="s3-pay-frequency"
                                     className="w-full"
-                                    aria-invalid={
-                                      !!errors.payFrequency || undefined
-                                    }
+                                    aria-invalid={!!errors.payFrequency || undefined}
                                   >
                                     <SelectValue placeholder="Select frequency…" />
                                   </SelectTrigger>
                                   <SelectContent>
                                     <SelectGroup>
                                       {PAY_FREQUENCIES.map((p) => (
-                                        <SelectItem
-                                          key={p.value}
-                                          value={p.value}
-                                        >
+                                        <SelectItem key={p.value} value={p.value}>
                                           {p.label}
                                         </SelectItem>
                                       ))}
@@ -1039,11 +861,7 @@ export default function EmployeeOnboardingForm() {
                                 </Select>
                               )}
                             />
-                            <FieldHint
-                              error={
-                                errors.payFrequency as { message?: string }
-                              }
-                            />
+                            <FieldHint error={errors.payFrequency as { message?: string }} />
                           </Field>
                         </FieldGrid>
                       </FieldSet>
@@ -1055,28 +873,16 @@ export default function EmployeeOnboardingForm() {
                           name="bonusEligible"
                           control={control}
                           render={({ field: f }) => (
-                            <Field
-                              orientation="horizontal"
-                              className="items-center"
-                            >
-                              <Switch
-                                id="s3-bonus"
-                                checked={f.value}
-                                onCheckedChange={f.onChange}
-                              />
-                              <FieldLabel
-                                htmlFor="s3-bonus"
-                                className="cursor-pointer font-normal"
-                              >
+                            <Field orientation="horizontal" className="items-center">
+                              <Switch id="s3-bonus" checked={f.value} onCheckedChange={f.onChange} />
+                              <FieldLabel htmlFor="s3-bonus" className="cursor-pointer font-normal">
                                 Eligible for bonus
                               </FieldLabel>
                             </Field>
                           )}
                         />
                         <Field>
-                          <FieldLabel htmlFor="s3-equity">
-                            Equity Grant (RSUs)
-                          </FieldLabel>
+                          <FieldLabel htmlFor="s3-equity">Equity Grant (RSUs)</FieldLabel>
                           <div className="flex items-center gap-2">
                             <Controller
                               name="equityGrant"
@@ -1110,19 +916,9 @@ export default function EmployeeOnboardingForm() {
                           name="enrollHealth"
                           control={control}
                           render={({ field: f }) => (
-                            <Field
-                              orientation="horizontal"
-                              className="items-baseline"
-                            >
-                              <Checkbox
-                                id="s3-health"
-                                checked={f.value}
-                                onCheckedChange={f.onChange}
-                              />
-                              <FieldLabel
-                                htmlFor="s3-health"
-                                className="cursor-pointer font-normal"
-                              >
+                            <Field orientation="horizontal" className="items-baseline">
+                              <Checkbox id="s3-health" checked={f.value} onCheckedChange={f.onChange} />
+                              <FieldLabel htmlFor="s3-health" className="cursor-pointer font-normal">
                                 Enroll in health insurance plan
                               </FieldLabel>
                             </Field>
@@ -1132,19 +928,9 @@ export default function EmployeeOnboardingForm() {
                           name="enrollDental"
                           control={control}
                           render={({ field: f }) => (
-                            <Field
-                              orientation="horizontal"
-                              className="items-baseline"
-                            >
-                              <Checkbox
-                                id="s3-dental"
-                                checked={f.value}
-                                onCheckedChange={f.onChange}
-                              />
-                              <FieldLabel
-                                htmlFor="s3-dental"
-                                className="cursor-pointer font-normal"
-                              >
+                            <Field orientation="horizontal" className="items-baseline">
+                              <Checkbox id="s3-dental" checked={f.value} onCheckedChange={f.onChange} />
+                              <FieldLabel htmlFor="s3-dental" className="cursor-pointer font-normal">
                                 Enroll in dental and vision
                               </FieldLabel>
                             </Field>
@@ -1154,19 +940,9 @@ export default function EmployeeOnboardingForm() {
                           name="enroll401k"
                           control={control}
                           render={({ field: f }) => (
-                            <Field
-                              orientation="horizontal"
-                              className="items-baseline"
-                            >
-                              <Checkbox
-                                id="s3-401k"
-                                checked={f.value}
-                                onCheckedChange={f.onChange}
-                              />
-                              <FieldLabel
-                                htmlFor="s3-401k"
-                                className="cursor-pointer font-normal"
-                              >
+                            <Field orientation="horizontal" className="items-baseline">
+                              <Checkbox id="s3-401k" checked={f.value} onCheckedChange={f.onChange} />
+                              <FieldLabel htmlFor="s3-401k" className="cursor-pointer font-normal">
                                 Enroll in 401(k) retirement plan
                               </FieldLabel>
                             </Field>
@@ -1174,9 +950,7 @@ export default function EmployeeOnboardingForm() {
                         />
                         <CardPanelField collapsed={!enroll401k}>
                           <Field className="pl-px">
-                            <FieldLabel htmlFor="s3-contribution">
-                              Contribution %
-                            </FieldLabel>
+                            <FieldLabel htmlFor="s3-contribution">Contribution %</FieldLabel>
                             <Controller
                               name="contribution401k"
                               control={control}
@@ -1207,12 +981,8 @@ export default function EmployeeOnboardingForm() {
                 {/* ── Step 4: IT & System Access ─────────────────────────── */}
                 <Card step={3}>
                   <CardHeader>
-                    <CardHeaderTitle>
-                      Step 4 — IT &amp; System Access
-                    </CardHeaderTitle>
-                    <CardHeaderSubtitle>
-                      Provision hardware, software, and access permissions.
-                    </CardHeaderSubtitle>
+                    <CardHeaderTitle>Step 4 — IT &amp; System Access</CardHeaderTitle>
+                    <CardHeaderSubtitle>Provision hardware, software, and access permissions.</CardHeaderSubtitle>
                   </CardHeader>
 
                   <CardPanel>
@@ -1221,9 +991,7 @@ export default function EmployeeOnboardingForm() {
                         <FieldSet>
                           <FieldGrid>
                             <Field>
-                              <FieldLabel htmlFor="s4-laptop">
-                                Laptop Type
-                              </FieldLabel>
+                              <FieldLabel htmlFor="s4-laptop">Laptop Type</FieldLabel>
                               <Controller
                                 name="laptopType"
                                 control={control}
@@ -1238,19 +1006,14 @@ export default function EmployeeOnboardingForm() {
                                     <SelectTrigger
                                       id="s4-laptop"
                                       className="w-full"
-                                      aria-invalid={
-                                        !!errors.laptopType || undefined
-                                      }
+                                      aria-invalid={!!errors.laptopType || undefined}
                                     >
                                       <SelectValue placeholder="Select laptop…" />
                                     </SelectTrigger>
                                     <SelectContent>
                                       <SelectGroup>
                                         {LAPTOP_TYPES.map((l) => (
-                                          <SelectItem
-                                            key={l.value}
-                                            value={l.value}
-                                          >
+                                          <SelectItem key={l.value} value={l.value}>
                                             {l.label}
                                           </SelectItem>
                                         ))}
@@ -1259,19 +1022,13 @@ export default function EmployeeOnboardingForm() {
                                   </Select>
                                 )}
                               />
-                              <FieldHint
-                                error={
-                                  errors.laptopType as { message?: string }
-                                }
-                              />
+                              <FieldHint error={errors.laptopType as { message?: string }} />
                             </Field>
                           </FieldGrid>
                         </FieldSet>
 
                         <FieldSet>
-                          <FieldLegend variant="label">
-                            Operating System
-                          </FieldLegend>
+                          <FieldLegend variant="label">Operating System</FieldLegend>
                           <Controller
                             name="operatingSystem"
                             control={control}
@@ -1280,29 +1037,14 @@ export default function EmployeeOnboardingForm() {
                                 value={f.value}
                                 onValueChange={f.onChange}
                                 onBlurCapture={(e: React.FocusEvent) => {
-                                  if (
-                                    !e.currentTarget.contains(
-                                      e.relatedTarget as Node,
-                                    )
-                                  )
-                                    f.onBlur();
+                                  if (!e.currentTarget.contains(e.relatedTarget as Node)) f.onBlur();
                                 }}
                                 className="flex gap-4"
                               >
                                 {OS_OPTIONS.map((opt) => (
-                                  <Field
-                                    key={opt.value}
-                                    orientation="horizontal"
-                                    className="w-auto items-baseline"
-                                  >
-                                    <RadioGroupItem
-                                      value={opt.value}
-                                      id={`s4-os-${opt.value}`}
-                                    />
-                                    <FieldLabel
-                                      htmlFor={`s4-os-${opt.value}`}
-                                      className="cursor-pointer font-normal"
-                                    >
+                                  <Field key={opt.value} orientation="horizontal" className="w-auto items-baseline">
+                                    <RadioGroupItem value={opt.value} id={`s4-os-${opt.value}`} />
+                                    <FieldLabel htmlFor={`s4-os-${opt.value}`} className="cursor-pointer font-normal">
                                       {opt.label}
                                     </FieldLabel>
                                   </Field>
@@ -1310,11 +1052,7 @@ export default function EmployeeOnboardingForm() {
                               </RadioGroup>
                             )}
                           />
-                          <FieldHint
-                            error={
-                              errors.operatingSystem as { message?: string }
-                            }
-                          />
+                          <FieldHint error={errors.operatingSystem as { message?: string }} />
                         </FieldSet>
                       </FieldGroup>
                     </CardPanelItem>
@@ -1322,9 +1060,7 @@ export default function EmployeeOnboardingForm() {
                     <CardPanelItem>
                       <FieldGroup>
                         <Field>
-                          <FieldLabel htmlFor="s4-software">
-                            Required Software
-                          </FieldLabel>
+                          <FieldLabel htmlFor="s4-software">Required Software</FieldLabel>
                           <Controller
                             name="software"
                             control={control}
@@ -1339,15 +1075,10 @@ export default function EmployeeOnboardingForm() {
                               />
                             )}
                           />
-                          <FieldHint
-                            description="Comma-separated list of required tools."
-                            optional
-                          />
+                          <FieldHint description="Comma-separated list of required tools." optional />
                         </Field>
                         <Field>
-                          <FieldLabel htmlFor="s4-license-tier">
-                            License Tier
-                          </FieldLabel>
+                          <FieldLabel htmlFor="s4-license-tier">License Tier</FieldLabel>
                           <Controller
                             name="licenseTier"
                             control={control}
@@ -1362,9 +1093,7 @@ export default function EmployeeOnboardingForm() {
                                 <SelectTrigger
                                   id="s4-license-tier"
                                   className="w-full"
-                                  aria-invalid={
-                                    !!errors.licenseTier || undefined
-                                  }
+                                  aria-invalid={!!errors.licenseTier || undefined}
                                 >
                                   <SelectValue placeholder="Select tier…" />
                                 </SelectTrigger>
@@ -1380,9 +1109,7 @@ export default function EmployeeOnboardingForm() {
                               </Select>
                             )}
                           />
-                          <FieldHint
-                            error={errors.licenseTier as { message?: string }}
-                          />
+                          <FieldHint error={errors.licenseTier as { message?: string }} />
                         </Field>
                       </FieldGroup>
                     </CardPanelItem>
@@ -1390,9 +1117,7 @@ export default function EmployeeOnboardingForm() {
                     <CardPanelItem>
                       <FieldGroup>
                         <Field>
-                          <FieldLabel htmlFor="s4-access-level">
-                            Access Level
-                          </FieldLabel>
+                          <FieldLabel htmlFor="s4-access-level">Access Level</FieldLabel>
                           <Controller
                             name="accessLevel"
                             control={control}
@@ -1407,9 +1132,7 @@ export default function EmployeeOnboardingForm() {
                                 <SelectTrigger
                                   id="s4-access-level"
                                   className="w-full"
-                                  aria-invalid={
-                                    !!errors.accessLevel || undefined
-                                  }
+                                  aria-invalid={!!errors.accessLevel || undefined}
                                 >
                                   <SelectValue placeholder="Select access level…" />
                                 </SelectTrigger>
@@ -1425,27 +1148,15 @@ export default function EmployeeOnboardingForm() {
                               </Select>
                             )}
                           />
-                          <FieldHint
-                            error={errors.accessLevel as { message?: string }}
-                          />
+                          <FieldHint error={errors.accessLevel as { message?: string }} />
                         </Field>
                         <Controller
                           name="vpnAccess"
                           control={control}
                           render={({ field: f }) => (
-                            <Field
-                              orientation="horizontal"
-                              className="items-center"
-                            >
-                              <Switch
-                                id="s4-vpn"
-                                checked={f.value}
-                                onCheckedChange={f.onChange}
-                              />
-                              <FieldLabel
-                                htmlFor="s4-vpn"
-                                className="cursor-pointer font-normal"
-                              >
+                            <Field orientation="horizontal" className="items-center">
+                              <Switch id="s4-vpn" checked={f.value} onCheckedChange={f.onChange} />
+                              <FieldLabel htmlFor="s4-vpn" className="cursor-pointer font-normal">
                                 VPN access
                               </FieldLabel>
                             </Field>
@@ -1455,10 +1166,7 @@ export default function EmployeeOnboardingForm() {
                           name="adminConsole"
                           control={control}
                           render={({ field: f }) => (
-                            <Field
-                              orientation="horizontal"
-                              className="items-center"
-                            >
+                            <Field orientation="horizontal" className="items-center">
                               <Switch
                                 id="s4-admin-console"
                                 checked={f.value}
@@ -1468,9 +1176,7 @@ export default function EmployeeOnboardingForm() {
                               <FieldLabel
                                 htmlFor="s4-admin-console"
                                 className={
-                                  accessLevel !== "admin"
-                                    ? "font-normal cursor-default opacity-50"
-                                    : "font-normal"
+                                  accessLevel !== "admin" ? "font-normal cursor-default opacity-50" : "font-normal"
                                 }
                               >
                                 Admin console access
@@ -1488,19 +1194,9 @@ export default function EmployeeOnboardingForm() {
                           name="mfaEnrollment"
                           control={control}
                           render={({ field: f }) => (
-                            <Field
-                              orientation="horizontal"
-                              className="items-baseline"
-                            >
-                              <Checkbox
-                                id="s4-mfa"
-                                checked={f.value}
-                                onCheckedChange={f.onChange}
-                              />
-                              <FieldLabel
-                                htmlFor="s4-mfa"
-                                className="cursor-pointer font-normal"
-                              >
+                            <Field orientation="horizontal" className="items-baseline">
+                              <Checkbox id="s4-mfa" checked={f.value} onCheckedChange={f.onChange} />
+                              <FieldLabel htmlFor="s4-mfa" className="cursor-pointer font-normal">
                                 Send MFA enrollment email
                               </FieldLabel>
                             </Field>
@@ -1510,19 +1206,9 @@ export default function EmployeeOnboardingForm() {
                           name="hardwareKey"
                           control={control}
                           render={({ field: f }) => (
-                            <Field
-                              orientation="horizontal"
-                              className="items-baseline"
-                            >
-                              <Checkbox
-                                id="s4-hardware-key"
-                                checked={f.value}
-                                onCheckedChange={f.onChange}
-                              />
-                              <FieldLabel
-                                htmlFor="s4-hardware-key"
-                                className="cursor-pointer font-normal"
-                              >
+                            <Field orientation="horizontal" className="items-baseline">
+                              <Checkbox id="s4-hardware-key" checked={f.value} onCheckedChange={f.onChange} />
+                              <FieldLabel htmlFor="s4-hardware-key" className="cursor-pointer font-normal">
                                 Hardware security key required
                               </FieldLabel>
                             </Field>
@@ -1534,10 +1220,7 @@ export default function EmployeeOnboardingForm() {
 
                   <CardFooter>
                     <CardFooterIcon icon={LuShieldCheck} />
-                    <span>
-                      IT provisioning typically takes 1–2 business days before
-                      the start date.
-                    </span>
+                    <span>IT provisioning typically takes 1–2 business days before the start date.</span>
                   </CardFooter>
                 </Card>
 

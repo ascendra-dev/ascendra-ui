@@ -1,12 +1,33 @@
 "use client";
 
-import { BackLink, Card, CardHeader, CardHeaderSubtitle, CardHeaderTitle, CardPanel, DashboardContent, KpiLabel, KpiTile, KpiTrend, KpiValue, PageHeader, PageHeaderAction, PageHeaderGroup, PageSubtitle, PageTitle, SimpleBadge, Table, TableBody, TableCell, TableHead, TableHeader, TableHeaderRow, TableRow, TableWrapper } from "@/ascendra-ui";
 import {
-  ChartContainer,
-  ChartTooltip,
-  ChartTooltipContent,
-  type ChartConfig,
-} from "@/ascendra-ui/shadcn";
+  BackLink,
+  Card,
+  CardHeader,
+  CardHeaderSubtitle,
+  CardHeaderTitle,
+  CardPanel,
+  DashboardContent,
+  KpiLabel,
+  KpiTile,
+  KpiTrend,
+  KpiValue,
+  PageHeader,
+  PageHeaderAction,
+  PageHeaderGroup,
+  PageSubtitle,
+  PageTitle,
+  SimpleBadge,
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableHeaderRow,
+  TableRow,
+  TableWrapper,
+} from "@/ascendra-ui";
+import { ChartContainer, ChartTooltip, ChartTooltipContent, type ChartConfig } from "@/ascendra-ui/shadcn";
 import { ChartSeriesLegend } from "@/components/charts/chart-series-legend";
 import { makeTooltipFormatter } from "@/components/charts/make-tooltip-formatter";
 import { useState } from "react";
@@ -273,9 +294,7 @@ function fmtMrr(v: number) {
 
 export default function SaasRevenuePage() {
   const [hiddenMrr, setHiddenMrr] = useState<Record<string, boolean>>({});
-  const [hiddenRevTier, setHiddenRevTier] = useState<Record<string, boolean>>(
-    {},
-  );
+  const [hiddenRevTier, setHiddenRevTier] = useState<Record<string, boolean>>({});
   const [hiddenChurn, setHiddenChurn] = useState<Record<string, boolean>>({});
 
   return (
@@ -286,8 +305,8 @@ export default function SaasRevenuePage() {
         <PageHeaderGroup>
           <PageTitle>SaaS Revenue &amp; Growth</PageTitle>
           <PageSubtitle>
-            Monthly recurring revenue, plan-tier breakdown, churn, and net
-            revenue retention — the core metrics for a SaaS growth review.
+            Monthly recurring revenue, plan-tier breakdown, churn, and net revenue retention — the core metrics for a
+            SaaS growth review.
           </PageSubtitle>
         </PageHeaderGroup>
         <PageHeaderAction className="w-fit">
@@ -307,9 +326,7 @@ export default function SaasRevenuePage() {
                   <KpiLabel>{kpi.label}</KpiLabel>
                   <div className="mt-auto flex flex-col items-start gap-1 pt-4 md:flex-row md:flex-wrap md:items-center md:justify-between md:gap-2 lg:flex-col lg:items-start lg:gap-1 xl:flex-row xl:items-center xl:justify-between xl:gap-2">
                     <KpiValue>{kpi.value}</KpiValue>
-                    <KpiTrend direction={kpi.up ? "up" : "down"}>
-                      {kpi.delta}
-                    </KpiTrend>
+                    <KpiTrend direction={kpi.up ? "up" : "down"}>{kpi.delta}</KpiTrend>
                   </div>
                 </KpiTile>
               </CardPanel>
@@ -325,30 +342,15 @@ export default function SaasRevenuePage() {
               <CardHeader>
                 <CardHeaderTitle>MRR &amp; Growth Rate</CardHeaderTitle>
                 <CardHeaderSubtitle>
-                  12-month trend · MRR bars with growth rate line overlay (right
-                  axis)
+                  12-month trend · MRR bars with growth rate line overlay (right axis)
                 </CardHeaderSubtitle>
               </CardHeader>
               <CardPanel>
                 <div className="p-5">
                   <ChartContainer config={mrrConfig} className="h-64 w-full">
-                    <ComposedChart
-                      data={mrrData}
-                      margin={{ top: 4, right: 12, left: 0, bottom: 0 }}
-                    >
-                      <CartesianGrid
-                        vertical={false}
-                        stroke="var(--border)"
-                        strokeOpacity={0.6}
-                        strokeWidth={0.5}
-                      />
-                      <XAxis
-                        dataKey="month"
-                        tickLine={false}
-                        axisLine={false}
-                        tick={{ fontSize: 11 }}
-                        dy={6}
-                      />
+                    <ComposedChart data={mrrData} margin={{ top: 4, right: 12, left: 0, bottom: 0 }}>
+                      <CartesianGrid vertical={false} stroke="var(--border)" strokeOpacity={0.6} strokeWidth={0.5} />
+                      <XAxis dataKey="month" tickLine={false} axisLine={false} tick={{ fontSize: 11 }} dy={6} />
                       <YAxis
                         yAxisId="left"
                         tickLine={false}
@@ -369,10 +371,8 @@ export default function SaasRevenuePage() {
                       <ChartTooltip
                         content={
                           <ChartTooltipContent
-                            formatter={makeTooltipFormatter(
-                              mrrConfig,
-                              (v, k) =>
-                                k === "mrr" ? fmtMrr(v) : `${v.toFixed(1)}%`,
+                            formatter={makeTooltipFormatter(mrrConfig, (v, k) =>
+                              k === "mrr" ? fmtMrr(v) : `${v.toFixed(1)}%`,
                             )}
                           />
                         }
@@ -400,9 +400,7 @@ export default function SaasRevenuePage() {
                   <ChartSeriesLegend
                     config={mrrConfig}
                     hidden={hiddenMrr}
-                    onToggle={(k) =>
-                      setHiddenMrr((p) => ({ ...p, [k]: !p[k] }))
-                    }
+                    onToggle={(k) => setHiddenMrr((p) => ({ ...p, [k]: !p[k] }))}
                     className="mt-3 w-full"
                   />
                 </div>
@@ -418,9 +416,7 @@ export default function SaasRevenuePage() {
                   <p className="text-sm font-medium">Plan Mix</p>
                   <div className="mt-auto">
                     <ChartContainer config={{}} className="h-36 w-full">
-                      <PieChart
-                        margin={{ top: 0, right: 0, bottom: 0, left: 0 }}
-                      >
+                      <PieChart margin={{ top: 0, right: 0, bottom: 0, left: 0 }}>
                         <Pie
                           data={planMixData}
                           cx="50%"
@@ -434,10 +430,7 @@ export default function SaasRevenuePage() {
                         <ChartTooltip
                           content={
                             <ChartTooltipContent
-                              formatter={(v) => [
-                                `$${Number(v).toLocaleString()}`,
-                                "",
-                              ]}
+                              formatter={(v) => [`$${Number(v).toLocaleString()}`, ""]}
                               nameKey="name"
                             />
                           }
@@ -449,26 +442,14 @@ export default function SaasRevenuePage() {
                       {planMixData.map((d) => {
                         const pct = ((d.value / 248400) * 100).toFixed(0);
                         return (
-                          <div
-                            key={d.name}
-                            className="flex items-center justify-between gap-2 text-xs"
-                          >
+                          <div key={d.name} className="flex items-center justify-between gap-2 text-xs">
                             <div className="flex items-center gap-1.5">
-                              <span
-                                className="h-2 w-2 shrink-0 rounded-[2px]"
-                                style={{ background: d.fill }}
-                              />
-                              <span className="text-muted-foreground">
-                                {d.name}
-                              </span>
+                              <span className="h-2 w-2 shrink-0 rounded-[2px]" style={{ background: d.fill }} />
+                              <span className="text-muted-foreground">{d.name}</span>
                             </div>
                             <div className="flex items-center gap-2 tabular-nums">
-                              <span className="text-muted-foreground/60">
-                                {pct}%
-                              </span>
-                              <span className="font-medium">
-                                ${(d.value / 1000).toFixed(1)}k
-                              </span>
+                              <span className="text-muted-foreground/60">{pct}%</span>
+                              <span className="font-medium">${(d.value / 1000).toFixed(1)}k</span>
                             </div>
                           </div>
                         );
@@ -489,50 +470,18 @@ export default function SaasRevenuePage() {
               <CardPanel>
                 <div className="p-5">
                   <p className="mb-4 text-sm font-medium">Revenue by Tier</p>
-                  <ChartContainer
-                    config={revByTierConfig}
-                    className="h-64 w-full"
-                  >
-                    <AreaChart
-                      data={revByTierData}
-                      margin={{ top: 4, right: 12, left: 0, bottom: 0 }}
-                    >
+                  <ChartContainer config={revByTierConfig} className="h-64 w-full">
+                    <AreaChart data={revByTierData} margin={{ top: 4, right: 12, left: 0, bottom: 0 }}>
                       <defs>
                         {TIER_KEYS.map((key, i) => (
-                          <linearGradient
-                            key={key}
-                            id={`grad-tier-${key}`}
-                            x1="0"
-                            y1="0"
-                            x2="0"
-                            y2="1"
-                          >
-                            <stop
-                              offset="5%"
-                              stopColor={`var(--chart-${i + 1})`}
-                              stopOpacity={0.35}
-                            />
-                            <stop
-                              offset="95%"
-                              stopColor={`var(--chart-${i + 1})`}
-                              stopOpacity={0.05}
-                            />
+                          <linearGradient key={key} id={`grad-tier-${key}`} x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="5%" stopColor={`var(--chart-${i + 1})`} stopOpacity={0.35} />
+                            <stop offset="95%" stopColor={`var(--chart-${i + 1})`} stopOpacity={0.05} />
                           </linearGradient>
                         ))}
                       </defs>
-                      <CartesianGrid
-                        vertical={false}
-                        stroke="var(--border)"
-                        strokeOpacity={0.6}
-                        strokeWidth={0.5}
-                      />
-                      <XAxis
-                        dataKey="month"
-                        tickLine={false}
-                        axisLine={false}
-                        tick={{ fontSize: 11 }}
-                        dy={6}
-                      />
+                      <CartesianGrid vertical={false} stroke="var(--border)" strokeOpacity={0.6} strokeWidth={0.5} />
+                      <XAxis dataKey="month" tickLine={false} axisLine={false} tick={{ fontSize: 11 }} dy={6} />
                       <YAxis
                         tickLine={false}
                         axisLine={false}
@@ -542,12 +491,7 @@ export default function SaasRevenuePage() {
                       />
                       <ChartTooltip
                         content={
-                          <ChartTooltipContent
-                            formatter={makeTooltipFormatter(
-                              revByTierConfig,
-                              (v) => fmtMrr(v),
-                            )}
-                          />
+                          <ChartTooltipContent formatter={makeTooltipFormatter(revByTierConfig, (v) => fmtMrr(v))} />
                         }
                       />
                       {TIER_KEYS.map((key, i) => (
@@ -567,9 +511,7 @@ export default function SaasRevenuePage() {
                   <ChartSeriesLegend
                     config={revByTierConfig}
                     hidden={hiddenRevTier}
-                    onToggle={(k) =>
-                      setHiddenRevTier((p) => ({ ...p, [k]: !p[k] }))
-                    }
+                    onToggle={(k) => setHiddenRevTier((p) => ({ ...p, [k]: !p[k] }))}
                     className="mt-3 w-full"
                   />
                 </div>
@@ -593,16 +535,8 @@ export default function SaasRevenuePage() {
                       data={nrrData}
                       barSize={14}
                     >
-                      <PolarAngleAxis
-                        type="number"
-                        domain={[0, 150]}
-                        tick={false}
-                      />
-                      <RadialBar
-                        dataKey="value"
-                        cornerRadius={7}
-                        background={{ fill: "var(--muted)" }}
-                      />
+                      <PolarAngleAxis type="number" domain={[0, 150]} tick={false} />
+                      <RadialBar dataKey="value" cornerRadius={7} background={{ fill: "var(--muted)" }} />
                       <text
                         x="50%"
                         y="44%"
@@ -627,12 +561,8 @@ export default function SaasRevenuePage() {
                     </RadialBarChart>
                   </ChartContainer>
                   <div className="mt-1 flex flex-col items-center gap-1 text-xs text-muted-foreground">
-                    <span className="font-medium text-green-600 dark:text-green-400">
-                      +5.0 pts vs. prior year
-                    </span>
-                    <span className="text-muted-foreground/60">
-                      Target: 150%
-                    </span>
+                    <span className="font-medium text-green-600 dark:text-green-400">+5.0 pts vs. prior year</span>
+                    <span className="text-muted-foreground/60">Target: 150%</span>
                   </div>
                 </div>
               </CardPanel>
@@ -646,9 +576,7 @@ export default function SaasRevenuePage() {
           <div className="col-span-12 md:col-span-7">
             <CardHeader>
               <CardHeaderTitle>Top Accounts</CardHeaderTitle>
-              <CardHeaderSubtitle>
-                Top 8 accounts ranked by monthly recurring revenue
-              </CardHeaderSubtitle>
+              <CardHeaderSubtitle>Top 8 accounts ranked by monthly recurring revenue</CardHeaderSubtitle>
             </CardHeader>
             <TableWrapper>
               <Table scrollable horizontal visibleRows={4}>
@@ -664,24 +592,12 @@ export default function SaasRevenuePage() {
                 <TableBody border={{}} bg={{}}>
                   {topAccounts.map((row) => (
                     <TableRow key={row.company}>
-                      <TableCell className="font-medium">
-                        {row.company}
-                      </TableCell>
-                      <TableCell className="text-muted-foreground">
-                        {row.plan}
-                      </TableCell>
-                      <TableCell className="text-right font-mono tabular-nums">
-                        ${row.mrr.toLocaleString()}
-                      </TableCell>
-                      <TableCell className="text-muted-foreground">
-                        {row.since}
-                      </TableCell>
+                      <TableCell className="font-medium">{row.company}</TableCell>
+                      <TableCell className="text-muted-foreground">{row.plan}</TableCell>
+                      <TableCell className="text-right font-mono tabular-nums">${row.mrr.toLocaleString()}</TableCell>
+                      <TableCell className="text-muted-foreground">{row.since}</TableCell>
                       <TableCell>
-                        <SimpleBadge
-                          variant={row.health === "Healthy" ? "green" : "amber"}
-                        >
-                          {row.health}
-                        </SimpleBadge>
+                        <SimpleBadge variant={row.health === "Healthy" ? "green" : "amber"}>{row.health}</SimpleBadge>
                       </TableCell>
                     </TableRow>
                   ))}
@@ -697,27 +613,10 @@ export default function SaasRevenuePage() {
                 <div className="flex flex-1 flex-col p-5">
                   <p className="mb-4 text-sm font-medium">Churn by Cohort</p>
                   <div className="flex-1 min-h-0">
-                    <ChartContainer
-                      config={churnConfig}
-                      className="h-full w-full"
-                    >
-                      <BarChart
-                        data={churnData}
-                        margin={{ top: 4, right: 0, left: 0, bottom: 0 }}
-                      >
-                        <CartesianGrid
-                          vertical={false}
-                          stroke="var(--border)"
-                          strokeOpacity={0.6}
-                          strokeWidth={0.5}
-                        />
-                        <XAxis
-                          dataKey="month"
-                          tickLine={false}
-                          axisLine={false}
-                          tick={{ fontSize: 11 }}
-                          dy={6}
-                        />
+                    <ChartContainer config={churnConfig} className="h-full w-full">
+                      <BarChart data={churnData} margin={{ top: 4, right: 0, left: 0, bottom: 0 }}>
+                        <CartesianGrid vertical={false} stroke="var(--border)" strokeOpacity={0.6} strokeWidth={0.5} />
+                        <XAxis dataKey="month" tickLine={false} axisLine={false} tick={{ fontSize: 11 }} dy={6} />
                         <YAxis
                           tickLine={false}
                           axisLine={false}
@@ -727,12 +626,7 @@ export default function SaasRevenuePage() {
                         />
                         <ChartTooltip
                           content={
-                            <ChartTooltipContent
-                              formatter={makeTooltipFormatter(
-                                churnConfig,
-                                (v) => fmtMrr(v),
-                              )}
-                            />
+                            <ChartTooltipContent formatter={makeTooltipFormatter(churnConfig, (v) => fmtMrr(v))} />
                           }
                         />
                         {TIER_KEYS.map((key, i) => (
@@ -742,9 +636,7 @@ export default function SaasRevenuePage() {
                             stackId="churn"
                             fill={`var(--chart-${i + 1})`}
                             fillOpacity={0.85}
-                            radius={
-                              key === "growth" ? [3, 3, 0, 0] : [0, 0, 0, 0]
-                            }
+                            radius={key === "growth" ? [3, 3, 0, 0] : [0, 0, 0, 0]}
                             hide={hiddenChurn[key]}
                           />
                         ))}
@@ -754,9 +646,7 @@ export default function SaasRevenuePage() {
                   <ChartSeriesLegend
                     config={churnConfig}
                     hidden={hiddenChurn}
-                    onToggle={(k) =>
-                      setHiddenChurn((p) => ({ ...p, [k]: !p[k] }))
-                    }
+                    onToggle={(k) => setHiddenChurn((p) => ({ ...p, [k]: !p[k] }))}
                     className="mt-3 w-full"
                   />
                 </div>

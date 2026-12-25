@@ -1,19 +1,13 @@
-'use client';
+"use client";
 
-import * as React from 'react';
-import { LuTextSearch } from 'react-icons/lu';
+import * as React from "react";
+import { LuTextSearch } from "react-icons/lu";
 
-import {
-  Empty,
-  EmptyDescription,
-  EmptyHeader,
-  EmptyMedia,
-  EmptyTitle,
-} from '@/ascendra-ui/components/ui/empty';
-import { EmptyBody } from '@/ascendra-ui/components/ui/table';
-import { useOptionalDataTableData } from '@/ascendra-ui/providers/data-table/data-table.provider';
-import { useOptionalQueryContext } from '@/ascendra-ui/providers/data-table-query/data-table-query.provider';
-import { cn } from '@/ascendra-ui/shadcn';
+import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/ascendra-ui/components/ui/empty";
+import { EmptyBody } from "@/ascendra-ui/components/ui/table";
+import { useOptionalDataTableData } from "@/ascendra-ui/providers/data-table/data-table.provider";
+import { useOptionalQueryContext } from "@/ascendra-ui/providers/data-table-query/data-table-query.provider";
+import { cn } from "@/ascendra-ui/shadcn";
 
 interface DataTableEmptyBodyProps {
   icon?: React.ReactNode;
@@ -31,8 +25,8 @@ interface DataTableEmptyBodyProps {
 
 export function DataTableEmptyBody({
   icon = <LuTextSearch strokeWidth={2} />,
-  title = 'No results found',
-  description = 'There are no items to display right now.',
+  title = "No results found",
+  description = "There are no items to display right now.",
   isLoading: isLoadingProp,
   isEmpty: isEmptyProp,
   isError: isErrorProp,

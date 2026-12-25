@@ -54,21 +54,21 @@ export function ReportHeaderDocContent() {
       >
         <Card className="w-full">
           <CardPanel border={{ color: "teal" }}>
-          <ReportHeaderContent>
-            <ReportHeaderBody>
-              <ReportHeaderBodyWrap>
-                <ReportTitle>Annual Financial Report</ReportTitle>
-                <ReportTitleHeader>Ascendra Holdings Ltd.</ReportTitleHeader>
-                <ReportSubTitle>Fiscal Year ended December 31, 2024</ReportSubTitle>
-              </ReportHeaderBodyWrap>
-            </ReportHeaderBody>
-            <ReportHeaderFooter>
-              <ReportHeaderField label="Prepared by">Finance Team</ReportHeaderField>
-              <ReportHeaderField label="Report Date">January 15, 2025</ReportHeaderField>
-              <ReportHeaderField label="Reviewed by">Board Audit Committee</ReportHeaderField>
-              <ReportHeaderField label="Currency">USD ($000s)</ReportHeaderField>
-            </ReportHeaderFooter>
-          </ReportHeaderContent>
+            <ReportHeaderContent>
+              <ReportHeaderBody>
+                <ReportHeaderBodyWrap>
+                  <ReportTitle>Annual Financial Report</ReportTitle>
+                  <ReportTitleHeader>Ascendra Holdings Ltd.</ReportTitleHeader>
+                  <ReportSubTitle>Fiscal Year ended December 31, 2024</ReportSubTitle>
+                </ReportHeaderBodyWrap>
+              </ReportHeaderBody>
+              <ReportHeaderFooter>
+                <ReportHeaderField label="Prepared by">Finance Team</ReportHeaderField>
+                <ReportHeaderField label="Report Date">January 15, 2025</ReportHeaderField>
+                <ReportHeaderField label="Reviewed by">Board Audit Committee</ReportHeaderField>
+                <ReportHeaderField label="Currency">USD ($000s)</ReportHeaderField>
+              </ReportHeaderFooter>
+            </ReportHeaderContent>
           </CardPanel>
         </Card>
       </ComponentPreview>
@@ -81,7 +81,8 @@ export function ReportHeaderDocContent() {
           <h3 className="text-sm font-medium text-foreground">Footer Layout — Inline vs Stacked</h3>
           <p className="text-xs text-muted-foreground">
             The default inline layout suits up to 4 fields. Add{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">stacked</code> when you have 5 or more — fields render as a responsive 2–3 column grid.
+            <code className="rounded bg-muted px-1 font-mono text-xs">stacked</code> when you have 5 or more — fields
+            render as a responsive 2–3 column grid.
           </p>
           <ComponentPreview
             code={`{/* Inline (default) — blue accent */}
@@ -164,8 +165,10 @@ export function ReportHeaderDocContent() {
         <div className="space-y-3">
           <h3 className="text-sm font-medium text-foreground">With Badge or Logo</h3>
           <p className="text-xs text-muted-foreground">
-            <code className="rounded bg-muted px-1 font-mono text-xs">ReportHeaderBody</code> is a flex row — place any element to the right of{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">ReportHeaderBodyWrap</code> for a logo, badge, or classification chip.
+            <code className="rounded bg-muted px-1 font-mono text-xs">ReportHeaderBody</code> is a flex row — place any
+            element to the right of{" "}
+            <code className="rounded bg-muted px-1 font-mono text-xs">ReportHeaderBodyWrap</code> for a logo, badge, or
+            classification chip.
           </p>
           <ComponentPreview
             code={`<Card>

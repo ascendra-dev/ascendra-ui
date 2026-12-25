@@ -40,12 +40,8 @@ export function SidebarMenuDocContent() {
           <SideBarMenu basePath="/showcase">
             <SideBarMenuHeader icon={LuUsers}>Parents</SideBarMenuHeader>
             <SideBarMenuContent>
-              <SideBarMenuItem path="/showcase/parents">
-                All Parents
-              </SideBarMenuItem>
-              <SideBarMenuItem path="/showcase/parents/new">
-                Add Parent
-              </SideBarMenuItem>
+              <SideBarMenuItem path="/showcase/parents">All Parents</SideBarMenuItem>
+              <SideBarMenuItem path="/showcase/parents/new">Add Parent</SideBarMenuItem>
             </SideBarMenuContent>
           </SideBarMenu>
         </div>
@@ -55,19 +51,11 @@ export function SidebarMenuDocContent() {
         <SectionHeader>Examples</SectionHeader>
 
         <div className="space-y-3">
-          <h3 className="text-sm font-medium text-foreground">
-            Grouped Menu Sets
-          </h3>
+          <h3 className="text-sm font-medium text-foreground">Grouped Menu Sets</h3>
           <p className="text-xs text-muted-foreground">
-            Use{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              SideBarMenuSet
-            </code>{" "}
-            and{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              SideBarMenuSetTitle
-            </code>{" "}
-            to group related menus under a heading.
+            Use <code className="rounded bg-muted px-1 font-mono text-xs">SideBarMenuSet</code> and{" "}
+            <code className="rounded bg-muted px-1 font-mono text-xs">SideBarMenuSetTitle</code> to group related menus
+            under a heading.
           </p>
           <ComponentPreview
             align="start"
@@ -101,36 +89,23 @@ export function SidebarMenuDocContent() {
               <div className="flex flex-col gap-0.5">
                 <SideBarMenuSet>
                   <SideBarMenuSetTitle>Main</SideBarMenuSetTitle>
-                  <SideBarMenuItem
-                    path="/showcase/dashboard"
-                    icon={LuLayoutDashboard}
-                  >
+                  <SideBarMenuItem path="/showcase/dashboard" icon={LuLayoutDashboard}>
                     Dashboard
                   </SideBarMenuItem>
                 </SideBarMenuSet>
                 <SideBarMenuSet>
                   <SideBarMenuSetTitle>Management</SideBarMenuSetTitle>
                   <SideBarMenu basePath="/showcase/parents">
-                    <SideBarMenuHeader icon={LuUsers}>
-                      Parents
-                    </SideBarMenuHeader>
+                    <SideBarMenuHeader icon={LuUsers}>Parents</SideBarMenuHeader>
                     <SideBarMenuContent>
-                      <SideBarMenuItem path="/showcase/parents">
-                        All Parents
-                      </SideBarMenuItem>
-                      <SideBarMenuItem path="/showcase/parents/new">
-                        Add Parent
-                      </SideBarMenuItem>
+                      <SideBarMenuItem path="/showcase/parents">All Parents</SideBarMenuItem>
+                      <SideBarMenuItem path="/showcase/parents/new">Add Parent</SideBarMenuItem>
                     </SideBarMenuContent>
                   </SideBarMenu>
                   <SideBarMenu basePath="/showcase/invoices">
-                    <SideBarMenuHeader icon={LuFileText}>
-                      Invoices
-                    </SideBarMenuHeader>
+                    <SideBarMenuHeader icon={LuFileText}>Invoices</SideBarMenuHeader>
                     <SideBarMenuContent>
-                      <SideBarMenuItem path="/showcase/invoices">
-                        All Invoices
-                      </SideBarMenuItem>
+                      <SideBarMenuItem path="/showcase/invoices">All Invoices</SideBarMenuItem>
                     </SideBarMenuContent>
                   </SideBarMenu>
                 </SideBarMenuSet>
@@ -140,16 +115,10 @@ export function SidebarMenuDocContent() {
         </div>
 
         <div className="space-y-3">
-          <h3 className="text-sm font-medium text-foreground">
-            Sidebar Search
-          </h3>
+          <h3 className="text-sm font-medium text-foreground">Sidebar Search</h3>
           <p className="text-xs text-muted-foreground">
-            Wrap your sidebar menu in{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              SideBarSearch
-            </code>{" "}
-            to add a search input that filters items directly from the children
-            tree — no separate data config required.
+            Wrap your sidebar menu in <code className="rounded bg-muted px-1 font-mono text-xs">SideBarSearch</code> to
+            add a search input that filters items directly from the children tree — no separate data config required.
           </p>
           <ComponentPreview
             align="start"
@@ -178,26 +147,16 @@ export function SidebarMenuDocContent() {
                   <SideBarMenuSet>
                     <SideBarMenuSetTitle>Management</SideBarMenuSetTitle>
                     <SideBarMenu basePath="/showcase/parents">
-                      <SideBarMenuHeader icon={LuUsers}>
-                        Parents
-                      </SideBarMenuHeader>
+                      <SideBarMenuHeader icon={LuUsers}>Parents</SideBarMenuHeader>
                       <SideBarMenuContent>
-                        <SideBarMenuItem path="/showcase/parents">
-                          All Parents
-                        </SideBarMenuItem>
-                        <SideBarMenuItem path="/showcase/parents/new">
-                          Add Parent
-                        </SideBarMenuItem>
+                        <SideBarMenuItem path="/showcase/parents">All Parents</SideBarMenuItem>
+                        <SideBarMenuItem path="/showcase/parents/new">Add Parent</SideBarMenuItem>
                       </SideBarMenuContent>
                     </SideBarMenu>
                     <SideBarMenu basePath="/showcase/invoices">
-                      <SideBarMenuHeader icon={LuFileText}>
-                        Invoices
-                      </SideBarMenuHeader>
+                      <SideBarMenuHeader icon={LuFileText}>Invoices</SideBarMenuHeader>
                       <SideBarMenuContent>
-                        <SideBarMenuItem path="/showcase/invoices">
-                          All Invoices
-                        </SideBarMenuItem>
+                        <SideBarMenuItem path="/showcase/invoices">All Invoices</SideBarMenuItem>
                       </SideBarMenuContent>
                     </SideBarMenu>
                   </SideBarMenuSet>
@@ -208,37 +167,21 @@ export function SidebarMenuDocContent() {
         </div>
 
         <div className="space-y-3">
-          <h3 className="text-sm font-medium text-foreground">
-            Edges: page margins and the icon rail
-          </h3>
+          <h3 className="text-sm font-medium text-foreground">Edges: page margins and the icon rail</h3>
           <p className="text-xs text-muted-foreground">
-            Put{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              SideBarLayoutToggle
-            </code>{" "}
-            first inside{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              SideBar
-            </code>{" "}
-            and, on a large screen, the sidebar&apos;s edges become switches —
-            hover one and the cursor turns into an arrow pointing the way a
-            click moves things (try this page&apos;s sidebar). The{" "}
-            <strong className="font-medium text-foreground">left edge</strong>{" "}
-            switches the page between{" "}
-            <strong className="font-medium text-foreground">centered</strong>{" "}
-            (content capped, margins either side) and{" "}
-            <strong className="font-medium text-foreground">full width</strong>
-            . The{" "}
-            <strong className="font-medium text-foreground">right edge</strong>{" "}
-            collapses the sidebar to an{" "}
-            <strong className="font-medium text-foreground">icon rail</strong>{" "}
-            and back. In the rail each item shows its title in a tooltip,
-            section titles become dividers, a menu with sub-items opens as a
-            flyout on hover (the menu holding the current page stays lit, and
-            the flyout marks the page), and search becomes an icon that expands
-            the sidebar. Both choices are remembered per device and applied
-            before the first paint. Below the large breakpoint the edges are
-            hidden — the sidebar is the slide-in menu there.
+            Put <code className="rounded bg-muted px-1 font-mono text-xs">SideBarLayoutToggle</code> first inside{" "}
+            <code className="rounded bg-muted px-1 font-mono text-xs">SideBar</code> and, on a large screen, the
+            sidebar&apos;s edges become switches — hover one and the cursor turns into an arrow pointing the way a click
+            moves things (try this page&apos;s sidebar). The{" "}
+            <strong className="font-medium text-foreground">left edge</strong> switches the page between{" "}
+            <strong className="font-medium text-foreground">centered</strong> (content capped, margins either side) and{" "}
+            <strong className="font-medium text-foreground">full width</strong>. The{" "}
+            <strong className="font-medium text-foreground">right edge</strong> collapses the sidebar to an{" "}
+            <strong className="font-medium text-foreground">icon rail</strong> and back. In the rail each item shows its
+            title in a tooltip, section titles become dividers, a menu with sub-items opens as a flyout on hover (the
+            menu holding the current page stays lit, and the flyout marks the page), and search becomes an icon that
+            expands the sidebar. Both choices are remembered per device and applied before the first paint. Below the
+            large breakpoint the edges are hidden — the sidebar is the slide-in menu there.
           </p>
           <CodeBlock
             code={`<PageLayout>
@@ -258,21 +201,14 @@ export function SidebarMenuDocContent() {
         </div>
 
         <div className="space-y-3">
-          <h3 className="text-sm font-medium text-foreground">
-            Branded and texture sidebars
-          </h3>
+          <h3 className="text-sm font-medium text-foreground">Branded and texture sidebars</h3>
           <p className="text-xs text-muted-foreground">
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              variant=&quot;branded&quot;
-            </code>{" "}
-            fills the sidebar with a deep gradient of the primary;{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              variant=&quot;texture&quot;
-            </code>{" "}
-            tiles a doodle texture under the same colour, keeping only its
-            light and dark. Docked, both float as a card at least a screen tall; in the
-            slide-in menu they fill it. Menu items, headers and search turn
-            white-on-colour on their own.
+            <code className="rounded bg-muted px-1 font-mono text-xs">variant=&quot;branded&quot;</code> fills the
+            sidebar with a deep gradient of the primary;{" "}
+            <code className="rounded bg-muted px-1 font-mono text-xs">variant=&quot;texture&quot;</code> tiles a doodle
+            texture under the same colour, keeping only its light and dark. Docked, both float as a card at least a
+            screen tall; in the slide-in menu they fill it. Menu items, headers and search turn white-on-colour on their
+            own.
           </p>
           <CodeBlock
             code={`// app/globals.css

@@ -29,8 +29,7 @@ export function SimpleBadgeDocContent() {
         <div className="space-y-3">
           <h3 className="text-sm font-medium text-foreground">Variants</h3>
           <p className="text-xs text-muted-foreground">
-            Eleven semantic color variants matching the project&apos;s color
-            system.
+            Eleven semantic color variants matching the project&apos;s color system.
           </p>
           <ComponentPreview
             code={`<SimpleBadge variant="default">Default</SimpleBadge>
@@ -63,8 +62,7 @@ export function SimpleBadgeDocContent() {
         <div className="space-y-3">
           <h3 className="text-sm font-medium text-foreground">With Icon</h3>
           <p className="text-xs text-muted-foreground">
-            Place an icon before the label text. The inner flex container
-            handles alignment.
+            Place an icon before the label text. The inner flex container handles alignment.
           </p>
           <ComponentPreview
             code={`import { LuCircleCheck, LuTriangleAlert } from 'react-icons/lu';
@@ -101,12 +99,8 @@ export function SimpleBadgeDocContent() {
 
         {/* Status labels — practical usage */}
         <div className="space-y-3">
-          <h3 className="text-sm font-medium text-foreground">
-            Invoice Status Labels
-          </h3>
-          <p className="text-xs text-muted-foreground">
-            Practical usage for invoice or payment status in a table.
-          </p>
+          <h3 className="text-sm font-medium text-foreground">Invoice Status Labels</h3>
+          <p className="text-xs text-muted-foreground">Practical usage for invoice or payment status in a table.</p>
           <ComponentPreview
             code={`<SimpleBadge variant="green">Paid</SimpleBadge>
 <SimpleBadge variant="secondary">Draft</SimpleBadge>
@@ -126,11 +120,8 @@ export function SimpleBadgeDocContent() {
         <div className="space-y-3">
           <h3 className="text-sm font-medium text-foreground">As Child</h3>
           <p className="text-xs text-muted-foreground">
-            Use{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              asChild
-            </code>{" "}
-            to apply badge styles to any element, such as a link or button.
+            Use <code className="rounded bg-muted px-1 font-mono text-xs">asChild</code> to apply badge styles to any
+            element, such as a link or button.
           </p>
           <ComponentPreview
             code={`<SimpleBadge asChild variant="blue">

@@ -1,14 +1,32 @@
 "use client";
 
-import { Button, NameAvatar, Sheet, SheetBody, SheetClose, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetKey, SheetProperties, SheetSection, SheetSectionHeader, SheetTitle, SheetTrigger, SheetValue, SimpleBadge, StatusDot } from "@/ascendra-ui";
+import {
+  Button,
+  NameAvatar,
+  Sheet,
+  SheetBody,
+  SheetClose,
+  SheetContent,
+  SheetDescription,
+  SheetFooter,
+  SheetHeader,
+  SheetKey,
+  SheetProperties,
+  SheetSection,
+  SheetSectionHeader,
+  SheetTitle,
+  SheetTrigger,
+  SheetValue,
+  SimpleBadge,
+  StatusDot,
+} from "@/ascendra-ui";
 
 const activity = [
   {
     actor: "Alice Chen",
     time: "2h ago",
     action: "Added a comment",
-    detail:
-      "Reproduced on v3.12.1. Occurs when the session token expires mid-upload. Assigning to backend team.",
+    detail: "Reproduced on v3.12.1. Occurs when the session token expires mid-upload. Assigning to backend team.",
   },
   {
     actor: "Raj Patel",
@@ -20,8 +38,7 @@ const activity = [
     actor: "Marcus Webb",
     time: "1d ago",
     action: "Opened ticket",
-    detail:
-      "File uploads fail silently after 15 minutes of inactivity. No error message is displayed to the user.",
+    detail: "File uploads fail silently after 15 minutes of inactivity. No error message is displayed to the user.",
   },
 ];
 
@@ -39,9 +56,7 @@ export default function SupportTicketSheet() {
               Critical
             </SimpleBadge>
           </div>
-          <SheetDescription>
-            TKT-1042 · Reported by Marcus Webb
-          </SheetDescription>
+          <SheetDescription>TKT-1042 · Reported by Marcus Webb</SheetDescription>
         </SheetHeader>
         <SheetBody>
           <SheetSection>
@@ -71,28 +86,15 @@ export default function SupportTicketSheet() {
             <div className="flex flex-col gap-5">
               {activity.map((item) => (
                 <div key={item.time} className="flex gap-3">
-                  <NameAvatar
-                    name={item.actor}
-                    size={28}
-                    href="#"
-                    className="mt-0.5 shrink-0"
-                  />
+                  <NameAvatar name={item.actor} size={28} href="#" className="mt-0.5 shrink-0" />
                   <div className="flex flex-col gap-0.5">
                     <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
-                      <span className="text-sm font-medium text-foreground">
-                        {item.actor}
-                      </span>
-                      <span className="text-xs text-muted-foreground">
-                        {item.action}
-                      </span>
+                      <span className="text-sm font-medium text-foreground">{item.actor}</span>
+                      <span className="text-xs text-muted-foreground">{item.action}</span>
                       <span className="text-xs text-muted-foreground">·</span>
-                      <span className="text-xs text-muted-foreground">
-                        {item.time}
-                      </span>
+                      <span className="text-xs text-muted-foreground">{item.time}</span>
                     </div>
-                    <p className="text-sm leading-relaxed text-muted-foreground">
-                      {item.detail}
-                    </p>
+                    <p className="text-sm leading-relaxed text-muted-foreground">{item.detail}</p>
                   </div>
                 </div>
               ))}

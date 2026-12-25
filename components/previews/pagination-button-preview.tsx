@@ -5,12 +5,7 @@ import { SectionHeader } from "../section-header";
 import { PropsTable } from "../props-table";
 import { PaginationButton } from "@/ascendra-ui";
 import { registry } from "@/lib/registry";
-import {
-  LuChevronLeft,
-  LuChevronRight,
-  LuChevronFirst,
-  LuChevronLast,
-} from "react-icons/lu";
+import { LuChevronLeft, LuChevronRight, LuChevronFirst, LuChevronLast } from "react-icons/lu";
 
 const meta = registry["pagination-button"];
 
@@ -33,12 +28,9 @@ export function PaginationButtonDocContent() {
         <SectionHeader>Examples</SectionHeader>
 
         <div className="space-y-3">
-          <h3 className="text-sm font-medium text-foreground">
-            Full Pagination Bar
-          </h3>
+          <h3 className="text-sm font-medium text-foreground">Full Pagination Bar</h3>
           <p className="text-xs text-muted-foreground">
-            Compose into a complete pagination control group with prev/next and
-            first/last buttons.
+            Compose into a complete pagination control group with prev/next and first/last buttons.
           </p>
           <ComponentPreview
             code={`<div className="flex items-center gap-2">
@@ -64,9 +56,7 @@ export function PaginationButtonDocContent() {
               <PaginationButton>
                 <LuChevronLeft />
               </PaginationButton>
-              <span className="text-xs font-medium text-foreground px-1">
-                1 / 4
-              </span>
+              <span className="text-xs font-medium text-foreground px-1">1 / 4</span>
               <PaginationButton>
                 <LuChevronRight />
               </PaginationButton>

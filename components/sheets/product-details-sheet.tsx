@@ -1,7 +1,25 @@
 "use client";
 
 import { LuPackage } from "react-icons/lu";
-import { Button, Sheet, SheetBody, SheetClose, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetKey, SheetProperties, SheetSection, SheetSectionHeader, SheetTitle, SheetTrigger, SheetValue, SimpleBadge, StatusDot } from "@/ascendra-ui";
+import {
+  Button,
+  Sheet,
+  SheetBody,
+  SheetClose,
+  SheetContent,
+  SheetDescription,
+  SheetFooter,
+  SheetHeader,
+  SheetKey,
+  SheetProperties,
+  SheetSection,
+  SheetSectionHeader,
+  SheetTitle,
+  SheetTrigger,
+  SheetValue,
+  SimpleBadge,
+  StatusDot,
+} from "@/ascendra-ui";
 
 const tags = ["Electronics", "Audio", "Wireless", "Premium"];
 
@@ -19,9 +37,7 @@ export default function ProductDetailsSheet() {
               In Stock
             </SimpleBadge>
           </div>
-          <SheetDescription>
-            SKU: HDN-PRO-BLK-001 · Audio Equipment
-          </SheetDescription>
+          <SheetDescription>SKU: HDN-PRO-BLK-001 · Audio Equipment</SheetDescription>
         </SheetHeader>
         <SheetBody>
           <SheetSection className="flex flex-col gap-5">

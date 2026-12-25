@@ -1,18 +1,14 @@
-'use client';
+"use client";
 
-import { cn } from '@/ascendra-ui/shadcn';
+import { cn } from "@/ascendra-ui/shadcn";
 
-export function TableBar({
-  className,
-  children,
-  ...props
-}: React.ComponentProps<'div'>) {
+export function TableBar({ className, children, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="page-bar"
       className={cn(
-        'flex w-full flex-col items-start justify-between gap-4 px-0.5 sm:flex-row sm:items-center',
-        className
+        "flex w-full flex-col items-start justify-between gap-4 px-0.5 sm:flex-row sm:items-center",
+        className,
       )}
       {...props}
     >

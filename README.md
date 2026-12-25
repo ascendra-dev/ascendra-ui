@@ -90,6 +90,8 @@ Open [http://localhost:3000/showcase](http://localhost:3000/showcase) to browse 
 | `npm run dev` | Start the development server |
 | `npm run build` | Production build |
 | `npm run lint` | Run ESLint |
+| `npm run format` | Format all the TypeScript with Prettier |
+| `npm run format:check` | Fail when a file isn't formatted; CI runs it on every pull request and push to `main` |
 | `npm run gen:ui-docs` | Regenerate both reference docs in `docs/` |
 | `npm run analyze` | Bundle analyser |
 
@@ -115,7 +117,7 @@ There's no `npm run setup` alias — deliberately. This repo's own `package.json
 - Resets `components/`, `hooks/`, `lib/`, `providers/`, `utils/` to empty — all yours from here
 - Replaces `README.md` and `CLAUDE.md` with the project-facing versions
 - Drops the root `LICENSE` — the MIT terms for the vendored code stay at `ascendra-ui/LICENSE`, since that folder is what's actually distributed; your own project code isn't implicitly MIT
-- Trims `package.json` scripts to `dev` / `build` / `start` / `lint` / `ascendra-ui:update` (drops `setup` itself and `gen:ui-docs` — the latter depends on showcase-only config files just deleted)
+- Trims `package.json` scripts to `dev` / `build` / `start` / `lint` / `format` / `format:check` / `ascendra-ui:update` (drops `setup` itself and `gen:ui-docs` — the latter depends on showcase-only config files just deleted)
 - **Does not delete itself.** `ascendra.js` stays in the project — `ascendra-ui:update` depends on it. Running `setup` a second time is refused (it would silently wipe whatever you've since built into `components/`, `hooks/`, `lib/`, `providers/`, `utils/`).
 
 Open [http://localhost:3000/starter](http://localhost:3000/starter) after `npm run dev` — read it, then delete `app/starter/` whenever you're ready to build your real app.

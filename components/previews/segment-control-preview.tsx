@@ -54,10 +54,10 @@ const [period, setPeriod] = useState("day");
         <div className="space-y-3">
           <h3 className="text-sm font-medium text-foreground">Small, uncontrolled</h3>
           <p className="text-xs text-muted-foreground">
-            <code className="rounded bg-muted px-1 font-mono text-xs">size=&quot;sm&quot;</code> for a toolbar or a
-            card header. Without <code className="rounded bg-muted px-1 font-mono text-xs">value</code> it keeps its
-            own choice — <code className="rounded bg-muted px-1 font-mono text-xs">defaultValue</code>, or the first
-            segment when that is omitted too.
+            <code className="rounded bg-muted px-1 font-mono text-xs">size=&quot;sm&quot;</code> for a toolbar or a card
+            header. Without <code className="rounded bg-muted px-1 font-mono text-xs">value</code> it keeps its own
+            choice — <code className="rounded bg-muted px-1 font-mono text-xs">defaultValue</code>, or the first segment
+            when that is omitted too.
           </p>
           <ComponentPreview
             align="start"
@@ -71,7 +71,7 @@ const [period, setPeriod] = useState("day");
 />`}
           >
             <SegmentControl
-                          size="sm"
+              size="sm"
               segments={[
                 { value: "compact", label: "Compact" },
                 { value: "comfortable", label: "Comfortable" },
@@ -113,8 +113,8 @@ const [period, setPeriod] = useState("day");
         <div className="space-y-3">
           <h3 className="text-sm font-medium text-foreground">Segment control or tabs?</h3>
           <p className="text-xs text-muted-foreground">
-            A segment control picks a value the page reads — the same content, counted or shown differently. Tabs
-            switch between different panels of content. A period picker on a dashboard is a segment control.
+            A segment control picks a value the page reads — the same content, counted or shown differently. Tabs switch
+            between different panels of content. A period picker on a dashboard is a segment control.
           </p>
         </div>
       </div>

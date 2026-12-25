@@ -35,12 +35,7 @@ export default function RootLayout({
       <body className="text-foreground font-sans text-sm font-normal tracking-normal antialiased">
         <ScrollToTop />
         <QueryProvider>
-          <ThemeProvider
-            attribute="class"
-            defaultTheme="system"
-            enableSystem
-            disableTransitionOnChange
-          >
+          <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
             <TooltipProvider>{children}</TooltipProvider>
             <Toaster />
           </ThemeProvider>

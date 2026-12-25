@@ -1,7 +1,7 @@
-'use client';
+"use client";
 
-import { cn } from '@/ascendra-ui/shadcn';
-import { Tooltip, TooltipContent, TooltipTrigger } from '@/ascendra-ui/components/ui/tooltip';
+import { cn } from "@/ascendra-ui/shadcn";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/ascendra-ui/components/ui/tooltip";
 
 export interface WithTooltipProps {
   /** Content shown inside the tooltip on hover/focus. */
@@ -20,7 +20,7 @@ export function WithTooltip({ tooltip, children, className }: WithTooltipProps) 
   return (
     <Tooltip>
       <TooltipTrigger asChild>
-        <span data-slot="with-tooltip" className={cn('inline-block', className)}>
+        <span data-slot="with-tooltip" className={cn("inline-block", className)}>
           {children}
         </span>
       </TooltipTrigger>

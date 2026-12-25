@@ -11,11 +11,7 @@ export function CardPanelField({
       data-slot="card-panel-field"
       data-collapsed={collapsed ? "true" : "false"}
       inert={collapsed}
-      className={cn(
-        "grid transition-all duration-300",
-        collapsed ? "grid-rows-[0fr]" : "grid-rows-[1fr]",
-        className,
-      )}
+      className={cn("grid transition-all duration-300", collapsed ? "grid-rows-[0fr]" : "grid-rows-[1fr]", className)}
       {...props}
     >
       <div className="overflow-hidden">{children}</div>

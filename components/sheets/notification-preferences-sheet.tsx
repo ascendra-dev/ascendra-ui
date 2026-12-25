@@ -1,7 +1,21 @@
 "use client";
 
 import { useState } from "react";
-import { Button, Sheet, SheetBody, SheetClose, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetSection, SheetSectionHeader, SheetTitle, SheetTrigger, Switch } from "@/ascendra-ui";
+import {
+  Button,
+  Sheet,
+  SheetBody,
+  SheetClose,
+  SheetContent,
+  SheetDescription,
+  SheetFooter,
+  SheetHeader,
+  SheetSection,
+  SheetSectionHeader,
+  SheetTitle,
+  SheetTrigger,
+  Switch,
+} from "@/ascendra-ui";
 
 type Prefs = {
   emailProduct: boolean;
@@ -39,10 +53,7 @@ function SwitchRow({
   return (
     <div className="flex items-start justify-between gap-4">
       <div className="flex flex-col gap-0.5">
-        <label
-          htmlFor={id}
-          className="cursor-pointer text-sm font-medium text-foreground"
-        >
+        <label htmlFor={id} className="cursor-pointer text-sm font-medium text-foreground">
           {label}
         </label>
         <p className="text-xs text-muted-foreground">{description}</p>
@@ -54,8 +65,7 @@ function SwitchRow({
 
 export default function NotificationPreferencesSheet() {
   const [prefs, setPrefs] = useState<Prefs>(defaultPrefs);
-  const set = (key: keyof Prefs) => (v: boolean) =>
-    setPrefs((p) => ({ ...p, [key]: v }));
+  const set = (key: keyof Prefs) => (v: boolean) => setPrefs((p) => ({ ...p, [key]: v }));
 
   return (
     <Sheet onOpenChange={() => setPrefs(defaultPrefs)}>
@@ -65,9 +75,7 @@ export default function NotificationPreferencesSheet() {
       <SheetContent>
         <SheetHeader>
           <SheetTitle>Notification Preferences</SheetTitle>
-          <SheetDescription>
-            Choose how and when you receive notifications.
-          </SheetDescription>
+          <SheetDescription>Choose how and when you receive notifications.</SheetDescription>
         </SheetHeader>
         <SheetBody>
           <SheetSection>

@@ -7,7 +7,37 @@ import { SectionHeader } from "../section-header";
 import { PropsTable } from "../props-table";
 import { registry } from "@/lib/registry";
 import { cn } from "@/ascendra-ui/shadcn";
-import { type AccentColor, type BgStyle, type BgTo, type BorderSide, type BorderStroke, Button, type ColumnDef, DataTable, DataTableBar, DataTableBarAction, DataTableBarContent, DataTableBody, DataTableCell, DataTableColumnManager, DataTableEmptyBody, DataTableFilterBar, DataTableFilterDropdown, DataTableFoot, DataTableHead, DataTableHeader, DataTableHeaderRow, DataTableHighlight, DataTableLoadingBody, DataTableProvider, DataTableRow, DataTableSearchInput, DataTableSortDropdown, DataTableWrapper, SimpleBadge } from "@/ascendra-ui";
+import {
+  type AccentColor,
+  type BgStyle,
+  type BgTo,
+  type BorderSide,
+  type BorderStroke,
+  Button,
+  type ColumnDef,
+  DataTable,
+  DataTableBar,
+  DataTableBarAction,
+  DataTableBarContent,
+  DataTableBody,
+  DataTableCell,
+  DataTableColumnManager,
+  DataTableEmptyBody,
+  DataTableFilterBar,
+  DataTableFilterDropdown,
+  DataTableFoot,
+  DataTableHead,
+  DataTableHeader,
+  DataTableHeaderRow,
+  DataTableHighlight,
+  DataTableLoadingBody,
+  DataTableProvider,
+  DataTableRow,
+  DataTableSearchInput,
+  DataTableSortDropdown,
+  DataTableWrapper,
+  SimpleBadge,
+} from "@/ascendra-ui";
 
 // ─── Entity & mock data ───────────────────────────────────────────────────────
 
@@ -154,11 +184,7 @@ function InvoiceDataTable({
   visibleRows?: number;
 }) {
   return (
-    <DataTableProvider
-      data={data}
-      columns={INVOICE_COLUMNS}
-      isLoading={isLoading}
-    >
+    <DataTableProvider data={data} columns={INVOICE_COLUMNS} isLoading={isLoading}>
       <DataTableBar>
         <DataTableBarContent>
           <DataTableSearchInput />
@@ -187,44 +213,22 @@ function InvoiceDataTable({
             {(row: Invoice) => (
               <DataTableRow key={row.id}>
                 <DataTableCell column="invoiceNumber">
-                  <DataTableHighlight
-                    text={row.invoiceNumber}
-                    item={row}
-                    itemKey="invoiceNumber"
-                  />
+                  <DataTableHighlight text={row.invoiceNumber} item={row} itemKey="invoiceNumber" />
                 </DataTableCell>
                 <DataTableCell column="clientName">
-                  <DataTableHighlight
-                    text={row.clientName}
-                    item={row}
-                    itemKey="clientName"
-                  />
+                  <DataTableHighlight text={row.clientName} item={row} itemKey="clientName" />
                 </DataTableCell>
                 <DataTableCell column="amount">
-                  <DataTableHighlight
-                    text={formatAmount(row.amount)}
-                    item={row}
-                    itemKey="amount"
-                  />
+                  <DataTableHighlight text={formatAmount(row.amount)} item={row} itemKey="amount" />
                 </DataTableCell>
                 <DataTableCell column="dueDate">
-                  <DataTableHighlight
-                    text={formatDate(row.dueDate)}
-                    item={row}
-                    itemKey="dueDate"
-                  />
+                  <DataTableHighlight text={formatDate(row.dueDate)} item={row} itemKey="dueDate" />
                 </DataTableCell>
                 <DataTableCell column="status">
-                  <SimpleBadge variant={statusBadgeVariant[row.status]}>
-                    {statusLabel[row.status]}
-                  </SimpleBadge>
+                  <SimpleBadge variant={statusBadgeVariant[row.status]}>{statusLabel[row.status]}</SimpleBadge>
                 </DataTableCell>
                 <DataTableCell column="issuedAt">
-                  <DataTableHighlight
-                    text={formatDate(row.issuedAt)}
-                    item={row}
-                    itemKey="issuedAt"
-                  />
+                  <DataTableHighlight text={formatDate(row.issuedAt)} item={row} itemKey="issuedAt" />
                 </DataTableCell>
               </DataTableRow>
             )}
@@ -240,16 +244,7 @@ function InvoiceDataTable({
 
 // ─── Playground helpers ───────────────────────────────────────────────────────
 
-const ACCENT_COLORS: AccentColor[] = [
-  "orange",
-  "blue",
-  "amber",
-  "teal",
-  "indigo",
-  "purple",
-  "red",
-  "slate",
-];
+const ACCENT_COLORS: AccentColor[] = ["orange", "blue", "amber", "teal", "indigo", "purple", "red", "slate"];
 const COLOR_SWATCH: Record<AccentColor, string> = {
   orange: "bg-orange-500",
   blue: "bg-blue-500",
@@ -287,7 +282,6 @@ type BgState = {
   to: BgTo;
 };
 
-
 function Pill({
   active,
   onClick,
@@ -315,13 +309,7 @@ function Pill({
   );
 }
 
-function ControlRow({
-  label,
-  children,
-}: {
-  label: string;
-  children: React.ReactNode;
-}) {
+function ControlRow({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div className="flex flex-wrap items-center gap-2">
       {/* <span className="w-12 shrink-0 text-xs text-muted-foreground">
@@ -332,11 +320,7 @@ function ControlRow({
   );
 }
 
-function generateCode(
-  wrapperBorder: BorderState,
-  bodyBorder: BorderState,
-  bodyBg: BgState,
-): string {
+function generateCode(wrapperBorder: BorderState, bodyBorder: BorderState, bodyBg: BgState): string {
   const wb = wrapperBorder.enabled
     ? ` border={{ side: "${wrapperBorder.side}", stroke: ${wrapperBorder.stroke}, color: "${wrapperBorder.color}" }}`
     : "";
@@ -373,9 +357,7 @@ function PlaygroundDataTable({
 }) {
   return (
     <DataTableProvider data={MOCK_INVOICES} columns={INVOICE_COLUMNS}>
-      <DataTableWrapper
-        border={wrapperBorder.enabled ? wrapperBorder : undefined}
-      >
+      <DataTableWrapper border={wrapperBorder.enabled ? wrapperBorder : undefined}>
         <DataTable scrollable horizontal height={320}>
           <DataTableHeader>
             <DataTableHeaderRow>
@@ -387,51 +369,26 @@ function PlaygroundDataTable({
               <DataTableHead column="issuedAt" />
             </DataTableHeaderRow>
           </DataTableHeader>
-          <DataTableBody
-            border={bodyBorder.enabled ? bodyBorder : undefined}
-            bg={bodyBg.enabled ? bodyBg : undefined}
-          >
+          <DataTableBody border={bodyBorder.enabled ? bodyBorder : undefined} bg={bodyBg.enabled ? bodyBg : undefined}>
             {(row: Invoice) => (
               <DataTableRow key={row.id}>
                 <DataTableCell column="invoiceNumber">
-                  <DataTableHighlight
-                    text={row.invoiceNumber}
-                    item={row}
-                    itemKey="invoiceNumber"
-                  />
+                  <DataTableHighlight text={row.invoiceNumber} item={row} itemKey="invoiceNumber" />
                 </DataTableCell>
                 <DataTableCell column="clientName">
-                  <DataTableHighlight
-                    text={row.clientName}
-                    item={row}
-                    itemKey="clientName"
-                  />
+                  <DataTableHighlight text={row.clientName} item={row} itemKey="clientName" />
                 </DataTableCell>
                 <DataTableCell column="amount">
-                  <DataTableHighlight
-                    text={formatAmount(row.amount)}
-                    item={row}
-                    itemKey="amount"
-                  />
+                  <DataTableHighlight text={formatAmount(row.amount)} item={row} itemKey="amount" />
                 </DataTableCell>
                 <DataTableCell column="dueDate">
-                  <DataTableHighlight
-                    text={formatDate(row.dueDate)}
-                    item={row}
-                    itemKey="dueDate"
-                  />
+                  <DataTableHighlight text={formatDate(row.dueDate)} item={row} itemKey="dueDate" />
                 </DataTableCell>
                 <DataTableCell column="status">
-                  <SimpleBadge variant={statusBadgeVariant[row.status]}>
-                    {statusLabel[row.status]}
-                  </SimpleBadge>
+                  <SimpleBadge variant={statusBadgeVariant[row.status]}>{statusLabel[row.status]}</SimpleBadge>
                 </DataTableCell>
                 <DataTableCell column="issuedAt">
-                  <DataTableHighlight
-                    text={formatDate(row.issuedAt)}
-                    item={row}
-                    itemKey="issuedAt"
-                  />
+                  <DataTableHighlight text={formatDate(row.issuedAt)} item={row} itemKey="issuedAt" />
                 </DataTableCell>
               </DataTableRow>
             )}
@@ -496,9 +453,7 @@ function DataTableAccentPlayground() {
             <div className="p-3 space-y-3">
               <Pill
                 active={wrapperBorder.enabled}
-                onClick={() =>
-                  setWrapperBorder((s) => ({ ...s, enabled: !s.enabled }))
-                }
+                onClick={() => setWrapperBorder((s) => ({ ...s, enabled: !s.enabled }))}
               >
                 {wrapperBorder.enabled ? "✓ " : ""}Wrapper Border
               </Pill>
@@ -509,9 +464,7 @@ function DataTableAccentPlayground() {
                       <Pill
                         key={s}
                         active={wrapperBorder.side === s}
-                        onClick={() =>
-                          setWrapperBorder((st) => ({ ...st, side: s }))
-                        }
+                        onClick={() => setWrapperBorder((st) => ({ ...st, side: s }))}
                       >
                         {BORDER_SIDE_LABEL[s]}
                       </Pill>
@@ -522,9 +475,7 @@ function DataTableAccentPlayground() {
                       <Pill
                         key={n}
                         active={wrapperBorder.stroke === n}
-                        onClick={() =>
-                          setWrapperBorder((st) => ({ ...st, stroke: n }))
-                        }
+                        onClick={() => setWrapperBorder((st) => ({ ...st, stroke: n }))}
                       >
                         {n}px
                       </Pill>
@@ -535,15 +486,11 @@ function DataTableAccentPlayground() {
                       <button
                         key={c}
                         title={c}
-                        onClick={() =>
-                          setWrapperBorder((st) => ({ ...st, color: c }))
-                        }
+                        onClick={() => setWrapperBorder((st) => ({ ...st, color: c }))}
                         className={cn(
                           "h-5 w-5 rounded border-2 transition-all",
                           COLOR_SWATCH[c],
-                          wrapperBorder.color === c
-                            ? "border-foreground scale-110"
-                            : "border-transparent",
+                          wrapperBorder.color === c ? "border-foreground scale-110" : "border-transparent",
                         )}
                       />
                     ))}
@@ -554,12 +501,7 @@ function DataTableAccentPlayground() {
 
             {/* Body Border */}
             <div className="p-3 space-y-3">
-              <Pill
-                active={bodyBorder.enabled}
-                onClick={() =>
-                  setBodyBorder((s) => ({ ...s, enabled: !s.enabled }))
-                }
-              >
+              <Pill active={bodyBorder.enabled} onClick={() => setBodyBorder((s) => ({ ...s, enabled: !s.enabled }))}>
                 {bodyBorder.enabled ? "✓ " : ""}Body Border
               </Pill>
               {bodyBorder.enabled && (
@@ -569,9 +511,7 @@ function DataTableAccentPlayground() {
                       <Pill
                         key={s}
                         active={bodyBorder.side === s}
-                        onClick={() =>
-                          setBodyBorder((st) => ({ ...st, side: s }))
-                        }
+                        onClick={() => setBodyBorder((st) => ({ ...st, side: s }))}
                       >
                         {BORDER_SIDE_LABEL[s]}
                       </Pill>
@@ -582,9 +522,7 @@ function DataTableAccentPlayground() {
                       <Pill
                         key={n}
                         active={bodyBorder.stroke === n}
-                        onClick={() =>
-                          setBodyBorder((st) => ({ ...st, stroke: n }))
-                        }
+                        onClick={() => setBodyBorder((st) => ({ ...st, stroke: n }))}
                       >
                         {n}px
                       </Pill>
@@ -595,15 +533,11 @@ function DataTableAccentPlayground() {
                       <button
                         key={c}
                         title={c}
-                        onClick={() =>
-                          setBodyBorder((st) => ({ ...st, color: c }))
-                        }
+                        onClick={() => setBodyBorder((st) => ({ ...st, color: c }))}
                         className={cn(
                           "h-5 w-5 rounded border-2 transition-all",
                           COLOR_SWATCH[c],
-                          bodyBorder.color === c
-                            ? "border-foreground scale-110"
-                            : "border-transparent",
+                          bodyBorder.color === c ? "border-foreground scale-110" : "border-transparent",
                         )}
                       />
                     ))}
@@ -614,12 +548,7 @@ function DataTableAccentPlayground() {
 
             {/* Body Background */}
             <div className="p-3 space-y-3">
-              <Pill
-                active={bodyBg.enabled}
-                onClick={() =>
-                  setBodyBg((s) => ({ ...s, enabled: !s.enabled }))
-                }
-              >
+              <Pill active={bodyBg.enabled} onClick={() => setBodyBg((s) => ({ ...s, enabled: !s.enabled }))}>
                 {bodyBg.enabled ? "✓ " : ""}Body Background
               </Pill>
               {bodyBg.enabled && (
@@ -629,9 +558,7 @@ function DataTableAccentPlayground() {
                       <Pill
                         key={s}
                         active={bodyBg.style === s}
-                        onClick={() =>
-                          setBodyBg((st) => ({ ...st, style: s }))
-                        }
+                        onClick={() => setBodyBg((st) => ({ ...st, style: s }))}
                       >
                         {s}
                       </Pill>
@@ -643,9 +570,7 @@ function DataTableAccentPlayground() {
                         <Pill
                           key={s}
                           active={bodyBg.side === s}
-                          onClick={() =>
-                            setBodyBg((st) => ({ ...st, side: s }))
-                          }
+                          onClick={() => setBodyBg((st) => ({ ...st, side: s }))}
                         >
                           {BORDER_SIDE_LABEL[s]}
                         </Pill>
@@ -657,15 +582,11 @@ function DataTableAccentPlayground() {
                       <button
                         key={c}
                         title={c}
-                        onClick={() =>
-                          setBodyBg((st) => ({ ...st, color: c }))
-                        }
+                        onClick={() => setBodyBg((st) => ({ ...st, color: c }))}
                         className={cn(
                           "h-5 w-5 rounded border-2 transition-all",
                           COLOR_SWATCH[c],
-                          bodyBg.color === c
-                            ? "border-foreground scale-110"
-                            : "border-transparent",
+                          bodyBg.color === c ? "border-foreground scale-110" : "border-transparent",
                         )}
                       />
                     ))}
@@ -678,17 +599,14 @@ function DataTableAccentPlayground() {
                           onClick={() => setBodyBg((st) => ({ ...st, to: t }))}
                           className={cn(
                             "flex h-5 items-center rounded border-2 px-1 text-[9px] font-medium transition-all",
-                            t === "transparent" &&
-                              "bg-transparent text-muted-foreground",
+                            t === "transparent" && "bg-transparent text-muted-foreground",
                             t === "white" && "bg-white text-black",
                             t === "black" && "bg-black text-white",
                             t !== "transparent" &&
                               t !== "white" &&
                               t !== "black" &&
                               cn(COLOR_SWATCH[t as AccentColor], "text-white"),
-                            bodyBg.to === t
-                              ? "border-foreground scale-110"
-                              : "border-transparent",
+                            bodyBg.to === t ? "border-foreground scale-110" : "border-transparent",
                           )}
                         >
                           {t}
@@ -703,11 +621,7 @@ function DataTableAccentPlayground() {
 
           {/* Live preview */}
           <div className="flex-1 min-w-0 p-4">
-            <PlaygroundDataTable
-              wrapperBorder={wrapperBorder}
-              bodyBorder={bodyBorder}
-              bodyBg={bodyBg}
-            />
+            <PlaygroundDataTable wrapperBorder={wrapperBorder} bodyBorder={bodyBorder} bodyBg={bodyBg} />
           </div>
         </div>
       )}
@@ -715,10 +629,7 @@ function DataTableAccentPlayground() {
       {/* Code tab */}
       {activeTab === "code" && (
         <div className="p-4">
-          <CodeBlock
-            label="Generated code"
-            code={generateCode(wrapperBorder, bodyBorder, bodyBg)}
-          />
+          <CodeBlock label="Generated code" code={generateCode(wrapperBorder, bodyBorder, bodyBg)} />
         </div>
       )}
     </div>
@@ -833,23 +744,10 @@ const INVOICE_COLUMNS: ColumnDef<Invoice>[] = [
         <div className="space-y-3">
           <h3 className="text-sm font-medium text-foreground">Loading State</h3>
           <p className="text-xs text-muted-foreground">
-            Pass{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              isLoading
-            </code>{" "}
-            to{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              DataTableProvider
-            </code>
-            .{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              DataTableLoadingBody
-            </code>{" "}
-            renders automatically;{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              DataTableBody
-            </code>{" "}
-            hides itself.
+            Pass <code className="rounded bg-muted px-1 font-mono text-xs">isLoading</code> to{" "}
+            <code className="rounded bg-muted px-1 font-mono text-xs">DataTableProvider</code>.{" "}
+            <code className="rounded bg-muted px-1 font-mono text-xs">DataTableLoadingBody</code> renders automatically;{" "}
+            <code className="rounded bg-muted px-1 font-mono text-xs">DataTableBody</code> hides itself.
           </p>
           <ComponentPreview
             align="start"
@@ -873,11 +771,7 @@ const INVOICE_COLUMNS: ColumnDef<Invoice>[] = [
 </DataTableProvider>`}
           >
             <div className="w-full">
-              <DataTableProvider
-                data={[]}
-                columns={INVOICE_COLUMNS}
-                isLoading={true}
-              >
+              <DataTableProvider data={[]} columns={INVOICE_COLUMNS} isLoading={true}>
                 <DataTableWrapper>
                   <DataTable scrollable horizontal>
                     <DataTableHeader>
@@ -902,23 +796,10 @@ const INVOICE_COLUMNS: ColumnDef<Invoice>[] = [
         <div className="space-y-3">
           <h3 className="text-sm font-medium text-foreground">Empty State</h3>
           <p className="text-xs text-muted-foreground">
-            When{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              data
-            </code>{" "}
-            is empty and not loading,{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              DataTableEmptyBody
-            </code>{" "}
-            renders automatically. Customize the message with{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              title
-            </code>{" "}
-            and{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              description
-            </code>{" "}
-            props.
+            When <code className="rounded bg-muted px-1 font-mono text-xs">data</code> is empty and not loading,{" "}
+            <code className="rounded bg-muted px-1 font-mono text-xs">DataTableEmptyBody</code> renders automatically.
+            Customize the message with <code className="rounded bg-muted px-1 font-mono text-xs">title</code> and{" "}
+            <code className="rounded bg-muted px-1 font-mono text-xs">description</code> props.
           </p>
           <ComponentPreview
             align="start"
@@ -945,11 +826,7 @@ const INVOICE_COLUMNS: ColumnDef<Invoice>[] = [
 </DataTableProvider>`}
           >
             <div className="w-full">
-              <DataTableProvider
-                data={[]}
-                columns={INVOICE_COLUMNS}
-                isLoading={false}
-              >
+              <DataTableProvider data={[]} columns={INVOICE_COLUMNS} isLoading={false}>
                 <DataTableWrapper>
                   <DataTable scrollable horizontal>
                     <DataTableHeader>
@@ -962,10 +839,7 @@ const INVOICE_COLUMNS: ColumnDef<Invoice>[] = [
                     <DataTableBody>{() => null}</DataTableBody>
                   </DataTable>
                   <DataTableLoadingBody />
-                  <DataTableEmptyBody
-                    title="No invoices found"
-                    description="Add a new invoice to get started."
-                  />
+                  <DataTableEmptyBody title="No invoices found" description="Add a new invoice to get started." />
                   <DataTableFoot />
                 </DataTableWrapper>
               </DataTableProvider>
@@ -978,8 +852,8 @@ const INVOICE_COLUMNS: ColumnDef<Invoice>[] = [
           <h3 className="text-sm font-medium text-foreground">Visible Rows</h3>
           <p className="text-xs text-muted-foreground">
             <code className="rounded bg-muted px-1 font-mono text-xs">visibleRows</code> shows that many rows whole,
-            then scrolls under the sticky header. The height is measured, so rows of any height fit; with that many
-            rows or fewer there is no cap.
+            then scrolls under the sticky header. The height is measured, so rows of any height fit; with that many rows
+            or fewer there is no cap.
           </p>
           <ComponentPreview
             align="start"
@@ -996,16 +870,11 @@ const INVOICE_COLUMNS: ColumnDef<Invoice>[] = [
 
         {/* Column definition options */}
         <div className="space-y-3">
-          <h3 className="text-sm font-medium text-foreground">
-            Column Definition
-          </h3>
+          <h3 className="text-sm font-medium text-foreground">Column Definition</h3>
           <p className="text-xs text-muted-foreground">
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              ColumnDef&lt;T&gt;
-            </code>{" "}
-            controls visibility, sorting, filtering, and display for each
-            column. Define once; the providers and all toolbar components derive
-            their behaviour from it.
+            <code className="rounded bg-muted px-1 font-mono text-xs">ColumnDef&lt;T&gt;</code> controls visibility,
+            sorting, filtering, and display for each column. Define once; the providers and all toolbar components
+            derive their behaviour from it.
           </p>
           <ComponentPreview
             align="start"
@@ -1039,13 +908,8 @@ const INVOICE_COLUMNS: ColumnDef<Invoice>[] = [
           >
             <div className="w-full rounded-lg border bg-muted/30 px-5 py-4">
               <p className="text-xs text-muted-foreground">
-                View the{" "}
-                <span className="font-medium text-foreground">Code</span> tab to
-                see the full{" "}
-                <code className="rounded bg-muted px-1 font-mono">
-                  ColumnDef&lt;T&gt;[]
-                </code>{" "}
-                configuration.
+                View the <span className="font-medium text-foreground">Code</span> tab to see the full{" "}
+                <code className="rounded bg-muted px-1 font-mono">ColumnDef&lt;T&gt;[]</code> configuration.
               </p>
             </div>
           </ComponentPreview>
@@ -1053,26 +917,14 @@ const INVOICE_COLUMNS: ColumnDef<Invoice>[] = [
 
         {/* Toolbar composition */}
         <div className="space-y-3">
-          <h3 className="text-sm font-medium text-foreground">
-            Toolbar Composition
-          </h3>
+          <h3 className="text-sm font-medium text-foreground">Toolbar Composition</h3>
           <p className="text-xs text-muted-foreground">
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              DataTableBar
-            </code>{" "}
-            is a flex row split into{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              DataTableBarContent
-            </code>{" "}
-            (left tools) and{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              DataTableBarAction
-            </code>{" "}
-            (right actions). Each tool inside reads state from{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              DataTableProvider
-            </code>{" "}
-            — include only what you need.
+            <code className="rounded bg-muted px-1 font-mono text-xs">DataTableBar</code> is a flex row split into{" "}
+            <code className="rounded bg-muted px-1 font-mono text-xs">DataTableBarContent</code> (left tools) and{" "}
+            <code className="rounded bg-muted px-1 font-mono text-xs">DataTableBarAction</code> (right actions). Each
+            tool inside reads state from{" "}
+            <code className="rounded bg-muted px-1 font-mono text-xs">DataTableProvider</code> — include only what you
+            need.
           </p>
           <ComponentPreview
             align="start"
@@ -1121,17 +973,11 @@ const INVOICE_COLUMNS: ColumnDef<Invoice>[] = [
 
         {/* DataTableHighlight */}
         <div className="space-y-3">
-          <h3 className="text-sm font-medium text-foreground">
-            Search Highlighting
-          </h3>
+          <h3 className="text-sm font-medium text-foreground">Search Highlighting</h3>
           <p className="text-xs text-muted-foreground">
-            Wrap any cell text with{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              DataTableHighlight
-            </code>{" "}
-            to automatically highlight matched search terms. Pass the raw string
-            value, the row object, and the column key — the component reads the
-            active search term from context.
+            Wrap any cell text with <code className="rounded bg-muted px-1 font-mono text-xs">DataTableHighlight</code>{" "}
+            to automatically highlight matched search terms. Pass the raw string value, the row object, and the column
+            key — the component reads the active search term from context.
           </p>
           <ComponentPreview
             align="start"
@@ -1157,8 +1003,7 @@ const INVOICE_COLUMNS: ColumnDef<Invoice>[] = [
           >
             <div className="w-full rounded-lg border bg-muted/30 px-5 py-4">
               <p className="text-xs text-muted-foreground">
-                Type in the search box in the hero example above to see
-                highlighting in action.
+                Type in the search box in the hero example above to see highlighting in action.
               </p>
             </div>
           </ComponentPreview>
@@ -1166,28 +1011,14 @@ const INVOICE_COLUMNS: ColumnDef<Invoice>[] = [
 
         {/* Accent styles playground */}
         <div className="space-y-3">
-          <h3 className="text-sm font-medium text-foreground">
-            Accent Styles — Border &amp; Background
-          </h3>
+          <h3 className="text-sm font-medium text-foreground">Accent Styles — Border &amp; Background</h3>
           <p className="text-xs text-muted-foreground">
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              DataTableWrapper
-            </code>{" "}
-            accepts a{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              border
-            </code>{" "}
-            prop.{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              DataTableBody
-            </code>{" "}
-            accepts both{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              border
-            </code>{" "}
-            and{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">bg</code>.
-            Toggle each option below and see the result live.
+            <code className="rounded bg-muted px-1 font-mono text-xs">DataTableWrapper</code> accepts a{" "}
+            <code className="rounded bg-muted px-1 font-mono text-xs">border</code> prop.{" "}
+            <code className="rounded bg-muted px-1 font-mono text-xs">DataTableBody</code> accepts both{" "}
+            <code className="rounded bg-muted px-1 font-mono text-xs">border</code> and{" "}
+            <code className="rounded bg-muted px-1 font-mono text-xs">bg</code>. Toggle each option below and see the
+            result live.
           </p>
           <DataTableAccentPlayground />
         </div>
@@ -1198,9 +1029,7 @@ const INVOICE_COLUMNS: ColumnDef<Invoice>[] = [
         <SectionHeader>Props</SectionHeader>
 
         <div className="space-y-3">
-          <h3 className="text-sm font-medium text-foreground">
-            ColumnDef&lt;T&gt;
-          </h3>
+          <h3 className="text-sm font-medium text-foreground">ColumnDef&lt;T&gt;</h3>
           <PropsTable props={meta.props ?? []} />
         </div>
 
@@ -1219,16 +1048,13 @@ const INVOICE_COLUMNS: ColumnDef<Invoice>[] = [
         </div>
 
         <div className="space-y-3">
-          <h3 className="text-sm font-medium text-foreground">
-            DataTableWrapper
-          </h3>
+          <h3 className="text-sm font-medium text-foreground">DataTableWrapper</h3>
           <PropsTable
             props={[
               {
                 name: "border",
                 type: "BorderConfig",
-                description:
-                  "Optional accent border on the outer wrapper. Omit to render without a border.",
+                description: "Optional accent border on the outer wrapper. Omit to render without a border.",
               },
             ]}
           />
@@ -1241,8 +1067,7 @@ const INVOICE_COLUMNS: ColumnDef<Invoice>[] = [
               {
                 name: "border",
                 type: "BorderConfig",
-                description:
-                  "Optional accent border on the ::before panel element.",
+                description: "Optional accent border on the ::before panel element.",
               },
               {
                 name: "bg",

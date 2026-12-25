@@ -3,12 +3,9 @@ import { LuArrowLeft, LuConstruction } from "react-icons/lu";
 import type { FormMeta, FormComplexity } from "@/lib/types";
 
 const complexityColor: Record<FormComplexity, string> = {
-  Simple:
-    "bg-green-500/10 text-green-700 ring-green-500/20 dark:text-green-400 dark:ring-green-500/30",
-  Medium:
-    "bg-amber-500/10 text-amber-700 ring-amber-500/20 dark:text-amber-400 dark:ring-amber-500/30",
-  Complex:
-    "bg-purple-500/10 text-purple-700 ring-purple-500/20 dark:text-purple-400 dark:ring-purple-500/30",
+  Simple: "bg-green-500/10 text-green-700 ring-green-500/20 dark:text-green-400 dark:ring-green-500/30",
+  Medium: "bg-amber-500/10 text-amber-700 ring-amber-500/20 dark:text-amber-400 dark:ring-amber-500/30",
+  Complex: "bg-purple-500/10 text-purple-700 ring-purple-500/20 dark:text-purple-400 dark:ring-purple-500/30",
 };
 
 export function FormComingSoon({ form }: { form: FormMeta }) {
@@ -49,19 +46,14 @@ export function FormComingSoon({ form }: { form: FormMeta }) {
         {/* Metadata preview */}
         <div className="mt-4 flex flex-col items-center gap-3 text-xs text-muted-foreground">
           <div>
-            <span className="font-medium text-foreground">Domain:</span>{" "}
-            {form.domain}
+            <span className="font-medium text-foreground">Domain:</span> {form.domain}
           </div>
           <div>
-            <span className="font-medium text-foreground">Layout:</span>{" "}
-            {form.layout}
+            <span className="font-medium text-foreground">Layout:</span> {form.layout}
           </div>
           <div className="flex flex-wrap justify-center gap-1.5">
             {form.components.map((c) => (
-              <span
-                key={c}
-                className="rounded-sm border bg-background px-1.5 py-0.5"
-              >
+              <span key={c} className="rounded-sm border bg-background px-1.5 py-0.5">
                 {c}
               </span>
             ))}

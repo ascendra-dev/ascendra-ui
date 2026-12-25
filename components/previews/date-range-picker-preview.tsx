@@ -12,16 +12,12 @@ const meta = registry["date-range-picker"];
 
 export function DateRangePickerDocContent() {
   const [range, setRange] = useState<DateRange | undefined>(undefined);
-  const [singleRange, setSingleRange] = useState<DateRange | undefined>(
-    undefined
-  );
+  const [singleRange, setSingleRange] = useState<DateRange | undefined>(undefined);
   const [editableRange, setEditableRange] = useState<DateRange | undefined>(undefined);
-  const [clearableRange, setClearableRange] = useState<DateRange | undefined>(
-    () => {
-      const to = new Date();
-      return { from: new Date(to.getFullYear(), to.getMonth(), to.getDate() - 6), to };
-    }
-  );
+  const [clearableRange, setClearableRange] = useState<DateRange | undefined>(() => {
+    const to = new Date();
+    return { from: new Date(to.getFullYear(), to.getMonth(), to.getDate() - 6), to };
+  });
 
   return (
     <div className="space-y-10">
@@ -47,12 +43,9 @@ const [range, setRange] = useState<DateRange | undefined>(undefined);
         <div className="space-y-3">
           <h3 className="text-sm font-medium text-foreground">Single month</h3>
           <p className="text-xs text-muted-foreground">
-            Set{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              numberOfMonths={"{1}"}
-            </code>{" "}
-            for a compact single-month range picker. The default is{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">2</code>.
+            Set <code className="rounded bg-muted px-1 font-mono text-xs">numberOfMonths={"{1}"}</code> for a compact
+            single-month range picker. The default is <code className="rounded bg-muted px-1 font-mono text-xs">2</code>
+            .
           </p>
           <ComponentPreview
             code={`<DateRangePicker
@@ -62,11 +55,7 @@ const [range, setRange] = useState<DateRange | undefined>(undefined);
 />`}
           >
             <div className="w-64">
-              <DateRangePicker
-                value={singleRange}
-                onChange={setSingleRange}
-                numberOfMonths={1}
-              />
+              <DateRangePicker value={singleRange} onChange={setSingleRange} numberOfMonths={1} />
             </div>
           </ComponentPreview>
         </div>
@@ -75,26 +64,16 @@ const [range, setRange] = useState<DateRange | undefined>(undefined);
         <div className="space-y-3">
           <h3 className="text-sm font-medium text-foreground">Editable</h3>
           <p className="text-xs text-muted-foreground">
-            Pass{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">editable</code> to add a pencil button. The field still
-            looks and opens the calendar like any range picker; the pencil — or
-            typing a digit on the focused field — switches it to a text box in
-            dd/mm/yyyy where the whole range is typed at once (14/07/2026 –
-            11/10/2026; any text between the dates works). Blur or Enter reads
-            it: one date is a start-only range, an end typed first is swapped,
-            unreadable text reverts, empty clears. Escape cancels.{" "}
+            Pass <code className="rounded bg-muted px-1 font-mono text-xs">editable</code> to add a pencil button. The
+            field still looks and opens the calendar like any range picker; the pencil — or typing a digit on the
+            focused field — switches it to a text box in dd/mm/yyyy where the whole range is typed at once (14/07/2026 –
+            11/10/2026; any text between the dates works). Blur or Enter reads it: one date is a start-only range, an
+            end typed first is swapped, unreadable text reverts, empty clears. Escape cancels.{" "}
             <code className="rounded bg-muted px-1 font-mono text-xs">dateFormat</code> sets the typed day/month order.
           </p>
-          <ComponentPreview
-            code={`<DateRangePicker value={range} onChange={setRange} editable showClear />`}
-          >
+          <ComponentPreview code={`<DateRangePicker value={range} onChange={setRange} editable showClear />`}>
             <div className="w-80">
-              <DateRangePicker
-                value={editableRange}
-                onChange={setEditableRange}
-                editable
-                showClear
-              />
+              <DateRangePicker value={editableRange} onChange={setEditableRange} editable showClear />
             </div>
           </ComponentPreview>
         </div>
@@ -103,24 +82,13 @@ const [range, setRange] = useState<DateRange | undefined>(undefined);
         <div className="space-y-3">
           <h3 className="text-sm font-medium text-foreground">Clearable</h3>
           <p className="text-xs text-muted-foreground">
-            Pass{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              showClear
-            </code>{" "}
-            to show a × while a value is set. Clicking it, or pressing
-            Backspace/Delete on the focused trigger, clears the value without
-            opening the calendar. The query filter panel turns it on for every
-            optional date field.
+            Pass <code className="rounded bg-muted px-1 font-mono text-xs">showClear</code> to show a × while a value is
+            set. Clicking it, or pressing Backspace/Delete on the focused trigger, clears the value without opening the
+            calendar. The query filter panel turns it on for every optional date field.
           </p>
-          <ComponentPreview
-            code={`<DateRangePicker value={range} onChange={setRange} showClear />`}
-          >
+          <ComponentPreview code={`<DateRangePicker value={range} onChange={setRange} showClear />`}>
             <div className="w-72">
-              <DateRangePicker
-                value={clearableRange}
-                onChange={setClearableRange}
-                showClear
-              />
+              <DateRangePicker value={clearableRange} onChange={setClearableRange} showClear />
             </div>
           </ComponentPreview>
         </div>

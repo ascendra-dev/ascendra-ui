@@ -1,7 +1,7 @@
-'use client';
+"use client";
 
-import { useCallback, useEffect, useMemo, useState } from 'react';
-import { readPageSize, writePageSize } from '@/ascendra-ui/preferences/preferences.storage';
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { readPageSize, writePageSize } from "@/ascendra-ui/preferences/preferences.storage";
 
 export interface PaginationState {
   currentPage: number;
@@ -55,23 +55,20 @@ export function usePagination<T>(
   const startIndex = (safeCurrentPage - 1) * pageSize;
   const endIndex = Math.min(startIndex + pageSize, totalItems);
 
-  const paginatedData = useMemo(
-    () => data.slice(startIndex, endIndex),
-    [data, startIndex, endIndex],
-  );
+  const paginatedData = useMemo(() => data.slice(startIndex, endIndex), [data, startIndex, endIndex]);
 
-  const setPageSize = useCallback((size: number) => {
-    setPageSizeState(size);
-    setCurrentPage(1);
-    if (tableId) writePageSize(tableId, size);
-  }, [tableId]);
+  const setPageSize = useCallback(
+    (size: number) => {
+      setPageSizeState(size);
+      setCurrentPage(1);
+      if (tableId) writePageSize(tableId, size);
+    },
+    [tableId],
+  );
 
   const goFirst = useCallback(() => setCurrentPage(1), []);
   const goPrev = useCallback(() => setCurrentPage((p) => Math.max(1, p - 1)), []);
-  const goNext = useCallback(
-    () => setCurrentPage((p) => Math.min(totalPages, p + 1)),
-    [totalPages]
-  );
+  const goNext = useCallback(() => setCurrentPage((p) => Math.min(totalPages, p + 1)), [totalPages]);
   const goLast = useCallback(() => setCurrentPage(totalPages), [totalPages]);
 
   const pagination = useMemo<PaginationState>(
@@ -88,7 +85,19 @@ export function usePagination<T>(
       goNext,
       goLast,
     }),
-    [safeCurrentPage, totalPages, totalItems, pageSize, startIndex, endIndex, setPageSize, goFirst, goPrev, goNext, goLast]
+    [
+      safeCurrentPage,
+      totalPages,
+      totalItems,
+      pageSize,
+      startIndex,
+      endIndex,
+      setPageSize,
+      goFirst,
+      goPrev,
+      goNext,
+      goLast,
+    ],
   );
 
   return { pagination, paginatedData };

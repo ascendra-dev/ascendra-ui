@@ -55,13 +55,10 @@ const [color, setColor] = useState("#2563eb");
         <div className="space-y-3">
           <h3 className="text-sm font-medium text-foreground">Preset-only mode</h3>
           <p className="text-xs text-muted-foreground">
-            Pass{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">presetsOnly</code>{" "}
-            to hide the HSL sliders and hex input — just the swatch grid.
+            Pass <code className="rounded bg-muted px-1 font-mono text-xs">presetsOnly</code> to hide the HSL sliders
+            and hex input — just the swatch grid.
           </p>
-          <ComponentPreview
-            code={`<ColorPicker value={color} onChange={setColor} presetsOnly />`}
-          >
+          <ComponentPreview code={`<ColorPicker value={color} onChange={setColor} presetsOnly />`}>
             <div className="flex items-center gap-3">
               <ColorPicker value={swatchOnly} onChange={setSwatchOnly} presetsOnly />
               <ColorSwatch label="Selected" color={swatchOnly} />
@@ -72,9 +69,8 @@ const [color, setColor] = useState("#2563eb");
         <div className="space-y-3">
           <h3 className="text-sm font-medium text-foreground">Custom preset palette</h3>
           <p className="text-xs text-muted-foreground">
-            Pass a{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">presets</code>{" "}
-            array to replace the default 30-color grid — useful for brand-approved color sets.
+            Pass a <code className="rounded bg-muted px-1 font-mono text-xs">presets</code> array to replace the default
+            30-color grid — useful for brand-approved color sets.
           </p>
           <ComponentPreview
             code={`const BRAND = ["#111827", "#1d4ed8", "#2563eb", "#3b82f6", "#93c5fd"];
@@ -94,12 +90,7 @@ const CHART = ["#2563eb", "#16a34a", "#d97706", "#dc2626", "#7c3aed", "#0891b2"]
               <div>
                 <p className="mb-2 text-xs font-medium text-muted-foreground">Chart colors only</p>
                 <div className="flex items-center gap-3">
-                  <ColorPicker
-                    value={chartColor}
-                    onChange={setChartColor}
-                    presets={CHART_PRESETS}
-                    presetsOnly
-                  />
+                  <ColorPicker value={chartColor} onChange={setChartColor} presets={CHART_PRESETS} presetsOnly />
                   <ColorSwatch label="Chart series" color={chartColor} />
                 </div>
               </div>
@@ -121,9 +112,9 @@ const CHART = ["#2563eb", "#16a34a", "#d97706", "#dc2626", "#7c3aed", "#0891b2"]
             <div className="rounded-lg border bg-muted/20 p-5 flex flex-col gap-5 w-full max-w-sm">
               <div className="grid grid-cols-3 gap-4">
                 {[
-                  { label: "Primary",   value: primary,   onChange: setPrimary },
+                  { label: "Primary", value: primary, onChange: setPrimary },
                   { label: "Secondary", value: secondary, onChange: setSecondary },
-                  { label: "Accent",    value: accent,    onChange: setAccent },
+                  { label: "Accent", value: accent, onChange: setAccent },
                 ].map(({ label, value, onChange }) => (
                   <div key={label} className="flex flex-col gap-1.5">
                     <span className="text-xs font-medium text-muted-foreground">{label}</span>
@@ -144,9 +135,7 @@ const CHART = ["#2563eb", "#16a34a", "#d97706", "#dc2626", "#7c3aed", "#0891b2"]
 
         <div className="space-y-3">
           <h3 className="text-sm font-medium text-foreground">Disabled</h3>
-          <ComponentPreview
-            code={`<ColorPicker value="#6b7280" disabled />`}
-          >
+          <ComponentPreview code={`<ColorPicker value="#6b7280" disabled />`}>
             <ColorPicker value="#6b7280" disabled />
           </ComponentPreview>
         </div>
@@ -154,9 +143,7 @@ const CHART = ["#2563eb", "#16a34a", "#d97706", "#dc2626", "#7c3aed", "#0891b2"]
         <div className="space-y-3">
           <h3 className="text-sm font-medium text-foreground">Inside Field</h3>
           <p className="text-xs text-muted-foreground">
-            Pair with a{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">Field</code>{" "}
-            wrapper for form use.
+            Pair with a <code className="rounded bg-muted px-1 font-mono text-xs">Field</code> wrapper for form use.
           </p>
           <ComponentPreview
             align="start"
@@ -179,12 +166,7 @@ const CHART = ["#2563eb", "#16a34a", "#d97706", "#dc2626", "#7c3aed", "#0891b2"]
               <Field>
                 <FieldLabel>Chart series color</FieldLabel>
                 <div className="flex items-center gap-2 py-1">
-                  <ColorPicker
-                    value={chartColor}
-                    onChange={setChartColor}
-                    presets={CHART_PRESETS}
-                    presetsOnly
-                  />
+                  <ColorPicker value={chartColor} onChange={setChartColor} presets={CHART_PRESETS} presetsOnly />
                   <span className="font-mono text-sm text-foreground">{chartColor}</span>
                 </div>
                 <FieldHint description="Used in report visualisations" />
@@ -198,10 +180,28 @@ const CHART = ["#2563eb", "#16a34a", "#d97706", "#dc2626", "#7c3aed", "#0891b2"]
         <SectionHeader>Props</SectionHeader>
         <PropsTable
           props={[
-            { name: "value", type: "string", default: "'#2563eb'", description: "Controlled hex color value (6-digit, e.g. #2563eb)." },
-            { name: "onChange", type: "(hex: string) => void", description: "Called with the new hex value when the user changes the color." },
-            { name: "presets", type: "string[]", description: "Array of hex preset swatches. Defaults to a 30-color palette." },
-            { name: "presetsOnly", type: "boolean", default: "false", description: "Hide sliders and hex input — show only the preset grid." },
+            {
+              name: "value",
+              type: "string",
+              default: "'#2563eb'",
+              description: "Controlled hex color value (6-digit, e.g. #2563eb).",
+            },
+            {
+              name: "onChange",
+              type: "(hex: string) => void",
+              description: "Called with the new hex value when the user changes the color.",
+            },
+            {
+              name: "presets",
+              type: "string[]",
+              description: "Array of hex preset swatches. Defaults to a 30-color palette.",
+            },
+            {
+              name: "presetsOnly",
+              type: "boolean",
+              default: "false",
+              description: "Hide sliders and hex input — show only the preset grid.",
+            },
             { name: "disabled", type: "boolean", default: "false", description: "Prevents opening the picker." },
             { name: "className", type: "string", description: "Additional CSS classes on the trigger button." },
           ]}

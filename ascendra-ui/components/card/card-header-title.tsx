@@ -6,15 +6,10 @@ import { useStepperContextSafe } from "@/ascendra-ui/providers/stepper/stepper.h
 
 type CardHeaderTitleProps = React.ComponentProps<"label">;
 
-export function CardHeaderTitle({
-  className,
-  children,
-  ...props
-}: CardHeaderTitleProps) {
+export function CardHeaderTitle({ className, children, ...props }: CardHeaderTitleProps) {
   const { step } = useCardContext();
   const stepper = useStepperContextSafe();
-  const isCompleted =
-    step !== undefined && stepper !== null && step < stepper.currentStep;
+  const isCompleted = step !== undefined && stepper !== null && step < stepper.currentStep;
 
   if (isCompleted) {
     return (
@@ -33,11 +28,7 @@ export function CardHeaderTitle({
   }
 
   return (
-    <label
-      data-slot="card-header-title"
-      className={cn("text-base font-medium text-foreground", className)}
-      {...props}
-    >
+    <label data-slot="card-header-title" className={cn("text-base font-medium text-foreground", className)} {...props}>
       {children}
     </label>
   );

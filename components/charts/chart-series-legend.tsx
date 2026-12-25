@@ -19,13 +19,10 @@ export function ChartSeriesLegend({ config, hidden, onToggle, className }: Props
           onClick={() => onToggle(key)}
           className={cn(
             "flex items-center gap-1.5 text-xs transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm",
-            hidden[key] ? "opacity-35" : "text-muted-foreground hover:text-foreground"
+            hidden[key] ? "opacity-35" : "text-muted-foreground hover:text-foreground",
           )}
         >
-          <span
-            className="h-2 w-2 shrink-0 rounded-[2px]"
-            style={{ backgroundColor: value.color }}
-          />
+          <span className="h-2 w-2 shrink-0 rounded-[2px]" style={{ backgroundColor: value.color }} />
           {String(value.label)}
         </button>
       ))}

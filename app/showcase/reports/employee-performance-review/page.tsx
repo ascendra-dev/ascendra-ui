@@ -37,12 +37,7 @@ import {
   ReportHeaderBodyWrap,
   ReportSectionHeader,
 } from "@/ascendra-ui";
-import {
-  ChartContainer,
-  ChartTooltip,
-  ChartTooltipContent,
-  type ChartConfig,
-} from "@/ascendra-ui/shadcn";
+import { ChartContainer, ChartTooltip, ChartTooltipContent, type ChartConfig } from "@/ascendra-ui/shadcn";
 import { PolarAngleAxis, PolarGrid, Radar, RadarChart } from "recharts";
 
 // ─── Employee data ─────────────────────────────────────────────────────────────
@@ -189,7 +184,6 @@ const devPlan = [
   },
 ];
 
-
 // ─── Page ──────────────────────────────────────────────────────────────────────
 
 export default function EmployeePerformanceReviewPage() {
@@ -238,7 +232,9 @@ export default function EmployeePerformanceReviewPage() {
           <div className="flex flex-wrap items-center gap-8">
             <Rating rating={overallRating} size="md" layout="stacked" showValue readOnly />
             <div className="flex flex-col gap-2">
-              <SimpleBadge variant="violet" className="px-2 py-1 text-xs">{tier}</SimpleBadge>
+              <SimpleBadge variant="violet" className="px-2 py-1 text-xs">
+                {tier}
+              </SimpleBadge>
               <div className="flex items-center gap-4 text-xs text-muted-foreground">
                 <span>
                   Goals achieved:{" "}
@@ -248,10 +244,7 @@ export default function EmployeePerformanceReviewPage() {
                 </span>
                 <span>·</span>
                 <span>
-                  360° score:{" "}
-                  <span className="font-semibold text-foreground">
-                    {goalsSummary.score.toFixed(1)}/5
-                  </span>
+                  360° score: <span className="font-semibold text-foreground">{goalsSummary.score.toFixed(1)}/5</span>
                 </span>
               </div>
             </div>
@@ -262,30 +255,15 @@ export default function EmployeePerformanceReviewPage() {
         <Card>
           <CardHeader>
             <CardHeaderTitle>Competency Assessment</CardHeaderTitle>
-            <CardHeaderSubtitle>
-              Six core competencies rated on a 5-point scale by manager and
-              peers
-            </CardHeaderSubtitle>
+            <CardHeaderSubtitle>Six core competencies rated on a 5-point scale by manager and peers</CardHeaderSubtitle>
           </CardHeader>
           <CardPanel>
             <div className="flex justify-center p-6">
-              <ChartContainer
-                config={radarConfig}
-                className="h-72 w-full max-w-xs"
-              >
+              <ChartContainer config={radarConfig} className="h-72 w-full max-w-xs">
                 <RadarChart data={competencies}>
                   <PolarGrid stroke="var(--border)" strokeOpacity={0.6} />
-                  <PolarAngleAxis
-                    dataKey="subject"
-                    tick={{ fontSize: 11, fill: "var(--muted-foreground)" }}
-                  />
-                  <ChartTooltip
-                    content={
-                      <ChartTooltipContent
-                        formatter={(v) => [`${v}/5`, "Score"]}
-                      />
-                    }
-                  />
+                  <PolarAngleAxis dataKey="subject" tick={{ fontSize: 11, fill: "var(--muted-foreground)" }} />
+                  <ChartTooltip content={<ChartTooltipContent formatter={(v) => [`${v}/5`, "Score"]} />} />
                   <Radar
                     dataKey="score"
                     stroke="var(--chart-1)"
@@ -320,20 +298,16 @@ export default function EmployeePerformanceReviewPage() {
                 {goals.map((g) => (
                   <TableRow key={g.name}>
                     <TableCell className="font-medium">{g.name}</TableCell>
-                    <TableCell className="text-xs text-muted-foreground">
-                      {g.target}
-                    </TableCell>
-                    <TableCell className="text-xs text-muted-foreground">
-                      {g.result}
-                    </TableCell>
+                    <TableCell className="text-xs text-muted-foreground">{g.target}</TableCell>
+                    <TableCell className="text-xs text-muted-foreground">{g.result}</TableCell>
                     <TableCell>
-                      <SimpleBadge variant={g.status === "Achieved" ? "green" : g.status === "Partial" ? "amber" : "red"}>
+                      <SimpleBadge
+                        variant={g.status === "Achieved" ? "green" : g.status === "Partial" ? "amber" : "red"}
+                      >
                         {g.status}
                       </SimpleBadge>
                     </TableCell>
-                    <TableCell className="text-right tabular-nums text-muted-foreground">
-                      {g.weight}%
-                    </TableCell>
+                    <TableCell className="text-right tabular-nums text-muted-foreground">{g.weight}%</TableCell>
                   </TableRow>
                 ))}
               </TableBody>
@@ -393,15 +367,9 @@ export default function EmployeePerformanceReviewPage() {
                 {devPlan.map((d) => (
                   <TableRow key={d.skill}>
                     <TableCell className="font-medium">{d.skill}</TableCell>
-                    <TableCell className="text-sm text-muted-foreground">
-                      {d.action}
-                    </TableCell>
-                    <TableCell className="text-sm text-muted-foreground">
-                      {d.timeline}
-                    </TableCell>
-                    <TableCell className="text-sm text-muted-foreground">
-                      {d.support}
-                    </TableCell>
+                    <TableCell className="text-sm text-muted-foreground">{d.action}</TableCell>
+                    <TableCell className="text-sm text-muted-foreground">{d.timeline}</TableCell>
+                    <TableCell className="text-sm text-muted-foreground">{d.support}</TableCell>
                   </TableRow>
                 ))}
               </TableBody>
@@ -423,11 +391,7 @@ export default function EmployeePerformanceReviewPage() {
               },
               { role: "Employee", name: employee.name, title: employee.role },
             ].map((s) => (
-              <Item
-                key={s.role}
-                variant="outline"
-                className="p-5 flex-col items-start gap-4"
-              >
+              <Item key={s.role} variant="outline" className="p-5 flex-col items-start gap-4">
                 <div>
                   <p className="text-[0.6875rem] font-semibold uppercase tracking-wide text-muted-foreground">
                     {s.role}
@@ -437,15 +401,11 @@ export default function EmployeePerformanceReviewPage() {
                 </div>
                 <div className="flex flex-col gap-3 pt-2">
                   <div>
-                    <p className="mb-1 text-[0.6875rem] text-muted-foreground">
-                      Signature
-                    </p>
+                    <p className="mb-1 text-[0.6875rem] text-muted-foreground">Signature</p>
                     <div className="h-8 w-full border-b border-dashed" />
                   </div>
                   <div>
-                    <p className="mb-1 text-[0.6875rem] text-muted-foreground">
-                      Date
-                    </p>
+                    <p className="mb-1 text-[0.6875rem] text-muted-foreground">Date</p>
                     <div className="h-8 w-32 border-b border-dashed" />
                   </div>
                 </div>
@@ -457,15 +417,12 @@ export default function EmployeePerformanceReviewPage() {
         {/* ── Footer ───────────────────────────────────────────────────────── */}
         <ReportDocumentFooter>
           <ReportDocumentFooterNote>
-            This document is a confidential personnel record. It is intended
-            solely for the named employee, their direct manager, and authorised
-            HR personnel. Unauthorised disclosure is prohibited under
-            Ascendra&apos;s employee privacy policy.
+            This document is a confidential personnel record. It is intended solely for the named employee, their direct
+            manager, and authorised HR personnel. Unauthorised disclosure is prohibited under Ascendra&apos;s employee
+            privacy policy.
           </ReportDocumentFooterNote>
           <ReportDocumentFooterLine>
-            <ReportDocumentFooterLineLeft>
-              Ascendra — People & Talent
-            </ReportDocumentFooterLineLeft>
+            <ReportDocumentFooterLineLeft>Ascendra — People & Talent</ReportDocumentFooterLineLeft>
             <ReportDocumentFooterLineRight>
               <span>{employee.employeeId}</span>
               <span>·</span>

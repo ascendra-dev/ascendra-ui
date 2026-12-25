@@ -3,18 +3,13 @@ import { LuArrowLeft, LuArrowRight } from "react-icons/lu";
 import { dashboardsConfig } from "@/lib/dashboards-config";
 
 const domainColor: Record<string, string> = {
-  "SaaS / Startup":
-    "bg-blue-500/10 text-blue-700 ring-blue-500/20 dark:text-blue-400 dark:ring-blue-500/30",
-  "Retail / E-commerce":
-    "bg-amber-500/10 text-amber-700 ring-amber-500/20 dark:text-amber-400 dark:ring-amber-500/30",
+  "SaaS / Startup": "bg-blue-500/10 text-blue-700 ring-blue-500/20 dark:text-blue-400 dark:ring-blue-500/30",
+  "Retail / E-commerce": "bg-amber-500/10 text-amber-700 ring-amber-500/20 dark:text-amber-400 dark:ring-amber-500/30",
   "Marketing / Growth":
     "bg-purple-500/10 text-purple-700 ring-purple-500/20 dark:text-purple-400 dark:ring-purple-500/30",
-  "Finance / CFO":
-    "bg-green-500/10 text-green-700 ring-green-500/20 dark:text-green-400 dark:ring-green-500/30",
-  "Finance / Trading":
-    "bg-red-500/10 text-red-700 ring-red-500/20 dark:text-red-400 dark:ring-red-500/30",
-  "Healthcare / Clinical":
-    "bg-teal-500/10 text-teal-700 ring-teal-500/20 dark:text-teal-400 dark:ring-teal-500/30",
+  "Finance / CFO": "bg-green-500/10 text-green-700 ring-green-500/20 dark:text-green-400 dark:ring-green-500/30",
+  "Finance / Trading": "bg-red-500/10 text-red-700 ring-red-500/20 dark:text-red-400 dark:ring-red-500/30",
+  "Healthcare / Clinical": "bg-teal-500/10 text-teal-700 ring-teal-500/20 dark:text-teal-400 dark:ring-teal-500/30",
   "People Operations":
     "bg-indigo-500/10 text-indigo-700 ring-indigo-500/20 dark:text-indigo-400 dark:ring-indigo-500/30",
   "Engineering / SRE":
@@ -72,12 +67,11 @@ export default function DashboardsGalleryPage() {
           <span className="h-1.5 w-1.5 rounded-full bg-primary" />
           Dashboards
         </div>
-        <h1 className="mb-3 text-2xl font-semibold tracking-tight text-foreground">
-          Dashboard Gallery
-        </h1>
+        <h1 className="mb-3 text-2xl font-semibold tracking-tight text-foreground">Dashboard Gallery</h1>
         <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground">
-          <span className="font-medium text-foreground">{dashboardsConfig.length} production-quality dashboards</span>
-          {" "}spanning {dashboardsConfig.length} distinct business domains — each with a responsive multi-column grid layout, KPI metric cards, data tables, and charts drawn from the full chart library.
+          <span className="font-medium text-foreground">{dashboardsConfig.length} production-quality dashboards</span>{" "}
+          spanning {dashboardsConfig.length} distinct business domains — each with a responsive multi-column grid
+          layout, KPI metric cards, data tables, and charts drawn from the full chart library.
         </p>
       </div>
 
@@ -114,9 +108,7 @@ export default function DashboardsGalleryPage() {
               <div className="flex flex-1 flex-col gap-4 p-5">
                 {/* Header */}
                 <div className="flex items-start justify-between gap-3">
-                  <span className="font-medium leading-snug text-foreground">
-                    {dashboard.name}
-                  </span>
+                  <span className="font-medium leading-snug text-foreground">{dashboard.name}</span>
                   <span
                     className={`inline-flex shrink-0 items-center rounded-full px-2 py-0.5 text-[0.6875rem] font-medium ring-1 ring-inset ${badgeCls}`}
                   >
@@ -125,9 +117,7 @@ export default function DashboardsGalleryPage() {
                 </div>
 
                 {/* Description */}
-                <p className="text-xs leading-relaxed text-muted-foreground line-clamp-2">
-                  {dashboard.description}
-                </p>
+                <p className="text-xs leading-relaxed text-muted-foreground line-clamp-2">{dashboard.description}</p>
 
                 {/* KPI labels */}
                 <div className="flex flex-wrap gap-x-3 gap-y-1">

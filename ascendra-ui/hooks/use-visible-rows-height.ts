@@ -1,6 +1,6 @@
-'use client';
+"use client";
 
-import * as React from 'react';
+import * as React from "react";
 
 /** How far above the Nth row's bottom the viewport ends. At the top that hides only the row's separator and a little
  *  of its bottom padding; scrolled to the end, it keeps the separator of the row above the last N clear of the card's
@@ -16,15 +16,12 @@ const ROW_END_OFFSET = 4;
  * removed, content wrapping at a new width, a header that grows. Undefined (no cap) when `visibleRows` is unset or
  * the table has that many rows or fewer.
  */
-export function useVisibleRowsHeight(
-  viewport: React.RefObject<HTMLElement | null>,
-  visibleRows: number | undefined
-) {
+export function useVisibleRowsHeight(viewport: React.RefObject<HTMLElement | null>, visibleRows: number | undefined) {
   const [height, setHeight] = React.useState<number>();
 
   React.useLayoutEffect(() => {
     // A table's body rows, or a CardList's rows.
-    const table = viewport.current?.querySelector('table');
+    const table = viewport.current?.querySelector("table");
     const list = table ? null : viewport.current?.querySelector<HTMLElement>('[data-slot="card-list"]');
     const content = table ?? list;
     if (!visibleRows || !content) {
@@ -37,7 +34,7 @@ export function useVisibleRowsHeight(
       setHeight(
         last
           ? Math.ceil(last.getBoundingClientRect().bottom - content.getBoundingClientRect().top) - ROW_END_OFFSET
-          : undefined
+          : undefined,
       );
     };
     measure();

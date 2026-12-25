@@ -23,20 +23,12 @@ export function RowActionButtonDocContent() {
         <SectionHeader>Examples</SectionHeader>
 
         <div className="space-y-3">
-          <h3 className="text-sm font-medium text-foreground">
-            Default (hidden until row hover)
-          </h3>
+          <h3 className="text-sm font-medium text-foreground">Default (hidden until row hover)</h3>
           <p className="text-xs text-muted-foreground">
             By default the button is invisible (
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              opacity-0
-            </code>
-            ) and becomes visible when the parent row has{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              group/row
-            </code>{" "}
-            and is hovered. On touch devices (no hover) it is always visible.
-            Hover over the row below to see it.
+            <code className="rounded bg-muted px-1 font-mono text-xs">opacity-0</code>) and becomes visible when the
+            parent row has <code className="rounded bg-muted px-1 font-mono text-xs">group/row</code> and is hovered. On
+            touch devices (no hover) it is always visible. Hover over the row below to see it.
           </p>
           <ComponentPreview
             code={`<div className="group/row flex items-center justify-between rounded-lg border px-4 py-3">
@@ -54,11 +46,8 @@ export function RowActionButtonDocContent() {
         <div className="space-y-3">
           <h3 className="text-sm font-medium text-foreground">Opaque</h3>
           <p className="text-xs text-muted-foreground">
-            Pass{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              opaque
-            </code>{" "}
-            to always show the button regardless of hover state.
+            Pass <code className="rounded bg-muted px-1 font-mono text-xs">opaque</code> to always show the button
+            regardless of hover state.
           </p>
           <ComponentPreview
             code={`<div className="flex items-center justify-between rounded-lg border px-4 py-3">
@@ -76,11 +65,8 @@ export function RowActionButtonDocContent() {
         <div className="space-y-3">
           <h3 className="text-sm font-medium text-foreground">With Dropdown</h3>
           <p className="text-xs text-muted-foreground">
-            Pair with{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              DropdownMenuTrigger asChild
-            </code>{" "}
-            for a full row action menu.
+            Pair with <code className="rounded bg-muted px-1 font-mono text-xs">DropdownMenuTrigger asChild</code> for a
+            full row action menu.
           </p>
           <ComponentPreview
             code={`import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem } from "@/ascendra-ui";

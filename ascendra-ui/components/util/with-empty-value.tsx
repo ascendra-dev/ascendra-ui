@@ -6,12 +6,8 @@ export interface WithEmptyValueProps {
   children: React.ReactNode;
 }
 
-export function WithEmptyValue({
-  value,
-  fallback = '—',
-  children,
-}: WithEmptyValueProps) {
-  const isEmpty = value === null || value === undefined || value === '';
+export function WithEmptyValue({ value, fallback = "—", children }: WithEmptyValueProps) {
+  const isEmpty = value === null || value === undefined || value === "";
   if (isEmpty) return <>{fallback}</>;
   return <>{children}</>;
 }

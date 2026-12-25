@@ -40,12 +40,7 @@ import {
   KpiTrend,
   KpiValue,
 } from "@/ascendra-ui";
-import {
-  ChartContainer,
-  ChartTooltip,
-  ChartTooltipContent,
-  type ChartConfig,
-} from "@/ascendra-ui/shadcn";
+import { ChartContainer, ChartTooltip, ChartTooltipContent, type ChartConfig } from "@/ascendra-ui/shadcn";
 import { Bar, BarChart, CartesianGrid, XAxis, YAxis } from "recharts";
 
 // ─── KPIs ─────────────────────────────────────────────────────────────────────
@@ -122,9 +117,7 @@ const divisions = [
 // ─── Helpers ───────────────────────────────────────────────────────────────────
 
 function pctCls(v: number) {
-  return v >= 0
-    ? "text-emerald-600 dark:text-emerald-400"
-    : "text-rose-600 dark:text-rose-400";
+  return v >= 0 ? "text-emerald-600 dark:text-emerald-400" : "text-rose-600 dark:text-rose-400";
 }
 
 // ─── Page ──────────────────────────────────────────────────────────────────────
@@ -141,30 +134,16 @@ export default function ExecutiveBusinessReviewPage() {
             <ReportHeaderContent className="bg-slate-900 dark:bg-slate-900">
               <ReportHeaderBody>
                 <ReportHeaderBodyWrap>
-                  <ReportTitle className="text-slate-400">
-                    Executive Business Review
-                  </ReportTitle>
-                  <ReportTitleHeader className="text-white">
-                    Ascendra Holdings Ltd.
-                  </ReportTitleHeader>
-                  <ReportSubTitle className="text-slate-400">
-                    First Half 2024 · January – June 2024
-                  </ReportSubTitle>
+                  <ReportTitle className="text-slate-400">Executive Business Review</ReportTitle>
+                  <ReportTitleHeader className="text-white">Ascendra Holdings Ltd.</ReportTitleHeader>
+                  <ReportSubTitle className="text-slate-400">First Half 2024 · January – June 2024</ReportSubTitle>
                 </ReportHeaderBodyWrap>
-                <SimpleBadge variant={"secondary"}>
-                  Board Confidential
-                </SimpleBadge>
+                <SimpleBadge variant={"secondary"}>Board Confidential</SimpleBadge>
               </ReportHeaderBody>
               <ReportHeaderFooter className="border-slate-700/60 text-slate-400 [&_span:first-child]:text-slate-200">
-                <ReportHeaderField label="Prepared for">
-                  Board of Directors
-                </ReportHeaderField>
-                <ReportHeaderField label="Report Date">
-                  July 12, 2024
-                </ReportHeaderField>
-                <ReportHeaderField label="Prepared by">
-                  Office of the CFO
-                </ReportHeaderField>
+                <ReportHeaderField label="Prepared for">Board of Directors</ReportHeaderField>
+                <ReportHeaderField label="Report Date">July 12, 2024</ReportHeaderField>
+                <ReportHeaderField label="Prepared by">Office of the CFO</ReportHeaderField>
               </ReportHeaderFooter>
             </ReportHeaderContent>
           </CardPanel>
@@ -174,9 +153,7 @@ export default function ExecutiveBusinessReviewPage() {
         <div>
           <ReportSectionHeader>
             <CardHeaderTitle>H1 2024 Performance Highlights</CardHeaderTitle>
-            <CardHeaderSubtitle>
-              Key metrics for the six months ended June 30, 2024 vs. prior year
-            </CardHeaderSubtitle>
+            <CardHeaderSubtitle>Key metrics for the six months ended June 30, 2024 vs. prior year</CardHeaderSubtitle>
           </ReportSectionHeader>
           <div className="grid grid-cols-2 gap-6 sm:grid-cols-4">
             {kpis.map((k) => (
@@ -197,12 +174,8 @@ export default function ExecutiveBusinessReviewPage() {
         {/* ── Monthly Revenue Chart ────────────────────────────────────────── */}
         <Card>
           <CardHeader>
-            <CardHeaderTitle>
-              Monthly Revenue — H1 2024 vs H1 2023
-            </CardHeaderTitle>
-            <CardHeaderSubtitle>
-              Total revenue by month · in millions USD
-            </CardHeaderSubtitle>
+            <CardHeaderTitle>Monthly Revenue — H1 2024 vs H1 2023</CardHeaderTitle>
+            <CardHeaderSubtitle>Total revenue by month · in millions USD</CardHeaderSubtitle>
           </CardHeader>
           <CardPanel>
             <div className="p-6">
@@ -213,19 +186,8 @@ export default function ExecutiveBusinessReviewPage() {
                   barCategoryGap="28%"
                   barGap={4}
                 >
-                  <CartesianGrid
-                    vertical={false}
-                    stroke="var(--border)"
-                    strokeOpacity={0.6}
-                    strokeWidth={0.5}
-                  />
-                  <XAxis
-                    dataKey="month"
-                    tickLine={false}
-                    axisLine={false}
-                    tick={{ fontSize: 11 }}
-                    dy={6}
-                  />
+                  <CartesianGrid vertical={false} stroke="var(--border)" strokeOpacity={0.6} strokeWidth={0.5} />
+                  <XAxis dataKey="month" tickLine={false} axisLine={false} tick={{ fontSize: 11 }} dy={6} />
                   <YAxis
                     tickLine={false}
                     axisLine={false}
@@ -239,29 +201,22 @@ export default function ExecutiveBusinessReviewPage() {
                       <ChartTooltipContent
                         formatter={(v, k) => [
                           `$${Number(v).toFixed(1)}M`,
-                          revChartConfig[k as keyof typeof revChartConfig]
-                            ?.label ?? k,
+                          revChartConfig[k as keyof typeof revChartConfig]?.label ?? k,
                         ]}
                       />
                     }
                   />
-                  <Bar
-                    dataKey="fy2024"
-                    fill="var(--chart-1)"
-                    fillOpacity={0.85}
-                    radius={[3, 3, 0, 0]}
-                  />
-                  <Bar
-                    dataKey="fy2023"
-                    fill="var(--chart-2)"
-                    fillOpacity={0.6}
-                    radius={[3, 3, 0, 0]}
-                  />
+                  <Bar dataKey="fy2024" fill="var(--chart-1)" fillOpacity={0.85} radius={[3, 3, 0, 0]} />
+                  <Bar dataKey="fy2023" fill="var(--chart-2)" fillOpacity={0.6} radius={[3, 3, 0, 0]} />
                 </BarChart>
               </ChartContainer>
               <ChartLegendGroup align="left" className="mt-3">
-                <ChartLegend variant="chart-1" shape="square">H1 2024</ChartLegend>
-                <ChartLegend variant="chart-2" shape="square">H1 2023</ChartLegend>
+                <ChartLegend variant="chart-1" shape="square">
+                  H1 2024
+                </ChartLegend>
+                <ChartLegend variant="chart-2" shape="square">
+                  H1 2023
+                </ChartLegend>
               </ChartLegendGroup>
             </div>
           </CardPanel>
@@ -271,9 +226,7 @@ export default function ExecutiveBusinessReviewPage() {
         <div>
           <ReportSectionHeader>
             <CardHeaderTitle>Division Performance</CardHeaderTitle>
-            <CardHeaderSubtitle>
-              Revenue by business unit for H1 2024 — in millions USD
-            </CardHeaderSubtitle>
+            <CardHeaderSubtitle>Revenue by business unit for H1 2024 — in millions USD</CardHeaderSubtitle>
           </ReportSectionHeader>
           <TableWrapper>
             <Table horizontal vertical scrollable>
@@ -290,21 +243,13 @@ export default function ExecutiveBusinessReviewPage() {
                 {divisions.map((d) => (
                   <TableRow key={d.name}>
                     <TableCell className="font-medium">{d.name}</TableCell>
-                    <TableCell className="text-right font-mono tabular-nums">
-                      ${d.revenue.toFixed(1)}M
-                    </TableCell>
-                    <TableCell className="text-right text-muted-foreground tabular-nums">
-                      {d.pct.toFixed(1)}%
-                    </TableCell>
-                    <TableCell
-                      className={`text-right font-mono font-medium tabular-nums ${pctCls(d.vsTarget)}`}
-                    >
+                    <TableCell className="text-right font-mono tabular-nums">${d.revenue.toFixed(1)}M</TableCell>
+                    <TableCell className="text-right text-muted-foreground tabular-nums">{d.pct.toFixed(1)}%</TableCell>
+                    <TableCell className={`text-right font-mono font-medium tabular-nums ${pctCls(d.vsTarget)}`}>
                       {d.vsTarget >= 0 ? "+" : ""}
                       {d.vsTarget.toFixed(1)}%
                     </TableCell>
-                    <TableCell
-                      className={`text-right font-mono font-medium tabular-nums ${pctCls(d.vsLY)}`}
-                    >
+                    <TableCell className={`text-right font-mono font-medium tabular-nums ${pctCls(d.vsLY)}`}>
                       {d.vsLY >= 0 ? "+" : ""}
                       {d.vsLY.toFixed(1)}%
                     </TableCell>
@@ -313,12 +258,8 @@ export default function ExecutiveBusinessReviewPage() {
                 {/* Total row */}
                 <TableRow>
                   <TableCell className="font-bold">Total</TableCell>
-                  <TableCell className="text-right font-mono font-bold tabular-nums">
-                    $142.4M
-                  </TableCell>
-                  <TableCell className="text-right font-bold tabular-nums">
-                    100.0%
-                  </TableCell>
+                  <TableCell className="text-right font-mono font-bold tabular-nums">$142.4M</TableCell>
+                  <TableCell className="text-right font-bold tabular-nums">100.0%</TableCell>
                   <TableCell className="text-right font-mono font-bold tabular-nums text-emerald-600 dark:text-emerald-400">
                     +2.8%
                   </TableCell>
@@ -339,9 +280,7 @@ export default function ExecutiveBusinessReviewPage() {
           <div className="grid gap-5 sm:grid-cols-2">
             {/* Achievements */}
             <SimpleAlert variant="success" icon={false} className="flex-col items-start gap-3 p-5">
-              <p className="text-xs font-semibold uppercase tracking-wide">
-                Achievements
-              </p>
+              <p className="text-xs font-semibold uppercase tracking-wide">Achievements</p>
               <ul className="flex flex-col gap-2.5 text-sm">
                 {[
                   "H1 revenue exceeded board guidance by 2.8%, led by a strong close in June.",
@@ -359,9 +298,7 @@ export default function ExecutiveBusinessReviewPage() {
 
             {/* Focus areas */}
             <SimpleAlert variant="warning" icon={false} className="flex-col items-start gap-3 p-5">
-              <p className="text-xs font-semibold uppercase tracking-wide">
-                Focus Areas
-              </p>
+              <p className="text-xs font-semibold uppercase tracking-wide">Focus Areas</p>
               <ul className="flex flex-col gap-2.5 text-sm">
                 {[
                   "Asia-Pacific finished 2.1% below target; recovery plan activated with updated go-to-market approach.",
@@ -382,9 +319,7 @@ export default function ExecutiveBusinessReviewPage() {
         {/* ── Report Footer ─────────────────────────────────────────────────── */}
         <ReportDocumentFooter>
           <ReportDocumentFooterLine>
-            <ReportDocumentFooterLineLeft>
-              Ascendra Holdings Ltd. — Board of Directors
-            </ReportDocumentFooterLineLeft>
+            <ReportDocumentFooterLineLeft>Ascendra Holdings Ltd. — Board of Directors</ReportDocumentFooterLineLeft>
             <ReportDocumentFooterLineRight>
               <span>H1 FY2024 Executive Review</span>
               <span>·</span>

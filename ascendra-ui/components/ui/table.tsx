@@ -3,13 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/ascendra-ui/components/ui/select";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/ascendra-ui/components/ui/select";
 
 import { PaginationButton } from "@/ascendra-ui/components/common-ui/pagination-button";
 import { cn, Separator } from "@/ascendra-ui/shadcn";
@@ -50,13 +44,8 @@ export type BatchState = {
   totalBatchesExact?: boolean;
 };
 
-function filterChildrenByColumns(
-  columns: ColVisibility[],
-  children: React.ReactNode,
-): React.ReactElement[] {
-  const activeKeys = columns
-    .filter((col) => col.active !== false)
-    .map((col) => String(col.key));
+function filterChildrenByColumns(columns: ColVisibility[], children: React.ReactNode): React.ReactElement[] {
+  const activeKeys = columns.filter((col) => col.active !== false).map((col) => String(col.key));
   const childMap = new Map<string, React.ReactElement>();
   React.Children.forEach(children, (child) => {
     if (React.isValidElement(child)) {
@@ -64,9 +53,7 @@ function filterChildrenByColumns(
       if (colKey) childMap.set(colKey, child);
     }
   });
-  return activeKeys
-    .map((key) => childMap.get(key))
-    .filter((c): c is React.ReactElement => c !== undefined);
+  return activeKeys.map((key) => childMap.get(key)).filter((c): c is React.ReactElement => c !== undefined);
 }
 
 /** The body card's ring and shadow, drawn on the non-scrolling host so all four edges stay put while the rows
@@ -90,8 +77,7 @@ export const tableCardFrameClasses = cn(
  *  default on purpose: there's no CSS for "chain to the page but don't bounce" — overscroll-y-none froze the page
  *  under every table (a horizontal-only scroller is a vertical scroll container too), and overscroll-x-none didn't
  *  stop Safari's back/forward swipe. So a capped-height table's sticky header moves with the macOS bounce. */
-export const tableCardViewportClasses =
-  "relative z-1 [clip-path:inset(0_4px_round_var(--radius-lg))]";
+export const tableCardViewportClasses = "relative z-1 [clip-path:inset(0_4px_round_var(--radius-lg))]";
 
 /** A table filling the room it's given (a maximized CardTable, a focused page's DataTable): the frame grows, and the
  *  body card is painted down to its ring — with a few rows the room under them is the card's, not the layer's (in dark
@@ -110,19 +96,11 @@ const TableScrollContext = React.createContext({
   vscroll: false,
 });
 
-function TableWrapper({
-  border,
-  className,
-  ...props
-}: React.ComponentProps<"div"> & { border?: BorderConfig }) {
+function TableWrapper({ border, className, ...props }: React.ComponentProps<"div"> & { border?: BorderConfig }) {
   return (
     <div
       data-slot="table-wrapper"
-      className={cn(
-        "bg-muted flex flex-col rounded-xl py-1",
-        border && buildBorderClasses(border),
-        className,
-      )}
+      className={cn("bg-muted flex flex-col rounded-xl py-1", border && buildBorderClasses(border), className)}
       {...props}
     />
   );
@@ -184,7 +162,11 @@ function Table({
 
   return (
     <TableScrollContext.Provider value={{ scrolled, vscroll: scrollY }}>
-      <div ref={hostRef} data-slot="table-frame" className={cn(tableCardFrameClasses, fill && tableCardFillFrameClasses)}>
+      <div
+        ref={hostRef}
+        data-slot="table-frame"
+        className={cn(tableCardFrameClasses, fill && tableCardFillFrameClasses)}
+      >
         <div
           ref={ref}
           data-slot="table-container"
@@ -198,11 +180,7 @@ function Table({
           )}
           style={Object.keys(wrapperStyle).length ? wrapperStyle : undefined}
         >
-          <table
-            data-slot="table"
-            className={cn(tableClasses, className)}
-            {...props}
-          />
+          <table data-slot="table" className={cn(tableClasses, className)} {...props} />
         </div>
       </div>
     </TableScrollContext.Provider>
@@ -225,8 +203,7 @@ function TableHeader({
     const el = headerRef.current;
     const frame = el?.closest<HTMLElement>('[data-slot="table-frame"]');
     if (!el || !frame) return;
-    const measure = () =>
-      frame.style.setProperty("--table-head-h", `${el.getBoundingClientRect().height}px`);
+    const measure = () => frame.style.setProperty("--table-head-h", `${el.getBoundingClientRect().height}px`);
     measure();
     const observer = new ResizeObserver(measure);
     observer.observe(el);
@@ -260,16 +237,11 @@ function TableHeaderRow({
 }: React.ComponentProps<"tr"> & {
   columns?: ColVisibility[];
 }) {
-  const content = columns
-    ? filterChildrenByColumns(columns, children)
-    : children;
+  const content = columns ? filterChildrenByColumns(columns, children) : children;
   return (
     <tr
       data-slot="table-header-row"
-      className={cn(
-        "text-secondary-foreground text-left text-xs h-10 [&>th]:py-0",
-        className,
-      )}
+      className={cn("text-secondary-foreground text-left text-xs h-10 [&>th]:py-0", className)}
       {...props}
     >
       {content}
@@ -349,10 +321,7 @@ function TableFooter({ className, ...props }: React.ComponentProps<"tfoot">) {
   return (
     <tfoot
       data-slot="table-footer"
-      className={cn(
-        "bg-muted/50 border-t font-medium [&>tr]:last:border-b-0",
-        className,
-      )}
+      className={cn("bg-muted/50 border-t font-medium [&>tr]:last:border-b-0", className)}
       {...props}
     />
   );
@@ -389,9 +358,7 @@ function TableRow({
   ...props
 }: React.ComponentProps<"tr"> & { columns?: ColVisibility[]; opensSheet?: boolean }) {
   const sheet = rowOpensSheet(opensSheet);
-  const content = columns
-    ? filterChildrenByColumns(columns, children)
-    : children;
+  const content = columns ? filterChildrenByColumns(columns, children) : children;
   return (
     <tr
       data-slot="table-row"
@@ -492,34 +459,17 @@ function TableRowLink({
 
 function TableHead({ className, ...props }: React.ComponentProps<"th">) {
   return (
-    <th
-      data-slot="table-head"
-      className={cn("py-3 pr-5 pl-5 first:pl-6 whitespace-nowrap", className)}
-      {...props}
-    />
+    <th data-slot="table-head" className={cn("py-3 pr-5 pl-5 first:pl-6 whitespace-nowrap", className)} {...props} />
   );
 }
 
 function TableCell({ className, ...props }: React.ComponentProps<"td">) {
-  return (
-    <td
-      data-slot="table-cell"
-      className={cn("px-5 py-4 first:pl-6 last:pr-6", className)}
-      {...props}
-    />
-  );
+  return <td data-slot="table-cell" className={cn("px-5 py-4 first:pl-6 last:pr-6", className)} {...props} />;
 }
 
-function TableCaption({
-  className,
-  ...props
-}: React.ComponentProps<"caption">) {
+function TableCaption({ className, ...props }: React.ComponentProps<"caption">) {
   return (
-    <caption
-      data-slot="table-caption"
-      className={cn("text-muted-foreground mt-4 text-sm", className)}
-      {...props}
-    />
+    <caption data-slot="table-caption" className={cn("text-muted-foreground mt-4 text-sm", className)} {...props} />
   );
 }
 
@@ -533,22 +483,16 @@ function TableFoot({
   batch?: BatchState;
 }) {
   const atFirst = !pagination || pagination.currentPage === 1;
-  const atLast =
-    !pagination || pagination.currentPage === pagination.totalPages;
+  const atLast = !pagination || pagination.currentPage === pagination.totalPages;
 
   const rangeStart = pagination ? pagination.startIndex + 1 : 1;
   const rangeEnd = pagination ? pagination.endIndex : 1;
   const total = pagination ? pagination.totalItems : 1;
-  const pageLabel = pagination
-    ? `${pagination.currentPage}/${pagination.totalPages}`
-    : "1/1";
+  const pageLabel = pagination ? `${pagination.currentPage}/${pagination.totalPages}` : "1/1";
 
   const batchBusy = !!batch?.isLoading || !!batch?.loading;
   const atFirstBatch = !batch || batch.currentBatch <= 1 || batchBusy;
-  const atLastBatch =
-    !batch ||
-    batchBusy ||
-    (batch.totalBatches !== null && batch.currentBatch >= batch.totalBatches);
+  const atLastBatch = !batch || batchBusy || (batch.totalBatches !== null && batch.currentBatch >= batch.totalBatches);
   const batchLabel = batch
     ? batch.totalBatches !== null && batch.totalBatchesExact !== false
       ? `${batch.currentBatch} / ${batch.totalBatches}`
@@ -578,10 +522,7 @@ function TableFoot({
           </div>
           {batch && (
             <div className="flex items-center">
-              <Separator
-                orientation="vertical"
-                className="mx-3 hidden sm:block"
-              />
+              <Separator orientation="vertical" className="mx-3 hidden sm:block" />
               <div className="flex items-center gap-1">
                 <PaginationButton
                   disabled={atFirstBatch}
@@ -606,10 +547,7 @@ function TableFoot({
             </div>
           )}
           <div className="flex items-center">
-            <Separator
-              orientation="vertical"
-              className="mx-3 hidden sm:block"
-            />
+            <Separator orientation="vertical" className="mx-3 hidden sm:block" />
             <span className="sm:hidden">Show</span>
             <span className="hidden sm:block">Results per page</span>
             <Select

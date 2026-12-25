@@ -1,6 +1,6 @@
-import { useDataTableColumns, useDataTableFilter } from '@/ascendra-ui/providers/data-table/data-table.provider';
-import { useIsQueryParamPanelOpen } from '@/ascendra-ui/providers/data-table-query/data-table-query.provider';
-import { DataTableFilterItem } from './data-table-filter-item';
+import { useDataTableColumns, useDataTableFilter } from "@/ascendra-ui/providers/data-table/data-table.provider";
+import { useIsQueryParamPanelOpen } from "@/ascendra-ui/providers/data-table-query/data-table-query.provider";
+import { DataTableFilterItem } from "./data-table-filter-item";
 
 export function DataTableFilterBar() {
   const { columns } = useDataTableColumns();

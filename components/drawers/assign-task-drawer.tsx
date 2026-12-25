@@ -28,9 +28,7 @@ export default function AssignTaskDrawer() {
   const [selected, setSelected] = useState<string | null>(null);
 
   const filtered = members.filter(
-    (m) =>
-      m.name.toLowerCase().includes(query.toLowerCase()) ||
-      m.role.toLowerCase().includes(query.toLowerCase())
+    (m) => m.name.toLowerCase().includes(query.toLowerCase()) || m.role.toLowerCase().includes(query.toLowerCase()),
   );
 
   return (
@@ -52,11 +50,7 @@ export default function AssignTaskDrawer() {
         </DrawerHeader>
         <div className="flex-1 overflow-y-auto px-6 pb-4">
           <div className="flex flex-col gap-3">
-            <Input
-              placeholder="Search by name or role…"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-            />
+            <Input placeholder="Search by name or role…" value={query} onChange={(e) => setQuery(e.target.value)} />
             <ItemGroup>
               {filtered.length === 0 ? (
                 <p className="py-4 text-center text-sm text-muted-foreground">No members found.</p>
@@ -73,9 +67,7 @@ export default function AssignTaskDrawer() {
                       <ItemTitle>{m.name}</ItemTitle>
                       <ItemDescription>{m.role}</ItemDescription>
                     </ItemContent>
-                    {selected === m.name && (
-                      <LuCheck className="ml-auto size-4 shrink-0 text-primary" />
-                    )}
+                    {selected === m.name && <LuCheck className="ml-auto size-4 shrink-0 text-primary" />}
                   </Item>
                 ))
               )}

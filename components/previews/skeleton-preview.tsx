@@ -30,9 +30,8 @@ export function SkeletonDocContent() {
         <div className="space-y-3">
           <h3 className="text-sm font-medium text-foreground">Base Skeleton</h3>
           <p className="text-xs text-muted-foreground">
-            The raw{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">Skeleton</code>{" "}
-            div — size it however you need.
+            The raw <code className="rounded bg-muted px-1 font-mono text-xs">Skeleton</code> div — size it however you
+            need.
           </p>
           <ComponentPreview
             align="start"
@@ -107,9 +106,7 @@ export function SkeletonDocContent() {
 
         <div className="space-y-3">
           <h3 className="text-sm font-medium text-foreground">SkeletonCard</h3>
-          <p className="text-xs text-muted-foreground">
-            A full card with a header image area, title, and body lines.
-          </p>
+          <p className="text-xs text-muted-foreground">A full card with a header image area, title, and body lines.</p>
           <ComponentPreview
             align="start"
             code={`<SkeletonCard />

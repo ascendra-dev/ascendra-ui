@@ -4,31 +4,16 @@ import { cn } from "@/ascendra-ui/shadcn";
 // ─── Base ─────────────────────────────────────────────────────────────────────
 
 function Skeleton({ className, ...props }: React.ComponentProps<"div">) {
-  return (
-    <div
-      data-slot="skeleton"
-      className={cn("animate-pulse rounded-md bg-muted", className)}
-      {...props}
-    />
-  );
+  return <div data-slot="skeleton" className={cn("animate-pulse rounded-md bg-muted", className)} {...props} />;
 }
 
 // ─── Text lines ───────────────────────────────────────────────────────────────
 
-function SkeletonText({
-  lines = 3,
-  className,
-}: {
-  lines?: number;
-  className?: string;
-}) {
+function SkeletonText({ lines = 3, className }: { lines?: number; className?: string }) {
   return (
     <div className={cn("flex flex-col gap-2", className)}>
       {Array.from({ length: lines }).map((_, i) => (
-        <Skeleton
-          key={i}
-          className={cn("h-3", i === lines - 1 && lines > 1 ? "w-3/5" : "w-full")}
-        />
+        <Skeleton key={i} className={cn("h-3", i === lines - 1 && lines > 1 ? "w-3/5" : "w-full")} />
       ))}
     </div>
   );
@@ -55,23 +40,13 @@ function SkeletonCard({ className }: { className?: string }) {
 
 // ─── Table row ────────────────────────────────────────────────────────────────
 
-function SkeletonTableRow({
-  columns = 5,
-  className,
-}: {
-  columns?: number;
-  className?: string;
-}) {
+function SkeletonTableRow({ columns = 5, className }: { columns?: number; className?: string }) {
   return (
     <div className={cn("flex items-center gap-4 px-4 py-3 border-b last:border-0", className)}>
       {Array.from({ length: columns }).map((_, i) => (
         <Skeleton
           key={i}
-          className={cn(
-            "h-3 flex-1",
-            i === 0 ? "max-w-[80px]" : "",
-            i === columns - 1 ? "max-w-[60px]" : "",
-          )}
+          className={cn("h-3 flex-1", i === 0 ? "max-w-[80px]" : "", i === columns - 1 ? "max-w-[60px]" : "")}
         />
       ))}
     </div>
@@ -80,15 +55,7 @@ function SkeletonTableRow({
 
 // ─── Table ────────────────────────────────────────────────────────────────────
 
-function SkeletonTable({
-  rows = 5,
-  columns = 5,
-  className,
-}: {
-  rows?: number;
-  columns?: number;
-  className?: string;
-}) {
+function SkeletonTable({ rows = 5, columns = 5, className }: { rows?: number; columns?: number; className?: string }) {
   return (
     <div className={cn("rounded-xl border bg-background overflow-hidden", className)}>
       {/* Header */}
@@ -134,12 +101,4 @@ function SkeletonUser({ className }: { className?: string }) {
   );
 }
 
-export {
-  Skeleton,
-  SkeletonText,
-  SkeletonCard,
-  SkeletonTableRow,
-  SkeletonTable,
-  SkeletonStat,
-  SkeletonUser,
-};
+export { Skeleton, SkeletonText, SkeletonCard, SkeletonTableRow, SkeletonTable, SkeletonStat, SkeletonUser };

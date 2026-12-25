@@ -85,9 +85,8 @@ export function SimpleTableDocContent() {
         <div className="space-y-3">
           <h3 className="text-sm font-medium text-foreground">In a sheet or narrow panel</h3>
           <p className="text-xs text-muted-foreground">
-            Columns size to their content, so a short summary stays compact. Right-align a numeric column by giving
-            its head and cells{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">text-right</code>.
+            Columns size to their content, so a short summary stays compact. Right-align a numeric column by giving its
+            head and cells <code className="rounded bg-muted px-1 font-mono text-xs">text-right</code>.
           </p>
           <ComponentPreview
             align="start"

@@ -8,24 +8,17 @@ import type { ReportMeta } from "@/lib/types";
 const domainColor: Record<string, string> = {
   "Finance / Accounting":
     "bg-emerald-500/10 text-emerald-700 ring-emerald-500/20 dark:text-emerald-400 dark:ring-emerald-500/30",
-  "Corporate / C-Suite":
-    "bg-slate-500/10 text-slate-600 ring-slate-500/20 dark:text-slate-400 dark:ring-slate-500/30",
-  "Healthcare / Clinical":
-    "bg-teal-500/10 text-teal-700 ring-teal-500/20 dark:text-teal-400 dark:ring-teal-500/30",
-  "Project Management":
-    "bg-blue-500/10 text-blue-700 ring-blue-500/20 dark:text-blue-400 dark:ring-blue-500/30",
-  "Sales / CRM":
-    "bg-orange-500/10 text-orange-700 ring-orange-500/20 dark:text-orange-400 dark:ring-orange-500/30",
+  "Corporate / C-Suite": "bg-slate-500/10 text-slate-600 ring-slate-500/20 dark:text-slate-400 dark:ring-slate-500/30",
+  "Healthcare / Clinical": "bg-teal-500/10 text-teal-700 ring-teal-500/20 dark:text-teal-400 dark:ring-teal-500/30",
+  "Project Management": "bg-blue-500/10 text-blue-700 ring-blue-500/20 dark:text-blue-400 dark:ring-blue-500/30",
+  "Sales / CRM": "bg-orange-500/10 text-orange-700 ring-orange-500/20 dark:text-orange-400 dark:ring-orange-500/30",
   "Marketing / Growth":
     "bg-purple-500/10 text-purple-700 ring-purple-500/20 dark:text-purple-400 dark:ring-purple-500/30",
   "Operations / Logistics":
     "bg-amber-500/10 text-amber-700 ring-amber-500/20 dark:text-amber-400 dark:ring-amber-500/30",
-  "Human Resources":
-    "bg-indigo-500/10 text-indigo-700 ring-indigo-500/20 dark:text-indigo-400 dark:ring-indigo-500/30",
-  "IT / Security":
-    "bg-red-500/10 text-red-700 ring-red-500/20 dark:text-red-400 dark:ring-red-500/30",
-  "Corporate / ESG":
-    "bg-green-500/10 text-green-700 ring-green-500/20 dark:text-green-400 dark:ring-green-500/30",
+  "Human Resources": "bg-indigo-500/10 text-indigo-700 ring-indigo-500/20 dark:text-indigo-400 dark:ring-indigo-500/30",
+  "IT / Security": "bg-red-500/10 text-red-700 ring-red-500/20 dark:text-red-400 dark:ring-red-500/30",
+  "Corporate / ESG": "bg-green-500/10 text-green-700 ring-green-500/20 dark:text-green-400 dark:ring-green-500/30",
 };
 
 const domainAccent: Record<string, string> = {
@@ -71,9 +64,7 @@ function ReportCard({ report }: { report: ReportMeta }) {
       <div className="flex flex-1 flex-col gap-4 p-5">
         {/* Header */}
         <div className="flex items-start justify-between gap-3">
-          <span className="font-medium leading-snug text-foreground">
-            {report.name}
-          </span>
+          <span className="font-medium leading-snug text-foreground">{report.name}</span>
           <span
             className={`inline-flex shrink-0 items-center rounded-full px-2 py-0.5 text-[0.6875rem] font-medium ring-1 ring-inset ${domainCls}`}
           >
@@ -82,9 +73,7 @@ function ReportCard({ report }: { report: ReportMeta }) {
         </div>
 
         {/* Description */}
-        <p className="text-xs leading-relaxed text-muted-foreground line-clamp-2">
-          {report.description}
-        </p>
+        <p className="text-xs leading-relaxed text-muted-foreground line-clamp-2">{report.description}</p>
 
         {/* Key metrics */}
         <div className="flex flex-wrap gap-x-3 gap-y-1">
@@ -148,15 +137,11 @@ export default function ReportsGalleryPage() {
           <LuFileText className="size-3" />
           Reports
         </div>
-        <h1 className="mb-3 text-2xl font-semibold tracking-tight text-foreground">
-          Report Gallery
-        </h1>
+        <h1 className="mb-3 text-2xl font-semibold tracking-tight text-foreground">Report Gallery</h1>
         <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground">
-          <span className="font-medium text-foreground">
-            {reportsConfig.length} sample reports
-          </span>{" "}
-          spanning {domains.length} business domains — covering document-style, wide, and mixed
-          layouts with accounting tables, infographics, timelines, clinical layouts, and more.
+          <span className="font-medium text-foreground">{reportsConfig.length} sample reports</span> spanning{" "}
+          {domains.length} business domains — covering document-style, wide, and mixed layouts with accounting tables,
+          infographics, timelines, clinical layouts, and more.
         </p>
       </div>
 

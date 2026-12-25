@@ -1,6 +1,17 @@
 "use client";
 
-import { Button, Dialog, DialogBody, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/ascendra-ui";
+import {
+  Button,
+  Dialog,
+  DialogBody,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/ascendra-ui";
 
 const highlights = [
   "Automatically summarise data from any connected source.",
@@ -17,14 +28,12 @@ export default function FeatureAnnouncementDialog() {
       <DialogContent>
         <DialogHeader>
           <DialogTitle>Introducing Smart Reports</DialogTitle>
-          <DialogDescription>
-            Now available on all plans — no upgrade required.
-          </DialogDescription>
+          <DialogDescription>Now available on all plans — no upgrade required.</DialogDescription>
         </DialogHeader>
         <DialogBody>
           <p className="text-muted-foreground mb-4">
-            Smart Reports turns your raw data into polished, shareable summaries
-            in seconds. Here&apos;s what you can do with it:
+            Smart Reports turns your raw data into polished, shareable summaries in seconds. Here&apos;s what you can do
+            with it:
           </p>
           <ul className="space-y-2.5">
             {highlights.map((item) => (

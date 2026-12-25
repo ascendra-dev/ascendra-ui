@@ -6,9 +6,40 @@ import { CodeBlock } from "../code-block";
 import { SectionHeader } from "../section-header";
 import { PropsTable } from "../props-table";
 import { cn } from "@/ascendra-ui/shadcn";
-import { type AccentColor, type BgStyle, type BgTo, type BorderSide, type BorderStroke, Button, Card, CardFooter, CardFooterIcon, CardHeader, CardHeaderSubtitle, CardHeaderTitle, CardList, CardListItem, CardListLink, CardPanel, CardPanelField, CardPanelItem, CardPanelItemCrown, CardPanelItemGroup, CardTable, DataTableEmptyBody, Input, SimpleBadge, Table, TableBody, TableCell, TableHead, TableHeader, TableHeaderRow, TableRow } from "@/ascendra-ui";
+import {
+  type AccentColor,
+  type BgStyle,
+  type BgTo,
+  type BorderSide,
+  type BorderStroke,
+  Button,
+  Card,
+  CardFooter,
+  CardFooterIcon,
+  CardHeader,
+  CardHeaderSubtitle,
+  CardHeaderTitle,
+  CardList,
+  CardListItem,
+  CardListLink,
+  CardPanel,
+  CardPanelField,
+  CardPanelItem,
+  CardPanelItemCrown,
+  CardPanelItemGroup,
+  CardTable,
+  DataTableEmptyBody,
+  Input,
+  SimpleBadge,
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableHeaderRow,
+  TableRow,
+} from "@/ascendra-ui";
 import { InfoIcon, TriangleAlertIcon } from "lucide-react";
-
 
 // ─── Card list / card table samples ──────────────────────────────────────────
 
@@ -60,7 +91,13 @@ function SampleCardListEmpty() {
         <CardHeaderSubtitle>Past 24 hours</CardHeaderSubtitle>
       </CardHeader>
       <CardPanel>
-        <DataTableEmptyBody isLoading={false} isEmpty title="No rejections" description="Nothing hit a limit — try a longer period." className="h-40" />
+        <DataTableEmptyBody
+          isLoading={false}
+          isEmpty
+          title="No rejections"
+          description="Nothing hit a limit — try a longer period."
+          className="h-40"
+        />
       </CardPanel>
     </Card>
   );
@@ -125,9 +162,7 @@ function SampleItems() {
       <CardPanelItem>
         <div className="flex items-center justify-between">
           <span className="text-sm text-foreground">Contact Email</span>
-          <span className="text-sm text-muted-foreground">
-            admin@beacon.edu.pk
-          </span>
+          <span className="text-sm text-muted-foreground">admin@beacon.edu.pk</span>
         </div>
       </CardPanelItem>
       <CardPanelItem>
@@ -142,18 +177,25 @@ function SampleItems() {
 
 // ─── Playground ──────────────────────────────────────────────────────────────
 
-const ACCENT_COLORS: AccentColor[] = [
-  "orange", "blue", "amber", "teal", "indigo", "purple", "red", "slate",
-];
+const ACCENT_COLORS: AccentColor[] = ["orange", "blue", "amber", "teal", "indigo", "purple", "red", "slate"];
 const COLOR_SWATCH: Record<AccentColor, string> = {
-  orange: "bg-orange-500", blue: "bg-blue-500", amber: "bg-amber-500",
-  teal: "bg-teal-500", indigo: "bg-indigo-500", purple: "bg-purple-500",
-  red: "bg-red-500", slate: "bg-slate-500",
+  orange: "bg-orange-500",
+  blue: "bg-blue-500",
+  amber: "bg-amber-500",
+  teal: "bg-teal-500",
+  indigo: "bg-indigo-500",
+  purple: "bg-purple-500",
+  red: "bg-red-500",
+  slate: "bg-slate-500",
 };
 
 const BORDER_SIDES: BorderSide[] = ["t", "l", "r", "b", "all"];
 const BORDER_SIDE_LABEL: Record<BorderSide, string> = {
-  t: "Top", l: "Left", r: "Right", b: "Bottom", all: "All",
+  t: "Top",
+  l: "Left",
+  r: "Right",
+  b: "Bottom",
+  all: "All",
 };
 const BORDER_STROKES: BorderStroke[] = [1, 2, 3];
 const BG_STYLES: BgStyle[] = ["linear", "radial", "conic", "solid"];
@@ -162,8 +204,16 @@ const BG_TOS: BgTo[] = ["transparent", "white", "black", ...ACCENT_COLORS];
 type BorderState = { enabled: boolean; side: BorderSide; stroke: BorderStroke; color: AccentColor };
 type BgState = { enabled: boolean; style: BgStyle; side: BorderSide; color: AccentColor; to: BgTo };
 
-function Pill({ active, onClick, children, className }: {
-  active: boolean; onClick: () => void; children: React.ReactNode; className?: string;
+function Pill({
+  active,
+  onClick,
+  children,
+  className,
+}: {
+  active: boolean;
+  onClick: () => void;
+  children: React.ReactNode;
+  className?: string;
 }) {
   return (
     <button
@@ -210,8 +260,14 @@ function generateCardCode(cardBorder: BorderState, panelBorder: BorderState, pan
 </Card>`;
 }
 
-function PlaygroundCard({ cardBorder, panelBorder, panelBg }: {
-  cardBorder: BorderState; panelBorder: BorderState; panelBg: BgState;
+function PlaygroundCard({
+  cardBorder,
+  panelBorder,
+  panelBg,
+}: {
+  cardBorder: BorderState;
+  panelBorder: BorderState;
+  panelBg: BgState;
 }) {
   return (
     <Card border={cardBorder.enabled ? cardBorder : undefined}>
@@ -219,10 +275,7 @@ function PlaygroundCard({ cardBorder, panelBorder, panelBg }: {
         <CardHeaderTitle>School Information</CardHeaderTitle>
         <CardHeaderSubtitle>Your school details visible to parents.</CardHeaderSubtitle>
       </CardHeader>
-      <CardPanel
-        border={panelBorder.enabled ? panelBorder : undefined}
-        bg={panelBg.enabled ? panelBg : undefined}
-      >
+      <CardPanel border={panelBorder.enabled ? panelBorder : undefined} bg={panelBg.enabled ? panelBg : undefined}>
         <SampleItems />
       </CardPanel>
     </Card>
@@ -232,13 +285,23 @@ function PlaygroundCard({ cardBorder, panelBorder, panelBg }: {
 function CardAccentPlayground() {
   const [activeTab, setActiveTab] = useState<"preview" | "code">("preview");
   const [cardBorder, setCardBorder] = useState<BorderState>({
-    enabled: true, side: "t", stroke: 3, color: "orange",
+    enabled: true,
+    side: "t",
+    stroke: 3,
+    color: "orange",
   });
   const [panelBorder, setPanelBorder] = useState<BorderState>({
-    enabled: false, side: "t", stroke: 3, color: "blue",
+    enabled: false,
+    side: "t",
+    stroke: 3,
+    color: "blue",
   });
   const [panelBg, setPanelBg] = useState<BgState>({
-    enabled: true, style: "linear", side: "b", color: "blue", to: "transparent",
+    enabled: true,
+    style: "linear",
+    side: "b",
+    color: "blue",
+    to: "transparent",
   });
 
   return (
@@ -274,14 +337,22 @@ function CardAccentPlayground() {
                 <div className="space-y-2">
                   <ControlRow label="Side">
                     {BORDER_SIDES.map((s) => (
-                      <Pill key={s} active={cardBorder.side === s} onClick={() => setCardBorder((st) => ({ ...st, side: s }))}>
+                      <Pill
+                        key={s}
+                        active={cardBorder.side === s}
+                        onClick={() => setCardBorder((st) => ({ ...st, side: s }))}
+                      >
                         {BORDER_SIDE_LABEL[s]}
                       </Pill>
                     ))}
                   </ControlRow>
                   <ControlRow label="Stroke">
                     {BORDER_STROKES.map((n) => (
-                      <Pill key={n} active={cardBorder.stroke === n} onClick={() => setCardBorder((st) => ({ ...st, stroke: n }))}>
+                      <Pill
+                        key={n}
+                        active={cardBorder.stroke === n}
+                        onClick={() => setCardBorder((st) => ({ ...st, stroke: n }))}
+                      >
                         {n}px
                       </Pill>
                     ))}
@@ -313,14 +384,22 @@ function CardAccentPlayground() {
                 <div className="space-y-2">
                   <ControlRow label="Side">
                     {BORDER_SIDES.map((s) => (
-                      <Pill key={s} active={panelBorder.side === s} onClick={() => setPanelBorder((st) => ({ ...st, side: s }))}>
+                      <Pill
+                        key={s}
+                        active={panelBorder.side === s}
+                        onClick={() => setPanelBorder((st) => ({ ...st, side: s }))}
+                      >
                         {BORDER_SIDE_LABEL[s]}
                       </Pill>
                     ))}
                   </ControlRow>
                   <ControlRow label="Stroke">
                     {BORDER_STROKES.map((n) => (
-                      <Pill key={n} active={panelBorder.stroke === n} onClick={() => setPanelBorder((st) => ({ ...st, stroke: n }))}>
+                      <Pill
+                        key={n}
+                        active={panelBorder.stroke === n}
+                        onClick={() => setPanelBorder((st) => ({ ...st, stroke: n }))}
+                      >
                         {n}px
                       </Pill>
                     ))}
@@ -352,7 +431,11 @@ function CardAccentPlayground() {
                 <div className="space-y-2">
                   <ControlRow label="Style">
                     {BG_STYLES.map((s) => (
-                      <Pill key={s} active={panelBg.style === s} onClick={() => setPanelBg((st) => ({ ...st, style: s }))}>
+                      <Pill
+                        key={s}
+                        active={panelBg.style === s}
+                        onClick={() => setPanelBg((st) => ({ ...st, style: s }))}
+                      >
                         {s}
                       </Pill>
                     ))}
@@ -360,7 +443,11 @@ function CardAccentPlayground() {
                   {panelBg.style === "linear" && (
                     <ControlRow label="Side">
                       {BORDER_SIDES.map((s) => (
-                        <Pill key={s} active={panelBg.side === s} onClick={() => setPanelBg((st) => ({ ...st, side: s }))}>
+                        <Pill
+                          key={s}
+                          active={panelBg.side === s}
+                          onClick={() => setPanelBg((st) => ({ ...st, side: s }))}
+                        >
                           {BORDER_SIDE_LABEL[s]}
                         </Pill>
                       ))}
@@ -392,7 +479,9 @@ function CardAccentPlayground() {
                               t === "transparent" && "bg-transparent text-muted-foreground",
                               t === "white" && "bg-white text-black",
                               t === "black" && "bg-black text-white",
-                              t !== "transparent" && t !== "white" && t !== "black" &&
+                              t !== "transparent" &&
+                                t !== "white" &&
+                                t !== "black" &&
                                 cn(COLOR_SWATCH[t as AccentColor], "text-white"),
                               panelBg.to === t ? "border-foreground scale-110" : "border-transparent",
                             )}
@@ -456,9 +545,7 @@ export function CardDocContent() {
           <Card>
             <CardHeader>
               <CardHeaderTitle>School Information</CardHeaderTitle>
-              <CardHeaderSubtitle>
-                Your school details visible to parents.
-              </CardHeaderSubtitle>
+              <CardHeaderSubtitle>Your school details visible to parents.</CardHeaderSubtitle>
             </CardHeader>
             <CardPanel>
               <SampleItems />
@@ -519,8 +606,8 @@ export function CardDocContent() {
           <h3 className="text-sm font-medium text-foreground">Card with a table</h3>
           <p className="text-xs text-muted-foreground">
             <code className="rounded bg-muted px-1 font-mono text-xs">CardTable</code> in place of the CardPanel: the
-            card&apos;s header above, the table&apos;s own column header and rows, a CardFooter below. It folds with
-            the card.
+            card&apos;s header above, the table&apos;s own column header and rows, a CardFooter below. It folds with the
+            card.
           </p>
           <ComponentPreview
             align="start"
@@ -546,38 +633,21 @@ export function CardDocContent() {
 
         {/* Collapseable */}
         <div className="space-y-3">
-          <h3 className="text-sm font-medium text-foreground">
-            Collapseable Panel
-          </h3>
+          <h3 className="text-sm font-medium text-foreground">Collapseable Panel</h3>
           <p className="text-xs text-muted-foreground">
-            Pass{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              collapseable=&quot;expanded&quot;
-            </code>{" "}
-            or{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              collapseable=&quot;collapsed&quot;
-            </code>{" "}
-            to{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              Card
-            </code>
-            . A click anywhere on the{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              CardHeader
-            </code>{" "}
-            folds it, and a chevron says which way. Add{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">maximizable</code> for a maximize toggle: at rest
-            it's the only icon (the chevron fades in on hover, and stays on touch), the card fills the screen over a
-            light overlay, Esc or a click outside brings it back, a list or table shows every row and a chart takes the
-            card's height. Maximized is for reading — a row or chart link that would leave the page brings the card
-            back first, then marks the row.
+            Pass <code className="rounded bg-muted px-1 font-mono text-xs">collapseable=&quot;expanded&quot;</code> or{" "}
+            <code className="rounded bg-muted px-1 font-mono text-xs">collapseable=&quot;collapsed&quot;</code> to{" "}
+            <code className="rounded bg-muted px-1 font-mono text-xs">Card</code>. A click anywhere on the{" "}
+            <code className="rounded bg-muted px-1 font-mono text-xs">CardHeader</code> folds it, and a chevron says
+            which way. Add <code className="rounded bg-muted px-1 font-mono text-xs">maximizable</code> for a maximize
+            toggle: at rest it's the only icon (the chevron fades in on hover, and stays on touch), the card fills the
+            screen over a light overlay, Esc or a click outside brings it back, a list or table shows every row and a
+            chart takes the card's height. Maximized is for reading — a row or chart link that would leave the page
+            brings the card back first, then marks the row.
           </p>
 
           <div className="space-y-1.5">
-            <p className="text-xs text-muted-foreground font-medium">
-              Initially expanded
-            </p>
+            <p className="text-xs text-muted-foreground font-medium">Initially expanded</p>
             <ComponentPreview
               align="start"
               code={`<Card collapseable="expanded" maximizable>
@@ -595,9 +665,7 @@ export function CardDocContent() {
                 <Card collapseable="expanded" maximizable>
                   <CardHeader>
                     <CardHeaderTitle>Notifications</CardHeaderTitle>
-                    <CardHeaderSubtitle>
-                      Manage your alert preferences.
-                    </CardHeaderSubtitle>
+                    <CardHeaderSubtitle>Manage your alert preferences.</CardHeaderSubtitle>
                   </CardHeader>
                   <CardPanel>
                     <SampleItems />
@@ -612,9 +680,7 @@ export function CardDocContent() {
           </div>
 
           <div className="space-y-1.5">
-            <p className="text-xs text-muted-foreground font-medium">
-              Initially collapsed
-            </p>
+            <p className="text-xs text-muted-foreground font-medium">Initially collapsed</p>
             <ComponentPreview
               align="start"
               code={`<Card collapseable="collapsed">
@@ -631,9 +697,7 @@ export function CardDocContent() {
                 <Card collapseable="collapsed">
                   <CardHeader>
                     <CardHeaderTitle>Security Settings</CardHeaderTitle>
-                    <CardHeaderSubtitle>
-                      Configure 2FA and login alerts.
-                    </CardHeaderSubtitle>
+                    <CardHeaderSubtitle>Configure 2FA and login alerts.</CardHeaderSubtitle>
                   </CardHeader>
                   <CardPanel>
                     <SampleItems />
@@ -646,15 +710,10 @@ export function CardDocContent() {
 
         {/* Danger */}
         <div className="space-y-3">
-          <h3 className="text-sm font-medium text-foreground">
-            Danger Variant
-          </h3>
+          <h3 className="text-sm font-medium text-foreground">Danger Variant</h3>
           <p className="text-xs text-muted-foreground">
-            Use{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              danger
-            </code>{" "}
-            for destructive settings like account deletion.
+            Use <code className="rounded bg-muted px-1 font-mono text-xs">danger</code> for destructive settings like
+            account deletion.
           </p>
           <ComponentPreview
             align="start"
@@ -672,9 +731,7 @@ export function CardDocContent() {
               <Card danger>
                 <CardHeader>
                   <CardHeaderTitle>Danger Zone</CardHeaderTitle>
-                  <CardHeaderSubtitle>
-                    Irreversible actions for your account.
-                  </CardHeaderSubtitle>
+                  <CardHeaderSubtitle>Irreversible actions for your account.</CardHeaderSubtitle>
                 </CardHeader>
                 <CardFooter>
                   <Button size="sm" variant="destructive">
@@ -688,18 +745,11 @@ export function CardDocContent() {
 
         {/* Inverse Theme */}
         <div className="space-y-3">
-          <h3 className="text-sm font-medium text-foreground">
-            Inverse Theme
-          </h3>
+          <h3 className="text-sm font-medium text-foreground">Inverse Theme</h3>
           <p className="text-xs text-muted-foreground">
-            Pass{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              inverse
-            </code>{" "}
-            to render the card in the opposite theme. In light mode the card
-            appears dark; in dark mode it appears light. All semantic tokens and
-            child components flip automatically — no extra props needed anywhere
-            else.
+            Pass <code className="rounded bg-muted px-1 font-mono text-xs">inverse</code> to render the card in the
+            opposite theme. In light mode the card appears dark; in dark mode it appears light. All semantic tokens and
+            child components flip automatically — no extra props needed anywhere else.
           </p>
           <ComponentPreview
             align="start"
@@ -720,9 +770,7 @@ export function CardDocContent() {
               <Card inverse>
                 <CardHeader>
                   <CardHeaderTitle>School Information</CardHeaderTitle>
-                  <CardHeaderSubtitle>
-                    Your school details visible to parents.
-                  </CardHeaderSubtitle>
+                  <CardHeaderSubtitle>Your school details visible to parents.</CardHeaderSubtitle>
                 </CardHeader>
                 <CardPanel>
                   <SampleItems />
@@ -741,33 +789,15 @@ export function CardDocContent() {
         <div className="space-y-3">
           <h3 className="text-sm font-medium text-foreground">Card — Border</h3>
           <p className="text-xs text-muted-foreground">
-            Pass a{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              border
-            </code>{" "}
-            object to add an accent edge on the outer{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              Card
-            </code>
-            . Supports{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              side
-            </code>
-            ,{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              stroke
-            </code>
-            , and{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              color
-            </code>
-            .
+            Pass a <code className="rounded bg-muted px-1 font-mono text-xs">border</code> object to add an accent edge
+            on the outer <code className="rounded bg-muted px-1 font-mono text-xs">Card</code>. Supports{" "}
+            <code className="rounded bg-muted px-1 font-mono text-xs">side</code>,{" "}
+            <code className="rounded bg-muted px-1 font-mono text-xs">stroke</code>, and{" "}
+            <code className="rounded bg-muted px-1 font-mono text-xs">color</code>.
           </p>
 
           <div className="space-y-1.5">
-            <p className="text-xs text-muted-foreground font-medium">
-              Top · orange · stroke 3 (defaults)
-            </p>
+            <p className="text-xs text-muted-foreground font-medium">Top · orange · stroke 3 (defaults)</p>
             <ComponentPreview
               align="start"
               code={`<Card border={{ side: "t", stroke: 3, color: "orange" }}>
@@ -778,9 +808,7 @@ export function CardDocContent() {
                 <Card border={{ side: "t", stroke: 3, color: "orange" }}>
                   <CardHeader>
                     <CardHeaderTitle>Profile</CardHeaderTitle>
-                    <CardHeaderSubtitle>
-                      Your personal information.
-                    </CardHeaderSubtitle>
+                    <CardHeaderSubtitle>Your personal information.</CardHeaderSubtitle>
                   </CardHeader>
                   <CardPanel>
                     <SampleItems />
@@ -791,9 +819,7 @@ export function CardDocContent() {
           </div>
 
           <div className="space-y-1.5">
-            <p className="text-xs text-muted-foreground font-medium">
-              Left · blue · stroke 2
-            </p>
+            <p className="text-xs text-muted-foreground font-medium">Left · blue · stroke 2</p>
             <ComponentPreview
               align="start"
               code={`<Card border={{ side: "l", stroke: 2, color: "blue" }}>
@@ -815,9 +841,7 @@ export function CardDocContent() {
 
           {/* All 8 colors */}
           <div className="space-y-1.5">
-            <p className="text-xs text-muted-foreground font-medium">
-              All 8 accent colors (top border, stroke 3)
-            </p>
+            <p className="text-xs text-muted-foreground font-medium">All 8 accent colors (top border, stroke 3)</p>
             <ComponentPreview
               align="start"
               code={`<Card border={{ color: "orange" }}>...</Card>
@@ -830,22 +854,9 @@ export function CardDocContent() {
 <Card border={{ color: "slate" }}>...</Card>`}
             >
               <div className="grid w-full grid-cols-2 gap-3">
-                {(
-                  [
-                    "orange",
-                    "blue",
-                    "amber",
-                    "teal",
-                    "indigo",
-                    "purple",
-                    "red",
-                    "slate",
-                  ] as const
-                ).map((color) => (
+                {(["orange", "blue", "amber", "teal", "indigo", "purple", "red", "slate"] as const).map((color) => (
                   <div key={color} className="space-y-1">
-                    <p className="text-xs text-muted-foreground capitalize">
-                      {color}
-                    </p>
+                    <p className="text-xs text-muted-foreground capitalize">{color}</p>
                     <Card border={{ color }}>
                       <CardHeader>
                         <CardHeaderTitle>Profile</CardHeaderTitle>
@@ -853,9 +864,7 @@ export function CardDocContent() {
                       <CardPanel>
                         <CardPanelItem>
                           <div className="flex items-center justify-between">
-                            <span className="text-sm text-foreground">
-                              School
-                            </span>
+                            <span className="text-sm text-foreground">School</span>
                             <SimpleBadge variant="green">Active</SimpleBadge>
                           </div>
                         </CardPanelItem>
@@ -870,25 +879,14 @@ export function CardDocContent() {
 
         {/* CardPanel — Border */}
         <div className="space-y-3">
-          <h3 className="text-sm font-medium text-foreground">
-            CardPanel — Border
-          </h3>
+          <h3 className="text-sm font-medium text-foreground">CardPanel — Border</h3>
           <p className="text-xs text-muted-foreground">
-            The{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              border
-            </code>{" "}
-            prop on{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              CardPanel
-            </code>{" "}
-            accents the inner panel card.
+            The <code className="rounded bg-muted px-1 font-mono text-xs">border</code> prop on{" "}
+            <code className="rounded bg-muted px-1 font-mono text-xs">CardPanel</code> accents the inner panel card.
           </p>
 
           <div className="space-y-1.5">
-            <p className="text-xs text-muted-foreground font-medium">
-              Left · indigo · stroke 3
-            </p>
+            <p className="text-xs text-muted-foreground font-medium">Left · indigo · stroke 3</p>
             <ComponentPreview
               align="start"
               code={`<Card>
@@ -902,9 +900,7 @@ export function CardDocContent() {
                 <Card>
                   <CardHeader>
                     <CardHeaderTitle>Billing</CardHeaderTitle>
-                    <CardHeaderSubtitle>
-                      Current plan and payment method.
-                    </CardHeaderSubtitle>
+                    <CardHeaderSubtitle>Current plan and payment method.</CardHeaderSubtitle>
                   </CardHeader>
                   <CardPanel border={{ side: "l", stroke: 3, color: "indigo" }}>
                     <SampleItems />
@@ -915,9 +911,7 @@ export function CardDocContent() {
           </div>
 
           <div className="space-y-1.5">
-            <p className="text-xs text-muted-foreground font-medium">
-              Top · amber · stroke 2
-            </p>
+            <p className="text-xs text-muted-foreground font-medium">Top · amber · stroke 2</p>
             <ComponentPreview
               align="start"
               code={`<CardPanel border={{ side: "t", stroke: 2, color: "amber" }}>
@@ -940,25 +934,12 @@ export function CardDocContent() {
 
         {/* CardPanel — Background */}
         <div className="space-y-3">
-          <h3 className="text-sm font-medium text-foreground">
-            CardPanel — Background Gradient
-          </h3>
+          <h3 className="text-sm font-medium text-foreground">CardPanel — Background Gradient</h3>
           <p className="text-xs text-muted-foreground">
-            The{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">bg</code>{" "}
-            prop paints a gradient on the inner panel. Configure{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              style
-            </code>
-            ,{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              side
-            </code>
-            ,{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              color
-            </code>
-            , and{" "}
+            The <code className="rounded bg-muted px-1 font-mono text-xs">bg</code> prop paints a gradient on the inner
+            panel. Configure <code className="rounded bg-muted px-1 font-mono text-xs">style</code>,{" "}
+            <code className="rounded bg-muted px-1 font-mono text-xs">side</code>,{" "}
+            <code className="rounded bg-muted px-1 font-mono text-xs">color</code>, and{" "}
             <code className="rounded bg-muted px-1 font-mono text-xs">to</code>.
           </p>
 
@@ -993,9 +974,7 @@ export function CardDocContent() {
           </div>
 
           <div className="space-y-1.5">
-            <p className="text-xs text-muted-foreground font-medium">
-              Radial · purple → transparent
-            </p>
+            <p className="text-xs text-muted-foreground font-medium">Radial · purple → transparent</p>
             <ComponentPreview
               align="start"
               code={`<CardPanel bg={{ style: "radial", color: "purple" }}>
@@ -1032,22 +1011,9 @@ export function CardDocContent() {
 <CardPanel bg={{ color: "slate" }}>...</CardPanel>`}
             >
               <div className="grid w-full grid-cols-2 gap-3">
-                {(
-                  [
-                    "orange",
-                    "blue",
-                    "amber",
-                    "teal",
-                    "indigo",
-                    "purple",
-                    "red",
-                    "slate",
-                  ] as const
-                ).map((color) => (
+                {(["orange", "blue", "amber", "teal", "indigo", "purple", "red", "slate"] as const).map((color) => (
                   <div key={color} className="space-y-1">
-                    <p className="text-xs text-muted-foreground capitalize">
-                      {color}
-                    </p>
+                    <p className="text-xs text-muted-foreground capitalize">{color}</p>
                     <Card>
                       <CardHeader>
                         <CardHeaderTitle>Profile</CardHeaderTitle>
@@ -1055,9 +1021,7 @@ export function CardDocContent() {
                       <CardPanel bg={{ color }}>
                         <CardPanelItem>
                           <div className="flex items-center justify-between">
-                            <span className="text-sm text-foreground">
-                              Status
-                            </span>
+                            <span className="text-sm text-foreground">Status</span>
                             <SimpleBadge variant="green">Active</SimpleBadge>
                           </div>
                         </CardPanelItem>
@@ -1072,26 +1036,15 @@ export function CardDocContent() {
 
         {/* CardPanel — Combined */}
         <div className="space-y-3">
-          <h3 className="text-sm font-medium text-foreground">
-            CardPanel — Combined Border &amp; Background
-          </h3>
+          <h3 className="text-sm font-medium text-foreground">CardPanel — Combined Border &amp; Background</h3>
           <p className="text-xs text-muted-foreground">
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              border
-            </code>{" "}
-            and{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">bg</code>{" "}
-            can be used together on the same{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              CardPanel
-            </code>
-            .
+            <code className="rounded bg-muted px-1 font-mono text-xs">border</code> and{" "}
+            <code className="rounded bg-muted px-1 font-mono text-xs">bg</code> can be used together on the same{" "}
+            <code className="rounded bg-muted px-1 font-mono text-xs">CardPanel</code>.
           </p>
 
           <div className="space-y-1.5">
-            <p className="text-xs text-muted-foreground font-medium">
-              Left border · teal + teal gradient
-            </p>
+            <p className="text-xs text-muted-foreground font-medium">Left border · teal + teal gradient</p>
             <ComponentPreview
               align="start"
               code={`<CardPanel
@@ -1105,14 +1058,9 @@ export function CardDocContent() {
                 <Card>
                   <CardHeader>
                     <CardHeaderTitle>Integration</CardHeaderTitle>
-                    <CardHeaderSubtitle>
-                      Connected apps and webhooks.
-                    </CardHeaderSubtitle>
+                    <CardHeaderSubtitle>Connected apps and webhooks.</CardHeaderSubtitle>
                   </CardHeader>
-                  <CardPanel
-                    border={{ side: "l", stroke: 3, color: "teal" }}
-                    bg={{ color: "teal" }}
-                  >
+                  <CardPanel border={{ side: "l", stroke: 3, color: "teal" }} bg={{ color: "teal" }}>
                     <SampleItems />
                   </CardPanel>
                 </Card>
@@ -1137,9 +1085,7 @@ export function CardDocContent() {
                 <Card border={{ side: "t", color: "orange" }}>
                   <CardHeader>
                     <CardHeaderTitle>Billing</CardHeaderTitle>
-                    <CardHeaderSubtitle>
-                      Subscription and invoices.
-                    </CardHeaderSubtitle>
+                    <CardHeaderSubtitle>Subscription and invoices.</CardHeaderSubtitle>
                   </CardHeader>
                   <CardPanel bg={{ style: "radial", color: "orange" }}>
                     <SampleItems />
@@ -1152,22 +1098,14 @@ export function CardDocContent() {
 
         {/* Card — All-sides border */}
         <div className="space-y-3">
-          <h3 className="text-sm font-medium text-foreground">
-            Card — All-sides Border
-          </h3>
+          <h3 className="text-sm font-medium text-foreground">Card — All-sides Border</h3>
           <p className="text-xs text-muted-foreground">
-            Pass{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              side: &quot;all&quot;
-            </code>{" "}
-            to draw a full-perimeter accent border. Useful for selected,
-            highlighted, or info-box cards.
+            Pass <code className="rounded bg-muted px-1 font-mono text-xs">side: &quot;all&quot;</code> to draw a
+            full-perimeter accent border. Useful for selected, highlighted, or info-box cards.
           </p>
 
           <div className="space-y-1.5">
-            <p className="text-xs text-muted-foreground font-medium">
-              All sides · teal · stroke 1
-            </p>
+            <p className="text-xs text-muted-foreground font-medium">All sides · teal · stroke 1</p>
             <ComponentPreview
               align="start"
               code={`<Card border={{ side: "all", stroke: 1, color: "teal" }}>
@@ -1178,9 +1116,7 @@ export function CardDocContent() {
                 <Card border={{ side: "all", stroke: 1, color: "teal" }}>
                   <CardHeader>
                     <CardHeaderTitle>Integration Active</CardHeaderTitle>
-                    <CardHeaderSubtitle>
-                      Connected and syncing in real time.
-                    </CardHeaderSubtitle>
+                    <CardHeaderSubtitle>Connected and syncing in real time.</CardHeaderSubtitle>
                   </CardHeader>
                   <CardPanel>
                     <SampleItems />
@@ -1191,9 +1127,7 @@ export function CardDocContent() {
           </div>
 
           <div className="space-y-1.5">
-            <p className="text-xs text-muted-foreground font-medium">
-              All 8 accent colors (all sides, stroke 1)
-            </p>
+            <p className="text-xs text-muted-foreground font-medium">All 8 accent colors (all sides, stroke 1)</p>
             <ComponentPreview
               align="start"
               code={`<Card border={{ side: "all", stroke: 1, color: "orange" }}>...</Card>
@@ -1201,22 +1135,9 @@ export function CardDocContent() {
 ...`}
             >
               <div className="grid w-full grid-cols-2 gap-3">
-                {(
-                  [
-                    "orange",
-                    "blue",
-                    "amber",
-                    "teal",
-                    "indigo",
-                    "purple",
-                    "red",
-                    "slate",
-                  ] as const
-                ).map((color) => (
+                {(["orange", "blue", "amber", "teal", "indigo", "purple", "red", "slate"] as const).map((color) => (
                   <div key={color} className="space-y-1">
-                    <p className="text-xs text-muted-foreground capitalize">
-                      {color}
-                    </p>
+                    <p className="text-xs text-muted-foreground capitalize">{color}</p>
                     <Card border={{ side: "all", stroke: 1, color }}>
                       <CardHeader>
                         <CardHeaderTitle>Profile</CardHeaderTitle>
@@ -1224,9 +1145,7 @@ export function CardDocContent() {
                       <CardPanel>
                         <CardPanelItem>
                           <div className="flex items-center justify-between">
-                            <span className="text-sm text-foreground">
-                              Status
-                            </span>
+                            <span className="text-sm text-foreground">Status</span>
                             <SimpleBadge variant="green">Active</SimpleBadge>
                           </div>
                         </CardPanelItem>
@@ -1241,22 +1160,17 @@ export function CardDocContent() {
 
         {/* CardPanel — Solid Background */}
         <div className="space-y-3">
-          <h3 className="text-sm font-medium text-foreground">
-            CardPanel — Solid Background
-          </h3>
+          <h3 className="text-sm font-medium text-foreground">CardPanel — Solid Background</h3>
           <p className="text-xs text-muted-foreground">
             Pass{" "}
             <code className="rounded bg-muted px-1 font-mono text-xs">
               bg=&#123;&#123; style: &quot;solid&quot;, color: &quot;…&quot; &#125;&#125;
             </code>{" "}
-            for a flat tinted background with no gradient. More predictable than
-            linear/radial for dense content.
+            for a flat tinted background with no gradient. More predictable than linear/radial for dense content.
           </p>
 
           <div className="space-y-1.5">
-            <p className="text-xs text-muted-foreground font-medium">
-              Solid · indigo
-            </p>
+            <p className="text-xs text-muted-foreground font-medium">Solid · indigo</p>
             <ComponentPreview
               align="start"
               code={`<CardPanel bg={{ style: "solid", color: "indigo" }}>
@@ -1267,9 +1181,7 @@ export function CardDocContent() {
                 <Card>
                   <CardHeader>
                     <CardHeaderTitle>Plan Details</CardHeaderTitle>
-                    <CardHeaderSubtitle>
-                      Your current subscription.
-                    </CardHeaderSubtitle>
+                    <CardHeaderSubtitle>Your current subscription.</CardHeaderSubtitle>
                   </CardHeader>
                   <CardPanel bg={{ style: "solid", color: "indigo" }}>
                     <SampleItems />
@@ -1280,9 +1192,7 @@ export function CardDocContent() {
           </div>
 
           <div className="space-y-1.5">
-            <p className="text-xs text-muted-foreground font-medium">
-              All 8 accent colors (solid)
-            </p>
+            <p className="text-xs text-muted-foreground font-medium">All 8 accent colors (solid)</p>
             <ComponentPreview
               align="start"
               code={`<CardPanel bg={{ style: "solid", color: "orange" }}>...</CardPanel>
@@ -1290,22 +1200,9 @@ export function CardDocContent() {
 ...`}
             >
               <div className="grid w-full grid-cols-2 gap-3">
-                {(
-                  [
-                    "orange",
-                    "blue",
-                    "amber",
-                    "teal",
-                    "indigo",
-                    "purple",
-                    "red",
-                    "slate",
-                  ] as const
-                ).map((color) => (
+                {(["orange", "blue", "amber", "teal", "indigo", "purple", "red", "slate"] as const).map((color) => (
                   <div key={color} className="space-y-1">
-                    <p className="text-xs text-muted-foreground capitalize">
-                      {color}
-                    </p>
+                    <p className="text-xs text-muted-foreground capitalize">{color}</p>
                     <Card>
                       <CardHeader>
                         <CardHeaderTitle>Profile</CardHeaderTitle>
@@ -1313,9 +1210,7 @@ export function CardDocContent() {
                       <CardPanel bg={{ style: "solid", color }}>
                         <CardPanelItem>
                           <div className="flex items-center justify-between">
-                            <span className="text-sm text-foreground">
-                              Status
-                            </span>
+                            <span className="text-sm text-foreground">Status</span>
                             <SimpleBadge variant="green">Active</SimpleBadge>
                           </div>
                         </CardPanelItem>
@@ -1328,9 +1223,7 @@ export function CardDocContent() {
           </div>
 
           <div className="space-y-1.5">
-            <p className="text-xs text-muted-foreground font-medium">
-              Combined: all-sides border + solid background
-            </p>
+            <p className="text-xs text-muted-foreground font-medium">Combined: all-sides border + solid background</p>
             <ComponentPreview
               align="start"
               code={`<Card border={{ side: "all", stroke: 1, color: "teal" }}>
@@ -1344,9 +1237,7 @@ export function CardDocContent() {
                 <Card border={{ side: "all", stroke: 1, color: "teal" }}>
                   <CardHeader>
                     <CardHeaderTitle>Integration Active</CardHeaderTitle>
-                    <CardHeaderSubtitle>
-                      Connected and syncing in real time.
-                    </CardHeaderSubtitle>
+                    <CardHeaderSubtitle>Connected and syncing in real time.</CardHeaderSubtitle>
                   </CardHeader>
                   <CardPanel bg={{ style: "solid", color: "teal" }}>
                     <SampleItems />
@@ -1359,27 +1250,12 @@ export function CardDocContent() {
 
         {/* CardPanelItem — Collapse */}
         <div className="space-y-3">
-          <h3 className="text-sm font-medium text-foreground">
-            CardPanelItem — Collapse
-          </h3>
+          <h3 className="text-sm font-medium text-foreground">CardPanelItem — Collapse</h3>
           <p className="text-xs text-muted-foreground">
-            Each{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              CardPanelItem
-            </code>{" "}
-            accepts a{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              collapsed
-            </code>{" "}
-            prop. When true the row animates to zero height via{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              grid-rows
-            </code>{" "}
-            and is marked{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              inert
-            </code>
-            .
+            Each <code className="rounded bg-muted px-1 font-mono text-xs">CardPanelItem</code> accepts a{" "}
+            <code className="rounded bg-muted px-1 font-mono text-xs">collapsed</code> prop. When true the row animates
+            to zero height via <code className="rounded bg-muted px-1 font-mono text-xs">grid-rows</code> and is marked{" "}
+            <code className="rounded bg-muted px-1 font-mono text-xs">inert</code>.
           </p>
           <ComponentPreview
             align="start"
@@ -1405,46 +1281,30 @@ export function CardDocContent() {
               <Card>
                 <CardHeader>
                   <CardHeaderTitle>Settings</CardHeaderTitle>
-                  <CardHeaderSubtitle>
-                    Middle row can be toggled.
-                  </CardHeaderSubtitle>
+                  <CardHeaderSubtitle>Middle row can be toggled.</CardHeaderSubtitle>
                 </CardHeader>
                 <CardPanel>
                   <CardPanelItem>
                     <div className="flex items-center justify-between">
-                      <span className="text-sm text-foreground">
-                        School Name
-                      </span>
-                      <span className="text-sm text-muted-foreground">
-                        Beacon Academy
-                      </span>
+                      <span className="text-sm text-foreground">School Name</span>
+                      <span className="text-sm text-muted-foreground">Beacon Academy</span>
                     </div>
                   </CardPanelItem>
                   <CardPanelItem collapsed={itemCollapsed}>
                     <div className="flex items-center justify-between">
-                      <span className="text-sm text-foreground">
-                        Contact Email
-                      </span>
-                      <span className="text-sm text-muted-foreground">
-                        admin@beacon.edu.pk
-                      </span>
+                      <span className="text-sm text-foreground">Contact Email</span>
+                      <span className="text-sm text-muted-foreground">admin@beacon.edu.pk</span>
                     </div>
                   </CardPanelItem>
                   <CardPanelItem>
                     <div className="flex items-center justify-between">
                       <span className="text-sm text-foreground">Phone</span>
-                      <span className="text-sm text-muted-foreground">
-                        +92 300 0000000
-                      </span>
+                      <span className="text-sm text-muted-foreground">+92 300 0000000</span>
                     </div>
                   </CardPanelItem>
                 </CardPanel>
                 <CardFooter>
-                  <Button
-                    size="sm"
-                    variant="secondary"
-                    onClick={() => setItemCollapsed((v) => !v)}
-                  >
+                  <Button size="sm" variant="secondary" onClick={() => setItemCollapsed((v) => !v)}>
                     {itemCollapsed ? "Show" : "Hide"} middle row
                   </Button>
                 </CardFooter>
@@ -1455,19 +1315,12 @@ export function CardDocContent() {
 
         {/* CardPanelItemGroup */}
         <div className="space-y-3">
-          <h3 className="text-sm font-medium text-foreground">
-            CardPanelItemGroup
-          </h3>
+          <h3 className="text-sm font-medium text-foreground">CardPanelItemGroup</h3>
           <p className="text-xs text-muted-foreground">
             Wrap multiple related inputs inside a single{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              CardPanelItem
-            </code>{" "}
-            using{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              CardPanelItemGroup
-            </code>{" "}
-            to add vertical spacing between them.
+            <code className="rounded bg-muted px-1 font-mono text-xs">CardPanelItem</code> using{" "}
+            <code className="rounded bg-muted px-1 font-mono text-xs">CardPanelItemGroup</code> to add vertical spacing
+            between them.
           </p>
           <ComponentPreview
             align="start"
@@ -1485,29 +1338,21 @@ export function CardDocContent() {
               <Card>
                 <CardHeader>
                   <CardHeaderTitle>Personal Details</CardHeaderTitle>
-                  <CardHeaderSubtitle>
-                    All fields grouped in one item.
-                  </CardHeaderSubtitle>
+                  <CardHeaderSubtitle>All fields grouped in one item.</CardHeaderSubtitle>
                 </CardHeader>
                 <CardPanel>
                   <CardPanelItem>
                     <CardPanelItemGroup>
                       <div className="space-y-1">
-                        <span className="text-xs text-muted-foreground">
-                          First Name
-                        </span>
+                        <span className="text-xs text-muted-foreground">First Name</span>
                         <Input placeholder="John" full />
                       </div>
                       <div className="space-y-1">
-                        <span className="text-xs text-muted-foreground">
-                          Last Name
-                        </span>
+                        <span className="text-xs text-muted-foreground">Last Name</span>
                         <Input placeholder="Doe" full />
                       </div>
                       <div className="space-y-1">
-                        <span className="text-xs text-muted-foreground">
-                          Email
-                        </span>
+                        <span className="text-xs text-muted-foreground">Email</span>
                         <Input placeholder="john@example.com" full />
                       </div>
                     </CardPanelItemGroup>
@@ -1523,32 +1368,19 @@ export function CardDocContent() {
 
         {/* CardPanelItemCrown */}
         <div className="space-y-3">
-          <h3 className="text-sm font-medium text-foreground">
-            CardPanelItemCrown
-          </h3>
+          <h3 className="text-sm font-medium text-foreground">CardPanelItemCrown</h3>
           <p className="text-xs text-muted-foreground">
             Renders a floating label above a{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              CardPanelItem
-            </code>{" "}
-            with a dashed top border. Add{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              className=&quot;relative&quot;
-            </code>{" "}
-            to the{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              CardPanelItem
-            </code>{" "}
-            and place the crown as its first child. Note: crowns are not
-            suitable on the first item — the dashed border would have nothing to
-            sit on.
+            <code className="rounded bg-muted px-1 font-mono text-xs">CardPanelItem</code> with a dashed top border. Add{" "}
+            <code className="rounded bg-muted px-1 font-mono text-xs">className=&quot;relative&quot;</code> to the{" "}
+            <code className="rounded bg-muted px-1 font-mono text-xs">CardPanelItem</code> and place the crown as its
+            first child. Note: crowns are not suitable on the first item — the dashed border would have nothing to sit
+            on.
           </p>
 
           {/* Variants */}
           <div className="space-y-1.5">
-            <p className="text-xs text-muted-foreground font-medium">
-              All variants
-            </p>
+            <p className="text-xs text-muted-foreground font-medium">All variants</p>
             <ComponentPreview
               align="start"
               code={`// variant: "default" | "secondary" | "destructive" | "success" | "warning"
@@ -1578,24 +1410,12 @@ export function CardDocContent() {
                     <CardHeaderTitle>Status Sections</CardHeaderTitle>
                   </CardHeader>
                   <CardPanel>
-                    {(
-                      [
-                        "default",
-                        "secondary",
-                        "destructive",
-                        "success",
-                        "warning",
-                      ] as const
-                    ).map((variant, index) =>
+                    {(["default", "secondary", "destructive", "success", "warning"] as const).map((variant, index) =>
                       index === 0 ? (
                         <CardPanelItem key={variant}>
                           <div className="flex items-center justify-between">
-                            <span className="text-sm text-foreground">
-                              School Name
-                            </span>
-                            <span className="text-sm text-muted-foreground">
-                              Beacon Academy
-                            </span>
+                            <span className="text-sm text-foreground">School Name</span>
+                            <span className="text-sm text-muted-foreground">Beacon Academy</span>
                           </div>
                         </CardPanelItem>
                       ) : (
@@ -1604,15 +1424,11 @@ export function CardDocContent() {
                             {variant.charAt(0).toUpperCase() + variant.slice(1)}
                           </CardPanelItemCrown>
                           <div className="flex items-center justify-between pt-3">
-                            <span className="text-sm text-foreground">
-                              School Name
-                            </span>
-                            <span className="text-sm text-muted-foreground">
-                              Beacon Academy
-                            </span>
+                            <span className="text-sm text-foreground">School Name</span>
+                            <span className="text-sm text-muted-foreground">Beacon Academy</span>
                           </div>
                         </CardPanelItem>
-                      )
+                      ),
                     )}
                   </CardPanel>
                 </Card>
@@ -1622,19 +1438,11 @@ export function CardDocContent() {
 
           {/* Nudge */}
           <div className="space-y-1.5">
-            <p className="text-xs text-muted-foreground font-medium">
-              Nudge animation
-            </p>
+            <p className="text-xs text-muted-foreground font-medium">Nudge animation</p>
             <p className="text-xs text-muted-foreground">
-              Set{" "}
-              <code className="rounded bg-muted px-1 font-mono text-xs">
-                nudge
-              </code>{" "}
-              to animate the crown label with an attention pulse. Use{" "}
-              <code className="rounded bg-muted px-1 font-mono text-xs">
-                nudgeVariant
-              </code>{" "}
-              to pick the highlight color.
+              Set <code className="rounded bg-muted px-1 font-mono text-xs">nudge</code> to animate the crown label with
+              an attention pulse. Use <code className="rounded bg-muted px-1 font-mono text-xs">nudgeVariant</code> to
+              pick the highlight color.
             </p>
             <ComponentPreview
               align="start"
@@ -1661,31 +1469,21 @@ export function CardDocContent() {
                 <Card>
                   <CardHeader>
                     <CardHeaderTitle>Payment</CardHeaderTitle>
-                    <CardHeaderSubtitle>
-                      Your subscription needs attention.
-                    </CardHeaderSubtitle>
+                    <CardHeaderSubtitle>Your subscription needs attention.</CardHeaderSubtitle>
                   </CardHeader>
                   <CardPanel>
                     <CardPanelItem>
                       <div className="flex items-center justify-between">
-                        <span className="text-sm text-foreground">
-                          Plan expires
-                        </span>
+                        <span className="text-sm text-foreground">Plan expires</span>
                         <SimpleBadge variant="amber">Jun 30 2026</SimpleBadge>
                       </div>
                     </CardPanelItem>
                     <CardPanelItem className="relative">
-                      <CardPanelItemCrown
-                        key={nudgeKey}
-                        nudge
-                        nudgeVariant="destructive"
-                      >
+                      <CardPanelItemCrown key={nudgeKey} nudge nudgeVariant="destructive">
                         Overdue
                       </CardPanelItemCrown>
                       <div className="flex items-center justify-between pt-3">
-                        <span className="text-sm text-foreground">
-                          Outstanding balance
-                        </span>
+                        <span className="text-sm text-foreground">Outstanding balance</span>
                         <SimpleBadge variant="red">PKR 4,500</SimpleBadge>
                       </div>
                     </CardPanelItem>
@@ -1695,11 +1493,7 @@ export function CardDocContent() {
                       <CardFooterIcon icon={TriangleAlertIcon} />
                       Resolve the overdue balance to keep your account active.
                     </div>
-                    <Button
-                      size="xs"
-                      variant="secondary"
-                      onClick={() => setNudgeKey((k) => k + 1)}
-                    >
+                    <Button size="xs" variant="secondary" onClick={() => setNudgeKey((k) => k + 1)}>
                       Play nudge
                     </Button>
                   </CardFooter>
@@ -1711,20 +1505,11 @@ export function CardDocContent() {
 
         {/* CardPanelField */}
         <div className="space-y-3">
-          <h3 className="text-sm font-medium text-foreground">
-            CardPanelField
-          </h3>
+          <h3 className="text-sm font-medium text-foreground">CardPanelField</h3>
           <p className="text-xs text-muted-foreground">
-            A collapsible field wrapper for toggling sections of a form inside a
-            panel item. Uses the same{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              grid-rows
-            </code>{" "}
-            animation as{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              CardPanelItem
-            </code>
-            .
+            A collapsible field wrapper for toggling sections of a form inside a panel item. Uses the same{" "}
+            <code className="rounded bg-muted px-1 font-mono text-xs">grid-rows</code> animation as{" "}
+            <code className="rounded bg-muted px-1 font-mono text-xs">CardPanelItem</code>.
           </p>
           <ComponentPreview
             align="start"
@@ -1751,40 +1536,25 @@ export function CardDocContent() {
               <Card>
                 <CardHeader>
                   <CardHeaderTitle>Advanced Configuration</CardHeaderTitle>
-                  <CardHeaderSubtitle>
-                    Optional fields that can be hidden.
-                  </CardHeaderSubtitle>
+                  <CardHeaderSubtitle>Optional fields that can be hidden.</CardHeaderSubtitle>
                 </CardHeader>
                 <CardPanel>
                   <CardPanelItem>
                     <div className="flex items-center justify-between mb-4">
-                      <span className="text-sm font-medium text-foreground">
-                        Advanced Options
-                      </span>
-                      <Button
-                        size="xs"
-                        variant="ghost"
-                        onClick={() => setFieldCollapsed((v) => !v)}
-                      >
+                      <span className="text-sm font-medium text-foreground">Advanced Options</span>
+                      <Button size="xs" variant="ghost" onClick={() => setFieldCollapsed((v) => !v)}>
                         {fieldCollapsed ? "Show" : "Hide"}
                       </Button>
                     </div>
                     <CardPanelField collapsed={fieldCollapsed}>
                       <div className="space-y-3 pb-1">
                         <div className="space-y-1">
-                          <span className="text-xs text-muted-foreground">
-                            Custom Domain
-                          </span>
+                          <span className="text-xs text-muted-foreground">Custom Domain</span>
                           <Input placeholder="school.example.com" full />
                         </div>
                         <div className="space-y-1">
-                          <span className="text-xs text-muted-foreground">
-                            Webhook URL
-                          </span>
-                          <Input
-                            placeholder="https://hooks.example.com/..."
-                            full
-                          />
+                          <span className="text-xs text-muted-foreground">Webhook URL</span>
+                          <Input placeholder="https://hooks.example.com/..." full />
                         </div>
                       </div>
                     </CardPanelField>
@@ -1801,19 +1571,12 @@ export function CardDocContent() {
 
         {/* CardFooter */}
         <div className="space-y-3">
-          <h3 className="text-sm font-medium text-foreground">
-            CardFooter &amp; CardFooterIcon
-          </h3>
+          <h3 className="text-sm font-medium text-foreground">CardFooter &amp; CardFooterIcon</h3>
           <p className="text-xs text-muted-foreground">
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              CardFooter
-            </code>{" "}
-            sits below the panel with a top border that disappears when a panel
-            is expanded.{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              CardFooterIcon
-            </code>{" "}
-            is a small helper that renders a leading icon.
+            <code className="rounded bg-muted px-1 font-mono text-xs">CardFooter</code> sits below the panel with a top
+            border that disappears when a panel is expanded.{" "}
+            <code className="rounded bg-muted px-1 font-mono text-xs">CardFooterIcon</code> is a small helper that
+            renders a leading icon.
           </p>
           <ComponentPreview
             align="start"
@@ -1836,9 +1599,7 @@ export function CardDocContent() {
                   <CardPanelItem>
                     <div className="flex items-center justify-between">
                       <span className="text-sm text-foreground">Name</span>
-                      <span className="text-sm text-muted-foreground">
-                        Beacon Academy
-                      </span>
+                      <span className="text-sm text-muted-foreground">Beacon Academy</span>
                     </div>
                   </CardPanelItem>
                 </CardPanel>
@@ -1868,20 +1629,14 @@ export function CardDocContent() {
         </div>
         {/* Accent Styles Playground */}
         <div className="space-y-3">
-          <h3 className="text-sm font-medium text-foreground">
-            Accent Styles — Border &amp; Background
-          </h3>
+          <h3 className="text-sm font-medium text-foreground">Accent Styles — Border &amp; Background</h3>
           <p className="text-xs text-muted-foreground">
-            <code className="rounded bg-muted px-1 font-mono text-xs">Card</code>{" "}
-            accepts a{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">border</code>{" "}
-            prop.{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">CardPanel</code>{" "}
-            accepts both{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">border</code>{" "}
-            and{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">bg</code>.
-            Toggle each option below and see the result live.
+            <code className="rounded bg-muted px-1 font-mono text-xs">Card</code> accepts a{" "}
+            <code className="rounded bg-muted px-1 font-mono text-xs">border</code> prop.{" "}
+            <code className="rounded bg-muted px-1 font-mono text-xs">CardPanel</code> accepts both{" "}
+            <code className="rounded bg-muted px-1 font-mono text-xs">border</code> and{" "}
+            <code className="rounded bg-muted px-1 font-mono text-xs">bg</code>. Toggle each option below and see the
+            result live.
           </p>
           <CardAccentPlayground />
         </div>
@@ -1905,21 +1660,18 @@ export function CardDocContent() {
               {
                 name: "collapseable",
                 type: "'expanded' | 'collapsed'",
-                description:
-                  "Enables collapse. 'expanded' starts open, 'collapsed' starts closed.",
+                description: "Enables collapse. 'expanded' starts open, 'collapsed' starts closed.",
               },
               {
                 name: "hasError",
                 type: "boolean",
                 default: "false",
-                description:
-                  "When collapsed and true, shows a destructive outline ring.",
+                description: "When collapsed and true, shows a destructive outline ring.",
               },
               {
                 name: "step",
                 type: "number",
-                description:
-                  "Stepper step index — integrates with StepperProvider.",
+                description: "Stepper step index — integrates with StepperProvider.",
               },
               {
                 name: "border",
@@ -1930,8 +1682,7 @@ export function CardDocContent() {
                 name: "inverse",
                 type: "boolean",
                 default: "false",
-                description:
-                  "Renders the card in the opposite theme (dark in light mode, light in dark mode).",
+                description: "Renders the card in the opposite theme (dark in light mode, light in dark mode).",
               },
             ]}
           />
@@ -1945,8 +1696,7 @@ export function CardDocContent() {
               {
                 name: "collapsed",
                 type: "boolean",
-                description:
-                  "Manual collapse override. Defaults to the Card context state.",
+                description: "Manual collapse override. Defaults to the Card context state.",
               },
               {
                 name: "border",
@@ -1956,8 +1706,7 @@ export function CardDocContent() {
               {
                 name: "bg",
                 type: "BgConfig",
-                description:
-                  "Optional gradient background on the inner panel card.",
+                description: "Optional gradient background on the inner panel card.",
               },
             ]}
           />
@@ -1971,8 +1720,7 @@ export function CardDocContent() {
               {
                 name: "collapsed",
                 type: "boolean",
-                description:
-                  "Collapses the item to zero height via grid-rows animation.",
+                description: "Collapses the item to zero height via grid-rows animation.",
               },
             ]}
           />
@@ -1980,16 +1728,13 @@ export function CardDocContent() {
 
         {/* CardPanelField */}
         <div className="space-y-3">
-          <h3 className="text-sm font-medium text-foreground">
-            CardPanelField
-          </h3>
+          <h3 className="text-sm font-medium text-foreground">CardPanelField</h3>
           <PropsTable
             props={[
               {
                 name: "collapsed",
                 type: "boolean",
-                description:
-                  "Collapses the field wrapper to zero height. No border; lighter than CardPanelItem.",
+                description: "Collapses the field wrapper to zero height. No border; lighter than CardPanelItem.",
               },
             ]}
           />
@@ -1997,9 +1742,7 @@ export function CardDocContent() {
 
         {/* CardPanelItemCrown */}
         <div className="space-y-3">
-          <h3 className="text-sm font-medium text-foreground">
-            CardPanelItemCrown
-          </h3>
+          <h3 className="text-sm font-medium text-foreground">CardPanelItemCrown</h3>
           <PropsTable
             props={[
               {
@@ -2026,9 +1769,7 @@ export function CardDocContent() {
 
         {/* CardFooterIcon */}
         <div className="space-y-3">
-          <h3 className="text-sm font-medium text-foreground">
-            CardFooterIcon
-          </h3>
+          <h3 className="text-sm font-medium text-foreground">CardFooterIcon</h3>
           <PropsTable
             props={[
               {
@@ -2077,7 +1818,8 @@ export function CardDocContent() {
                 name: "style",
                 type: "'linear' | 'radial' | 'conic' | 'solid'",
                 default: "'linear'",
-                description: "Background style. 'solid' applies a flat tinted background with no gradient; side and to are ignored.",
+                description:
+                  "Background style. 'solid' applies a flat tinted background with no gradient; side and to are ignored.",
               },
               {
                 name: "side",
@@ -2095,8 +1837,7 @@ export function CardDocContent() {
                 name: "to",
                 type: "'transparent' | 'white' | 'black' | AccentColor",
                 default: "'transparent'",
-                description:
-                  "End stop color. Accent colors resolve to 500/60 opacity.",
+                description: "End stop color. Accent colors resolve to 500/60 opacity.",
               },
             ]}
           />

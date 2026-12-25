@@ -39,23 +39,12 @@ const [date, setDate] = useState<Date | undefined>(undefined);
 
         {/* Range selection */}
         <div className="space-y-3">
-          <h3 className="text-sm font-medium text-foreground">
-            Range selection
-          </h3>
+          <h3 className="text-sm font-medium text-foreground">Range selection</h3>
           <p className="text-xs text-muted-foreground">
-            Set{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              mode=&quot;range&quot;
-            </code>{" "}
-            and pass a{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              DateRange
-            </code>{" "}
-            as the selected value. Use{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              numberOfMonths
-            </code>{" "}
-            to display multiple months side-by-side.
+            Set <code className="rounded bg-muted px-1 font-mono text-xs">mode=&quot;range&quot;</code> and pass a{" "}
+            <code className="rounded bg-muted px-1 font-mono text-xs">DateRange</code> as the selected value. Use{" "}
+            <code className="rounded bg-muted px-1 font-mono text-xs">numberOfMonths</code> to display multiple months
+            side-by-side.
           </p>
           <ComponentPreview
             align="start"
@@ -68,30 +57,17 @@ const [date, setDate] = useState<Date | undefined>(undefined);
   numberOfMonths={2}
 />`}
           >
-            <Calendar
-              mode="range"
-              selected={range}
-              onSelect={setRange}
-              numberOfMonths={2}
-            />
+            <Calendar mode="range" selected={range} onSelect={setRange} numberOfMonths={2} />
           </ComponentPreview>
         </div>
 
         {/* With year/month dropdown */}
         <div className="space-y-3">
-          <h3 className="text-sm font-medium text-foreground">
-            With year/month dropdown
-          </h3>
+          <h3 className="text-sm font-medium text-foreground">With year/month dropdown</h3>
           <p className="text-xs text-muted-foreground">
-            Set{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              startMonth
-            </code>{" "}
-            and{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              endMonth
-            </code>{" "}
-            to automatically enable the month/year dropdown caption.
+            Set <code className="rounded bg-muted px-1 font-mono text-xs">startMonth</code> and{" "}
+            <code className="rounded bg-muted px-1 font-mono text-xs">endMonth</code> to automatically enable the
+            month/year dropdown caption.
           </p>
           <ComponentPreview
             align="start"

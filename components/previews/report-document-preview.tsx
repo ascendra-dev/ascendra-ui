@@ -84,19 +84,19 @@ export function ReportDocumentDocContent() {
         <div className="w-full space-y-6">
           <Card className="w-full">
             <CardPanel border={{ color: "teal" }}>
-            <ReportHeaderContent>
-              <ReportHeaderBody>
-                <ReportHeaderBodyWrap>
-                  <ReportTitle>Annual Financial Report</ReportTitle>
-                  <ReportTitleHeader>Ascendra Holdings Ltd.</ReportTitleHeader>
-                  <ReportSubTitle>Fiscal Year ended December 31, 2024</ReportSubTitle>
-                </ReportHeaderBodyWrap>
-              </ReportHeaderBody>
-              <ReportHeaderFooter>
-                <ReportHeaderField label="Prepared by">Finance Team</ReportHeaderField>
-                <ReportHeaderField label="Report Date">January 15, 2025</ReportHeaderField>
-              </ReportHeaderFooter>
-            </ReportHeaderContent>
+              <ReportHeaderContent>
+                <ReportHeaderBody>
+                  <ReportHeaderBodyWrap>
+                    <ReportTitle>Annual Financial Report</ReportTitle>
+                    <ReportTitleHeader>Ascendra Holdings Ltd.</ReportTitleHeader>
+                    <ReportSubTitle>Fiscal Year ended December 31, 2024</ReportSubTitle>
+                  </ReportHeaderBodyWrap>
+                </ReportHeaderBody>
+                <ReportHeaderFooter>
+                  <ReportHeaderField label="Prepared by">Finance Team</ReportHeaderField>
+                  <ReportHeaderField label="Report Date">January 15, 2025</ReportHeaderField>
+                </ReportHeaderFooter>
+              </ReportHeaderContent>
             </CardPanel>
           </Card>
 
@@ -110,12 +110,11 @@ export function ReportDocumentDocContent() {
 
           <ReportDocumentFooter>
             <ReportDocumentFooterNote>
-              All figures in USD thousands unless stated otherwise. Prior year figures have been restated for comparability.
+              All figures in USD thousands unless stated otherwise. Prior year figures have been restated for
+              comparability.
             </ReportDocumentFooterNote>
             <ReportDocumentFooterLine>
-              <ReportDocumentFooterLineLeft>
-                Ascendra Holdings Ltd. — Finance Team
-              </ReportDocumentFooterLineLeft>
+              <ReportDocumentFooterLineLeft>Ascendra Holdings Ltd. — Finance Team</ReportDocumentFooterLineLeft>
               <ReportDocumentFooterLineRight>
                 <span>v1.0</span>
                 <span>Confidential</span>
@@ -133,7 +132,8 @@ export function ReportDocumentDocContent() {
         <div className="space-y-3">
           <h3 className="text-sm font-medium text-foreground">Section Headers</h3>
           <p className="text-xs text-muted-foreground">
-            <code className="rounded bg-muted px-1 font-mono text-xs">ReportSectionHeader</code> is a plain border-bottom divider — pass any heading element or heading + badge as children.
+            <code className="rounded bg-muted px-1 font-mono text-xs">ReportSectionHeader</code> is a plain
+            border-bottom divider — pass any heading element or heading + badge as children.
           </p>
           <ComponentPreview
             code={`{/* Simple heading */}
@@ -197,9 +197,7 @@ export function ReportDocumentDocContent() {
             <div className="w-full">
               <ReportDocumentFooter>
                 <ReportDocumentFooterLine>
-                  <ReportDocumentFooterLineLeft>
-                    Ascendra Sales — Revenue Operations
-                  </ReportDocumentFooterLineLeft>
+                  <ReportDocumentFooterLineLeft>Ascendra Sales — Revenue Operations</ReportDocumentFooterLineLeft>
                   <ReportDocumentFooterLineRight>
                     <span>Confidential</span>
                     <span>September 2, 2024</span>
@@ -214,7 +212,8 @@ export function ReportDocumentDocContent() {
         <div className="space-y-3">
           <h3 className="text-sm font-medium text-foreground">Document Footer — With Disclaimer</h3>
           <p className="text-xs text-muted-foreground">
-            One or more <code className="rounded bg-muted px-1 font-mono text-xs">ReportDocumentFooterNote</code> paragraphs above the attribution line — typical for financial and ESG reports.
+            One or more <code className="rounded bg-muted px-1 font-mono text-xs">ReportDocumentFooterNote</code>{" "}
+            paragraphs above the attribution line — typical for financial and ESG reports.
           </p>
           <ComponentPreview
             code={`<ReportDocumentFooter>
@@ -239,15 +238,15 @@ export function ReportDocumentDocContent() {
             <div className="w-full">
               <ReportDocumentFooter>
                 <ReportDocumentFooterNote>
-                  All figures in USD thousands unless stated otherwise. Prior year figures have been restated for comparability.
+                  All figures in USD thousands unless stated otherwise. Prior year figures have been restated for
+                  comparability.
                 </ReportDocumentFooterNote>
                 <ReportDocumentFooterNote>
-                  This report has been prepared by Ascendra Holdings Ltd. and is intended solely for the use of the Board of Directors.
+                  This report has been prepared by Ascendra Holdings Ltd. and is intended solely for the use of the
+                  Board of Directors.
                 </ReportDocumentFooterNote>
                 <ReportDocumentFooterLine>
-                  <ReportDocumentFooterLineLeft>
-                    Ascendra Holdings Ltd. — Finance Team
-                  </ReportDocumentFooterLineLeft>
+                  <ReportDocumentFooterLineLeft>Ascendra Holdings Ltd. — Finance Team</ReportDocumentFooterLineLeft>
                   <ReportDocumentFooterLineRight>
                     <span>v1.0</span>
                     <span>Confidential</span>
@@ -263,9 +262,12 @@ export function ReportDocumentDocContent() {
         <div className="space-y-3">
           <h3 className="text-sm font-medium text-foreground">ReportDocumentWrapper</h3>
           <p className="text-xs text-muted-foreground">
-            Wrap the entire report in <code className="rounded bg-muted px-1 font-mono text-xs">ReportDocumentWrapper</code>. It sets{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">id="report-content"</code> on the root element — the target the PDF export button captures. It also applies{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">flex flex-col gap-10</code> to space sections evenly.
+            Wrap the entire report in{" "}
+            <code className="rounded bg-muted px-1 font-mono text-xs">ReportDocumentWrapper</code>. It sets{" "}
+            <code className="rounded bg-muted px-1 font-mono text-xs">id="report-content"</code> on the root element —
+            the target the PDF export button captures. It also applies{" "}
+            <code className="rounded bg-muted px-1 font-mono text-xs">flex flex-col gap-10</code> to space sections
+            evenly.
           </p>
           <ComponentPreview
             code={`<ReportDocumentWrapper>

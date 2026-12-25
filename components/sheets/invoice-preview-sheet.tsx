@@ -1,7 +1,30 @@
 "use client";
 
 import { LuCircleAlert } from "react-icons/lu";
-import { Button, Item, ItemActions, ItemContent, ItemDescription, ItemTitle, Sheet, SheetBody, SheetClose, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetKey, SheetProperties, SheetSection, SheetSectionHeader, SheetTitle, SheetTrigger, SheetValue, SimpleAlert, SimpleBadge } from "@/ascendra-ui";
+import {
+  Button,
+  Item,
+  ItemActions,
+  ItemContent,
+  ItemDescription,
+  ItemTitle,
+  Sheet,
+  SheetBody,
+  SheetClose,
+  SheetContent,
+  SheetDescription,
+  SheetFooter,
+  SheetHeader,
+  SheetKey,
+  SheetProperties,
+  SheetSection,
+  SheetSectionHeader,
+  SheetTitle,
+  SheetTrigger,
+  SheetValue,
+  SimpleAlert,
+  SimpleBadge,
+} from "@/ascendra-ui";
 
 const lineItems = [
   {
@@ -25,9 +48,7 @@ export default function InvoicePreviewSheet() {
             <SheetTitle>INV-2025-089</SheetTitle>
             <SimpleBadge variant="red">Overdue</SimpleBadge>
           </div>
-          <SheetDescription>
-            Issued May 1, 2025 · Due May 15, 2025
-          </SheetDescription>
+          <SheetDescription>Issued May 1, 2025 · Due May 15, 2025</SheetDescription>
         </SheetHeader>
         <SheetBody>
           <SheetSection className="flex flex-col gap-5">
@@ -37,9 +58,7 @@ export default function InvoicePreviewSheet() {
             <div>
               <SheetSectionHeader>Bill To</SheetSectionHeader>
               <div className="flex flex-col gap-0.5 text-sm text-muted-foreground">
-                <span className="font-medium text-foreground">
-                  Acme Corporation
-                </span>
+                <span className="font-medium text-foreground">Acme Corporation</span>
                 <span>James Hartwell</span>
                 <span>j.hartwell@acme.com</span>
               </div>
@@ -52,9 +71,7 @@ export default function InvoicePreviewSheet() {
               <SheetKey>Issue Date</SheetKey>
               <SheetValue>May 1, 2025</SheetValue>
               <SheetKey>Due Date</SheetKey>
-              <SheetValue className="font-medium text-negative">
-                May 15, 2025
-              </SheetValue>
+              <SheetValue className="font-medium text-negative">May 15, 2025</SheetValue>
               <SheetKey>Payment Method</SheetKey>
               <SheetValue>Bank Transfer</SheetValue>
             </SheetProperties>
@@ -68,9 +85,7 @@ export default function InvoicePreviewSheet() {
                   <ItemDescription className="font-medium">{item.qty}</ItemDescription>
                 </ItemContent>
                 <ItemActions>
-                  <span className="text-sm font-medium text-foreground">
-                    {item.amount}
-                  </span>
+                  <span className="text-sm font-medium text-foreground">{item.amount}</span>
                 </ItemActions>
               </Item>
             ))}

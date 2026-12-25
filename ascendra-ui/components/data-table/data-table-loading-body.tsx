@@ -1,16 +1,10 @@
-'use client';
+"use client";
 
-import {
-  Empty,
-  EmptyDescription,
-  EmptyHeader,
-  EmptyMedia,
-  EmptyTitle,
-} from '@/ascendra-ui/components/ui/empty';
-import { EmptyBody } from '@/ascendra-ui/components/ui/table';
-import { useOptionalDataTableData } from '@/ascendra-ui/providers/data-table/data-table.provider';
-import { cn } from '@/ascendra-ui/shadcn';
-import { LuLoader } from 'react-icons/lu';
+import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/ascendra-ui/components/ui/empty";
+import { EmptyBody } from "@/ascendra-ui/components/ui/table";
+import { useOptionalDataTableData } from "@/ascendra-ui/providers/data-table/data-table.provider";
+import { cn } from "@/ascendra-ui/shadcn";
+import { LuLoader } from "react-icons/lu";
 
 interface DataTableLoadingBodyProps {
   /** Overrides the DataTableProvider's own isLoading — required when used without a DataTableProvider ancestor. */

@@ -35,10 +35,7 @@ function extractText(node: React.ReactNode): string {
   return "";
 }
 
-function extractNavItems(
-  children: React.ReactNode,
-  inheritedCategory = "",
-): NavItem[] {
+function extractNavItems(children: React.ReactNode, inheritedCategory = ""): NavItem[] {
   const items: NavItem[] = [];
   const childArray = React.Children.toArray(children);
 
@@ -46,13 +43,8 @@ function extractNavItems(
   let localCategory = inheritedCategory;
   for (const child of childArray) {
     if (React.isValidElement(child)) {
-      if (
-        child.type === SideBarMenuHeader ||
-        child.type === SideBarMenuSetTitle
-      ) {
-        localCategory = extractText(
-          (child.props as Record<string, unknown>).children as React.ReactNode,
-        );
+      if (child.type === SideBarMenuHeader || child.type === SideBarMenuSetTitle) {
+        localCategory = extractText((child.props as Record<string, unknown>).children as React.ReactNode);
         break;
       }
     }
@@ -69,14 +61,8 @@ function extractNavItems(
         name: extractText(props.children as React.ReactNode),
         href: props.path as string,
       });
-    } else if (
-      child.type !== SideBarMenuHeader &&
-      child.type !== SideBarMenuSetTitle &&
-      props.children
-    ) {
-      items.push(
-        ...extractNavItems(props.children as React.ReactNode, localCategory),
-      );
+    } else if (child.type !== SideBarMenuHeader && child.type !== SideBarMenuSetTitle && props.children) {
+      items.push(...extractNavItems(props.children as React.ReactNode, localCategory));
     }
   }
 
@@ -106,9 +92,7 @@ export function SideBarSearch({ children }: { children: React.ReactNode }) {
 
   const handleResultClick = () => {
     setQuery("");
-    document
-      .getElementById("app-layout")
-      ?.setAttribute("data-sidebar", "closed");
+    document.getElementById("app-layout")?.setAttribute("data-sidebar", "closed");
   };
 
   return (
@@ -165,10 +149,7 @@ export function SideBarSearch({ children }: { children: React.ReactNode }) {
       {isSearching ? (
         <div data-slot="side-bar-search-results" className="mt-1 px-1.5">
           {results.length === 0 ? (
-            <p
-              data-slot="side-bar-search-empty"
-              className="px-3 py-6 text-center text-xs text-muted-foreground"
-            >
+            <p data-slot="side-bar-search-empty" className="px-3 py-6 text-center text-xs text-muted-foreground">
               No results for &ldquo;{query}&rdquo;
             </p>
           ) : (
@@ -189,9 +170,7 @@ export function SideBarSearch({ children }: { children: React.ReactNode }) {
                     )}
                   >
                     <span className="min-w-0 flex-1 truncate">{result.name}</span>
-                    <span className="shrink-0 text-[10px] text-muted-foreground/50">
-                      {result.category}
-                    </span>
+                    <span className="shrink-0 text-[10px] text-muted-foreground/50">{result.category}</span>
                   </Link>
                 );
               })}

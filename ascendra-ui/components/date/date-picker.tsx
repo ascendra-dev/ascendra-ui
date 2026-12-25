@@ -1,18 +1,23 @@
-'use client';
+"use client";
 
-import * as React from 'react';
-import { Popover as PopoverPrimitive } from 'radix-ui';
-import { format } from 'date-fns';
-import { boundsMatchers } from '@/ascendra-ui/components/date/bounds-matchers';
-import { clearOnKey, PickerClearButton } from '@/ascendra-ui/components/date/picker-clear-button';
-import { EditableDateField, pickerFieldClass } from '@/ascendra-ui/components/date/picker-field';
-import { DEFAULT_DATE_FORMAT, formatDateText, formatHint, parseDateText } from '@/ascendra-ui/components/date/date-text';
-import { type CalendarProps } from '@/ascendra-ui/components/date/calendar';
-import { LuCalendar } from 'react-icons/lu';
-import { cn } from '@/ascendra-ui/shadcn';
-import { PopupLayer, usePopupTopInset, usePopupZIndex } from '@/ascendra-ui/components/ui/popup-layer';
-import { scrollCalendarIntoRoom } from '@/ascendra-ui/components/date/scroll-calendar-into-room';
-import { Calendar } from '@/ascendra-ui/components/date/calendar';
+import * as React from "react";
+import { Popover as PopoverPrimitive } from "radix-ui";
+import { format } from "date-fns";
+import { boundsMatchers } from "@/ascendra-ui/components/date/bounds-matchers";
+import { clearOnKey, PickerClearButton } from "@/ascendra-ui/components/date/picker-clear-button";
+import { EditableDateField, pickerFieldClass } from "@/ascendra-ui/components/date/picker-field";
+import {
+  DEFAULT_DATE_FORMAT,
+  formatDateText,
+  formatHint,
+  parseDateText,
+} from "@/ascendra-ui/components/date/date-text";
+import { type CalendarProps } from "@/ascendra-ui/components/date/calendar";
+import { LuCalendar } from "react-icons/lu";
+import { cn } from "@/ascendra-ui/shadcn";
+import { PopupLayer, usePopupTopInset, usePopupZIndex } from "@/ascendra-ui/components/ui/popup-layer";
+import { scrollCalendarIntoRoom } from "@/ascendra-ui/components/date/scroll-calendar-into-room";
+import { Calendar } from "@/ascendra-ui/components/date/calendar";
 
 interface DatePickerProps {
   id?: string;
@@ -30,7 +35,7 @@ interface DatePickerProps {
   minDate?: Date;
   /** Latest selectable day; later days are disabled. */
   maxDate?: Date;
-  captionLayout?: CalendarProps['captionLayout'];
+  captionLayout?: CalendarProps["captionLayout"];
   /** Show a × while a value is set (Backspace/Delete on the trigger too) — clears to undefined. */
   showClear?: boolean;
   /**
@@ -80,21 +85,24 @@ function DatePicker({
         setOpen(next);
         if (!next) onBlur?.();
         // One frame on, the calendar has rendered and can be measured.
-        else requestAnimationFrame(() => contentRef.current && scrollCalendarIntoRoom(contentRef.current, topInset, CALENDAR_OFFSET));
+        else
+          requestAnimationFrame(
+            () => contentRef.current && scrollCalendarIntoRoom(contentRef.current, topInset, CALENDAR_OFFSET),
+          );
       }}
     >
       {editable ? (
         <EditableDateField
           id={id}
           slot="date-picker-trigger"
-          label={value ? format(value, 'PPP') : null}
-          placeholder={placeholder ?? 'Pick a date'}
-          committedText={value ? formatDateText(value, dateFormat) : ''}
+          label={value ? format(value, "PPP") : null}
+          placeholder={placeholder ?? "Pick a date"}
+          committedText={value ? formatDateText(value, dateFormat) : ""}
           editPlaceholder={formatHint(dateFormat)}
           editLabel="Type date"
           onCommitText={(text) => {
             const parsed = parseDateText(text, dateFormat);
-            if (parsed !== 'invalid') onChange?.(parsed);
+            if (parsed !== "invalid") onChange?.(parsed);
           }}
           onBlur={onBlur}
           disabled={disabled}
@@ -116,7 +124,7 @@ function DatePicker({
             className={cn(pickerFieldClass({ invalid, readOnly, empty: !value }), className)}
           >
             <LuCalendar className="text-muted-foreground size-4 shrink-0" />
-            <span className="min-w-0 truncate">{value ? format(value, 'PPP') : (placeholder ?? 'Pick a date')}</span>
+            <span className="min-w-0 truncate">{value ? format(value, "PPP") : (placeholder ?? "Pick a date")}</span>
             {clearVisible && <PickerClearButton onClear={clear} />}
           </button>
         </PopoverPrimitive.Trigger>
@@ -129,16 +137,16 @@ function DatePicker({
           ref={contentRef}
           style={{ zIndex: z }}
           className={cn(
-            'overflow-hidden rounded-xl',
-            'bg-white dark:bg-(--color-gray-1400)',
-            'ring-1 ring-(--umbra-8) dark:ring-white/8',
-            'shadow-[0_16px_36px_-6px_var(--umbra-16),0_6px_16px_-2px_var(--umbra-8)]',
-            'dark:shadow-[0_16px_36px_-6px_rgba(0,0,0,0.36),0_6px_16px_-2px_rgba(0,0,0,0.24)]',
-            'data-[state=open]:animate-in data-[state=closed]:animate-out',
-            'data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0',
-            'data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95',
-            'data-[side=bottom]:slide-in-from-top-2 data-[side=top]:slide-in-from-bottom-2',
-            'duration-200'
+            "overflow-hidden rounded-xl",
+            "bg-white dark:bg-(--color-gray-1400)",
+            "ring-1 ring-(--umbra-8) dark:ring-white/8",
+            "shadow-[0_16px_36px_-6px_var(--umbra-16),0_6px_16px_-2px_var(--umbra-8)]",
+            "dark:shadow-[0_16px_36px_-6px_rgba(0,0,0,0.36),0_6px_16px_-2px_rgba(0,0,0,0.24)]",
+            "data-[state=open]:animate-in data-[state=closed]:animate-out",
+            "data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0",
+            "data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95",
+            "data-[side=bottom]:slide-in-from-top-2 data-[side=top]:slide-in-from-bottom-2",
+            "duration-200",
           )}
         >
           <PopupLayer z={z}>
@@ -151,9 +159,7 @@ function DatePicker({
               }}
               defaultMonth={value}
               disabled={disabledDays}
-              startMonth={
-                fromYear !== undefined ? new Date(fromYear, 0) : undefined
-              }
+              startMonth={fromYear !== undefined ? new Date(fromYear, 0) : undefined}
               endMonth={toYear !== undefined ? new Date(toYear, 11) : undefined}
               captionLayout={captionLayout}
               autoFocus

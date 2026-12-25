@@ -47,9 +47,22 @@ export function ColorTileDocContent() {
             <div className="flex flex-wrap gap-2">
               {(
                 [
-                  "primary","gray","green","emerald","blue","sky",
-                  "orange","amber","yellow","red","rose","violet",
-                  "pink","indigo","teal","cyan",
+                  "primary",
+                  "gray",
+                  "green",
+                  "emerald",
+                  "blue",
+                  "sky",
+                  "orange",
+                  "amber",
+                  "yellow",
+                  "red",
+                  "rose",
+                  "violet",
+                  "pink",
+                  "indigo",
+                  "teal",
+                  "cyan",
                 ] as const
               ).map((v) => (
                 <ColorTile key={v} variant={v} className="w-20">
@@ -64,7 +77,8 @@ export function ColorTileDocContent() {
         <div className="space-y-3">
           <h3 className="text-sm font-medium text-foreground">Title Only</h3>
           <p className="text-xs text-muted-foreground">
-            Use just <code className="rounded bg-muted px-1 font-mono text-xs">ColorTileTitle</code> for compact single-line indicators such as priority codes.
+            Use just <code className="rounded bg-muted px-1 font-mono text-xs">ColorTileTitle</code> for compact
+            single-line indicators such as priority codes.
           </p>
           <ComponentPreview
             code={`<ColorTile variant="red" className="w-14">
@@ -80,10 +94,18 @@ export function ColorTileDocContent() {
   <ColorTileTitle>P4</ColorTileTitle>
 </ColorTile>`}
           >
-            <ColorTile variant="red"    className="w-14"><ColorTileTitle>P1</ColorTileTitle></ColorTile>
-            <ColorTile variant="orange" className="w-14"><ColorTileTitle>P2</ColorTileTitle></ColorTile>
-            <ColorTile variant="amber"  className="w-14"><ColorTileTitle>P3</ColorTileTitle></ColorTile>
-            <ColorTile variant="gray"   className="w-14"><ColorTileTitle>P4</ColorTileTitle></ColorTile>
+            <ColorTile variant="red" className="w-14">
+              <ColorTileTitle>P1</ColorTileTitle>
+            </ColorTile>
+            <ColorTile variant="orange" className="w-14">
+              <ColorTileTitle>P2</ColorTileTitle>
+            </ColorTile>
+            <ColorTile variant="amber" className="w-14">
+              <ColorTileTitle>P3</ColorTileTitle>
+            </ColorTile>
+            <ColorTile variant="gray" className="w-14">
+              <ColorTileTitle>P4</ColorTileTitle>
+            </ColorTile>
           </ComponentPreview>
         </div>
 
@@ -91,7 +113,8 @@ export function ColorTileDocContent() {
         <div className="space-y-3">
           <h3 className="text-sm font-medium text-foreground">SDG Alignment Grid</h3>
           <p className="text-xs text-muted-foreground">
-            The canonical use case — a colour-coded classification grid for UN Sustainable Development Goals or any labelled category set.
+            The canonical use case — a colour-coded classification grid for UN Sustainable Development Goals or any
+            labelled category set.
           </p>
           <ComponentPreview
             code={`<div className="grid grid-cols-3 gap-3 w-72">
@@ -165,19 +188,19 @@ export function ColorTileDocContent() {
 {/* …more phases */}`}
           >
             <div className="flex flex-wrap gap-3">
-              <ColorTile variant="violet"  className="w-24">
+              <ColorTile variant="violet" className="w-24">
                 <ColorTileTitle>Phase 1</ColorTileTitle>
                 <ColorTileSubTitle>Discovery</ColorTileSubTitle>
               </ColorTile>
-              <ColorTile variant="blue"    className="w-24">
+              <ColorTile variant="blue" className="w-24">
                 <ColorTileTitle>Phase 2</ColorTileTitle>
                 <ColorTileSubTitle>Design</ColorTileSubTitle>
               </ColorTile>
-              <ColorTile variant="indigo"  className="w-24">
+              <ColorTile variant="indigo" className="w-24">
                 <ColorTileTitle>Phase 3</ColorTileTitle>
                 <ColorTileSubTitle>Build</ColorTileSubTitle>
               </ColorTile>
-              <ColorTile variant="teal"    className="w-24">
+              <ColorTile variant="teal" className="w-24">
                 <ColorTileTitle>Phase 4</ColorTileTitle>
                 <ColorTileSubTitle>QA</ColorTileSubTitle>
               </ColorTile>
@@ -192,9 +215,7 @@ export function ColorTileDocContent() {
         {/* Risk classification */}
         <div className="space-y-3">
           <h3 className="text-sm font-medium text-foreground">Risk Classification</h3>
-          <p className="text-xs text-muted-foreground">
-            Severity tiles for security, audit, and compliance reports.
-          </p>
+          <p className="text-xs text-muted-foreground">Severity tiles for security, audit, and compliance reports.</p>
           <ComponentPreview
             code={`<ColorTile variant="red" className="w-24">
   <ColorTileTitle>CRIT</ColorTileTitle>
@@ -207,7 +228,7 @@ export function ColorTileDocContent() {
 {/* …more levels */}`}
           >
             <div className="flex flex-wrap gap-3">
-              <ColorTile variant="red"    className="w-24">
+              <ColorTile variant="red" className="w-24">
                 <ColorTileTitle>CRIT</ColorTileTitle>
                 <ColorTileSubTitle>Critical</ColorTileSubTitle>
               </ColorTile>
@@ -215,15 +236,15 @@ export function ColorTileDocContent() {
                 <ColorTileTitle>HIGH</ColorTileTitle>
                 <ColorTileSubTitle>High</ColorTileSubTitle>
               </ColorTile>
-              <ColorTile variant="amber"  className="w-24">
+              <ColorTile variant="amber" className="w-24">
                 <ColorTileTitle>MED</ColorTileTitle>
                 <ColorTileSubTitle>Medium</ColorTileSubTitle>
               </ColorTile>
-              <ColorTile variant="green"  className="w-24">
+              <ColorTile variant="green" className="w-24">
                 <ColorTileTitle>LOW</ColorTileTitle>
                 <ColorTileSubTitle>Low</ColorTileSubTitle>
               </ColorTile>
-              <ColorTile variant="gray"   className="w-24">
+              <ColorTile variant="gray" className="w-24">
                 <ColorTileTitle>INFO</ColorTileTitle>
                 <ColorTileSubTitle>Informational</ColorTileSubTitle>
               </ColorTile>
@@ -235,7 +256,9 @@ export function ColorTileDocContent() {
         <div className="space-y-3">
           <h3 className="text-sm font-medium text-foreground">ESG Pillar Tags</h3>
           <p className="text-xs text-muted-foreground">
-            Wide tiles with custom padding — override sizing via <code className="rounded bg-muted px-1 font-mono text-xs">className</code>. Children can be any element, not just the provided sub-components.
+            Wide tiles with custom padding — override sizing via{" "}
+            <code className="rounded bg-muted px-1 font-mono text-xs">className</code>. Children can be any element, not
+            just the provided sub-components.
           </p>
           <ComponentPreview
             code={`<ColorTile variant="emerald" className="w-32 py-4">
@@ -256,11 +279,11 @@ export function ColorTileDocContent() {
                 <ColorTileTitle>E</ColorTileTitle>
                 <ColorTileSubTitle>Environmental</ColorTileSubTitle>
               </ColorTile>
-              <ColorTile variant="blue"    className="w-32 py-4">
+              <ColorTile variant="blue" className="w-32 py-4">
                 <ColorTileTitle>S</ColorTileTitle>
                 <ColorTileSubTitle>Social</ColorTileSubTitle>
               </ColorTile>
-              <ColorTile variant="violet"  className="w-32 py-4">
+              <ColorTile variant="violet" className="w-32 py-4">
                 <ColorTileTitle>G</ColorTileTitle>
                 <ColorTileSubTitle>Governance</ColorTileSubTitle>
               </ColorTile>
@@ -272,7 +295,8 @@ export function ColorTileDocContent() {
         <div className="space-y-3">
           <h3 className="text-sm font-medium text-foreground">Custom Children</h3>
           <p className="text-xs text-muted-foreground">
-            Because <code className="rounded bg-muted px-1 font-mono text-xs">ColorTile</code> is a plain wrapper, you can pass any markup — icons, badges, or fully custom layouts.
+            Because <code className="rounded bg-muted px-1 font-mono text-xs">ColorTile</code> is a plain wrapper, you
+            can pass any markup — icons, badges, or fully custom layouts.
           </p>
           <ComponentPreview
             code={`<ColorTile variant="cyan" className="w-28 gap-2">

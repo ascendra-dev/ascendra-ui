@@ -1,6 +1,28 @@
 "use client";
 
-import { Button, Item, ItemActions, ItemContent, ItemDescription, ItemTitle, Sheet, SheetBody, SheetClose, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetKey, SheetProperties, SheetSection, SheetSectionHeader, SheetTitle, SheetTrigger, SheetValue, SimpleBadge } from "@/ascendra-ui";
+import {
+  Button,
+  Item,
+  ItemActions,
+  ItemContent,
+  ItemDescription,
+  ItemTitle,
+  Sheet,
+  SheetBody,
+  SheetClose,
+  SheetContent,
+  SheetDescription,
+  SheetFooter,
+  SheetHeader,
+  SheetKey,
+  SheetProperties,
+  SheetSection,
+  SheetSectionHeader,
+  SheetTitle,
+  SheetTrigger,
+  SheetValue,
+  SimpleBadge,
+} from "@/ascendra-ui";
 
 const lineItems = [
   { name: "Wireless Noise-Cancelling Headphones", qty: "×1", price: "$249.00" },
@@ -20,9 +42,7 @@ export default function OrderDetailsSheet() {
             <SheetTitle>Order #ORD-5892</SheetTitle>
             <SimpleBadge variant="amber">Processing</SimpleBadge>
           </div>
-          <SheetDescription>
-            Placed on May 14, 2025 · Web store
-          </SheetDescription>
+          <SheetDescription>Placed on May 14, 2025 · Web store</SheetDescription>
         </SheetHeader>
         <SheetBody>
           <SheetSection>
@@ -41,20 +61,13 @@ export default function OrderDetailsSheet() {
           <SheetSection>
             <SheetSectionHeader>Line Items</SheetSectionHeader>
             {lineItems.map((item) => (
-              <Item
-                key={item.name}
-                className="px-0 pb-0 first-of-type:pt-0 items-end"
-              >
+              <Item key={item.name} className="px-0 pb-0 first-of-type:pt-0 items-end">
                 <ItemContent>
                   <ItemTitle className="font-normal">{item.name}</ItemTitle>
-                  <ItemDescription className="font-medium">
-                    {item.qty}
-                  </ItemDescription>
+                  <ItemDescription className="font-medium">{item.qty}</ItemDescription>
                 </ItemContent>
                 <ItemActions>
-                  <span className="text-sm font-medium text-foreground">
-                    {item.price}
-                  </span>
+                  <span className="text-sm font-medium text-foreground">{item.price}</span>
                 </ItemActions>
               </Item>
             ))}

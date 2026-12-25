@@ -24,9 +24,7 @@ export function ProBadgeDocContent() {
 
         <div className="space-y-3">
           <h3 className="text-sm font-medium text-foreground">Feature Gate</h3>
-          <p className="text-xs text-muted-foreground">
-            Attach to feature labels to indicate premium-only access.
-          </p>
+          <p className="text-xs text-muted-foreground">Attach to feature labels to indicate premium-only access.</p>
           <ComponentPreview
             code={`<div className="flex items-center gap-2">
   <span className="text-sm text-foreground">Advanced Analytics</span>
@@ -39,9 +37,7 @@ export function ProBadgeDocContent() {
           >
             <div className="flex flex-col gap-3">
               <div className="flex items-center gap-2">
-                <span className="text-sm text-foreground">
-                  Advanced Analytics
-                </span>
+                <span className="text-sm text-foreground">Advanced Analytics</span>
                 <ProBadge>Pro</ProBadge>
               </div>
               <div className="flex items-center gap-2">

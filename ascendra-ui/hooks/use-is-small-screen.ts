@@ -1,4 +1,4 @@
-import * as React from 'react';
+import * as React from "react";
 
 const SMALL_BREAKPOINT = 1024;
 
@@ -10,9 +10,9 @@ export function useIsSmallScreen() {
     const onChange = () => {
       setIsSmall(window.innerWidth < SMALL_BREAKPOINT);
     };
-    mql.addEventListener('change', onChange);
+    mql.addEventListener("change", onChange);
     setIsSmall(window.innerWidth < SMALL_BREAKPOINT);
-    return () => mql.removeEventListener('change', onChange);
+    return () => mql.removeEventListener("change", onChange);
   }, []);
 
   return !!isSmall;

@@ -1,19 +1,24 @@
-'use client';
+"use client";
 
-import * as React from 'react';
-import { Popover as PopoverPrimitive } from 'radix-ui';
-import { differenceInCalendarDays, format, isSameDay } from 'date-fns';
-import { type DateRange, type Matcher } from 'react-day-picker';
-import { type CalendarProps } from '@/ascendra-ui/components/date/calendar';
-import { LuCalendar } from 'react-icons/lu';
-import { cn } from '@/ascendra-ui/shadcn';
-import { PopupLayer, usePopupTopInset, usePopupZIndex } from '@/ascendra-ui/components/ui/popup-layer';
-import { scrollCalendarIntoRoom } from '@/ascendra-ui/components/date/scroll-calendar-into-room';
-import { Calendar } from '@/ascendra-ui/components/date/calendar';
-import { boundsMatchers } from '@/ascendra-ui/components/date/bounds-matchers';
-import { clearOnKey, PickerClearButton } from '@/ascendra-ui/components/date/picker-clear-button';
-import { EditableDateField, pickerFieldClass } from '@/ascendra-ui/components/date/picker-field';
-import { DEFAULT_DATE_FORMAT, formatHint, formatRangeText, parseRangeText } from '@/ascendra-ui/components/date/date-text';
+import * as React from "react";
+import { Popover as PopoverPrimitive } from "radix-ui";
+import { differenceInCalendarDays, format, isSameDay } from "date-fns";
+import { type DateRange, type Matcher } from "react-day-picker";
+import { type CalendarProps } from "@/ascendra-ui/components/date/calendar";
+import { LuCalendar } from "react-icons/lu";
+import { cn } from "@/ascendra-ui/shadcn";
+import { PopupLayer, usePopupTopInset, usePopupZIndex } from "@/ascendra-ui/components/ui/popup-layer";
+import { scrollCalendarIntoRoom } from "@/ascendra-ui/components/date/scroll-calendar-into-room";
+import { Calendar } from "@/ascendra-ui/components/date/calendar";
+import { boundsMatchers } from "@/ascendra-ui/components/date/bounds-matchers";
+import { clearOnKey, PickerClearButton } from "@/ascendra-ui/components/date/picker-clear-button";
+import { EditableDateField, pickerFieldClass } from "@/ascendra-ui/components/date/picker-field";
+import {
+  DEFAULT_DATE_FORMAT,
+  formatHint,
+  formatRangeText,
+  parseRangeText,
+} from "@/ascendra-ui/components/date/date-text";
 
 interface DateRangePickerProps {
   id?: string;
@@ -34,7 +39,7 @@ interface DateRangePickerProps {
   maxDate?: Date;
   /** Longest range in days, counting both ends — once a start is picked, days beyond it are disabled. */
   maxRangeDays?: number;
-  captionLayout?: CalendarProps['captionLayout'];
+  captionLayout?: CalendarProps["captionLayout"];
   /** Show a × while a value is set (Backspace/Delete on the trigger too) — clears to undefined. */
   showClear?: boolean;
   /**
@@ -89,8 +94,8 @@ function DateRangePicker({
 
   const label = React.useMemo(() => {
     if (!value?.from) return null;
-    if (!value.to) return format(value.from, 'MMM d, yyyy');
-    return `${format(value.from, 'MMM d, yyyy')} – ${format(value.to, 'MMM d, yyyy')}`;
+    if (!value.to) return format(value.from, "MMM d, yyyy");
+    return `${format(value.from, "MMM d, yyyy")} – ${format(value.to, "MMM d, yyyy")}`;
   }, [value]);
 
   return (
@@ -101,7 +106,10 @@ function DateRangePicker({
         setOpen(next);
         if (!next) onBlur?.();
         // One frame on, the calendar has rendered and can be measured.
-        else requestAnimationFrame(() => contentRef.current && scrollCalendarIntoRoom(contentRef.current, topInset, CALENDAR_OFFSET));
+        else
+          requestAnimationFrame(
+            () => contentRef.current && scrollCalendarIntoRoom(contentRef.current, topInset, CALENDAR_OFFSET),
+          );
       }}
     >
       {editable ? (
@@ -109,13 +117,13 @@ function DateRangePicker({
           id={id}
           slot="date-range-picker-trigger"
           label={label}
-          placeholder={placeholder ?? 'Pick a date range'}
+          placeholder={placeholder ?? "Pick a date range"}
           committedText={formatRangeText(value, dateFormat)}
           editPlaceholder={`${formatHint(dateFormat)} – ${formatHint(dateFormat)}`}
           editLabel="Type date range"
           onCommitText={(text) => {
             const parsed = parseRangeText(text, dateFormat);
-            if (parsed !== 'invalid') onChange?.(parsed);
+            if (parsed !== "invalid") onChange?.(parsed);
           }}
           onBlur={onBlur}
           disabled={disabled}
@@ -137,7 +145,7 @@ function DateRangePicker({
             className={cn(pickerFieldClass({ invalid, readOnly, empty: !label }), className)}
           >
             <LuCalendar className="text-muted-foreground size-4 shrink-0" />
-            <span className="min-w-0 truncate">{label ?? placeholder ?? 'Pick a date range'}</span>
+            <span className="min-w-0 truncate">{label ?? placeholder ?? "Pick a date range"}</span>
             {clearVisible && <PickerClearButton onClear={clear} />}
           </button>
         </PopoverPrimitive.Trigger>
@@ -150,16 +158,16 @@ function DateRangePicker({
           ref={contentRef}
           style={{ zIndex: z }}
           className={cn(
-            'overflow-hidden rounded-xl',
-            'bg-white dark:bg-(--color-gray-1400)',
-            'ring-1 ring-(--umbra-8) dark:ring-white/8',
-            'shadow-[0_16px_36px_-6px_var(--umbra-16),0_6px_16px_-2px_var(--umbra-8)]',
-            'dark:shadow-[0_16px_36px_-6px_rgba(0,0,0,0.36),0_6px_16px_-2px_rgba(0,0,0,0.24)]',
-            'data-[state=open]:animate-in data-[state=closed]:animate-out',
-            'data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0',
-            'data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95',
-            'data-[side=bottom]:slide-in-from-top-2 data-[side=top]:slide-in-from-bottom-2',
-            'duration-200'
+            "overflow-hidden rounded-xl",
+            "bg-white dark:bg-(--color-gray-1400)",
+            "ring-1 ring-(--umbra-8) dark:ring-white/8",
+            "shadow-[0_16px_36px_-6px_var(--umbra-16),0_6px_16px_-2px_var(--umbra-8)]",
+            "dark:shadow-[0_16px_36px_-6px_rgba(0,0,0,0.36),0_6px_16px_-2px_rgba(0,0,0,0.24)]",
+            "data-[state=open]:animate-in data-[state=closed]:animate-out",
+            "data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0",
+            "data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95",
+            "data-[side=bottom]:slide-in-from-top-2 data-[side=top]:slide-in-from-bottom-2",
+            "duration-200",
           )}
         >
           <PopupLayer z={z}>
@@ -170,9 +178,7 @@ function DateRangePicker({
               defaultMonth={value?.from}
               disabled={disabledDays}
               numberOfMonths={numberOfMonths}
-              startMonth={
-                fromYear !== undefined ? new Date(fromYear, 0) : undefined
-              }
+              startMonth={fromYear !== undefined ? new Date(fromYear, 0) : undefined}
               endMonth={toYear !== undefined ? new Date(toYear, 11) : undefined}
               captionLayout={captionLayout}
               autoFocus

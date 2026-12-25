@@ -4,13 +4,16 @@ import { useState } from "react";
 import Link from "next/link";
 import { LuArrowLeft } from "react-icons/lu";
 import { AreaChart, Area, XAxis, YAxis, CartesianGrid } from "recharts";
+import { ChartContainer, ChartTooltip, ChartTooltipContent, type ChartConfig } from "@/ascendra-ui/shadcn";
 import {
-  ChartContainer,
-  ChartTooltip,
-  ChartTooltipContent,
-  type ChartConfig,
-} from "@/ascendra-ui/shadcn";
-import { Card, CardFooter, CardHeader, CardHeaderSubtitle, CardHeaderTitle, CardPanel, SimpleBadge } from "@/ascendra-ui";
+  Card,
+  CardFooter,
+  CardHeader,
+  CardHeaderSubtitle,
+  CardHeaderTitle,
+  CardPanel,
+  SimpleBadge,
+} from "@/ascendra-ui";
 import { ChartSeriesLegend } from "@/components/charts/chart-series-legend";
 import { makeTooltipFormatter } from "@/components/charts/make-tooltip-formatter";
 
@@ -117,12 +120,8 @@ function fmtDollar(v: number) {
 // ─── Page ──────────────────────────────────────────────────────────────────────
 
 export default function AreaChartsPage() {
-  const [hiddenStacked, setHiddenStacked] = useState<Record<string, boolean>>(
-    {},
-  );
-  const [hiddenPercent, setHiddenPercent] = useState<Record<string, boolean>>(
-    {},
-  );
+  const [hiddenStacked, setHiddenStacked] = useState<Record<string, boolean>>({});
+  const [hiddenPercent, setHiddenPercent] = useState<Record<string, boolean>>({});
   const [hiddenTarget, setHiddenTarget] = useState<Record<string, boolean>>({});
 
   return (
@@ -140,13 +139,10 @@ export default function AreaChartsPage() {
           <span className="h-1.5 w-1.5 rounded-full bg-primary" />
           Charts
         </div>
-        <h1 className="mb-3 text-2xl font-semibold tracking-tight text-foreground">
-          Area Charts
-        </h1>
+        <h1 className="mb-3 text-2xl font-semibold tracking-tight text-foreground">Area Charts</h1>
         <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground">
-          Area charts emphasise volume and composition over time. Stacking shows
-          absolute contributions; percent-stacking reveals proportion shifts.
-          Click legend labels to toggle series.
+          Area charts emphasise volume and composition over time. Stacking shows absolute contributions;
+          percent-stacking reveals proportion shifts. Click legend labels to toggle series.
         </p>
       </div>
 
@@ -158,8 +154,8 @@ export default function AreaChartsPage() {
               <div>
                 <CardHeaderTitle>Stacked Area</CardHeaderTitle>
                 <CardHeaderSubtitle>
-                  Session counts by device type — absolute values stacked to
-                  show both individual contribution and total volume.
+                  Session counts by device type — absolute values stacked to show both individual contribution and total
+                  volume.
                 </CardHeaderSubtitle>
               </div>
               <SimpleBadge variant="default" className="shrink-0 mt-px">
@@ -170,46 +166,17 @@ export default function AreaChartsPage() {
           <CardPanel>
             <div className="p-5">
               <ChartContainer config={deviceConfig} className="h-72 w-full">
-                <AreaChart
-                  data={stackedData}
-                  margin={{ top: 4, right: 12, left: 0, bottom: 0 }}
-                >
+                <AreaChart data={stackedData} margin={{ top: 4, right: 12, left: 0, bottom: 0 }}>
                   <defs>
                     {DEVICE_KEYS.map((key, i) => (
-                      <linearGradient
-                        key={key}
-                        id={`grad-${key}`}
-                        x1="0"
-                        y1="0"
-                        x2="0"
-                        y2="1"
-                      >
-                        <stop
-                          offset="5%"
-                          stopColor={`var(--chart-${DEVICE_CHART_NUMS[i]})`}
-                          stopOpacity={0.35}
-                        />
-                        <stop
-                          offset="95%"
-                          stopColor={`var(--chart-${DEVICE_CHART_NUMS[i]})`}
-                          stopOpacity={0.05}
-                        />
+                      <linearGradient key={key} id={`grad-${key}`} x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="5%" stopColor={`var(--chart-${DEVICE_CHART_NUMS[i]})`} stopOpacity={0.35} />
+                        <stop offset="95%" stopColor={`var(--chart-${DEVICE_CHART_NUMS[i]})`} stopOpacity={0.05} />
                       </linearGradient>
                     ))}
                   </defs>
-                  <CartesianGrid
-                    vertical={false}
-                    stroke="var(--border)"
-                    strokeOpacity={0.6}
-                    strokeWidth={0.5}
-                  />
-                  <XAxis
-                    dataKey="month"
-                    tickLine={false}
-                    axisLine={false}
-                    tick={{ fontSize: 11 }}
-                    dy={6}
-                  />
+                  <CartesianGrid vertical={false} stroke="var(--border)" strokeOpacity={0.6} strokeWidth={0.5} />
+                  <XAxis dataKey="month" tickLine={false} axisLine={false} tick={{ fontSize: 11 }} dy={6} />
                   <YAxis
                     tickLine={false}
                     axisLine={false}
@@ -218,14 +185,7 @@ export default function AreaChartsPage() {
                     width={42}
                   />
                   <ChartTooltip
-                    content={
-                      <ChartTooltipContent
-                        formatter={makeTooltipFormatter(
-                          deviceConfig,
-                          fmtDollar,
-                        )}
-                      />
-                    }
+                    content={<ChartTooltipContent formatter={makeTooltipFormatter(deviceConfig, fmtDollar)} />}
                   />
                   {DEVICE_KEYS.map((key, i) => (
                     <Area
@@ -258,12 +218,10 @@ export default function AreaChartsPage() {
           <CardHeader>
             <div className="flex items-start justify-between gap-3">
               <div>
-                <CardHeaderTitle>
-                  Percent-Stacked Area
-                </CardHeaderTitle>
+                <CardHeaderTitle>Percent-Stacked Area</CardHeaderTitle>
                 <CardHeaderSubtitle>
-                  The same data normalised to 100% — reveals how device-type
-                  share shifts month by month, independent of volume.
+                  The same data normalised to 100% — reveals how device-type share shifts month by month, independent of
+                  volume.
                 </CardHeaderSubtitle>
               </div>
               <SimpleBadge variant="blue" className="shrink-0 mt-px">
@@ -274,46 +232,17 @@ export default function AreaChartsPage() {
           <CardPanel>
             <div className="p-5">
               <ChartContainer config={deviceConfig} className="h-72 w-full">
-                <AreaChart
-                  data={percentData}
-                  margin={{ top: 4, right: 12, left: 0, bottom: 0 }}
-                >
+                <AreaChart data={percentData} margin={{ top: 4, right: 12, left: 0, bottom: 0 }}>
                   <defs>
                     {DEVICE_KEYS.map((key, i) => (
-                      <linearGradient
-                        key={key}
-                        id={`pgrad-${key}`}
-                        x1="0"
-                        y1="0"
-                        x2="0"
-                        y2="1"
-                      >
-                        <stop
-                          offset="5%"
-                          stopColor={`var(--chart-${DEVICE_CHART_NUMS[i]})`}
-                          stopOpacity={0.4}
-                        />
-                        <stop
-                          offset="95%"
-                          stopColor={`var(--chart-${DEVICE_CHART_NUMS[i]})`}
-                          stopOpacity={0.05}
-                        />
+                      <linearGradient key={key} id={`pgrad-${key}`} x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="5%" stopColor={`var(--chart-${DEVICE_CHART_NUMS[i]})`} stopOpacity={0.4} />
+                        <stop offset="95%" stopColor={`var(--chart-${DEVICE_CHART_NUMS[i]})`} stopOpacity={0.05} />
                       </linearGradient>
                     ))}
                   </defs>
-                  <CartesianGrid
-                    vertical={false}
-                    stroke="var(--border)"
-                    strokeOpacity={0.6}
-                    strokeWidth={0.5}
-                  />
-                  <XAxis
-                    dataKey="month"
-                    tickLine={false}
-                    axisLine={false}
-                    tick={{ fontSize: 11 }}
-                    dy={6}
-                  />
+                  <CartesianGrid vertical={false} stroke="var(--border)" strokeOpacity={0.6} strokeWidth={0.5} />
+                  <XAxis dataKey="month" tickLine={false} axisLine={false} tick={{ fontSize: 11 }} dy={6} />
                   <YAxis
                     tickLine={false}
                     axisLine={false}
@@ -324,12 +253,7 @@ export default function AreaChartsPage() {
                   />
                   <ChartTooltip
                     content={
-                      <ChartTooltipContent
-                        formatter={makeTooltipFormatter(
-                          deviceConfig,
-                          (v) => `${v.toFixed(1)}%`,
-                        )}
-                      />
+                      <ChartTooltipContent formatter={makeTooltipFormatter(deviceConfig, (v) => `${v.toFixed(1)}%`)} />
                     }
                   />
                   {DEVICE_KEYS.map((key, i) => (
@@ -363,13 +287,10 @@ export default function AreaChartsPage() {
           <CardHeader>
             <div className="flex items-start justify-between gap-3">
               <div>
-                <CardHeaderTitle>
-                  Area with Target Line
-                </CardHeaderTitle>
+                <CardHeaderTitle>Area with Target Line</CardHeaderTitle>
                 <CardHeaderSubtitle>
-                  Monthly revenue against a rolling target. The dashed reference
-                  line makes it immediately clear when performance is above or
-                  below goal.
+                  Monthly revenue against a rolling target. The dashed reference line makes it immediately clear when
+                  performance is above or below goal.
                 </CardHeaderSubtitle>
               </div>
               <SimpleBadge variant="orange" className="shrink-0 mt-px">
@@ -380,43 +301,15 @@ export default function AreaChartsPage() {
           <CardPanel>
             <div className="p-5">
               <ChartContainer config={targetConfig} className="h-72 w-full">
-                <AreaChart
-                  data={targetData}
-                  margin={{ top: 4, right: 12, left: 0, bottom: 0 }}
-                >
+                <AreaChart data={targetData} margin={{ top: 4, right: 12, left: 0, bottom: 0 }}>
                   <defs>
-                    <linearGradient
-                      id="grad-actual"
-                      x1="0"
-                      y1="0"
-                      x2="0"
-                      y2="1"
-                    >
-                      <stop
-                        offset="5%"
-                        stopColor="var(--chart-1)"
-                        stopOpacity={0.25}
-                      />
-                      <stop
-                        offset="95%"
-                        stopColor="var(--chart-1)"
-                        stopOpacity={0}
-                      />
+                    <linearGradient id="grad-actual" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="5%" stopColor="var(--chart-1)" stopOpacity={0.25} />
+                      <stop offset="95%" stopColor="var(--chart-1)" stopOpacity={0} />
                     </linearGradient>
                   </defs>
-                  <CartesianGrid
-                    vertical={false}
-                    stroke="var(--border)"
-                    strokeOpacity={0.6}
-                    strokeWidth={0.5}
-                  />
-                  <XAxis
-                    dataKey="month"
-                    tickLine={false}
-                    axisLine={false}
-                    tick={{ fontSize: 11 }}
-                    dy={6}
-                  />
+                  <CartesianGrid vertical={false} stroke="var(--border)" strokeOpacity={0.6} strokeWidth={0.5} />
+                  <XAxis dataKey="month" tickLine={false} axisLine={false} tick={{ fontSize: 11 }} dy={6} />
                   <YAxis
                     tickLine={false}
                     axisLine={false}
@@ -425,14 +318,7 @@ export default function AreaChartsPage() {
                     width={42}
                   />
                   <ChartTooltip
-                    content={
-                      <ChartTooltipContent
-                        formatter={makeTooltipFormatter(
-                          targetConfig,
-                          fmtDollar,
-                        )}
-                      />
-                    }
+                    content={<ChartTooltipContent formatter={makeTooltipFormatter(targetConfig, fmtDollar)} />}
                   />
                   <Area
                     type="monotone"
@@ -475,9 +361,8 @@ export default function AreaChartsPage() {
               <div>
                 <CardHeaderTitle>Single Area</CardHeaderTitle>
                 <CardHeaderSubtitle>
-                  A single revenue series with gradient fill — the simplest area
-                  chart, useful as a hero metric widget or sparkline
-                  replacement.
+                  A single revenue series with gradient fill — the simplest area chart, useful as a hero metric widget
+                  or sparkline replacement.
                 </CardHeaderSubtitle>
               </div>
               <SimpleBadge variant="secondary" className="shrink-0 mt-px">
@@ -488,43 +373,15 @@ export default function AreaChartsPage() {
           <CardPanel>
             <div className="p-5">
               <ChartContainer config={singleAreaConfig} className="h-72 w-full">
-                <AreaChart
-                  data={singleAreaData}
-                  margin={{ top: 4, right: 12, left: 0, bottom: 0 }}
-                >
+                <AreaChart data={singleAreaData} margin={{ top: 4, right: 12, left: 0, bottom: 0 }}>
                   <defs>
-                    <linearGradient
-                      id="grad-single"
-                      x1="0"
-                      y1="0"
-                      x2="0"
-                      y2="1"
-                    >
-                      <stop
-                        offset="5%"
-                        stopColor="var(--chart-1)"
-                        stopOpacity={0.3}
-                      />
-                      <stop
-                        offset="95%"
-                        stopColor="var(--chart-1)"
-                        stopOpacity={0.02}
-                      />
+                    <linearGradient id="grad-single" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="5%" stopColor="var(--chart-1)" stopOpacity={0.3} />
+                      <stop offset="95%" stopColor="var(--chart-1)" stopOpacity={0.02} />
                     </linearGradient>
                   </defs>
-                  <CartesianGrid
-                    vertical={false}
-                    stroke="var(--border)"
-                    strokeOpacity={0.6}
-                    strokeWidth={0.5}
-                  />
-                  <XAxis
-                    dataKey="month"
-                    tickLine={false}
-                    axisLine={false}
-                    tick={{ fontSize: 11 }}
-                    dy={6}
-                  />
+                  <CartesianGrid vertical={false} stroke="var(--border)" strokeOpacity={0.6} strokeWidth={0.5} />
+                  <XAxis dataKey="month" tickLine={false} axisLine={false} tick={{ fontSize: 11 }} dy={6} />
                   <YAxis
                     tickLine={false}
                     axisLine={false}
@@ -533,14 +390,7 @@ export default function AreaChartsPage() {
                     width={42}
                   />
                   <ChartTooltip
-                    content={
-                      <ChartTooltipContent
-                        formatter={makeTooltipFormatter(
-                          singleAreaConfig,
-                          fmtDollar,
-                        )}
-                      />
-                    }
+                    content={<ChartTooltipContent formatter={makeTooltipFormatter(singleAreaConfig, fmtDollar)} />}
                   />
                   <Area
                     type="monotone"
@@ -564,8 +414,8 @@ export default function AreaChartsPage() {
               <div>
                 <CardHeaderTitle>Diverging Area</CardHeaderTitle>
                 <CardHeaderSubtitle>
-                  Monthly performance delta vs target — positive months fill
-                  green above the baseline, negative months fill red below it.
+                  Monthly performance delta vs target — positive months fill green above the baseline, negative months
+                  fill red below it.
                 </CardHeaderSubtitle>
               </div>
               <SimpleBadge variant="green" className="shrink-0 mt-px">
@@ -576,49 +426,19 @@ export default function AreaChartsPage() {
           <CardPanel>
             <div className="p-5">
               <ChartContainer config={divergingConfig} className="h-72 w-full">
-                <AreaChart
-                  data={divergingData}
-                  margin={{ top: 4, right: 12, left: 0, bottom: 0 }}
-                >
+                <AreaChart data={divergingData} margin={{ top: 4, right: 12, left: 0, bottom: 0 }}>
                   <defs>
                     <linearGradient id="grad-pos" x1="0" y1="0" x2="0" y2="1">
-                      <stop
-                        offset="5%"
-                        stopColor="var(--chart-3)"
-                        stopOpacity={0.35}
-                      />
-                      <stop
-                        offset="95%"
-                        stopColor="var(--chart-3)"
-                        stopOpacity={0.02}
-                      />
+                      <stop offset="5%" stopColor="var(--chart-3)" stopOpacity={0.35} />
+                      <stop offset="95%" stopColor="var(--chart-3)" stopOpacity={0.02} />
                     </linearGradient>
                     <linearGradient id="grad-neg" x1="0" y1="0" x2="0" y2="1">
-                      <stop
-                        offset="5%"
-                        stopColor="var(--chart-5)"
-                        stopOpacity={0.02}
-                      />
-                      <stop
-                        offset="95%"
-                        stopColor="var(--chart-5)"
-                        stopOpacity={0.35}
-                      />
+                      <stop offset="5%" stopColor="var(--chart-5)" stopOpacity={0.02} />
+                      <stop offset="95%" stopColor="var(--chart-5)" stopOpacity={0.35} />
                     </linearGradient>
                   </defs>
-                  <CartesianGrid
-                    vertical={false}
-                    stroke="var(--border)"
-                    strokeOpacity={0.6}
-                    strokeWidth={0.5}
-                  />
-                  <XAxis
-                    dataKey="month"
-                    tickLine={false}
-                    axisLine={false}
-                    tick={{ fontSize: 11 }}
-                    dy={6}
-                  />
+                  <CartesianGrid vertical={false} stroke="var(--border)" strokeOpacity={0.6} strokeWidth={0.5} />
+                  <XAxis dataKey="month" tickLine={false} axisLine={false} tick={{ fontSize: 11 }} dy={6} />
                   <YAxis
                     tickLine={false}
                     axisLine={false}
@@ -629,10 +449,7 @@ export default function AreaChartsPage() {
                   <ChartTooltip
                     content={
                       <ChartTooltipContent
-                        formatter={makeTooltipFormatter(
-                          divergingConfig,
-                          (v) => `${v > 0 ? "+" : ""}${fmtDollar(v)}`,
-                        )}
+                        formatter={makeTooltipFormatter(divergingConfig, (v) => `${v > 0 ? "+" : ""}${fmtDollar(v)}`)}
                       />
                     }
                   />

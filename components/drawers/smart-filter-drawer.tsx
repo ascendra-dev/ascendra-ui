@@ -40,9 +40,7 @@ export default function SmartFilterDrawer() {
       <DrawerContent>
         <DrawerHeader className="text-left px-6 pt-4 pb-3 gap-1">
           <DrawerTitle>Filters</DrawerTitle>
-          <DrawerDescription>
-            Refine your results by category, availability, and condition.
-          </DrawerDescription>
+          <DrawerDescription>Refine your results by category, availability, and condition.</DrawerDescription>
           <div className="flex flex-wrap gap-2 pt-1">
             {activeFilters.map((f) => (
               <SimpleBadge key={f} variant="secondary">
@@ -59,17 +57,13 @@ export default function SmartFilterDrawer() {
                 {categories.map((cat) => (
                   <Item
                     key={cat}
-                    className={`cursor-pointer hover:bg-muted/60 ${
-                      selectedCategory === cat ? "bg-muted/50" : ""
-                    }`}
+                    className={`cursor-pointer hover:bg-muted/60 ${selectedCategory === cat ? "bg-muted/50" : ""}`}
                     onClick={() => setSelectedCategory(cat)}
                   >
                     <ItemContent>
                       <ItemTitle className="font-normal">{cat}</ItemTitle>
                     </ItemContent>
-                    {selectedCategory === cat && (
-                      <span className="ml-auto h-2 w-2 rounded-full bg-primary" />
-                    )}
+                    {selectedCategory === cat && <span className="ml-auto h-2 w-2 rounded-full bg-primary" />}
                   </Item>
                 ))}
               </ItemGroup>

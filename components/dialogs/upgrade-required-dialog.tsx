@@ -1,7 +1,19 @@
 "use client";
 
 import { useState } from "react";
-import { Button, Checkbox, Dialog, DialogBody, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/ascendra-ui";
+import {
+  Button,
+  Checkbox,
+  Dialog,
+  DialogBody,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/ascendra-ui";
 
 const features = [
   "Unlimited team members and workspaces",
@@ -20,9 +32,7 @@ export default function UpgradeRequiredDialog() {
       <DialogContent>
         <DialogHeader>
           <DialogTitle>Premium Feature</DialogTitle>
-          <DialogDescription>
-            Upgrade your plan to unlock this and other advanced features.
-          </DialogDescription>
+          <DialogDescription>Upgrade your plan to unlock this and other advanced features.</DialogDescription>
         </DialogHeader>
         <DialogBody>
           <ul className="mb-4 space-y-2">
@@ -34,15 +44,8 @@ export default function UpgradeRequiredDialog() {
             ))}
           </ul>
           <div className="border-border flex items-baseline gap-2 border-t pt-4">
-            <Checkbox
-              id="dont-show-upgrade"
-              checked={dontShow}
-              onCheckedChange={(v) => setDontShow(v === true)}
-            />
-            <label
-              htmlFor="dont-show-upgrade"
-              className="text-muted-foreground cursor-pointer text-sm"
-            >
+            <Checkbox id="dont-show-upgrade" checked={dontShow} onCheckedChange={(v) => setDontShow(v === true)} />
+            <label htmlFor="dont-show-upgrade" className="text-muted-foreground cursor-pointer text-sm">
               Do not show this message again
             </label>
           </div>

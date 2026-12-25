@@ -1,12 +1,33 @@
 "use client";
 
-import { BackLink, Card, CardHeader, CardHeaderSubtitle, CardHeaderTitle, CardPanel, DashboardContent, KpiLabel, KpiTile, KpiTrend, KpiValue, PageHeader, PageHeaderAction, PageHeaderGroup, PageSubtitle, PageTitle, SimpleBadge, Table, TableBody, TableCell, TableHead, TableHeader, TableHeaderRow, TableRow, TableWrapper } from "@/ascendra-ui";
 import {
-  ChartContainer,
-  ChartTooltip,
-  ChartTooltipContent,
-  type ChartConfig,
-} from "@/ascendra-ui/shadcn";
+  BackLink,
+  Card,
+  CardHeader,
+  CardHeaderSubtitle,
+  CardHeaderTitle,
+  CardPanel,
+  DashboardContent,
+  KpiLabel,
+  KpiTile,
+  KpiTrend,
+  KpiValue,
+  PageHeader,
+  PageHeaderAction,
+  PageHeaderGroup,
+  PageSubtitle,
+  PageTitle,
+  SimpleBadge,
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableHeaderRow,
+  TableRow,
+  TableWrapper,
+} from "@/ascendra-ui";
+import { ChartContainer, ChartTooltip, ChartTooltipContent, type ChartConfig } from "@/ascendra-ui/shadcn";
 import { ChartSeriesLegend } from "@/components/charts/chart-series-legend";
 import { makeTooltipFormatter } from "@/components/charts/make-tooltip-formatter";
 import { useState } from "react";
@@ -259,12 +280,8 @@ const incidents = [
 
 export default function DevopsPage() {
   const [hiddenVolume, setHiddenVolume] = useState<Record<string, boolean>>({});
-  const [hiddenLatency, setHiddenLatency] = useState<Record<string, boolean>>(
-    {},
-  );
-  const [hiddenErrRate, setHiddenErrRate] = useState<Record<string, boolean>>(
-    {},
-  );
+  const [hiddenLatency, setHiddenLatency] = useState<Record<string, boolean>>({});
+  const [hiddenErrRate, setHiddenErrRate] = useState<Record<string, boolean>>({});
 
   return (
     <>
@@ -274,8 +291,8 @@ export default function DevopsPage() {
         <PageHeaderGroup>
           <PageTitle>DevOps Monitoring</PageTitle>
           <PageSubtitle>
-            Service health, latency, error rates, and deploy velocity — the
-            reliability view for a platform engineering team.
+            Service health, latency, error rates, and deploy velocity — the reliability view for a platform engineering
+            team.
           </PageSubtitle>
         </PageHeaderGroup>
         <PageHeaderAction className="w-fit">
@@ -295,9 +312,7 @@ export default function DevopsPage() {
                   <KpiLabel>{kpi.label}</KpiLabel>
                   <div className="mt-auto flex flex-col items-start gap-1 pt-4 lg:flex-row lg:flex-wrap lg:items-center lg:justify-between lg:gap-2">
                     <KpiValue>{kpi.value}</KpiValue>
-                    <KpiTrend direction={kpi.up ? "up" : "down"}>
-                      {kpi.delta}
-                    </KpiTrend>
+                    <KpiTrend direction={kpi.up ? "up" : "down"}>{kpi.delta}</KpiTrend>
                   </div>
                 </KpiTile>
               </CardPanel>
@@ -311,52 +326,25 @@ export default function DevopsPage() {
             <Card className="h-full">
               <CardHeader>
                 <CardHeaderTitle>Request Volume</CardHeaderTitle>
-                <CardHeaderSubtitle>
-                  30-day daily totals by service · stacked area
-                </CardHeaderSubtitle>
+                <CardHeaderSubtitle>30-day daily totals by service · stacked area</CardHeaderSubtitle>
               </CardHeader>
               <CardPanel>
                 <div className="p-5">
-                  <ChartContainer
-                    config={requestVolumeConfig}
-                    className="h-64 w-full"
-                  >
+                  <ChartContainer config={requestVolumeConfig} className="h-64 w-full">
                     <AreaChart
                       data={requestVolumeData}
                       margin={{ top: 4, right: 12, left: 0, bottom: 0 }}
                       stackOffset="none"
                     >
                       <defs>
-                        {(["api", "auth", "storage", "worker"] as const).map(
-                          (key, i) => (
-                            <linearGradient
-                              key={key}
-                              id={`grad-${key}`}
-                              x1="0"
-                              y1="0"
-                              x2="0"
-                              y2="1"
-                            >
-                              <stop
-                                offset="5%"
-                                stopColor={`var(--chart-${i + 1})`}
-                                stopOpacity={0.35}
-                              />
-                              <stop
-                                offset="95%"
-                                stopColor={`var(--chart-${i + 1})`}
-                                stopOpacity={0.05}
-                              />
-                            </linearGradient>
-                          ),
-                        )}
+                        {(["api", "auth", "storage", "worker"] as const).map((key, i) => (
+                          <linearGradient key={key} id={`grad-${key}`} x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="5%" stopColor={`var(--chart-${i + 1})`} stopOpacity={0.35} />
+                            <stop offset="95%" stopColor={`var(--chart-${i + 1})`} stopOpacity={0.05} />
+                          </linearGradient>
+                        ))}
                       </defs>
-                      <CartesianGrid
-                        vertical={false}
-                        stroke="var(--border)"
-                        strokeOpacity={0.6}
-                        strokeWidth={0.5}
-                      />
+                      <CartesianGrid vertical={false} stroke="var(--border)" strokeOpacity={0.6} strokeWidth={0.5} />
                       <XAxis
                         dataKey="d"
                         tickLine={false}
@@ -370,18 +358,13 @@ export default function DevopsPage() {
                         tickLine={false}
                         axisLine={false}
                         tick={{ fontSize: 11 }}
-                        tickFormatter={(v: number) =>
-                          `${(v / 1000).toFixed(0)}k`
-                        }
+                        tickFormatter={(v: number) => `${(v / 1000).toFixed(0)}k`}
                         width={40}
                       />
                       <ChartTooltip
                         content={
                           <ChartTooltipContent
-                            formatter={makeTooltipFormatter(
-                              requestVolumeConfig,
-                              (v) => v.toLocaleString(),
-                            )}
+                            formatter={makeTooltipFormatter(requestVolumeConfig, (v) => v.toLocaleString())}
                           />
                         }
                       />
@@ -426,9 +409,7 @@ export default function DevopsPage() {
                   <ChartSeriesLegend
                     config={requestVolumeConfig}
                     hidden={hiddenVolume}
-                    onToggle={(k) =>
-                      setHiddenVolume((p) => ({ ...p, [k]: !p[k] }))
-                    }
+                    onToggle={(k) => setHiddenVolume((p) => ({ ...p, [k]: !p[k] }))}
                     className="mt-3 w-full"
                   />
                 </div>
@@ -446,20 +427,9 @@ export default function DevopsPage() {
                 <div className="flex flex-1 flex-col p-5">
                   <p className="mb-4 text-sm font-medium">P99 Latency</p>
                   <div className="flex-1 min-h-0">
-                    <ChartContainer
-                      config={latencyConfig}
-                      className="h-52 w-full"
-                    >
-                      <LineChart
-                        data={latencyData}
-                        margin={{ top: 4, right: 12, left: 0, bottom: 0 }}
-                      >
-                        <CartesianGrid
-                          vertical={false}
-                          stroke="var(--border)"
-                          strokeOpacity={0.6}
-                          strokeWidth={0.5}
-                        />
+                    <ChartContainer config={latencyConfig} className="h-52 w-full">
+                      <LineChart data={latencyData} margin={{ top: 4, right: 12, left: 0, bottom: 0 }}>
+                        <CartesianGrid vertical={false} stroke="var(--border)" strokeOpacity={0.6} strokeWidth={0.5} />
                         <XAxis
                           dataKey="d"
                           tickLine={false}
@@ -490,12 +460,7 @@ export default function DevopsPage() {
                         />
                         <ChartTooltip
                           content={
-                            <ChartTooltipContent
-                              formatter={makeTooltipFormatter(
-                                latencyConfig,
-                                (v) => `${v}ms`,
-                              )}
-                            />
+                            <ChartTooltipContent formatter={makeTooltipFormatter(latencyConfig, (v) => `${v}ms`)} />
                           }
                         />
                         <Line
@@ -540,9 +505,7 @@ export default function DevopsPage() {
                   <ChartSeriesLegend
                     config={latencyConfig}
                     hidden={hiddenLatency}
-                    onToggle={(k) =>
-                      setHiddenLatency((p) => ({ ...p, [k]: !p[k] }))
-                    }
+                    onToggle={(k) => setHiddenLatency((p) => ({ ...p, [k]: !p[k] }))}
                     className="mt-3 w-full"
                   />
                 </div>
@@ -557,10 +520,7 @@ export default function DevopsPage() {
                 <div className="flex flex-1 flex-col p-5">
                   <p className="mb-4 text-sm font-medium">Errors by Service</p>
                   <div className="flex-1 min-h-0">
-                    <ChartContainer
-                      config={errorsConfig}
-                      className="h-52 w-full"
-                    >
+                    <ChartContainer config={errorsConfig} className="h-52 w-full">
                       <BarChart
                         data={errorsByServiceData}
                         layout="vertical"
@@ -572,12 +532,7 @@ export default function DevopsPage() {
                           strokeOpacity={0.6}
                           strokeWidth={0.5}
                         />
-                        <XAxis
-                          type="number"
-                          tickLine={false}
-                          axisLine={false}
-                          tick={{ fontSize: 11 }}
-                        />
+                        <XAxis type="number" tickLine={false} axisLine={false} tick={{ fontSize: 11 }} />
                         <YAxis
                           type="category"
                           dataKey="service"
@@ -595,10 +550,7 @@ export default function DevopsPage() {
                         <ChartTooltip
                           content={
                             <ChartTooltipContent
-                              formatter={makeTooltipFormatter(
-                                errorsConfig,
-                                (v) => v.toLocaleString(),
-                              )}
+                              formatter={makeTooltipFormatter(errorsConfig, (v) => v.toLocaleString())}
                             />
                           }
                         />
@@ -606,11 +558,7 @@ export default function DevopsPage() {
                           {errorsByServiceData.map((entry, idx) => (
                             <Cell
                               key={`cell-${idx}`}
-                              fill={
-                                entry.errors > ERROR_THRESHOLD
-                                  ? "var(--destructive)"
-                                  : "var(--chart-1)"
-                              }
+                              fill={entry.errors > ERROR_THRESHOLD ? "var(--destructive)" : "var(--chart-1)"}
                               fillOpacity={0.82}
                             />
                           ))}
@@ -619,8 +567,7 @@ export default function DevopsPage() {
                     </ChartContainer>
                   </div>
                   <p className="mt-2 text-xs text-muted-foreground">
-                    Threshold: {ERROR_THRESHOLD} errors/week · red bars exceed
-                    limit
+                    Threshold: {ERROR_THRESHOLD} errors/week · red bars exceed limit
                   </p>
                 </div>
               </CardPanel>
@@ -635,23 +582,10 @@ export default function DevopsPage() {
             <Card className="h-full">
               <CardPanel>
                 <div className="p-5">
-                  <p className="mb-4 text-sm font-medium">
-                    Error Rate & Deploy Frequency
-                  </p>
-                  <ChartContainer
-                    config={errorRateConfig}
-                    className="h-52 w-full"
-                  >
-                    <ComposedChart
-                      data={errorRateData}
-                      margin={{ top: 4, right: 36, left: 0, bottom: 0 }}
-                    >
-                      <CartesianGrid
-                        vertical={false}
-                        stroke="var(--border)"
-                        strokeOpacity={0.6}
-                        strokeWidth={0.5}
-                      />
+                  <p className="mb-4 text-sm font-medium">Error Rate & Deploy Frequency</p>
+                  <ChartContainer config={errorRateConfig} className="h-52 w-full">
+                    <ComposedChart data={errorRateData} margin={{ top: 4, right: 36, left: 0, bottom: 0 }}>
+                      <CartesianGrid vertical={false} stroke="var(--border)" strokeOpacity={0.6} strokeWidth={0.5} />
                       <XAxis
                         dataKey="d"
                         tickLine={false}
@@ -688,12 +622,8 @@ export default function DevopsPage() {
                       <ChartTooltip
                         content={
                           <ChartTooltipContent
-                            formatter={makeTooltipFormatter(
-                              errorRateConfig,
-                              (v, k) =>
-                                k === "errorRate"
-                                  ? `${(v as number).toFixed(2)}%`
-                                  : v.toString(),
+                            formatter={makeTooltipFormatter(errorRateConfig, (v, k) =>
+                              k === "errorRate" ? `${(v as number).toFixed(2)}%` : v.toString(),
                             )}
                           />
                         }
@@ -721,9 +651,7 @@ export default function DevopsPage() {
                   <ChartSeriesLegend
                     config={errorRateConfig}
                     hidden={hiddenErrRate}
-                    onToggle={(k) =>
-                      setHiddenErrRate((p) => ({ ...p, [k]: !p[k] }))
-                    }
+                    onToggle={(k) => setHiddenErrRate((p) => ({ ...p, [k]: !p[k] }))}
                     className="mt-3 w-full"
                   />
                 </div>
@@ -747,16 +675,8 @@ export default function DevopsPage() {
                       data={slaData}
                       barSize={14}
                     >
-                      <PolarAngleAxis
-                        type="number"
-                        domain={[99.0, 100]}
-                        tick={false}
-                      />
-                      <RadialBar
-                        dataKey="value"
-                        cornerRadius={7}
-                        background={{ fill: "var(--muted)" }}
-                      />
+                      <PolarAngleAxis type="number" domain={[99.0, 100]} tick={false} />
+                      <RadialBar dataKey="value" cornerRadius={7} background={{ fill: "var(--muted)" }} />
                       <text
                         x="50%"
                         y="44%"
@@ -781,12 +701,8 @@ export default function DevopsPage() {
                     </RadialBarChart>
                   </ChartContainer>
                   <div className="mt-1 flex flex-col items-center gap-1 text-xs text-muted-foreground">
-                    <span className="font-medium text-emerald-600 dark:text-emerald-400">
-                      Above 99.9% SLA target
-                    </span>
-                    <span className="text-muted-foreground/60">
-                      26 min downtime in 30 days
-                    </span>
+                    <span className="font-medium text-emerald-600 dark:text-emerald-400">Above 99.9% SLA target</span>
+                    <span className="text-muted-foreground/60">26 min downtime in 30 days</span>
                   </div>
                 </div>
               </CardPanel>
@@ -799,9 +715,7 @@ export default function DevopsPage() {
           <div className="col-span-12">
             <CardHeader>
               <CardHeaderTitle>Recent Incidents</CardHeaderTitle>
-              <CardHeaderSubtitle>
-                Last 30 days · sorted by recency
-              </CardHeaderSubtitle>
+              <CardHeaderSubtitle>Last 30 days · sorted by recency</CardHeaderSubtitle>
             </CardHeader>
             <TableWrapper>
               <Table scrollable horizontal visibleRows={4}>
@@ -819,43 +733,21 @@ export default function DevopsPage() {
                 <TableBody>
                   {incidents.map((row) => (
                     <TableRow key={row.id}>
-                      <TableCell className="font-mono text-xs">
-                        {row.id}
-                      </TableCell>
-                      <TableCell className="font-medium">
-                        {row.service}
-                      </TableCell>
+                      <TableCell className="font-mono text-xs">{row.id}</TableCell>
+                      <TableCell className="font-medium">{row.service}</TableCell>
                       <TableCell>
                         <SimpleBadge
-                          variant={
-                            row.severity === "High"
-                              ? "red"
-                              : row.severity === "Medium"
-                                ? "amber"
-                                : "secondary"
-                          }
+                          variant={row.severity === "High" ? "red" : row.severity === "Medium" ? "amber" : "secondary"}
                         >
                           {row.severity}
                         </SimpleBadge>
                       </TableCell>
-                      <TableCell className="text-muted-foreground tabular-nums">
-                        {row.started}
-                      </TableCell>
-                      <TableCell className="tabular-nums">
-                        {row.duration}
-                      </TableCell>
+                      <TableCell className="text-muted-foreground tabular-nums">{row.started}</TableCell>
+                      <TableCell className="tabular-nums">{row.duration}</TableCell>
                       <TableCell>
-                        <SimpleBadge
-                          variant={
-                            row.status === "Resolved" ? "green" : "amber"
-                          }
-                        >
-                          {row.status}
-                        </SimpleBadge>
+                        <SimpleBadge variant={row.status === "Resolved" ? "green" : "amber"}>{row.status}</SimpleBadge>
                       </TableCell>
-                      <TableCell className="font-mono text-xs text-muted-foreground">
-                        {row.responder}
-                      </TableCell>
+                      <TableCell className="font-mono text-xs text-muted-foreground">{row.responder}</TableCell>
                     </TableRow>
                   ))}
                 </TableBody>

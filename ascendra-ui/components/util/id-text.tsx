@@ -1,10 +1,10 @@
-'use client';
+"use client";
 
-import { cn } from '@/ascendra-ui/shadcn';
-import { WithCopyText } from './with-copy-text';
-import { WithTooltip } from './with-tooltip';
+import { cn } from "@/ascendra-ui/shadcn";
+import { WithCopyText } from "./with-copy-text";
+import { WithTooltip } from "./with-tooltip";
 
-export type IdTextSize = 'full' | 'sm' | 'md' | 'lg';
+export type IdTextSize = "full" | "sm" | "md" | "lg";
 
 interface SizeConfig {
   /** Characters kept from the start. Omitted (with tail) for 'full' — no truncation. */
@@ -16,13 +16,13 @@ interface SizeConfig {
 
 // Truncated sizes never wrap: a narrow table cell would otherwise break the id at its "…".
 const SIZES: Record<IdTextSize, SizeConfig> = {
-  full: { className: '' },
-  sm: { head: 4, tail: 4, className: 'text-xs whitespace-nowrap' },
-  md: { head: 6, tail: 4, className: 'text-xs whitespace-nowrap' },
-  lg: { head: 8, tail: 6, className: 'text-sm whitespace-nowrap' },
+  full: { className: "" },
+  sm: { head: 4, tail: 4, className: "text-xs whitespace-nowrap" },
+  md: { head: 6, tail: 4, className: "text-xs whitespace-nowrap" },
+  lg: { head: 8, tail: 6, className: "text-sm whitespace-nowrap" },
 };
 
-export interface IdTextProps extends Omit<React.ComponentPropsWithoutRef<'span'>, 'children'> {
+export interface IdTextProps extends Omit<React.ComponentPropsWithoutRef<"span">, "children"> {
   /** The full, untruncated id/uuid value — copied and shown in the tooltip in full, regardless of size. */
   value: string;
   /** How many characters show before truncating to "head…tail" — 'full' shows the value as-is. Default 'full'. */
@@ -45,7 +45,7 @@ export interface IdTextProps extends Omit<React.ComponentPropsWithoutRef<'span'>
  */
 export function IdText({
   value,
-  size = 'full',
+  size = "full",
   copyable = true,
   showTooltip = true,
   className,
@@ -59,7 +59,7 @@ export function IdText({
       : value;
 
   const text = (
-    <span className={cn('font-mono', sizeClassName, className)} style={style} {...props}>
+    <span className={cn("font-mono", sizeClassName, className)} style={style} {...props}>
       {display}
     </span>
   );

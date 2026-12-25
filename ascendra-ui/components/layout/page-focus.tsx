@@ -9,9 +9,7 @@ import { MaximizeBackdrop, MaximizeProvider, useMaximize } from "@/ascendra-ui/c
 import { useOverlayScrollbars } from "@/ascendra-ui/hooks/use-overlay-scrollbars";
 import "./page-focus.css";
 
-const PageFocusContext = React.createContext<{ canFocus: boolean; focused: boolean; toggle: () => void } | null>(
-  null,
-);
+const PageFocusContext = React.createContext<{ canFocus: boolean; focused: boolean; toggle: () => void } | null>(null);
 
 /** The DataTables in a PageFocus register here; with exactly one, a focused page fills the screen around it. */
 const PageTableContext = React.createContext<{ register: () => () => void; fill: boolean } | null>(null);
@@ -65,7 +63,8 @@ export function PageFocus({ className, children, ...props }: React.ComponentProp
           "focus:outline-none",
           className,
           // The screen, above the top bars and the slide-in sidebar — as a maximized Card.
-          focused && "bg-background fixed inset-4 z-190 rounded-xl shadow-2xl sm:inset-8 dark:ring-1 dark:ring-white/12",
+          focused &&
+            "bg-background fixed inset-4 z-190 rounded-xl shadow-2xl sm:inset-8 dark:ring-1 dark:ring-white/12",
         )}
         {...props}
       >

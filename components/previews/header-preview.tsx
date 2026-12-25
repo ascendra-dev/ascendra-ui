@@ -34,15 +34,10 @@ export function HeaderDocContent() {
         <SectionHeader>Examples</SectionHeader>
 
         <div className="space-y-3">
-          <h3 className="text-sm font-medium text-foreground">
-            Breadcrumb with Slash
-          </h3>
+          <h3 className="text-sm font-medium text-foreground">Breadcrumb with Slash</h3>
           <p className="text-xs text-muted-foreground">
-            Use{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              HeaderSlash
-            </code>{" "}
-            between links to compose a breadcrumb trail.
+            Use <code className="rounded bg-muted px-1 font-mono text-xs">HeaderSlash</code> between links to compose a
+            breadcrumb trail.
           </p>
           <ComponentPreview
             minHeight={80}
@@ -71,19 +66,10 @@ export function HeaderDocContent() {
         </div>
 
         <div className="space-y-3">
-          <h3 className="text-sm font-medium text-foreground">
-            With Chevron and Actions
-          </h3>
+          <h3 className="text-sm font-medium text-foreground">With Chevron and Actions</h3>
           <p className="text-xs text-muted-foreground">
-            Add{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              HeaderChevron
-            </code>{" "}
-            for a switcher toggle and{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              HeaderActions
-            </code>{" "}
-            for right-side content.
+            Add <code className="rounded bg-muted px-1 font-mono text-xs">HeaderChevron</code> for a switcher toggle and{" "}
+            <code className="rounded bg-muted px-1 font-mono text-xs">HeaderActions</code> for right-side content.
           </p>
           <ComponentPreview
             minHeight={80}

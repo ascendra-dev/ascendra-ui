@@ -7,6 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "format": "prettier --write \"**/*.{ts,tsx,mts}\"",
+    "format:check": "prettier --check \"**/*.{ts,tsx,mts}\"",
     "test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test 'tests/**/*.test.mts'",
     "gen:ui-docs": "npx tsx scripts/generate-ui-reference.ts && npx tsx scripts/generate-showcase-reference.ts",
     "analyze": "ANALYZE=true next build"
@@ -58,7 +60,7 @@
     "eslint": "^9",
     "eslint-config-next": "16.4.2",
     "eslint-plugin-unused-imports": "^4.4.1",
-    "prettier": "^3.8.1",
+    "prettier": "3.8.1",
     "prettier-plugin-tailwindcss": "^0.7.2",
     "tailwindcss": "^4",
     "typescript": "^5"

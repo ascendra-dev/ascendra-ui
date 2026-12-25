@@ -48,10 +48,7 @@ export function PageHeaderDocContent() {
           <h3 className="text-sm font-medium text-foreground">With Subtitle</h3>
           <p className="text-xs text-muted-foreground">
             Add a subtitle below the title using{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              PageSubtitle
-            </code>
-            .
+            <code className="rounded bg-muted px-1 font-mono text-xs">PageSubtitle</code>.
           </p>
           <ComponentPreview
             align="start"
@@ -66,9 +63,7 @@ export function PageHeaderDocContent() {
               <PageHeader>
                 <PageHeaderGroup>
                   <PageTitle>Parents</PageTitle>
-                  <PageSubtitle>
-                    Manage all parents and their students.
-                  </PageSubtitle>
+                  <PageSubtitle>Manage all parents and their students.</PageSubtitle>
                 </PageHeaderGroup>
               </PageHeader>
             </div>
@@ -78,11 +73,8 @@ export function PageHeaderDocContent() {
         <div className="space-y-3">
           <h3 className="text-sm font-medium text-foreground">With Action</h3>
           <p className="text-xs text-muted-foreground">
-            Use{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              PageHeaderAction
-            </code>{" "}
-            on the right for primary page CTAs.
+            Use <code className="rounded bg-muted px-1 font-mono text-xs">PageHeaderAction</code> on the right for
+            primary page CTAs.
           </p>
           <ComponentPreview
             align="start"
@@ -103,9 +95,7 @@ export function PageHeaderDocContent() {
               <PageHeader>
                 <PageHeaderGroup>
                   <PageTitle>Invoices</PageTitle>
-                  <PageSubtitle>
-                    Track and manage all student fee invoices.
-                  </PageSubtitle>
+                  <PageSubtitle>Track and manage all student fee invoices.</PageSubtitle>
                 </PageHeaderGroup>
                 <PageHeaderAction>
                   <Button>
@@ -121,17 +111,15 @@ export function PageHeaderDocContent() {
         <div className="space-y-3">
           <h3 className="text-sm font-medium text-foreground">Focus mode</h3>
           <p className="text-xs text-muted-foreground">
-            Wrap the{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">PageHeader</code> and{" "}
+            Wrap the <code className="rounded bg-muted px-1 font-mono text-xs">PageHeader</code> and{" "}
             <code className="rounded bg-muted px-1 font-mono text-xs">PageMain</code> in{" "}
             <code className="rounded bg-muted px-1 font-mono text-xs">PageFocus</code>, and put a{" "}
             <code className="rounded bg-muted px-1 font-mono text-xs">PageFocusToggle</code> last in the{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">PageHeaderAction</code>: the page fills the
-            screen over a light overlay — a table keeps its query, filters and page. With one DataTable the page is
-            compact: the title, query bar and toolbar stay put, the rows scroll under the column header and the
-            pagination footer sits at the bottom (otherwise the page scrolls inside the panel). Focus mode
-            is for reading: a row or chart link that would leave the page brings it back first, and the title&apos;s
-            back arrow hides. Keep a{" "}
+            <code className="rounded bg-muted px-1 font-mono text-xs">PageHeaderAction</code>: the page fills the screen
+            over a light overlay — a table keeps its query, filters and page. With one DataTable the page is compact:
+            the title, query bar and toolbar stay put, the rows scroll under the column header and the pagination footer
+            sits at the bottom (otherwise the page scrolls inside the panel). Focus mode is for reading: a row or chart
+            link that would leave the page brings it back first, and the title&apos;s back arrow hides. Keep a{" "}
             <code className="rounded bg-muted px-1 font-mono text-xs">BackLink</code> outside. A page holding a
             maximizable Card can&apos;t be focused (no stacking) — the toggle doesn&apos;t show.
           </p>

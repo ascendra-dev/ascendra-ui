@@ -1,13 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import {
-  Drawer,
-  DrawerTrigger,
-  DrawerClose,
-  DrawerContent,
-  DrawerFooter,
-} from "@/ascendra-ui";
+import { Drawer, DrawerTrigger, DrawerClose, DrawerContent, DrawerFooter } from "@/ascendra-ui";
 import { BubbleBadge, Button, StatusDot } from "@/ascendra-ui";
 
 const initialNotifications = [
@@ -53,8 +47,7 @@ export default function NotificationCenterDrawer() {
 
   const unreadCount = notifications.filter((n) => n.unread).length;
 
-  const markAllRead = () =>
-    setNotifications((prev) => prev.map((n) => ({ ...n, unread: false })));
+  const markAllRead = () => setNotifications((prev) => prev.map((n) => ({ ...n, unread: false })));
 
   return (
     <Drawer
@@ -66,9 +59,7 @@ export default function NotificationCenterDrawer() {
       <DrawerTrigger asChild>
         <Button variant="secondary" className="relative">
           Notifications
-          {unreadCount > 0 && (
-            <BubbleBadge color="red" size="sm" className="ml-1" />
-          )}
+          {unreadCount > 0 && <BubbleBadge color="red" size="sm" className="ml-1" />}
         </Button>
       </DrawerTrigger>
       <DrawerContent>
@@ -81,10 +72,7 @@ export default function NotificationCenterDrawer() {
             </p>
           </div>
           {unreadCount > 0 && (
-            <button
-              onClick={markAllRead}
-              className="text-xs text-primary hover:text-primary/80 transition-colors"
-            >
+            <button onClick={markAllRead} className="text-xs text-primary hover:text-primary/80 transition-colors">
               Mark all read
             </button>
           )}
@@ -92,24 +80,17 @@ export default function NotificationCenterDrawer() {
         <div className="flex-1 overflow-y-auto px-6 py-2">
           <div className="flex flex-col divide-y divide-border">
             {notifications.map((n) => (
-              <div
-                key={n.id}
-                className="flex gap-3 px-0 py-4"
-              >
+              <div key={n.id} className="flex gap-3 px-0 py-4">
                 <div className="mt-1.5 shrink-0">
-                  {n.unread ? (
-                    <StatusDot variant="primary" />
-                  ) : (
-                    <StatusDot variant="gray" />
-                  )}
+                  {n.unread ? <StatusDot variant="primary" /> : <StatusDot variant="gray" />}
                 </div>
                 <div className="flex flex-col gap-0.5">
-                  <p className={`text-sm leading-snug ${n.unread ? "font-medium text-foreground" : "font-normal text-muted-foreground"}`}>
+                  <p
+                    className={`text-sm leading-snug ${n.unread ? "font-medium text-foreground" : "font-normal text-muted-foreground"}`}
+                  >
                     {n.title}
                   </p>
-                  <p className="text-xs leading-relaxed text-muted-foreground line-clamp-2">
-                    {n.body}
-                  </p>
+                  <p className="text-xs leading-relaxed text-muted-foreground line-clamp-2">{n.body}</p>
                   <p className="mt-0.5 text-xs text-muted-foreground/70">{n.time}</p>
                 </div>
               </div>

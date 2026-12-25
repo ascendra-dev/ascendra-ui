@@ -1,7 +1,35 @@
 "use client";
 
 import { useState } from "react";
-import { Button, Item, ItemContent, ItemDescription, ItemGroup, ItemTitle, NameAvatar, Sheet, SheetBody, SheetClose, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetKey, SheetProperties, SheetSection, SheetSectionHeader, SheetSubHeader, SheetTabContent, SheetTabList, SheetTabs, SheetTabTrigger, SheetTitle, SheetTrigger, SheetValue, Switch } from "@/ascendra-ui";
+import {
+  Button,
+  Item,
+  ItemContent,
+  ItemDescription,
+  ItemGroup,
+  ItemTitle,
+  NameAvatar,
+  Sheet,
+  SheetBody,
+  SheetClose,
+  SheetContent,
+  SheetDescription,
+  SheetFooter,
+  SheetHeader,
+  SheetKey,
+  SheetProperties,
+  SheetSection,
+  SheetSectionHeader,
+  SheetSubHeader,
+  SheetTabContent,
+  SheetTabList,
+  SheetTabs,
+  SheetTabTrigger,
+  SheetTitle,
+  SheetTrigger,
+  SheetValue,
+  Switch,
+} from "@/ascendra-ui";
 
 const experience = [
   {
@@ -32,9 +60,7 @@ export default function EmployeeProfileSheet() {
               <NameAvatar name="Sarah Mitchell" size={36} href="#" />
               <div>
                 <SheetTitle>Sarah Mitchell</SheetTitle>
-                <SheetDescription>
-                  Senior Product Designer · Design
-                </SheetDescription>
+                <SheetDescription>Senior Product Designer · Design</SheetDescription>
               </div>
             </div>
           </SheetHeader>
@@ -48,19 +74,10 @@ export default function EmployeeProfileSheet() {
             <SheetTabContent value="overview">
               <SheetSection>
                 <div className="flex items-center justify-between">
-                  <p className="text-xs font-medium text-muted-foreground">
-                    Employment Status
-                  </p>
+                  <p className="text-xs font-medium text-muted-foreground">Employment Status</p>
                   <div className="flex items-center gap-2">
-                    <Switch
-                      checked={isActive}
-                      onCheckedChange={setIsActive}
-                      id="emp-status"
-                    />
-                    <label
-                      htmlFor="emp-status"
-                      className="cursor-pointer text-sm text-muted-foreground"
-                    >
+                    <Switch checked={isActive} onCheckedChange={setIsActive} id="emp-status" />
+                    <label htmlFor="emp-status" className="cursor-pointer text-sm text-muted-foreground">
                       {isActive ? "Active" : "Inactive"}
                     </label>
                   </div>
@@ -85,9 +102,7 @@ export default function EmployeeProfileSheet() {
                 <SheetSectionHeader>Contact</SheetSectionHeader>
                 <SheetProperties>
                   <SheetKey>Email</SheetKey>
-                  <SheetValue className="truncate">
-                    sarah.m@company.com
-                  </SheetValue>
+                  <SheetValue className="truncate">sarah.m@company.com</SheetValue>
                   <SheetKey>Phone</SheetKey>
                   <SheetValue>+1 (415) 555-0183</SheetValue>
                 </SheetProperties>
@@ -95,9 +110,8 @@ export default function EmployeeProfileSheet() {
               <SheetSection>
                 <SheetSectionHeader>Bio</SheetSectionHeader>
                 <p className="text-sm leading-relaxed text-muted-foreground">
-                  Sarah is a seasoned product designer with 10+ years of
-                  experience across B2B SaaS and consumer products. She leads
-                  design systems and mentors junior designers on the team.
+                  Sarah is a seasoned product designer with 10+ years of experience across B2B SaaS and consumer
+                  products. She leads design systems and mentors junior designers on the team.
                 </p>
               </SheetSection>
             </SheetTabContent>
@@ -111,9 +125,7 @@ export default function EmployeeProfileSheet() {
                         <ItemTitle>{job.role}</ItemTitle>
                         <ItemDescription>{job.company}</ItemDescription>
                       </ItemContent>
-                      <span className="shrink-0 text-xs text-muted-foreground">
-                        {job.period}
-                      </span>
+                      <span className="shrink-0 text-xs text-muted-foreground">{job.period}</span>
                     </Item>
                   ))}
                 </ItemGroup>
