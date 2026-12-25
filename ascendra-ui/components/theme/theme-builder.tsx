@@ -476,6 +476,8 @@ export function ThemeBuilder({
   const [pending, setPending] = useState<Pending | null>(null);
   const [isSaving, setIsSaving] = useState(false);
   const [name, setName] = useState("");
+  // A store's refusal of Save theme or remove, shown under the name field until the next typing or choice.
+  const [refusal, setRefusal] = useState<string | null>(null);
 
   useEffect(() => {
     let live = true;
@@ -513,6 +515,7 @@ export function ThemeBuilder({
   useEffect(() => () => onLeave.current?.(), []);
 
   const change = (next: Pending) => {
+    setRefusal(null);
     setPending(next);
     applyThemeSettings(next.modes);
   };
@@ -547,17 +550,29 @@ export function ThemeBuilder({
     }
   };
 
+  const refusalOf = (error: unknown) => (error instanceof Error && error.message ? error.message : "Couldn't save the theme. Try again.");
+
   const saveAs = async () => {
     if (!name.trim()) return;
-    const theme = await store.saveNamed(name, settings, mode);
-    setLibrary((themes) => [...themes, theme]);
-    setName("");
-    choose(theme.settings);
+    setRefusal(null);
+    try {
+      const theme = await store.saveNamed(name, settings, mode);
+      setLibrary((themes) => [...themes, theme]);
+      setName("");
+      choose(theme.settings);
+    } catch (error) {
+      setRefusal(refusalOf(error));
+    }
   };
 
   const remove = async (id: string) => {
-    await store.removeSaved(id);
-    setLibrary((themes) => themes.filter((t) => t.id !== id));
+    setRefusal(null);
+    try {
+      await store.removeSaved(id);
+      setLibrary((themes) => themes.filter((t) => t.id !== id));
+    } catch (error) {
+      setRefusal(refusalOf(error));
+    }
   };
 
   const allPresets = [...presets, ...THEME_PRESETS];
@@ -614,7 +629,10 @@ export function ThemeBuilder({
         >
           <Input
             value={name}
-            onChange={(e) => setName(e.target.value)}
+            onChange={(e) => {
+              setName(e.target.value);
+              setRefusal(null);
+            }}
             placeholder={customized ? "Name this theme" : "Fine-tune a theme to save it"}
             disabled={!customized}
             maxLength={40}
@@ -625,6 +643,7 @@ export function ThemeBuilder({
             Save theme
           </Button>
         </form>
+        {refusal && <FieldError>{refusal}</FieldError>}
       </section>
 
       <section className="space-y-4">
