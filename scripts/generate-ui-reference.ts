@@ -84,7 +84,7 @@ function examplesBlock(examples?: string[]): string {
 function layoutGrid(layout: LayoutCell[][]): string {
   const rows = layout.map((row, i) => {
     const cells = row.map(
-      (cell) => `\`${cell.type}[${cell.cols}]\` ${cell.title}${cell.height ? ` _(${cell.height})_` : ""}`
+      (cell) => `\`${cell.type}[${cell.cols}]\` ${cell.title}${cell.height ? ` _(${cell.height})_` : ""}`,
     );
     return `- Row ${i + 1}: ${cells.join("  ·  ")}`;
   });
@@ -105,18 +105,37 @@ const SAMPLE_CATEGORIES = new Set([
 
 // Known nav items that are gallery/guide pages with no registry entry (not drift).
 const KNOWN_NON_REGISTRY_SLUGS = new Set([
-  "", "design-tokens", "theme", "guidelines", "accessibility",
-  "dialogs", "sheets", "drawers", "dashboards", "forms", "reports", "charts",
-  "data-table-lab", "layout-guide",
+  "",
+  "design-tokens",
+  "theme",
+  "guidelines",
+  "accessibility",
+  "dialogs",
+  "sheets",
+  "drawers",
+  "dashboards",
+  "forms",
+  "reports",
+  "charts",
+  "data-table-lab",
+  "layout-guide",
   ...formsConfig.map((f) => `forms/${f.slug}`),
   ...dialogsConfig.map((d) => `dialogs/${d.slug}`),
   ...sheetsConfig.map((s) => `sheets/${s.slug}`),
   ...drawersConfig.map((d) => `drawers/${d.slug}`),
   ...dashboardsConfig.map((d) => `dashboards/${d.slug}`),
   ...reportsConfig.map((r) => `reports/${r.slug}`),
-  "charts/line", "charts/area", "charts/bar", "charts/pie", "charts/radial",
-  "charts/radar", "charts/scatter", "charts/composed", "charts/treemap",
-  "charts/histogram", "charts/candlestick",
+  "charts/line",
+  "charts/area",
+  "charts/bar",
+  "charts/pie",
+  "charts/radial",
+  "charts/radar",
+  "charts/scatter",
+  "charts/composed",
+  "charts/treemap",
+  "charts/histogram",
+  "charts/candlestick",
 ]);
 
 // ── Build markdown ─────────────────────────────────────────────────────────────
@@ -164,9 +183,7 @@ const SKIPPED_IN_REFERENCE = new Set([...SAMPLE_CATEGORIES].filter((title) => ti
 for (const category of navConfig) {
   if (SKIPPED_IN_REFERENCE.has(category.title)) continue;
 
-  const categoryEntries = category.items
-    .map((item) => resolveRegistry(item.slug))
-    .filter(Boolean);
+  const categoryEntries = category.items.map((item) => resolveRegistry(item.slug)).filter(Boolean);
 
   if (!categoryEntries.length) continue;
 
@@ -175,9 +192,7 @@ for (const category of navConfig) {
   for (const meta of categoryEntries) {
     const importStatement = `import { ${meta.importNames.join(", ")} } from "${meta.importPath}"`;
     // Build the showcase URL from the registry slug using the navConfig entry for this component.
-    const navItem = navConfig
-      .flatMap((c) => c.items)
-      .find((item) => resolveRegistry(item.slug)?.slug === meta.slug);
+    const navItem = navConfig.flatMap((c) => c.items).find((item) => resolveRegistry(item.slug)?.slug === meta.slug);
     const showcaseSlug = navItem?.slug ?? meta.slug;
     const showcaseUrl = `/showcase/${category.title === "Getting Started" ? "getting-started/" : ""}${showcaseSlug}`;
 
@@ -223,7 +238,7 @@ lines.push(
   "| Name | Domain | Complexity | Layout |",
   "|---|---|---|---|",
   ...formsConfig.map(
-    (f) => `| [${f.name}](/showcase/forms/${f.slug}) | ${f.domain} | ${f.complexity} | ${escapeCell(f.layout)} |`
+    (f) => `| [${f.name}](/showcase/forms/${f.slug}) | ${f.domain} | ${f.complexity} | ${escapeCell(f.layout)} |`,
   ),
   "",
 );
@@ -237,9 +252,7 @@ lines.push(
   "",
   "| Name | Type | Components |",
   "|---|---|---|",
-  ...dialogsConfig.map(
-    (d) => `| ${d.name} | ${d.type} | ${d.components.join(", ")} |`
-  ),
+  ...dialogsConfig.map((d) => `| ${d.name} | ${d.type} | ${d.components.join(", ")} |`),
   "",
 );
 
@@ -254,9 +267,7 @@ lines.push(
   "",
   "| Name | Type | Domain | Components |",
   "|---|---|---|---|",
-  ...sheetsConfig.map(
-    (s) => `| ${s.name} | ${s.type} | ${s.domain} | ${s.components.join(", ")} |`
-  ),
+  ...sheetsConfig.map((s) => `| ${s.name} | ${s.type} | ${s.domain} | ${s.components.join(", ")} |`),
   "",
 );
 
@@ -271,9 +282,7 @@ lines.push(
   "",
   "| Name | Type | Domain | Components |",
   "|---|---|---|---|",
-  ...drawersConfig.map(
-    (d) => `| ${d.name} | ${d.type} | ${d.domain} | ${d.components.join(", ")} |`
-  ),
+  ...drawersConfig.map((d) => `| ${d.name} | ${d.type} | ${d.domain} | ${d.components.join(", ")} |`),
   "",
 );
 
@@ -289,7 +298,8 @@ lines.push(
   "| Name | Domain | Chart types | KPIs |",
   "|---|---|---|---|",
   ...dashboardsConfig.map(
-    (d) => `| [${d.name}](/showcase/dashboards/${d.slug}) | ${d.domain} | ${d.chartTypes.join(", ")} | ${d.kpis.join(", ")} |`
+    (d) =>
+      `| [${d.name}](/showcase/dashboards/${d.slug}) | ${d.domain} | ${d.chartTypes.join(", ")} | ${d.kpis.join(", ")} |`,
   ),
   "",
 );
@@ -322,7 +332,8 @@ lines.push(
   "| Name | Domain | Type | Complexity | Layout |",
   "|---|---|---|---|---|",
   ...reportsConfig.map(
-    (r) => `| [${r.name}](/showcase/reports/${r.slug}) | ${r.domain} | ${r.reportType} | ${r.complexity} | ${r.layout} |`
+    (r) =>
+      `| [${r.name}](/showcase/reports/${r.slug}) | ${r.domain} | ${r.reportType} | ${r.complexity} | ${r.layout} |`,
   ),
   "",
 );
@@ -360,7 +371,7 @@ for (const category of navConfig) {
     if (!item.slug || KNOWN_NON_REGISTRY_SLUGS.has(item.slug)) continue;
     if (!resolveRegistry(item.slug)) {
       warnings.push(
-        `navConfig item "${item.name}" (slug: \`${item.slug}\`, category: ${category.title}) has no matching registry entry.`
+        `navConfig item "${item.name}" (slug: \`${item.slug}\`, category: ${category.title}) has no matching registry entry.`,
       );
     }
   }
@@ -369,13 +380,11 @@ for (const category of navConfig) {
 // 2. Registry entries that don't appear in any navConfig item
 for (const regSlug of Object.keys(registry)) {
   const found = navConfig.some((cat) =>
-    cat.items.some(
-      (item) => item.slug === regSlug || item.slug.split("/").pop() === regSlug
-    )
+    cat.items.some((item) => item.slug === regSlug || item.slug.split("/").pop() === regSlug),
   );
   if (!found) {
     warnings.push(
-      `Registry entry \`${regSlug}\` ("${registry[regSlug].name}") has no navConfig item — it won't appear in the component sections.`
+      `Registry entry \`${regSlug}\` ("${registry[regSlug].name}") has no navConfig item — it won't appear in the component sections.`,
     );
   }
 }

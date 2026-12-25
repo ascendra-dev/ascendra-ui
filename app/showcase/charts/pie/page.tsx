@@ -5,12 +5,7 @@ import Link from "next/link";
 import { LuArrowLeft } from "react-icons/lu";
 import { PieChart, Pie, Cell, Sector, Legend } from "recharts";
 import type { PieSectorDataItem } from "recharts/types/polar/Pie";
-import {
-  ChartContainer,
-  ChartTooltip,
-  ChartTooltipContent,
-  type ChartConfig,
-} from "@/ascendra-ui/shadcn";
+import { ChartContainer, ChartTooltip, ChartTooltipContent, type ChartConfig } from "@/ascendra-ui/shadcn";
 import { Card, CardHeader, CardHeaderSubtitle, CardHeaderTitle, CardPanel, SimpleBadge } from "@/ascendra-ui";
 
 // ─── Data ─────────────────────────────────────────────────────────────────────
@@ -44,13 +39,7 @@ const satisfactionData = [
   { name: "Detractors", value: 17, fill: "var(--chart-5)" },
 ];
 
-const CHART_COLORS = [
-  "var(--chart-1)",
-  "var(--chart-2)",
-  "var(--chart-3)",
-  "var(--chart-4)",
-  "var(--chart-5)",
-];
+const CHART_COLORS = ["var(--chart-1)", "var(--chart-2)", "var(--chart-3)", "var(--chart-4)", "var(--chart-5)"];
 
 // ─── Chart configs ─────────────────────────────────────────────────────────────
 
@@ -72,38 +61,15 @@ const planConfig: ChartConfig = {
 // ─── Active shape ─────────────────────────────────────────────────────────────
 
 function renderActiveShape(props: PieSectorDataItem) {
-  const {
-    cx = 0,
-    cy = 0,
-    innerRadius = 0,
-    outerRadius = 0,
-    startAngle,
-    endAngle,
-    fill,
-    payload,
-    value,
-  } = props;
+  const { cx = 0, cy = 0, innerRadius = 0, outerRadius = 0, startAngle, endAngle, fill, payload, value } = props;
   const name = (payload as { name?: string })?.name ?? "";
 
   return (
     <g>
-      <text
-        x={cx}
-        y={cy - 8}
-        textAnchor="middle"
-        fontSize={13}
-        fontWeight={600}
-        fill="currentColor"
-      >
+      <text x={cx} y={cy - 8} textAnchor="middle" fontSize={13} fontWeight={600} fill="currentColor">
         {name}
       </text>
-      <text
-        x={cx}
-        y={cy + 12}
-        textAnchor="middle"
-        fontSize={11}
-        fill="var(--muted-foreground)"
-      >
+      <text x={cx} y={cy + 12} textAnchor="middle" fontSize={11} fill="var(--muted-foreground)">
         {typeof value === "number" ? `$${value.toLocaleString()}` : ""}
       </text>
       <Sector
@@ -156,13 +122,10 @@ export default function PieChartsPage() {
           <span className="h-1.5 w-1.5 rounded-full bg-primary" />
           Charts
         </div>
-        <h1 className="mb-3 text-2xl font-semibold tracking-tight text-foreground">
-          Pie & Donut Charts
-        </h1>
+        <h1 className="mb-3 text-2xl font-semibold tracking-tight text-foreground">Pie & Donut Charts</h1>
         <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground">
-          Part-to-whole relationships at a glance. Donuts with a center stat
-          surface the most important KPI immediately. Hover slices to explore;
-          click legend to filter.
+          Part-to-whole relationships at a glance. Donuts with a center stat surface the most important KPI immediately.
+          Hover slices to explore; click legend to filter.
         </p>
       </div>
 
@@ -172,12 +135,9 @@ export default function PieChartsPage() {
           <CardHeader>
             <div className="flex items-start justify-between gap-3">
               <div>
-                <CardHeaderTitle>
-                  Donut — Center Stat
-                </CardHeaderTitle>
+                <CardHeaderTitle>Donut — Center Stat</CardHeaderTitle>
                 <CardHeaderSubtitle>
-                  Revenue split by region. Hover a slice to see name and value
-                  in the center hole.
+                  Revenue split by region. Hover a slice to see name and value in the center hole.
                 </CardHeaderSubtitle>
               </div>
               <SimpleBadge variant="default" className="shrink-0 mt-px">
@@ -190,12 +150,7 @@ export default function PieChartsPage() {
               <ChartContainer config={regionConfig} className="h-72 w-full">
                 <PieChart>
                   <ChartTooltip
-                    content={
-                      <ChartTooltipContent
-                        formatter={(v) => `$${Number(v).toLocaleString()}`}
-                        nameKey="name"
-                      />
-                    }
+                    content={<ChartTooltipContent formatter={(v) => `$${Number(v).toLocaleString()}`} nameKey="name" />}
                   />
                   <Pie
                     data={revenueByRegion}
@@ -208,20 +163,14 @@ export default function PieChartsPage() {
                     activeShape={renderActiveShape}
                   >
                     {revenueByRegion.map((_entry, index) => (
-                      <Cell
-                        key={`cell-${index}`}
-                        fill={CHART_COLORS[index % CHART_COLORS.length]}
-                      />
+                      <Cell key={`cell-${index}`} fill={CHART_COLORS[index % CHART_COLORS.length]} />
                     ))}
                   </Pie>
                 </PieChart>
               </ChartContainer>
               <div className="mt-3 flex flex-wrap justify-center gap-x-4 gap-y-1.5">
                 {revenueByRegion.map((d, i) => (
-                  <div
-                    key={d.name}
-                    className="flex items-center gap-1.5 text-xs text-muted-foreground"
-                  >
+                  <div key={d.name} className="flex items-center gap-1.5 text-xs text-muted-foreground">
                     <span
                       className="inline-block h-2.5 w-2.5 rounded-full shrink-0"
                       style={{
@@ -241,12 +190,10 @@ export default function PieChartsPage() {
           <CardHeader>
             <div className="flex items-start justify-between gap-3">
               <div>
-                <CardHeaderTitle>
-                  Donut — Legend List
-                </CardHeaderTitle>
+                <CardHeaderTitle>Donut — Legend List</CardHeaderTitle>
                 <CardHeaderSubtitle>
-                  Subscription plan distribution with a tabular legend showing
-                  exact counts. Click any row to hide/show that slice.
+                  Subscription plan distribution with a tabular legend showing exact counts. Click any row to hide/show
+                  that slice.
                 </CardHeaderSubtitle>
               </div>
               <SimpleBadge variant="blue" className="shrink-0 mt-px">
@@ -257,10 +204,7 @@ export default function PieChartsPage() {
           <CardPanel>
             <div className="p-5">
               <div className="flex flex-col sm:flex-row gap-6 items-center">
-                <ChartContainer
-                  config={planConfig}
-                  className="h-60 w-60 shrink-0"
-                >
+                <ChartContainer config={planConfig} className="h-60 w-60 shrink-0">
                   <PieChart>
                     <Pie
                       data={visiblePlans}
@@ -296,9 +240,7 @@ export default function PieChartsPage() {
                     >
                       Total users
                     </text>
-                    <ChartTooltip
-                      content={<ChartTooltipContent nameKey="name" />}
-                    />
+                    <ChartTooltip content={<ChartTooltipContent nameKey="name" />} />
                   </PieChart>
                 </ChartContainer>
 
@@ -311,19 +253,12 @@ export default function PieChartsPage() {
                       className={`flex items-center justify-between rounded-lg px-3 py-2 text-xs transition-colors hover:bg-muted/60 ${hiddenPlans[d.name] ? "opacity-40" : ""}`}
                     >
                       <div className="flex items-center gap-2">
-                        <span
-                          className="h-2.5 w-2.5 rounded-full shrink-0"
-                          style={{ background: d.fill }}
-                        />
-                        <span className="font-medium text-foreground">
-                          {d.name}
-                        </span>
+                        <span className="h-2.5 w-2.5 rounded-full shrink-0" style={{ background: d.fill }} />
+                        <span className="font-medium text-foreground">{d.name}</span>
                       </div>
                       <div className="flex items-center gap-3 text-muted-foreground">
                         <span>{d.value.toLocaleString()}</span>
-                        <span className="w-10 text-right">
-                          {((d.value / total) * 100).toFixed(1)}%
-                        </span>
+                        <span className="w-10 text-right">{((d.value / total) * 100).toFixed(1)}%</span>
                       </div>
                     </button>
                   ))}
@@ -338,13 +273,10 @@ export default function PieChartsPage() {
           <CardHeader>
             <div className="flex items-start justify-between gap-3">
               <div>
-                <CardHeaderTitle>
-                  Active Slice Highlight
-                </CardHeaderTitle>
+                <CardHeaderTitle>Active Slice Highlight</CardHeaderTitle>
                 <CardHeaderSubtitle>
-                  Hover any slice to explode it outward with a ring indicator —
-                  useful for dashboards where users drill into specific
-                  segments.
+                  Hover any slice to explode it outward with a ring indicator — useful for dashboards where users drill
+                  into specific segments.
                 </CardHeaderSubtitle>
               </div>
               <SimpleBadge variant="green" className="shrink-0 mt-px">
@@ -357,12 +289,7 @@ export default function PieChartsPage() {
               <ChartContainer config={regionConfig} className="h-72 w-full">
                 <PieChart>
                   <ChartTooltip
-                    content={
-                      <ChartTooltipContent
-                        formatter={(v) => `$${Number(v).toLocaleString()}`}
-                        nameKey="name"
-                      />
-                    }
+                    content={<ChartTooltipContent formatter={(v) => `$${Number(v).toLocaleString()}`} nameKey="name" />}
                   />
                   <Pie
                     data={revenueByRegion}
@@ -384,19 +311,10 @@ export default function PieChartsPage() {
                     )}
                   >
                     {revenueByRegion.map((_entry, index) => (
-                      <Cell
-                        key={`cell-${index}`}
-                        fill={CHART_COLORS[index % CHART_COLORS.length]}
-                      />
+                      <Cell key={`cell-${index}`} fill={CHART_COLORS[index % CHART_COLORS.length]} />
                     ))}
                   </Pie>
-                  <Legend
-                    formatter={(value) => (
-                      <span className="text-xs text-muted-foreground">
-                        {value}
-                      </span>
-                    )}
-                  />
+                  <Legend formatter={(value) => <span className="text-xs text-muted-foreground">{value}</span>} />
                 </PieChart>
               </ChartContainer>
             </div>
@@ -410,9 +328,8 @@ export default function PieChartsPage() {
               <div>
                 <CardHeaderTitle>Simple Pie</CardHeaderTitle>
                 <CardHeaderSubtitle>
-                  Traffic source breakdown as a classic pie with no inner hole —
-                  best when the part-to-whole relationship is the primary
-                  message and space allows a full ring.
+                  Traffic source breakdown as a classic pie with no inner hole — best when the part-to-whole
+                  relationship is the primary message and space allows a full ring.
                 </CardHeaderSubtitle>
               </div>
               <SimpleBadge variant="secondary" className="shrink-0 mt-px">
@@ -425,12 +342,7 @@ export default function PieChartsPage() {
               <ChartContainer config={regionConfig} className="h-72 w-full">
                 <PieChart>
                   <ChartTooltip
-                    content={
-                      <ChartTooltipContent
-                        formatter={(v) => `$${Number(v).toLocaleString()}`}
-                        nameKey="name"
-                      />
-                    }
+                    content={<ChartTooltipContent formatter={(v) => `$${Number(v).toLocaleString()}`} nameKey="name" />}
                   />
                   <Pie
                     data={channelData}
@@ -442,20 +354,14 @@ export default function PieChartsPage() {
                     dataKey="value"
                   >
                     {channelData.map((_entry, index) => (
-                      <Cell
-                        key={`cell-${index}`}
-                        fill={CHART_COLORS[index % CHART_COLORS.length]}
-                      />
+                      <Cell key={`cell-${index}`} fill={CHART_COLORS[index % CHART_COLORS.length]} />
                     ))}
                   </Pie>
                 </PieChart>
               </ChartContainer>
               <div className="mt-3 flex flex-wrap justify-center gap-x-4 gap-y-1.5">
                 {channelData.map((d, i) => (
-                  <div
-                    key={d.name}
-                    className="flex items-center gap-1.5 text-xs text-muted-foreground"
-                  >
+                  <div key={d.name} className="flex items-center gap-1.5 text-xs text-muted-foreground">
                     <span
                       className="inline-block h-2.5 w-2.5 rounded-full shrink-0"
                       style={{
@@ -475,13 +381,10 @@ export default function PieChartsPage() {
           <CardHeader>
             <div className="flex items-start justify-between gap-3">
               <div>
-                <CardHeaderTitle>
-                  Semi-circle Donut
-                </CardHeaderTitle>
+                <CardHeaderTitle>Semi-circle Donut</CardHeaderTitle>
                 <CardHeaderSubtitle>
-                  NPS distribution on a half-donut — the flat bottom edge saves
-                  vertical space, making it ideal for dashboard cards where
-                  height is constrained.
+                  NPS distribution on a half-donut — the flat bottom edge saves vertical space, making it ideal for
+                  dashboard cards where height is constrained.
                 </CardHeaderSubtitle>
               </div>
               <SimpleBadge variant="orange" className="shrink-0 mt-px">
@@ -493,14 +396,7 @@ export default function PieChartsPage() {
             <div className="p-5 flex flex-col items-center">
               <ChartContainer config={regionConfig} className="h-48 w-72">
                 <PieChart margin={{ top: 0, right: 0, left: 0, bottom: 0 }}>
-                  <ChartTooltip
-                    content={
-                      <ChartTooltipContent
-                        nameKey="name"
-                        formatter={(v) => `${v}%`}
-                      />
-                    }
-                  />
+                  <ChartTooltip content={<ChartTooltipContent nameKey="name" formatter={(v) => `${v}%`} />} />
                   <Pie
                     data={satisfactionData}
                     cx="50%"
@@ -520,18 +416,10 @@ export default function PieChartsPage() {
               </ChartContainer>
               <div className="flex gap-5 mt-2">
                 {satisfactionData.map((d) => (
-                  <div
-                    key={d.name}
-                    className="flex items-center gap-1.5 text-xs text-muted-foreground"
-                  >
-                    <span
-                      className="h-2.5 w-2.5 rounded-full shrink-0"
-                      style={{ background: d.fill }}
-                    />
+                  <div key={d.name} className="flex items-center gap-1.5 text-xs text-muted-foreground">
+                    <span className="h-2.5 w-2.5 rounded-full shrink-0" style={{ background: d.fill }} />
                     <span>{d.name}</span>
-                    <span className="font-medium text-foreground">
-                      {d.value}%
-                    </span>
+                    <span className="font-medium text-foreground">{d.value}%</span>
                   </div>
                 ))}
               </div>

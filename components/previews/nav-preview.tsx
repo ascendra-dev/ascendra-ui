@@ -38,16 +38,10 @@ export function NavDocContent() {
 
         {/* Multiple links */}
         <div className="space-y-3">
-          <h3 className="text-sm font-medium text-foreground">
-            With more links
-          </h3>
+          <h3 className="text-sm font-medium text-foreground">With more links</h3>
           <p className="text-xs text-muted-foreground">
-            The inner container scrolls horizontally on small screens so no
-            links are clipped. Active detection is handled by{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              NavLink
-            </code>
-            .
+            The inner container scrolls horizontally on small screens so no links are clipped. Active detection is
+            handled by <code className="rounded bg-muted px-1 font-mono text-xs">NavLink</code>.
           </p>
           <ComponentPreview
             align="start"
@@ -76,24 +70,13 @@ export function NavDocContent() {
 
         {/* Composition note */}
         <div className="space-y-3">
-          <h3 className="text-sm font-medium text-foreground">
-            Layout position
-          </h3>
+          <h3 className="text-sm font-medium text-foreground">Layout position</h3>
           <p className="text-xs text-muted-foreground">
-            <code className="rounded bg-muted px-1 font-mono text-xs">Nav</code>{" "}
-            is{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              sticky top-0
-            </code>{" "}
-            by default so it pins below the global{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              Header
-            </code>{" "}
-            when the page scrolls. Place it immediately after the{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              Header
-            </code>{" "}
-            in your page layout.
+            <code className="rounded bg-muted px-1 font-mono text-xs">Nav</code> is{" "}
+            <code className="rounded bg-muted px-1 font-mono text-xs">sticky top-0</code> by default so it pins below
+            the global <code className="rounded bg-muted px-1 font-mono text-xs">Header</code> when the page scrolls.
+            Place it immediately after the <code className="rounded bg-muted px-1 font-mono text-xs">Header</code> in
+            your page layout.
           </p>
         </div>
       </div>

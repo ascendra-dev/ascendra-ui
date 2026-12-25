@@ -58,9 +58,7 @@ export function StatusDotDocContent() {
 
         <div className="space-y-3">
           <h3 className="text-sm font-medium text-foreground">With Label</h3>
-          <p className="text-xs text-muted-foreground">
-            Compose with a span to create labeled status indicators.
-          </p>
+          <p className="text-xs text-muted-foreground">Compose with a span to create labeled status indicators.</p>
           <ComponentPreview
             code={`<div className="flex items-center gap-2">
   <StatusDot variant="emerald" />

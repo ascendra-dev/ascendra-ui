@@ -44,8 +44,12 @@ export function ChartTargetLegendDocContent() {
 </ChartTargetLegendGroup>`}
           >
             <ChartTargetLegendGroup>
-              <ChartTargetLegend variant="chart-1" size="md">md · Target</ChartTargetLegend>
-              <ChartTargetLegend variant="chart-2" size="lg">lg · Goal</ChartTargetLegend>
+              <ChartTargetLegend variant="chart-1" size="md">
+                md · Target
+              </ChartTargetLegend>
+              <ChartTargetLegend variant="chart-2" size="lg">
+                lg · Goal
+              </ChartTargetLegend>
             </ChartTargetLegendGroup>
           </ComponentPreview>
         </div>
@@ -84,9 +88,7 @@ export function ChartTargetLegendDocContent() {
         {/* Alignment */}
         <div className="space-y-3">
           <h3 className="text-sm font-medium text-foreground">Alignment</h3>
-          <p className="text-xs text-muted-foreground">
-            The group wrapper supports left, center, and right alignment.
-          </p>
+          <p className="text-xs text-muted-foreground">The group wrapper supports left, center, and right alignment.</p>
           <ComponentPreview
             code={`<ChartTargetLegendGroup align="left">
   <ChartTargetLegend variant="chart-1">Planned</ChartTargetLegend>
@@ -141,9 +143,7 @@ export function ChartTargetLegendDocContent() {
         {/* Real-world: capacity thresholds */}
         <div className="space-y-3">
           <h3 className="text-sm font-medium text-foreground">Capacity Thresholds</h3>
-          <p className="text-xs text-muted-foreground">
-            Lg size for reference lines on a capacity or headcount chart.
-          </p>
+          <p className="text-xs text-muted-foreground">Lg size for reference lines on a capacity or headcount chart.</p>
           <ComponentPreview
             code={`<ChartTargetLegendGroup align="center">
   <ChartTargetLegend variant="chart-7" size="lg">Critical · 95%</ChartTargetLegend>
@@ -152,9 +152,15 @@ export function ChartTargetLegendDocContent() {
 </ChartTargetLegendGroup>`}
           >
             <ChartTargetLegendGroup align="center">
-              <ChartTargetLegend variant="chart-7" size="lg">Critical · 95%</ChartTargetLegend>
-              <ChartTargetLegend variant="chart-5" size="lg">Warning · 75%</ChartTargetLegend>
-              <ChartTargetLegend variant="chart-3" size="lg">Safe · 50%</ChartTargetLegend>
+              <ChartTargetLegend variant="chart-7" size="lg">
+                Critical · 95%
+              </ChartTargetLegend>
+              <ChartTargetLegend variant="chart-5" size="lg">
+                Warning · 75%
+              </ChartTargetLegend>
+              <ChartTargetLegend variant="chart-3" size="lg">
+                Safe · 50%
+              </ChartTargetLegend>
             </ChartTargetLegendGroup>
           </ComponentPreview>
         </div>

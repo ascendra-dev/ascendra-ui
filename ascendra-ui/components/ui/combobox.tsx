@@ -15,7 +15,7 @@ const ComboboxAnchorContext = React.createContext<{
 
 type ComboboxRootType = {
   <Value, Multiple extends boolean | undefined = false>(
-    props: ComboboxPrimitive.Root.Props<Value, Multiple> & { readOnly?: boolean }
+    props: ComboboxPrimitive.Root.Props<Value, Multiple> & { readOnly?: boolean },
   ): React.ReactNode;
 };
 
@@ -47,11 +47,7 @@ function ComboboxValue({ ...props }: ComboboxPrimitive.Value.Props) {
   return <ComboboxPrimitive.Value data-slot="combobox-value" {...props} />;
 }
 
-function ComboboxTrigger({
-  className,
-  children,
-  ...props
-}: ComboboxPrimitive.Trigger.Props) {
+function ComboboxTrigger({ className, children, ...props }: ComboboxPrimitive.Trigger.Props) {
   return (
     <ComboboxPrimitive.Trigger
       data-slot="combobox-trigger"
@@ -101,7 +97,9 @@ function ComboboxInput({
     <div
       ref={ctx?.setAnchor}
       onMouseDown={() => !readOnly && setIsPointer(true)}
-      onKeyDown={(e) => { if (e.key === 'Tab') setIsPointer(false); }}
+      onKeyDown={(e) => {
+        if (e.key === "Tab") setIsPointer(false);
+      }}
       className={cn(
         "group/input-group py-0.75",
         "group relative flex items-center px-1",
@@ -116,24 +114,26 @@ function ComboboxInput({
         "has-aria-invalid:outline-2 has-aria-invalid:outline-destructive has-aria-invalid:outline-offset-1",
         "h-8",
         /* State-dependent: readonly vs normal */
-        readOnly ? [
-          "bg-gray-100 dark:bg-white/5",
-          "shadow-[0_0_0_1px_var(--color-gray-300)] dark:shadow-[0_0_0_1px_rgba(255,255,255,0.1)]",
-          "cursor-default",
-        ] : [
-          "bg-secondary",
-          "shadow-[inset_0_1px_0.5px_0_rgba(255,255,255,0.05),0_2px_2px_-1px_rgba(0,0,0,0.06),0_4px_4px_-2px_rgba(0,0,0,0.04),0_0_0_1px_rgba(0,0,0,0.1)]",
-          "dark:shadow-[inset_0_1px_0.5px_0_rgba(255,255,255,0.05),0_2px_2px_-1px_rgba(0,0,0,0.16),0_4px_4px_-2px_rgba(0,0,0,0.24),0_0_0_1px_rgba(0,0,0,0.1)]",
-          "before:pointer-events-none before:absolute before:inset-0",
-          "before:bg-linear-to-b before:from-black/0 before:to-black/2 before:from-30%",
-          "before:transition-opacity dark:before:to-black/12",
-          "cursor-text",
-          "hover:before:opacity-0",
-          "hover:bg-gray-50",
-          "dark:hover:bg-secondary",
-          !isPointer &&
-            "has-[input:focus-visible]:outline-primary! has-[input:focus-visible]:outline-2! has-[input:focus-visible]:outline-offset-1!",
-        ],
+        readOnly
+          ? [
+              "bg-gray-100 dark:bg-white/5",
+              "shadow-[0_0_0_1px_var(--color-gray-300)] dark:shadow-[0_0_0_1px_rgba(255,255,255,0.1)]",
+              "cursor-default",
+            ]
+          : [
+              "bg-secondary",
+              "shadow-[inset_0_1px_0.5px_0_rgba(255,255,255,0.05),0_2px_2px_-1px_rgba(0,0,0,0.06),0_4px_4px_-2px_rgba(0,0,0,0.04),0_0_0_1px_rgba(0,0,0,0.1)]",
+              "dark:shadow-[inset_0_1px_0.5px_0_rgba(255,255,255,0.05),0_2px_2px_-1px_rgba(0,0,0,0.16),0_4px_4px_-2px_rgba(0,0,0,0.24),0_0_0_1px_rgba(0,0,0,0.1)]",
+              "before:pointer-events-none before:absolute before:inset-0",
+              "before:bg-linear-to-b before:from-black/0 before:to-black/2 before:from-30%",
+              "before:transition-opacity dark:before:to-black/12",
+              "cursor-text",
+              "hover:before:opacity-0",
+              "hover:bg-gray-50",
+              "dark:hover:bg-secondary",
+              !isPointer &&
+                "has-[input:focus-visible]:outline-primary! has-[input:focus-visible]:outline-2! has-[input:focus-visible]:outline-offset-1!",
+            ],
         className,
       )}
     >
@@ -157,8 +157,7 @@ function ComboboxInput({
               disabled={disabled}
               className={cn(
                 "hover:bg-transparent",
-                showClear &&
-                  "group-has-[[data-slot=combobox-clear]:not([hidden])]:hidden",
+                showClear && "group-has-[[data-slot=combobox-clear]:not([hidden])]:hidden",
               )}
             />
           )}
@@ -177,10 +176,7 @@ function ComboboxContent({
   anchor,
   ...props
 }: ComboboxPrimitive.Popup.Props &
-  Pick<
-    ComboboxPrimitive.Positioner.Props,
-    "side" | "align" | "sideOffset" | "alignOffset" | "anchor"
-  >) {
+  Pick<ComboboxPrimitive.Positioner.Props, "side" | "align" | "sideOffset" | "alignOffset" | "anchor">) {
   const ctx = React.useContext(ComboboxAnchorContext);
   const finalAnchor = anchor || ctx?.anchor || undefined;
   const z = usePopupZIndex();
@@ -253,11 +249,7 @@ function ComboboxList({ className, ...props }: ComboboxPrimitive.List.Props) {
   );
 }
 
-function ComboboxItem({
-  className,
-  children,
-  ...props
-}: ComboboxPrimitive.Item.Props) {
+function ComboboxItem({ className, children, ...props }: ComboboxPrimitive.Item.Props) {
   return (
     <ComboboxPrimitive.Item
       data-slot="combobox-item"
@@ -295,19 +287,10 @@ function ComboboxItem({
 }
 
 function ComboboxGroup({ className, ...props }: ComboboxPrimitive.Group.Props) {
-  return (
-    <ComboboxPrimitive.Group
-      data-slot="combobox-group"
-      className={cn("scroll-my-1", className)}
-      {...props}
-    />
-  );
+  return <ComboboxPrimitive.Group data-slot="combobox-group" className={cn("scroll-my-1", className)} {...props} />;
 }
 
-function ComboboxLabel({
-  className,
-  ...props
-}: ComboboxPrimitive.GroupLabel.Props) {
+function ComboboxLabel({ className, ...props }: ComboboxPrimitive.GroupLabel.Props) {
   return (
     <ComboboxPrimitive.GroupLabel
       data-slot="combobox-label"
@@ -318,9 +301,7 @@ function ComboboxLabel({
 }
 
 function ComboboxCollection({ ...props }: ComboboxPrimitive.Collection.Props) {
-  return (
-    <ComboboxPrimitive.Collection data-slot="combobox-collection" {...props} />
-  );
+  return <ComboboxPrimitive.Collection data-slot="combobox-collection" {...props} />;
 }
 
 function ComboboxEmpty({ className, ...props }: ComboboxPrimitive.Empty.Props) {
@@ -337,10 +318,7 @@ function ComboboxEmpty({ className, ...props }: ComboboxPrimitive.Empty.Props) {
   );
 }
 
-function ComboboxSeparator({
-  className,
-  ...props
-}: ComboboxPrimitive.Separator.Props) {
+function ComboboxSeparator({ className, ...props }: ComboboxPrimitive.Separator.Props) {
   return (
     <ComboboxPrimitive.Separator
       data-slot="combobox-separator"
@@ -353,8 +331,7 @@ function ComboboxSeparator({
 function ComboboxChips({
   className,
   ...props
-}: React.ComponentPropsWithRef<typeof ComboboxPrimitive.Chips> &
-  ComboboxPrimitive.Chips.Props) {
+}: React.ComponentPropsWithRef<typeof ComboboxPrimitive.Chips> & ComboboxPrimitive.Chips.Props) {
   const [isPointer, setIsPointer] = React.useState(false);
   const ctx = React.useContext(ComboboxAnchorContext);
   const readOnly = ctx?.readOnly;
@@ -368,7 +345,7 @@ function ComboboxChips({
         props.onMouseDown?.(e);
       }}
       onKeyDown={(e) => {
-        if (e.key === 'Tab') setIsPointer(false);
+        if (e.key === "Tab") setIsPointer(false);
         props.onKeyDown?.(e);
       }}
       className={cn(
@@ -380,24 +357,26 @@ function ComboboxChips({
         /* Invalid */
         "aria-invalid:outline-2 aria-invalid:outline-destructive aria-invalid:outline-offset-1",
         /* State-dependent: readonly vs normal */
-        readOnly ? [
-          "bg-gray-100 dark:bg-white/5",
-          "shadow-[0_0_0_1px_var(--color-gray-300)] dark:shadow-[0_0_0_1px_rgba(255,255,255,0.1)]",
-          "cursor-default",
-        ] : [
-          "bg-secondary",
-          "shadow-[inset_0_1px_0.5px_0_rgba(255,255,255,0.05),0_2px_2px_-1px_rgba(0,0,0,0.06),0_4px_4px_-2px_rgba(0,0,0,0.04),0_0_0_1px_rgba(0,0,0,0.1)]",
-          "dark:shadow-[inset_0_1px_0.5px_0_rgba(255,255,255,0.05),0_2px_2px_-1px_rgba(0,0,0,0.16),0_4px_4px_-2px_rgba(0,0,0,0.24),0_0_0_1px_rgba(0,0,0,0.1)]",
-          "before:pointer-events-none before:absolute before:inset-0",
-          "before:bg-linear-to-b before:from-black/0 before:to-black/2 before:from-30%",
-          "before:transition-opacity dark:before:to-black/12",
-          "cursor-text",
-          "hover:before:opacity-0",
-          "hover:bg-gray-50",
-          "dark:hover:bg-secondary",
-          !isPointer &&
-            "has-[input:focus-visible]:outline-primary! has-[input:focus-visible]:outline-2! has-[input:focus-visible]:outline-offset-1!",
-        ],
+        readOnly
+          ? [
+              "bg-gray-100 dark:bg-white/5",
+              "shadow-[0_0_0_1px_var(--color-gray-300)] dark:shadow-[0_0_0_1px_rgba(255,255,255,0.1)]",
+              "cursor-default",
+            ]
+          : [
+              "bg-secondary",
+              "shadow-[inset_0_1px_0.5px_0_rgba(255,255,255,0.05),0_2px_2px_-1px_rgba(0,0,0,0.06),0_4px_4px_-2px_rgba(0,0,0,0.04),0_0_0_1px_rgba(0,0,0,0.1)]",
+              "dark:shadow-[inset_0_1px_0.5px_0_rgba(255,255,255,0.05),0_2px_2px_-1px_rgba(0,0,0,0.16),0_4px_4px_-2px_rgba(0,0,0,0.24),0_0_0_1px_rgba(0,0,0,0.1)]",
+              "before:pointer-events-none before:absolute before:inset-0",
+              "before:bg-linear-to-b before:from-black/0 before:to-black/2 before:from-30%",
+              "before:transition-opacity dark:before:to-black/12",
+              "cursor-text",
+              "hover:before:opacity-0",
+              "hover:bg-gray-50",
+              "dark:hover:bg-secondary",
+              !isPointer &&
+                "has-[input:focus-visible]:outline-primary! has-[input:focus-visible]:outline-2! has-[input:focus-visible]:outline-offset-1!",
+            ],
         className,
       )}
       {...props}
@@ -441,10 +420,7 @@ function ComboboxChip({
   );
 }
 
-function ComboboxChipsInput({
-  className,
-  ...props
-}: ComboboxPrimitive.Input.Props) {
+function ComboboxChipsInput({ className, ...props }: ComboboxPrimitive.Input.Props) {
   return (
     <ComboboxPrimitive.Input
       data-slot="combobox-chip-input"

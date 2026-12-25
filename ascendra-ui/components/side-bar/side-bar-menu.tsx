@@ -1,9 +1,9 @@
-'use client';
+"use client";
 
-import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
-import { cn } from '@/ascendra-ui/shadcn';
-import { usePathname } from 'next/navigation';
-import { useSideBar } from './side-bar';
+import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
+import { cn } from "@/ascendra-ui/shadcn";
+import { usePathname } from "next/navigation";
+import { useSideBar } from "./side-bar";
 
 type SideBarMenuContextValue = {
   /** The header's title — the flyout repeats it above the menu's items. */
@@ -31,7 +31,7 @@ export function SideBarMenu({
   className,
   children,
   ...props
-}: React.ComponentProps<'div'> & { basePath: string }) {
+}: React.ComponentProps<"div"> & { basePath: string }) {
   const pathname = usePathname();
   const menuRef = useRef<HTMLDivElement>(null);
   const { persistent, railed } = useSideBar();
@@ -55,7 +55,7 @@ export function SideBarMenu({
 
   const context = useMemo(
     () => ({ title, setTitle, anchor, setAnchor, flyoutOpen, openFlyout, closeFlyout }),
-    [title, anchor, flyoutOpen, openFlyout, closeFlyout]
+    [title, anchor, flyoutOpen, openFlyout, closeFlyout],
   );
 
   useEffect(() => {
@@ -65,24 +65,24 @@ export function SideBarMenu({
     const hasActive = pathname.startsWith(basePath);
 
     if (hasActive) {
-      menu.setAttribute('data-open', 'true');
-      menu.setAttribute('data-locked', 'true');
+      menu.setAttribute("data-open", "true");
+      menu.setAttribute("data-locked", "true");
     } else {
-      menu.removeAttribute('data-locked');
+      menu.removeAttribute("data-locked");
       if (!persistent) {
-        menu.setAttribute('data-open', 'false');
+        menu.setAttribute("data-open", "false");
       }
     }
 
     const syncInert = () => {
-      const isOpen = menu.getAttribute('data-open') === 'true';
-      const items = menu.querySelectorAll<HTMLElement>('[data-active]');
+      const isOpen = menu.getAttribute("data-open") === "true";
+      const items = menu.querySelectorAll<HTMLElement>("[data-active]");
 
       items.forEach((item) => {
         if (isOpen) {
-          item.removeAttribute('inert');
+          item.removeAttribute("inert");
         } else {
-          item.setAttribute('inert', '');
+          item.setAttribute("inert", "");
         }
       });
     };
@@ -92,7 +92,7 @@ export function SideBarMenu({
     const observer = new MutationObserver(syncInert);
     observer.observe(menu, {
       attributes: true,
-      attributeFilter: ['data-open'],
+      attributeFilter: ["data-open"],
     });
 
     return () => observer.disconnect();
@@ -104,8 +104,8 @@ export function SideBarMenu({
         data-slot="side-bar-menu"
         ref={menuRef}
         data-open="false"
-        data-flyout={flyoutOpen ? 'open' : undefined}
-        className={cn('group flex flex-col p-0.5', className)}
+        data-flyout={flyoutOpen ? "open" : undefined}
+        className={cn("group flex flex-col p-0.5", className)}
         onMouseEnter={railed ? openFlyout : undefined}
         onMouseLeave={railed ? () => closeFlyout(FLYOUT_CLOSE_DELAY) : undefined}
         {...props}

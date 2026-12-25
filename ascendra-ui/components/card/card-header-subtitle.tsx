@@ -6,11 +6,7 @@ import { useStepperContextSafe } from "@/ascendra-ui/providers/stepper/stepper.h
 
 type CardHeaderSubtitleProps = React.ComponentProps<"p">;
 
-export function CardHeaderSubtitle({
-  className,
-  children,
-  ...props
-}: CardHeaderSubtitleProps) {
+export function CardHeaderSubtitle({ className, children, ...props }: CardHeaderSubtitleProps) {
   const { step, maximized } = useCardContext();
   const stepper = useStepperContextSafe();
 

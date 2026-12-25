@@ -4,20 +4,28 @@ import { useState } from "react";
 import { ComponentPreview } from "../component-preview";
 import { SectionHeader } from "../section-header";
 import { PropsTable } from "../props-table";
-import { Combobox, ComboboxChip, ComboboxChips, ComboboxChipsInput, ComboboxCollection, ComboboxContent, ComboboxEmpty, ComboboxGroup, ComboboxInput, ComboboxItem, ComboboxLabel, ComboboxList, ComboboxSeparator, InputGroupAddon } from "@/ascendra-ui";
+import {
+  Combobox,
+  ComboboxChip,
+  ComboboxChips,
+  ComboboxChipsInput,
+  ComboboxCollection,
+  ComboboxContent,
+  ComboboxEmpty,
+  ComboboxGroup,
+  ComboboxInput,
+  ComboboxItem,
+  ComboboxLabel,
+  ComboboxList,
+  ComboboxSeparator,
+  InputGroupAddon,
+} from "@/ascendra-ui";
 import { Globe, Layers, Rocket, Server, Zap, Search } from "lucide-react";
 import { registry } from "@/lib/registry";
 
 const meta = registry["combobox"];
 
-const frameworks = [
-  "Next.js",
-  "Remix",
-  "Astro",
-  "SvelteKit",
-  "Nuxt",
-  "Angular",
-];
+const frameworks = ["Next.js", "Remix", "Astro", "SvelteKit", "Nuxt", "Angular"];
 
 const groupedItems = [
   { label: "Frontend", items: ["React", "Vue", "Svelte", "Angular"] },
@@ -63,16 +71,10 @@ export function ComboboxDocContent() {
   const [multiCheck, setMultiCheck] = useState<string[]>([]);
   const [multiOpen, setMultiOpen] = useState(false);
   const [filterText, setFilterText] = useState("");
-  const [iconItem, setIconItem] = useState<
-    (typeof frameworksWithMeta)[number] | null
-  >(null);
+  const [iconItem, setIconItem] = useState<(typeof frameworksWithMeta)[number] | null>(null);
   const [inputGroupValue, setInputGroupValue] = useState<string | null>(null);
 
-  const multiInputValue = multiOpen
-    ? filterText
-    : multiCheck.length === 0
-      ? ""
-      : multiCheck.join(", ");
+  const multiInputValue = multiOpen ? filterText : multiCheck.length === 0 ? "" : multiCheck.join(", ");
 
   return (
     <div className="space-y-10">
@@ -94,11 +96,7 @@ const [value, setValue] = useState<string | null>(null);
   </ComboboxContent>
 </Combobox>`}
       >
-        <Combobox
-          items={frameworks}
-          value={single}
-          onValueChange={(v) => setSingle(v as string)}
-        >
+        <Combobox items={frameworks} value={single} onValueChange={(v) => setSingle(v as string)}>
           <ComboboxInput placeholder="Search framework..." />
           <ComboboxContent>
             <ComboboxList>
@@ -121,19 +119,11 @@ const [value, setValue] = useState<string | null>(null);
 
         {/* With clear button */}
         <div className="space-y-3">
-          <h3 className="text-sm font-medium text-foreground">
-            With clear button
-          </h3>
+          <h3 className="text-sm font-medium text-foreground">With clear button</h3>
           <p className="text-xs text-muted-foreground">
-            Set{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              showClear
-            </code>{" "}
-            on{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              ComboboxInput
-            </code>{" "}
-            to show the × button when a value is selected.
+            Set <code className="rounded bg-muted px-1 font-mono text-xs">showClear</code> on{" "}
+            <code className="rounded bg-muted px-1 font-mono text-xs">ComboboxInput</code> to show the × button when a
+            value is selected.
           </p>
           <ComponentPreview
             code={`<Combobox>
@@ -161,23 +151,11 @@ const [value, setValue] = useState<string | null>(null);
 
         {/* Grouped options */}
         <div className="space-y-3">
-          <h3 className="text-sm font-medium text-foreground">
-            Grouped options
-          </h3>
+          <h3 className="text-sm font-medium text-foreground">Grouped options</h3>
           <p className="text-xs text-muted-foreground">
-            Use{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              ComboboxGroup
-            </code>{" "}
-            +{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              ComboboxLabel
-            </code>{" "}
-            and{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              ComboboxSeparator
-            </code>{" "}
-            to organise long lists.
+            Use <code className="rounded bg-muted px-1 font-mono text-xs">ComboboxGroup</code> +{" "}
+            <code className="rounded bg-muted px-1 font-mono text-xs">ComboboxLabel</code> and{" "}
+            <code className="rounded bg-muted px-1 font-mono text-xs">ComboboxSeparator</code> to organise long lists.
           </p>
           <ComponentPreview
             code={`<ComboboxList>
@@ -221,19 +199,11 @@ const [value, setValue] = useState<string | null>(null);
 
         {/* Multi-select chips */}
         <div className="space-y-3">
-          <h3 className="text-sm font-medium text-foreground">
-            Multi-select with chips
-          </h3>
+          <h3 className="text-sm font-medium text-foreground">Multi-select with chips</h3>
           <p className="text-xs text-muted-foreground">
-            Use{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              ComboboxChips
-            </code>{" "}
-            +{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              ComboboxChipsInput
-            </code>{" "}
-            for multi-select with tag chips.
+            Use <code className="rounded bg-muted px-1 font-mono text-xs">ComboboxChips</code> +{" "}
+            <code className="rounded bg-muted px-1 font-mono text-xs">ComboboxChipsInput</code> for multi-select with
+            tag chips.
           </p>
           <ComponentPreview
             align="start"
@@ -257,12 +227,7 @@ const [value, setValue] = useState<string | null>(null);
 </Combobox>`}
           >
             <div className="w-72">
-              <Combobox
-                items={frameworks}
-                multiple
-                value={multi}
-                onValueChange={(v) => setMulti(v as string[])}
-              >
+              <Combobox items={frameworks} multiple value={multi} onValueChange={(v) => setMulti(v as string[])}>
                 <ComboboxChips>
                   {multi.map((v) => (
                     <ComboboxChip key={v}>{v}</ComboboxChip>
@@ -316,8 +281,7 @@ const [value, setValue] = useState<string | null>(null);
         <div className="space-y-3">
           <h3 className="text-sm font-medium text-foreground">Multiple</h3>
           <p className="text-xs text-muted-foreground">
-            Multi-select with checkmarks. Selected values are shown in the input
-            when the popup is closed.
+            Multi-select with checkmarks. Selected values are shown in the input when the popup is closed.
           </p>
           <ComponentPreview
             code={`const [values, setValues] = useState<string[]>([]);
@@ -382,9 +346,7 @@ const inputValue = open ? filter : values.join(", ");
         {/* ComboboxItem with icons + secondary text */}
         <div className="space-y-3">
           <h3 className="text-sm font-medium text-foreground">ComboboxItem</h3>
-          <p className="text-xs text-muted-foreground">
-            Items with a leading icon and secondary description text.
-          </p>
+          <p className="text-xs text-muted-foreground">Items with a leading icon and secondary description text.</p>
           <ComponentPreview
             code={`const frameworks = [
   { value: "nextjs", label: "Next.js", icon: Globe, description: "React framework for production" },
@@ -405,9 +367,7 @@ const inputValue = open ? filter : values.join(", ");
             <Combobox
               items={frameworksWithMeta}
               value={iconItem}
-              onValueChange={(v) =>
-                setIconItem(v as (typeof frameworksWithMeta)[number] | null)
-              }
+              onValueChange={(v) => setIconItem(v as (typeof frameworksWithMeta)[number] | null)}
             >
               <ComboboxInput placeholder="Pick a framework..." />
               <ComboboxContent>
@@ -420,9 +380,7 @@ const inputValue = open ? filter : values.join(", ");
                           <item.icon className="size-4 shrink-0 text-muted-foreground" />
                           <div className="flex flex-col">
                             <span>{item.label}</span>
-                            <span className="text-xs text-muted-foreground">
-                              {item.description}
-                            </span>
+                            <span className="text-xs text-muted-foreground">{item.description}</span>
                           </div>
                         </div>
                       </ComboboxItem>
@@ -438,15 +396,8 @@ const inputValue = open ? filter : values.join(", ");
         <div className="space-y-3">
           <h3 className="text-sm font-medium text-foreground">Input Group</h3>
           <p className="text-xs text-muted-foreground">
-            Compose{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              ComboboxInput
-            </code>{" "}
-            with a leading{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              InputGroupAddon
-            </code>{" "}
-            icon.
+            Compose <code className="rounded bg-muted px-1 font-mono text-xs">ComboboxInput</code> with a leading{" "}
+            <code className="rounded bg-muted px-1 font-mono text-xs">InputGroupAddon</code> icon.
           </p>
           <ComponentPreview
             code={`import { InputGroupAddon } from "@/ascendra-ui";
@@ -461,11 +412,7 @@ import { Search } from "lucide-react";
   ...
 </Combobox>`}
           >
-            <Combobox
-              items={frameworks}
-              value={inputGroupValue}
-              onValueChange={(v) => setInputGroupValue(v as string)}
-            >
+            <Combobox items={frameworks} value={inputGroupValue} onValueChange={(v) => setInputGroupValue(v as string)}>
               <ComboboxInput placeholder="Search framework...">
                 <InputGroupAddon align="inline-start">
                   <Search className="size-4" />
@@ -492,15 +439,8 @@ import { Search } from "lucide-react";
       <div className="space-y-3">
         <h3 className="text-sm font-medium text-foreground">Invalid state</h3>
         <p className="text-xs text-muted-foreground">
-          Pass{" "}
-          <code className="rounded bg-muted px-1 font-mono text-xs">
-            aria-invalid={"{true}"}
-          </code>{" "}
-          on{" "}
-          <code className="rounded bg-muted px-1 font-mono text-xs">
-            ComboboxInput
-          </code>{" "}
-          to apply a destructive outline.
+          Pass <code className="rounded bg-muted px-1 font-mono text-xs">aria-invalid={"{true}"}</code> on{" "}
+          <code className="rounded bg-muted px-1 font-mono text-xs">ComboboxInput</code> to apply a destructive outline.
         </p>
         <ComponentPreview
           code={`<Combobox>

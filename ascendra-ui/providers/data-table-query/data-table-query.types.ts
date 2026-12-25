@@ -1,18 +1,18 @@
-import type { DateRange } from 'react-day-picker';
-import type { DateExpr } from './date-expr';
+import type { DateRange } from "react-day-picker";
+import type { DateExpr } from "./date-expr";
 
 export type FieldType =
-  | 'text'
-  | 'number'
-  | 'select'
-  | 'multiselect'
-  | 'date'
-  | 'daterange'
-  | 'checkbox'
-  | 'radio'
+  | "text"
+  | "number"
+  | "select"
+  | "multiselect"
+  | "date"
+  | "daterange"
+  | "checkbox"
+  | "radio"
   /** Columns to sort by, in priority order, each ascending or descending — a list of sort tokens
    *  (`'amount'`, `'issuedAt:desc'`) ready for the `orderBy` param via `toOrderBy`. Options are the columns. */
-  | 'sort';
+  | "sort";
 
 export interface SelectOption {
   value: string;
@@ -45,7 +45,7 @@ export interface FieldDef {
   mandatory?: boolean;
   /** Shows a gray "Optional" badge next to the description */
   optional?: boolean;
-  span?: 1 | 2 | 'full';
+  span?: 1 | 2 | "full";
   options?: SelectOption[];
   min?: number;
   max?: number;
@@ -70,7 +70,7 @@ export interface FieldDef {
 }
 
 export interface SectionBreak {
-  _type: 'section';
+  _type: "section";
   title: string;
   /** When true, renders a floating pill label on the panel item border */
   showTitle?: boolean;
@@ -79,16 +79,13 @@ export interface SectionBreak {
 export type ParamItem = FieldDef | SectionBreak;
 
 export function isFieldDef(item: ParamItem): item is FieldDef {
-  return !('_type' in item);
+  return !("_type" in item);
 }
 
-export type QueryParamValues = Record<
-  string,
-  string | number | boolean | Date | DateRange | string[] | undefined
->;
+export type QueryParamValues = Record<string, string | number | boolean | Date | DateRange | string[] | undefined>;
 
 /** `trigger` queries are never listed (dropdown or Manage Queries) — they run only via runQuery() or the URL. */
-export type QueryGroup = 'query' | 'user-query' | 'filter' | 'trigger';
+export type QueryGroup = "query" | "user-query" | "filter" | "trigger";
 
 export interface QueryOptions {
   staleTime?: number;
@@ -132,10 +129,7 @@ export type TriggerParamValue =
 export type TriggerParams = Record<string, TriggerParamValue | undefined>;
 
 /** Function that fetches rows for a query, receiving confirmed param values and the requested batch */
-export type QueryFn<T = unknown> = (
-  params: QueryParamValues,
-  batch: number,
-) => Promise<QueryResult<T>>;
+export type QueryFn<T = unknown> = (params: QueryParamValues, batch: number) => Promise<QueryResult<T>>;
 
 /** Map of queryId → fetch function, passed separately from QueryDef for serializability */
 export type QueryFunctionMap<T = unknown> = Record<string, QueryFn<T>>;
@@ -208,7 +202,7 @@ export interface QueryContextValue {
   totalBatchesExact: boolean;
   /** Which button's batch is loading after a next/back step — the previous batch's rows stay showing meanwhile, and
    *  isLoading stays false. Null otherwise, including a cached batch (it shows at once). */
-  batchLoading: 'next' | 'prev' | null;
+  batchLoading: "next" | "prev" | null;
   goNextBatch: () => void;
   goPrevBatch: () => void;
   fieldOptions: FieldOptionsMap;

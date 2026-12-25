@@ -1,15 +1,12 @@
-'use client';
+"use client";
 
-import { useCallback, useEffect, useRef, useState } from 'react';
-import type { Dispatch, SetStateAction } from 'react';
-import { readTablePreferences, writeTablePreferences } from './preferences.storage';
-import type { ColumnDef } from '@/ascendra-ui/providers/data-table/data-table.types';
-import type { ColumnPreferences } from './preferences.types';
+import { useCallback, useEffect, useRef, useState } from "react";
+import type { Dispatch, SetStateAction } from "react";
+import { readTablePreferences, writeTablePreferences } from "./preferences.storage";
+import type { ColumnDef } from "@/ascendra-ui/providers/data-table/data-table.types";
+import type { ColumnPreferences } from "./preferences.types";
 
-function mergeColumnPreferences<T>(
-  base: ColumnDef<T>[],
-  persisted: ColumnPreferences
-): ColumnDef<T>[] {
+function mergeColumnPreferences<T>(base: ColumnDef<T>[], persisted: ColumnPreferences): ColumnDef<T>[] {
   const byKey = new Map(base.map((col) => [String(col.key), col]));
 
   const ordered: ColumnDef<T>[] = [];
@@ -32,7 +29,7 @@ function mergeColumnPreferences<T>(
 
 /** Encodes order + visibility as a single comparable string. */
 function columnSignature<T>(cols: ColumnDef<T>[]): string {
-  return cols.map((c) => `${String(c.key)}:${c.active !== false}`).join(',');
+  return cols.map((c) => `${String(c.key)}:${c.active !== false}`).join(",");
 }
 
 export type UseColumnPersistenceResult = {
@@ -58,7 +55,7 @@ export function useColumnPersistence<T>(
   tableId: string | undefined,
   columns: ColumnDef<T>[],
   setColumns: Dispatch<SetStateAction<ColumnDef<T>[]>>,
-  fallbackColumns: ColumnDef<T>[]
+  fallbackColumns: ColumnDef<T>[],
 ): UseColumnPersistenceResult {
   // Capture fallbackColumns at mount — avoids re-hydrating on every re-render
   // when the parent passes an inline array reference.
@@ -66,9 +63,7 @@ export function useColumnPersistence<T>(
 
   // The signature of what is currently persisted (or the initial fallback when
   // no tableId is provided). This is the baseline for isDirty comparison.
-  const [savedSignature, setSavedSignature] = useState(() =>
-    columnSignature(fallbackColumns)
-  );
+  const [savedSignature, setSavedSignature] = useState(() => columnSignature(fallbackColumns));
 
   // Hydrate from storage after mount (or when tableId changes). Skips
   // setColumns entirely when the merged result doesn't actually differ from
@@ -93,9 +88,7 @@ export function useColumnPersistence<T>(
     writeTablePreferences(tableId, {
       columns: {
         order: columns.map((c) => String(c.key)),
-        visibility: Object.fromEntries(
-          columns.map((c) => [String(c.key), c.active !== false])
-        ),
+        visibility: Object.fromEntries(columns.map((c) => [String(c.key), c.active !== false])),
       },
     });
     setSavedSignature(columnSignature(columns));

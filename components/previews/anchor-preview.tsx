@@ -46,9 +46,7 @@ export function AnchorDocContent() {
 
         <div className="space-y-3">
           <h3 className="text-sm font-medium text-foreground">In Context</h3>
-          <p className="text-xs text-muted-foreground">
-            Common usage inside paragraph text and description labels.
-          </p>
+          <p className="text-xs text-muted-foreground">Common usage inside paragraph text and description labels.</p>
           <ComponentPreview
             align="start"
             code={`<p className="text-sm text-muted-foreground">

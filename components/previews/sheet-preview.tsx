@@ -3,7 +3,20 @@
 import { ComponentPreview } from "../component-preview";
 import { SectionHeader } from "../section-header";
 import { PropsTable } from "../props-table";
-import { Button, Sheet, SheetBody, SheetClose, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetSubFooter, SheetSubHeader, SheetTitle, SheetTrigger } from "@/ascendra-ui";
+import {
+  Button,
+  Sheet,
+  SheetBody,
+  SheetClose,
+  SheetContent,
+  SheetDescription,
+  SheetFooter,
+  SheetHeader,
+  SheetSubFooter,
+  SheetSubHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/ascendra-ui";
 import { registry } from "@/lib/registry";
 
 const meta = registry["sheet"];
@@ -45,15 +58,11 @@ export function SheetDocContent() {
           <SheetContent>
             <SheetHeader>
               <SheetTitle>Add Parent</SheetTitle>
-              <SheetDescription>
-                Fill in the details to create a new parent record.
-              </SheetDescription>
+              <SheetDescription>Fill in the details to create a new parent record.</SheetDescription>
             </SheetHeader>
             <SheetSubHeader>this is sub header</SheetSubHeader>
             <SheetBody>
-              <p className="text-muted-foreground text-sm">
-                Form fields go here.
-              </p>
+              <p className="text-muted-foreground text-sm">Form fields go here.</p>
             </SheetBody>
             <SheetSubFooter>this is sub footer</SheetSubFooter>
             <SheetFooter>
@@ -71,9 +80,7 @@ export function SheetDocContent() {
 
         <div className="space-y-3">
           <h3 className="text-foreground text-sm font-medium">Sides</h3>
-          <p className="text-muted-foreground text-xs">
-            The sheet can open from any edge of the screen.
-          </p>
+          <p className="text-muted-foreground text-xs">The sheet can open from any edge of the screen.</p>
           <ComponentPreview
             code={`<Sheet>
   <SheetTrigger asChild>
@@ -114,9 +121,7 @@ export function SheetDocContent() {
                   <SheetTitle>Right Sheet</SheetTitle>
                 </SheetHeader>
                 <SheetBody>
-                  <p className="text-muted-foreground text-sm">
-                    Slides in from the right.
-                  </p>
+                  <p className="text-muted-foreground text-sm">Slides in from the right.</p>
                 </SheetBody>
               </SheetContent>
             </Sheet>
@@ -129,9 +134,7 @@ export function SheetDocContent() {
                   <SheetTitle>Left Sheet</SheetTitle>
                 </SheetHeader>
                 <SheetBody>
-                  <p className="text-muted-foreground text-sm">
-                    Slides in from the left.
-                  </p>
+                  <p className="text-muted-foreground text-sm">Slides in from the left.</p>
                 </SheetBody>
               </SheetContent>
             </Sheet>
@@ -144,9 +147,7 @@ export function SheetDocContent() {
                   <SheetTitle>Bottom Sheet</SheetTitle>
                 </SheetHeader>
                 <SheetBody>
-                  <p className="text-muted-foreground text-sm">
-                    Slides up from the bottom.
-                  </p>
+                  <p className="text-muted-foreground text-sm">Slides up from the bottom.</p>
                 </SheetBody>
               </SheetContent>
             </Sheet>

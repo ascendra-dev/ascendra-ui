@@ -1,12 +1,33 @@
 "use client";
 
-import { BackLink, Card, CardHeader, CardHeaderSubtitle, CardHeaderTitle, CardPanel, DashboardContent, KpiLabel, KpiTile, KpiTrend, KpiValue, PageHeader, PageHeaderAction, PageHeaderGroup, PageSubtitle, PageTitle, SimpleBadge, Table, TableBody, TableCell, TableHead, TableHeader, TableHeaderRow, TableRow, TableWrapper } from "@/ascendra-ui";
 import {
-  ChartContainer,
-  ChartTooltip,
-  ChartTooltipContent,
-  type ChartConfig,
-} from "@/ascendra-ui/shadcn";
+  BackLink,
+  Card,
+  CardHeader,
+  CardHeaderSubtitle,
+  CardHeaderTitle,
+  CardPanel,
+  DashboardContent,
+  KpiLabel,
+  KpiTile,
+  KpiTrend,
+  KpiValue,
+  PageHeader,
+  PageHeaderAction,
+  PageHeaderGroup,
+  PageSubtitle,
+  PageTitle,
+  SimpleBadge,
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableHeaderRow,
+  TableRow,
+  TableWrapper,
+} from "@/ascendra-ui";
+import { ChartContainer, ChartTooltip, ChartTooltipContent, type ChartConfig } from "@/ascendra-ui/shadcn";
 import { ChartSeriesLegend } from "@/components/charts/chart-series-legend";
 import { makeTooltipFormatter } from "@/components/charts/make-tooltip-formatter";
 import { useState } from "react";
@@ -28,10 +49,10 @@ import {
 // ─── KPIs ─────────────────────────────────────────────────────────────────────
 
 const kpis = [
-  { label: "On-time Delivery",      value: "94.2%",   delta: "+1.8 pts", up: true  },
-  { label: "Inventory Fill Rate",   value: "97.1%",   delta: "+0.4 pts", up: true  },
-  { label: "Inventory Turns",       value: "8.3×",    delta: "+0.6×",    up: true  },
-  { label: "Avg. Lead Time",        value: "4.8 days", delta: "−0.5d",   up: true  },
+  { label: "On-time Delivery", value: "94.2%", delta: "+1.8 pts", up: true },
+  { label: "Inventory Fill Rate", value: "97.1%", delta: "+0.4 pts", up: true },
+  { label: "Inventory Turns", value: "8.3×", delta: "+0.6×", up: true },
+  { label: "Avg. Lead Time", value: "4.8 days", delta: "−0.5d", up: true },
 ] as const;
 
 // ─── Inventory Flow (Composed: grouped bar + area) ────────────────────────────
@@ -52,71 +73,135 @@ const inventoryFlowData = [
 ];
 
 const inventoryFlowConfig: ChartConfig = {
-  received:   { label: "Received",   color: "var(--chart-2)" },
+  received: { label: "Received", color: "var(--chart-2)" },
   dispatched: { label: "Dispatched", color: "var(--chart-1)" },
-  balance:    { label: "Balance",    color: "var(--chart-3)" },
+  balance: { label: "Balance", color: "var(--chart-3)" },
 };
 
 // ─── Shipments by Region ──────────────────────────────────────────────────────
 
 const shipmentsData = [
-  { region: "North",         current: 1840, prior: 1620 },
-  { region: "South",         current: 2160, prior: 1980 },
-  { region: "East",          current: 1720, prior: 1580 },
-  { region: "West",          current: 1480, prior: 1340 },
-  { region: "International", current: 980,  prior: 820  },
+  { region: "North", current: 1840, prior: 1620 },
+  { region: "South", current: 2160, prior: 1980 },
+  { region: "East", current: 1720, prior: 1580 },
+  { region: "West", current: 1480, prior: 1340 },
+  { region: "International", current: 980, prior: 820 },
 ];
 
 const shipmentsConfig: ChartConfig = {
-  current: { label: "This Month",  color: "var(--chart-1)" },
-  prior:   { label: "Prior Month", color: "var(--chart-2)" },
+  current: { label: "This Month", color: "var(--chart-1)" },
+  prior: { label: "Prior Month", color: "var(--chart-2)" },
 };
 
 // ─── Supplier Spend Share (Treemap) ───────────────────────────────────────────
 
 const supplierSpendData = [
-  { name: "GlobalParts Co",   value: 2840000, fill: "var(--chart-1)" },
-  { name: "FastLogix",        value: 2180000, fill: "var(--chart-2)" },
-  { name: "MegaSupply",       value: 1960000, fill: "var(--chart-3)" },
-  { name: "TechComponents",   value: 1640000, fill: "var(--chart-4)" },
-  { name: "PrimeMaterials",   value: 1380000, fill: "var(--chart-1)" },
-  { name: "QuickShip",        value: 1120000, fill: "var(--chart-2)" },
-  { name: "Apex Industries",  value: 980000,  fill: "var(--chart-3)" },
-  { name: "NordicSupplies",   value: 820000,  fill: "var(--chart-4)" },
-  { name: "SouthernGoods",    value: 740000,  fill: "var(--chart-1)" },
-  { name: "EastProcure",      value: 620000,  fill: "var(--chart-2)" },
-  { name: "FlexiSource",      value: 480000,  fill: "var(--chart-3)" },
-  { name: "UniVendor",        value: 340000,  fill: "var(--chart-4)" },
+  { name: "GlobalParts Co", value: 2840000, fill: "var(--chart-1)" },
+  { name: "FastLogix", value: 2180000, fill: "var(--chart-2)" },
+  { name: "MegaSupply", value: 1960000, fill: "var(--chart-3)" },
+  { name: "TechComponents", value: 1640000, fill: "var(--chart-4)" },
+  { name: "PrimeMaterials", value: 1380000, fill: "var(--chart-1)" },
+  { name: "QuickShip", value: 1120000, fill: "var(--chart-2)" },
+  { name: "Apex Industries", value: 980000, fill: "var(--chart-3)" },
+  { name: "NordicSupplies", value: 820000, fill: "var(--chart-4)" },
+  { name: "SouthernGoods", value: 740000, fill: "var(--chart-1)" },
+  { name: "EastProcure", value: 620000, fill: "var(--chart-2)" },
+  { name: "FlexiSource", value: 480000, fill: "var(--chart-3)" },
+  { name: "UniVendor", value: 340000, fill: "var(--chart-4)" },
 ];
 
 // ─── Supplier Scorecard (Radar) ───────────────────────────────────────────────
 
 const scorecardData = [
-  { metric: "Price",         globalparts: 78, fastlogix: 85, megasupply: 72 },
-  { metric: "Quality",       globalparts: 92, fastlogix: 88, megasupply: 94 },
-  { metric: "Lead Time",     globalparts: 84, fastlogix: 91, megasupply: 76 },
-  { metric: "Reliability",   globalparts: 88, fastlogix: 82, megasupply: 90 },
-  { metric: "Flexibility",   globalparts: 74, fastlogix: 88, megasupply: 68 },
+  { metric: "Price", globalparts: 78, fastlogix: 85, megasupply: 72 },
+  { metric: "Quality", globalparts: 92, fastlogix: 88, megasupply: 94 },
+  { metric: "Lead Time", globalparts: 84, fastlogix: 91, megasupply: 76 },
+  { metric: "Reliability", globalparts: 88, fastlogix: 82, megasupply: 90 },
+  { metric: "Flexibility", globalparts: 74, fastlogix: 88, megasupply: 68 },
   { metric: "Communication", globalparts: 90, fastlogix: 76, megasupply: 86 },
 ];
 
 const scorecardConfig: ChartConfig = {
   globalparts: { label: "GlobalParts Co", color: "var(--chart-1)" },
-  fastlogix:   { label: "FastLogix",      color: "var(--chart-2)" },
-  megasupply:  { label: "MegaSupply",     color: "var(--chart-3)" },
+  fastlogix: { label: "FastLogix", color: "var(--chart-2)" },
+  megasupply: { label: "MegaSupply", color: "var(--chart-3)" },
 };
 
 // ─── Open Orders ──────────────────────────────────────────────────────────────
 
 const openOrders = [
-  { po: "PO-8841", supplier: "GlobalParts Co",  items: 240, value: 128400, ordered: "May 18", expected: "Jun 4",  status: "In Transit"  },
-  { po: "PO-8840", supplier: "FastLogix",        items: 84,  value: 42600,  ordered: "May 20", expected: "Jun 2",  status: "In Transit"  },
-  { po: "PO-8839", supplier: "TechComponents",   items: 56,  value: 84200,  ordered: "May 15", expected: "Jun 8",  status: "Processing"  },
-  { po: "PO-8838", supplier: "MegaSupply",        items: 380, value: 61800,  ordered: "May 12", expected: "May 30", status: "Delayed"     },
-  { po: "PO-8837", supplier: "PrimeMaterials",    items: 120, value: 36400,  ordered: "May 22", expected: "Jun 10", status: "Confirmed"   },
-  { po: "PO-8836", supplier: "QuickShip",         items: 28,  value: 18200,  ordered: "May 24", expected: "Jun 1",  status: "Confirmed"   },
-  { po: "PO-8835", supplier: "Apex Industries",   items: 64,  value: 54800,  ordered: "May 10", expected: "May 28", status: "Delayed"     },
-  { po: "PO-8834", supplier: "NordicSupplies",    items: 192, value: 29600,  ordered: "May 26", expected: "Jun 14", status: "Confirmed"   },
+  {
+    po: "PO-8841",
+    supplier: "GlobalParts Co",
+    items: 240,
+    value: 128400,
+    ordered: "May 18",
+    expected: "Jun 4",
+    status: "In Transit",
+  },
+  {
+    po: "PO-8840",
+    supplier: "FastLogix",
+    items: 84,
+    value: 42600,
+    ordered: "May 20",
+    expected: "Jun 2",
+    status: "In Transit",
+  },
+  {
+    po: "PO-8839",
+    supplier: "TechComponents",
+    items: 56,
+    value: 84200,
+    ordered: "May 15",
+    expected: "Jun 8",
+    status: "Processing",
+  },
+  {
+    po: "PO-8838",
+    supplier: "MegaSupply",
+    items: 380,
+    value: 61800,
+    ordered: "May 12",
+    expected: "May 30",
+    status: "Delayed",
+  },
+  {
+    po: "PO-8837",
+    supplier: "PrimeMaterials",
+    items: 120,
+    value: 36400,
+    ordered: "May 22",
+    expected: "Jun 10",
+    status: "Confirmed",
+  },
+  {
+    po: "PO-8836",
+    supplier: "QuickShip",
+    items: 28,
+    value: 18200,
+    ordered: "May 24",
+    expected: "Jun 1",
+    status: "Confirmed",
+  },
+  {
+    po: "PO-8835",
+    supplier: "Apex Industries",
+    items: 64,
+    value: 54800,
+    ordered: "May 10",
+    expected: "May 28",
+    status: "Delayed",
+  },
+  {
+    po: "PO-8834",
+    supplier: "NordicSupplies",
+    items: 192,
+    value: 29600,
+    ordered: "May 26",
+    expected: "Jun 14",
+    status: "Confirmed",
+  },
 ];
 
 // ─── Treemap cell renderer ────────────────────────────────────────────────────
@@ -138,9 +223,14 @@ function SpendCell(props: SpendCellProps) {
   return (
     <g>
       <rect
-        x={x} y={y} width={width} height={height}
-        fill={fill} fillOpacity={0.82}
-        stroke="var(--background)" strokeWidth={2}
+        x={x}
+        y={y}
+        width={width}
+        height={height}
+        fill={fill}
+        fillOpacity={0.82}
+        stroke="var(--background)"
+        strokeWidth={2}
         rx={4}
       />
       {width > 60 && height > 26 && (
@@ -172,8 +262,8 @@ export default function SupplyChainPage() {
         <PageHeaderGroup>
           <PageTitle>Supply Chain</PageTitle>
           <PageSubtitle>
-            Inventory flow, supplier performance, shipment visibility, and open
-            orders — the ops view for a multi-region distribution network.
+            Inventory flow, supplier performance, shipment visibility, and open orders — the ops view for a multi-region
+            distribution network.
           </PageSubtitle>
         </PageHeaderGroup>
         <PageHeaderAction className="w-fit">
@@ -193,9 +283,7 @@ export default function SupplyChainPage() {
                   <KpiLabel>{kpi.label}</KpiLabel>
                   <div className="mt-auto flex flex-col items-start gap-1 pt-4 lg:flex-row lg:flex-wrap lg:items-center lg:justify-between lg:gap-2">
                     <KpiValue>{kpi.value}</KpiValue>
-                    <KpiTrend direction={kpi.up ? "up" : "down"}>
-                      {kpi.delta}
-                    </KpiTrend>
+                    <KpiTrend direction={kpi.up ? "up" : "down"}>{kpi.delta}</KpiTrend>
                   </div>
                 </KpiTile>
               </CardPanel>
@@ -212,18 +300,9 @@ export default function SupplyChainPage() {
                 <div className="p-5">
                   <p className="mb-4 text-sm font-medium">Inventory Flow</p>
                   <ChartContainer config={inventoryFlowConfig} className="h-64 w-full">
-                    <ComposedChart
-                      data={inventoryFlowData}
-                      margin={{ top: 4, right: 36, left: 0, bottom: 0 }}
-                    >
+                    <ComposedChart data={inventoryFlowData} margin={{ top: 4, right: 36, left: 0, bottom: 0 }}>
                       <CartesianGrid vertical={false} stroke="var(--border)" strokeOpacity={0.6} strokeWidth={0.5} />
-                      <XAxis
-                        dataKey="month"
-                        tickLine={false}
-                        axisLine={false}
-                        tick={{ fontSize: 11 }}
-                        dy={6}
-                      />
+                      <XAxis dataKey="month" tickLine={false} axisLine={false} tick={{ fontSize: 11 }} dy={6} />
                       <YAxis
                         yAxisId="left"
                         tickLine={false}
@@ -244,10 +323,7 @@ export default function SupplyChainPage() {
                       <ChartTooltip
                         content={
                           <ChartTooltipContent
-                            formatter={makeTooltipFormatter(
-                              inventoryFlowConfig,
-                              (v) => v.toLocaleString(),
-                            )}
+                            formatter={makeTooltipFormatter(inventoryFlowConfig, (v) => v.toLocaleString())}
                           />
                         }
                       />
@@ -298,18 +374,9 @@ export default function SupplyChainPage() {
                   <p className="mb-4 text-sm font-medium">Shipments by Region</p>
                   <div className="flex-1 min-h-0">
                     <ChartContainer config={shipmentsConfig} className="h-full w-full">
-                      <BarChart
-                        data={shipmentsData}
-                        margin={{ top: 4, right: 8, left: 0, bottom: 0 }}
-                      >
+                      <BarChart data={shipmentsData} margin={{ top: 4, right: 8, left: 0, bottom: 0 }}>
                         <CartesianGrid vertical={false} stroke="var(--border)" strokeOpacity={0.6} strokeWidth={0.5} />
-                        <XAxis
-                          dataKey="region"
-                          tickLine={false}
-                          axisLine={false}
-                          tick={{ fontSize: 11 }}
-                          dy={6}
-                        />
+                        <XAxis dataKey="region" tickLine={false} axisLine={false} tick={{ fontSize: 11 }} dy={6} />
                         <YAxis
                           tickLine={false}
                           axisLine={false}
@@ -320,10 +387,7 @@ export default function SupplyChainPage() {
                         <ChartTooltip
                           content={
                             <ChartTooltipContent
-                              formatter={makeTooltipFormatter(
-                                shipmentsConfig,
-                                (v) => v.toLocaleString(),
-                              )}
+                              formatter={makeTooltipFormatter(shipmentsConfig, (v) => v.toLocaleString())}
                             />
                           }
                         />
@@ -362,18 +426,12 @@ export default function SupplyChainPage() {
             <Card className="h-full">
               <CardHeader>
                 <CardHeaderTitle>Supplier Spend Share</CardHeaderTitle>
-                <CardHeaderSubtitle>
-                  Annual procurement spend · 12 suppliers · trailing 12 months
-                </CardHeaderSubtitle>
+                <CardHeaderSubtitle>Annual procurement spend · 12 suppliers · trailing 12 months</CardHeaderSubtitle>
               </CardHeader>
               <CardPanel>
                 <div className="p-5">
                   <ChartContainer config={{}} className="h-64 w-full">
-                    <Treemap
-                      data={supplierSpendData}
-                      dataKey="value"
-                      content={<SpendCell />}
-                    >
+                    <Treemap data={supplierSpendData} dataKey="value" content={<SpendCell />}>
                       <ChartTooltip
                         content={({ active, payload }) => {
                           if (!active || !payload?.length) return null;
@@ -409,24 +467,12 @@ export default function SupplyChainPage() {
                   <p className="mb-4 text-sm font-medium">Supplier Scorecard</p>
                   <div className="flex-1 min-h-0">
                     <ChartContainer config={scorecardConfig} className="h-64 w-full">
-                      <RadarChart
-                        data={scorecardData}
-                        margin={{ top: 8, right: 24, left: 24, bottom: 8 }}
-                      >
+                      <RadarChart data={scorecardData} margin={{ top: 8, right: 24, left: 24, bottom: 8 }}>
                         <PolarGrid stroke="var(--border)" strokeOpacity={0.5} />
-                        <PolarAngleAxis
-                          dataKey="metric"
-                          tick={{ fontSize: 11 }}
-                          tickLine={false}
-                        />
+                        <PolarAngleAxis dataKey="metric" tick={{ fontSize: 11 }} tickLine={false} />
                         <ChartTooltip
                           content={
-                            <ChartTooltipContent
-                              formatter={makeTooltipFormatter(
-                                scorecardConfig,
-                                (v) => `${v}/100`,
-                              )}
-                            />
+                            <ChartTooltipContent formatter={makeTooltipFormatter(scorecardConfig, (v) => `${v}/100`)} />
                           }
                         />
                         <Radar
@@ -471,9 +517,7 @@ export default function SupplyChainPage() {
           <div className="col-span-12 md:col-span-8">
             <CardHeader>
               <CardHeaderTitle>Open Orders</CardHeaderTitle>
-              <CardHeaderSubtitle>
-                Active purchase orders · sorted by expected delivery
-              </CardHeaderSubtitle>
+              <CardHeaderSubtitle>Active purchase orders · sorted by expected delivery</CardHeaderSubtitle>
             </CardHeader>
             <TableWrapper>
               <Table scrollable horizontal visibleRows={5}>
@@ -494,9 +538,7 @@ export default function SupplyChainPage() {
                       <TableCell className="font-mono text-xs">{row.po}</TableCell>
                       <TableCell className="font-medium">{row.supplier}</TableCell>
                       <TableCell className="text-right tabular-nums">{row.items}</TableCell>
-                      <TableCell className="text-right font-mono tabular-nums">
-                        ${row.value.toLocaleString()}
-                      </TableCell>
+                      <TableCell className="text-right font-mono tabular-nums">${row.value.toLocaleString()}</TableCell>
                       <TableCell className="text-muted-foreground">{row.ordered}</TableCell>
                       <TableCell className="text-muted-foreground">{row.expected}</TableCell>
                       <TableCell>

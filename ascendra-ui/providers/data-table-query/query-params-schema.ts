@@ -14,9 +14,7 @@ function afterMessage(label: string, max: Date) {
   return `${label} can't be after ${format(max, "MMM d, yyyy")}`;
 }
 
-export function buildZodSchema(
-  fields: FieldDef[],
-): z.ZodObject<Record<string, z.ZodTypeAny>> {
+export function buildZodSchema(fields: FieldDef[]): z.ZodObject<Record<string, z.ZodTypeAny>> {
   const shape: Record<string, z.ZodTypeAny> = {};
 
   for (const field of fields) {
@@ -26,19 +24,11 @@ export function buildZodSchema(
       case "text": {
         // The required check comes first, so an empty required field says "is required"
         // rather than failing a length or pattern rule.
-        let s = field.required
-          ? z.string().min(1, `${field.label} is required`)
-          : z.string();
+        let s = field.required ? z.string().min(1, `${field.label} is required`) : z.string();
         if (field.minLength != null)
-          s = s.min(
-            field.minLength,
-            `${field.label} must be at least ${field.minLength} characters`,
-          );
+          s = s.min(field.minLength, `${field.label} must be at least ${field.minLength} characters`);
         if (field.maxLength != null)
-          s = s.max(
-            field.maxLength,
-            `${field.label} cannot exceed ${field.maxLength} characters`,
-          );
+          s = s.max(field.maxLength, `${field.label} cannot exceed ${field.maxLength} characters`);
         if (field.pattern != null)
           s = s.regex(
             new RegExp(`^(?:${field.pattern})$`),
@@ -50,37 +40,28 @@ export function buildZodSchema(
       }
       case "number": {
         let s = z.coerce.number({ error: "Must be a valid number" });
-        if (field.min != null)
-          s = s.min(field.min, `Must be at least ${field.min}`);
-        if (field.max != null)
-          s = s.max(field.max, `Cannot exceed ${field.max}`);
+        if (field.min != null) s = s.min(field.min, `Must be at least ${field.min}`);
+        if (field.max != null) s = s.max(field.max, `Cannot exceed ${field.max}`);
         schema = field.required ? s : s.optional();
         break;
       }
       case "select":
       case "radio": {
         const s = z.string();
-        schema = field.required
-          ? s.min(1, `${field.label} is required`)
-          : s.optional();
+        schema = field.required ? s.min(1, `${field.label} is required`) : s.optional();
         break;
       }
       case "multiselect": {
         let s = z.array(z.string());
         if (field.required) s = s.min(1, `Select at least one ${field.label}`);
-        if (field.maxItems != null)
-          s = s.max(
-            field.maxItems,
-            `Select at most ${field.maxItems} ${field.label}`,
-          );
+        if (field.maxItems != null) s = s.max(field.maxItems, `Select at most ${field.maxItems} ${field.label}`);
         schema = field.required ? s : s.optional();
         break;
       }
       case "sort": {
         let s = z.array(z.string());
         if (field.required) s = s.min(1, `Select at least one ${field.label || "column"} to sort by`);
-        if (field.maxItems != null)
-          s = s.max(field.maxItems, `Sort by at most ${field.maxItems} columns`);
+        if (field.maxItems != null) s = s.max(field.maxItems, `Sort by at most ${field.maxItems} columns`);
         // Options aren't checked here — fieldOptions can replace them, and the form drops a column they no
         // longer include. A token must still be well formed, and a column can't be sorted on twice.
         const tokens = s.superRefine((value, ctx) => {
@@ -99,10 +80,7 @@ export function buildZodSchema(
       case "date": {
         const { min, max } = resolveDateBounds(field);
         let s = z.date({
-          error: (issue) =>
-            issue.input === undefined
-              ? `${field.label} is required`
-              : "Select a valid date",
+          error: (issue) => (issue.input === undefined ? `${field.label} is required` : "Select a valid date"),
         });
         if (min) s = s.min(min, beforeMessage(field.label, min));
         if (max) s = s.max(endOfDay(max), afterMessage(field.label, max));
@@ -115,26 +93,14 @@ export function buildZodSchema(
         const { min, max } = resolveDateBounds(field);
         // Every range rule reports on the field itself (not on from/to), where the hint shows it.
         const range = z
-          .object(
-            { from: z.date(), to: z.date().optional() },
-            { error: `${field.label} is required` },
-          )
+          .object({ from: z.date(), to: z.date().optional() }, { error: `${field.label} is required` })
           .superRefine(({ from, to }, ctx) => {
-            const fail = (message: string) =>
-              ctx.addIssue({ code: "custom", message });
-            if (field.required && !to)
-              return fail(`${field.label} needs an end date`);
+            const fail = (message: string) => ctx.addIssue({ code: "custom", message });
+            if (field.required && !to) return fail(`${field.label} needs an end date`);
             if (min && from < min) return fail(beforeMessage(field.label, min));
-            if (max && (to ?? from) > endOfDay(max))
-              return fail(afterMessage(field.label, max));
-            if (
-              field.maxRangeDays &&
-              to &&
-              differenceInCalendarDays(to, from) + 1 > field.maxRangeDays
-            )
-              fail(
-                `${field.label} can span at most ${field.maxRangeDays} days`,
-              );
+            if (max && (to ?? from) > endOfDay(max)) return fail(afterMessage(field.label, max));
+            if (field.maxRangeDays && to && differenceInCalendarDays(to, from) + 1 > field.maxRangeDays)
+              fail(`${field.label} can span at most ${field.maxRangeDays} days`);
           });
         schema = z.preprocess(
           (value) => ((value as DateRange | undefined)?.from ? value : undefined),
@@ -175,8 +141,7 @@ export function buildDefaultValues(fields: FieldDef[]): Record<string, unknown> 
         defaults[field.name] = typeof value === "number" ? value : undefined;
         break;
       case "date":
-        defaults[field.name] =
-          typeof value === "string" ? resolveDateExpr(value) : undefined;
+        defaults[field.name] = typeof value === "string" ? resolveDateExpr(value) : undefined;
         break;
       case "daterange":
         defaults[field.name] =

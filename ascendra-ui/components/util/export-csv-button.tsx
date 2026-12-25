@@ -1,15 +1,11 @@
-'use client';
+"use client";
 
-import { Button } from '@/ascendra-ui/components/ui/button';
-import {
-  downloadCsv,
-  type DownloadCsvOptions,
-} from '@/ascendra-ui/utils/common.util';
-import { LuDownload } from 'react-icons/lu';
+import { Button } from "@/ascendra-ui/components/ui/button";
+import { downloadCsv, type DownloadCsvOptions } from "@/ascendra-ui/utils/common.util";
+import { LuDownload } from "react-icons/lu";
 
 export interface ExportCsvButtonProps<T extends object>
-  extends DownloadCsvOptions<T>,
-    Omit<React.ComponentProps<typeof Button>, 'onClick' | 'children'> {
+  extends DownloadCsvOptions<T>, Omit<React.ComponentProps<typeof Button>, "onClick" | "children"> {
   /** Rows to export as CSV. */
   data: T[];
   /** Button label. Ignored (used as the accessible name instead) when iconOnly is true. Default "Export CSV". */
@@ -28,10 +24,10 @@ export function ExportCsvButton<T extends object>({
   data,
   exclude,
   filename,
-  title = 'Export CSV',
+  title = "Export CSV",
   iconOnly = false,
   icon = <LuDownload className="size-3.5" />,
-  variant = 'secondary',
+  variant = "secondary",
   ...props
 }: ExportCsvButtonProps<T>) {
   return (

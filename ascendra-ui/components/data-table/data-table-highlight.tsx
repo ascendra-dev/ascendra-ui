@@ -1,9 +1,9 @@
-'use client';
+"use client";
 
-import { useDataTableSearch } from '@/ascendra-ui/providers/data-table/data-table.provider';
+import { useDataTableSearch } from "@/ascendra-ui/providers/data-table/data-table.provider";
 
 function escapeRegex(s: string) {
-  return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
 interface DataTableHighlightProps {
@@ -12,7 +12,7 @@ interface DataTableHighlightProps {
   itemKey: PropertyKey;
 }
 
-const markClass = 'bg-yellow-200/50 text-inherit dark:bg-yellow-400/30';
+const markClass = "bg-yellow-200/50 text-inherit dark:bg-yellow-400/30";
 
 export function DataTableHighlight({ text, item, itemKey }: DataTableHighlightProps) {
   const { searchTerm, getRanges } = useDataTableSearch();
@@ -32,10 +32,12 @@ export function DataTableHighlight({ text, item, itemKey }: DataTableHighlightPr
       <>
         {parts.map((p, i) =>
           p.highlight ? (
-            <mark key={i} className={markClass}>{p.text}</mark>
+            <mark key={i} className={markClass}>
+              {p.text}
+            </mark>
           ) : (
             p.text
-          )
+          ),
         )}
       </>
     );
@@ -48,17 +50,19 @@ export function DataTableHighlight({ text, item, itemKey }: DataTableHighlightPr
   const words = searchTerm.trim().toLowerCase().split(/\s+/).filter(Boolean);
   if (!words.length) return <>{text}</>;
 
-  const regex = new RegExp(`(${words.map(escapeRegex).join('|')})`, 'i');
+  const regex = new RegExp(`(${words.map(escapeRegex).join("|")})`, "i");
   const parts = text.split(regex);
 
   return (
     <>
       {parts.map((part, i) =>
         i % 2 === 1 ? (
-          <mark key={i} className={markClass}>{part}</mark>
+          <mark key={i} className={markClass}>
+            {part}
+          </mark>
         ) : (
           part
-        )
+        ),
       )}
     </>
   );

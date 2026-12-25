@@ -1,9 +1,9 @@
-'use client';
+"use client";
 
-import { cn } from '@/ascendra-ui/shadcn';
-import { useTabs } from '@/ascendra-ui/providers/tabs/tabs.provider';
-import Link from 'next/link';
-import { BubbleBadge } from '../common-ui/bubble-badge';
+import { cn } from "@/ascendra-ui/shadcn";
+import { useTabs } from "@/ascendra-ui/providers/tabs/tabs.provider";
+import Link from "next/link";
+import { BubbleBadge } from "../common-ui/bubble-badge";
 
 export function TabTrigger({
   value,
@@ -11,7 +11,7 @@ export function TabTrigger({
   dirty,
   className,
   children,
-}: React.ComponentProps<'button'> & {
+}: React.ComponentProps<"button"> & {
   value: string;
   disabled?: boolean;
   dirty?: boolean;
@@ -27,13 +27,13 @@ export function TabTrigger({
   return (
     <div data-slot="tab-trigger" className="pl-0.5">
       <Link
-        href={'#'}
+        href={"#"}
         inert={disabled}
         className={cn(
-          'focus-visible:outline-primary inline-flex h-6 items-center rounded-[0.375rem] px-2 text-nowrap transition-colors focus-visible:outline-2',
-          isActive ? 'text-(--active-text) cursor-default' : 'text-muted-foreground hover:text-foreground',
-          disabled ? 'pointer-events-none cursor-not-allowed opacity-50' : '',
-          className
+          "focus-visible:outline-primary inline-flex h-6 items-center rounded-[0.375rem] px-2 text-nowrap transition-colors focus-visible:outline-2",
+          isActive ? "text-(--active-text) cursor-default" : "text-muted-foreground hover:text-foreground",
+          disabled ? "pointer-events-none cursor-not-allowed opacity-50" : "",
+          className,
         )}
         onClick={(e) => {
           e.preventDefault();
@@ -42,9 +42,9 @@ export function TabTrigger({
       >
         <span
           className={cn(
-            'relative',
+            "relative",
             isActive &&
-              "after:absolute after:-bottom-2 after:left-0 after:h-px after:w-full after:bg-(--active-indicator) after:content-['']"
+              "after:absolute after:-bottom-2 after:left-0 after:h-px after:w-full after:bg-(--active-indicator) after:content-['']",
           )}
         >
           <div className="flex items-baseline gap-1.5">

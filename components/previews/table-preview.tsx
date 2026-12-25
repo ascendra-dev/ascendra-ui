@@ -6,7 +6,25 @@ import { CodeBlock } from "../code-block";
 import { SectionHeader } from "../section-header";
 import { PropsTable } from "../props-table";
 import { cn } from "@/ascendra-ui/shadcn";
-import { type AccentColor, type BgStyle, type BgTo, type BorderSide, type BorderStroke, EmptyBody, SimpleBadge, Table, TableBody, TableCell, TableHead, TableHeader, TableHeaderRow, TableRow, TableRowLink, TableWrapper, WithTooltip } from "@/ascendra-ui";
+import {
+  type AccentColor,
+  type BgStyle,
+  type BgTo,
+  type BorderSide,
+  type BorderStroke,
+  EmptyBody,
+  SimpleBadge,
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableHeaderRow,
+  TableRow,
+  TableRowLink,
+  TableWrapper,
+  WithTooltip,
+} from "@/ascendra-ui";
 
 // ─── Shared sample rows ──────────────────────────────────────────────────────
 
@@ -65,9 +83,7 @@ function SampleHeaders() {
 
 // ─── Playground ──────────────────────────────────────────────────────────────
 
-const ACCENT_COLORS: AccentColor[] = [
-  "orange", "blue", "amber", "teal", "indigo", "purple", "red", "slate",
-];
+const ACCENT_COLORS: AccentColor[] = ["orange", "blue", "amber", "teal", "indigo", "purple", "red", "slate"];
 const COLOR_SWATCH: Record<AccentColor, string> = {
   orange: "bg-orange-500",
   blue: "bg-blue-500",
@@ -81,7 +97,11 @@ const COLOR_SWATCH: Record<AccentColor, string> = {
 
 const BORDER_SIDES: BorderSide[] = ["t", "l", "r", "b", "all"];
 const BORDER_SIDE_LABEL: Record<BorderSide, string> = {
-  t: "Top", l: "Left", r: "Right", b: "Bottom", all: "All",
+  t: "Top",
+  l: "Left",
+  r: "Right",
+  b: "Bottom",
+  all: "All",
 };
 const BORDER_STROKES: BorderStroke[] = [1, 2, 3];
 const BG_STYLES: BgStyle[] = ["linear", "radial", "conic", "solid"];
@@ -90,8 +110,16 @@ const BG_TOS: BgTo[] = ["transparent", "white", "black", ...ACCENT_COLORS];
 type BorderState = { enabled: boolean; side: BorderSide; stroke: BorderStroke; color: AccentColor };
 type BgState = { enabled: boolean; style: BgStyle; side: BorderSide; color: AccentColor; to: BgTo };
 
-function Pill({ active, onClick, children, className }: {
-  active: boolean; onClick: () => void; children: React.ReactNode; className?: string;
+function Pill({
+  active,
+  onClick,
+  children,
+  className,
+}: {
+  active: boolean;
+  onClick: () => void;
+  children: React.ReactNode;
+  className?: string;
 }) {
   return (
     <button
@@ -138,8 +166,14 @@ function generateCode(wrapperBorder: BorderState, bodyBorder: BorderState, bodyB
 </TableWrapper>`;
 }
 
-function PlaygroundTable({ wrapperBorder, bodyBorder, bodyBg }: {
-  wrapperBorder: BorderState; bodyBorder: BorderState; bodyBg: BgState;
+function PlaygroundTable({
+  wrapperBorder,
+  bodyBorder,
+  bodyBg,
+}: {
+  wrapperBorder: BorderState;
+  bodyBorder: BorderState;
+  bodyBg: BgState;
 }) {
   return (
     <TableWrapper border={wrapperBorder.enabled ? wrapperBorder : undefined}>
@@ -147,10 +181,7 @@ function PlaygroundTable({ wrapperBorder, bodyBorder, bodyBg }: {
         <TableHeader>
           <SampleHeaders />
         </TableHeader>
-        <TableBody
-          border={bodyBorder.enabled ? bodyBorder : undefined}
-          bg={bodyBg.enabled ? bodyBg : undefined}
-        >
+        <TableBody border={bodyBorder.enabled ? bodyBorder : undefined} bg={bodyBg.enabled ? bodyBg : undefined}>
           <SampleRows />
         </TableBody>
       </Table>
@@ -161,13 +192,23 @@ function PlaygroundTable({ wrapperBorder, bodyBorder, bodyBg }: {
 function TableAccentPlayground() {
   const [activeTab, setActiveTab] = useState<"preview" | "code">("preview");
   const [wrapperBorder, setWrapperBorder] = useState<BorderState>({
-    enabled: true, side: "t", stroke: 3, color: "orange",
+    enabled: true,
+    side: "t",
+    stroke: 3,
+    color: "orange",
   });
   const [bodyBorder, setBodyBorder] = useState<BorderState>({
-    enabled: false, side: "t", stroke: 3, color: "blue",
+    enabled: false,
+    side: "t",
+    stroke: 3,
+    color: "blue",
   });
   const [bodyBg, setBodyBg] = useState<BgState>({
-    enabled: true, style: "linear", side: "b", color: "blue", to: "transparent",
+    enabled: true,
+    style: "linear",
+    side: "b",
+    color: "blue",
+    to: "transparent",
   });
 
   return (
@@ -196,21 +237,32 @@ function TableAccentPlayground() {
           <div className="w-full lg:w-63 shrink-0 border-b lg:border-b-0 lg:border-r divide-y bg-muted/10">
             {/* Wrapper Border */}
             <div className="p-3 space-y-3">
-              <Pill active={wrapperBorder.enabled} onClick={() => setWrapperBorder((s) => ({ ...s, enabled: !s.enabled }))}>
+              <Pill
+                active={wrapperBorder.enabled}
+                onClick={() => setWrapperBorder((s) => ({ ...s, enabled: !s.enabled }))}
+              >
                 {wrapperBorder.enabled ? "✓ " : ""}Wrapper Border
               </Pill>
               {wrapperBorder.enabled && (
                 <div className="space-y-2">
                   <ControlRow label="Side">
                     {BORDER_SIDES.map((s) => (
-                      <Pill key={s} active={wrapperBorder.side === s} onClick={() => setWrapperBorder((st) => ({ ...st, side: s }))}>
+                      <Pill
+                        key={s}
+                        active={wrapperBorder.side === s}
+                        onClick={() => setWrapperBorder((st) => ({ ...st, side: s }))}
+                      >
                         {BORDER_SIDE_LABEL[s]}
                       </Pill>
                     ))}
                   </ControlRow>
                   <ControlRow label="Stroke">
                     {BORDER_STROKES.map((n) => (
-                      <Pill key={n} active={wrapperBorder.stroke === n} onClick={() => setWrapperBorder((st) => ({ ...st, stroke: n }))}>
+                      <Pill
+                        key={n}
+                        active={wrapperBorder.stroke === n}
+                        onClick={() => setWrapperBorder((st) => ({ ...st, stroke: n }))}
+                      >
                         {n}px
                       </Pill>
                     ))}
@@ -242,14 +294,22 @@ function TableAccentPlayground() {
                 <div className="space-y-2">
                   <ControlRow label="Side">
                     {BORDER_SIDES.map((s) => (
-                      <Pill key={s} active={bodyBorder.side === s} onClick={() => setBodyBorder((st) => ({ ...st, side: s }))}>
+                      <Pill
+                        key={s}
+                        active={bodyBorder.side === s}
+                        onClick={() => setBodyBorder((st) => ({ ...st, side: s }))}
+                      >
                         {BORDER_SIDE_LABEL[s]}
                       </Pill>
                     ))}
                   </ControlRow>
                   <ControlRow label="Stroke">
                     {BORDER_STROKES.map((n) => (
-                      <Pill key={n} active={bodyBorder.stroke === n} onClick={() => setBodyBorder((st) => ({ ...st, stroke: n }))}>
+                      <Pill
+                        key={n}
+                        active={bodyBorder.stroke === n}
+                        onClick={() => setBodyBorder((st) => ({ ...st, stroke: n }))}
+                      >
                         {n}px
                       </Pill>
                     ))}
@@ -281,7 +341,11 @@ function TableAccentPlayground() {
                 <div className="space-y-2">
                   <ControlRow label="Style">
                     {BG_STYLES.map((s) => (
-                      <Pill key={s} active={bodyBg.style === s} onClick={() => setBodyBg((st) => ({ ...st, style: s }))}>
+                      <Pill
+                        key={s}
+                        active={bodyBg.style === s}
+                        onClick={() => setBodyBg((st) => ({ ...st, style: s }))}
+                      >
                         {s}
                       </Pill>
                     ))}
@@ -289,7 +353,11 @@ function TableAccentPlayground() {
                   {bodyBg.style === "linear" && (
                     <ControlRow label="Side">
                       {BORDER_SIDES.map((s) => (
-                        <Pill key={s} active={bodyBg.side === s} onClick={() => setBodyBg((st) => ({ ...st, side: s }))}>
+                        <Pill
+                          key={s}
+                          active={bodyBg.side === s}
+                          onClick={() => setBodyBg((st) => ({ ...st, side: s }))}
+                        >
                           {BORDER_SIDE_LABEL[s]}
                         </Pill>
                       ))}
@@ -321,7 +389,9 @@ function TableAccentPlayground() {
                               t === "transparent" && "bg-transparent text-muted-foreground",
                               t === "white" && "bg-white text-black",
                               t === "black" && "bg-black text-white",
-                              t !== "transparent" && t !== "white" && t !== "black" &&
+                              t !== "transparent" &&
+                                t !== "white" &&
+                                t !== "black" &&
                                 cn(COLOR_SWATCH[t as AccentColor], "text-white"),
                               bodyBg.to === t ? "border-foreground scale-110" : "border-transparent",
                             )}
@@ -358,7 +428,6 @@ function TableAccentPlayground() {
 export function TableDocContent() {
   return (
     <div className="space-y-10">
-
       {/* ── Hero ── */}
       <ComponentPreview
         align="start"
@@ -500,8 +569,8 @@ export function TableDocContent() {
           <p className="text-xs text-muted-foreground">
             A table with a title, a note under it, or that folds is a{" "}
             <code className="rounded bg-muted px-1 font-mono text-xs">Card</code> with a{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">CardTable</code> — see Card → Card with a table.
-            A one-list section is a <code className="rounded bg-muted px-1 font-mono text-xs">CardList</code>.
+            <code className="rounded bg-muted px-1 font-mono text-xs">CardTable</code> — see Card → Card with a table. A
+            one-list section is a <code className="rounded bg-muted px-1 font-mono text-xs">CardList</code>.
           </p>
         </div>
 
@@ -510,13 +579,14 @@ export function TableDocContent() {
           <p className="text-xs text-muted-foreground">
             <code className="rounded bg-muted px-1 font-mono text-xs">TableRowLink</code> in one cell makes the whole
             row a real link — the browser shows where it goes, and cmd/middle-click open a new tab. One per row; the
-            row&apos;s own controls (the status tooltip here) stay above it. No icon: the hand cursor says the row
-            goes somewhere, the ordinary one that it doesn&apos;t —{" "}
+            row&apos;s own controls (the status tooltip here) stay above it. No icon: the hand cursor says the row goes
+            somewhere, the ordinary one that it doesn&apos;t —{" "}
             <code className="rounded bg-muted px-1 font-mono text-xs">external</code> alone ends the row in an arrow out
-            (a new tab). A row that opens a sheet keeps <code className="rounded bg-muted px-1 font-mono text-xs">onClick</code>{" "}
-            and takes <code className="rounded bg-muted px-1 font-mono text-xs">opensSheet</code> — the hand cursor too
-            (TableRow, DataTableRow, CardListItem). In focus mode a page link takes the zoom-out cursor instead: a click
-            brings the view back. CardListLink is the same in a CardList.
+            (a new tab). A row that opens a sheet keeps{" "}
+            <code className="rounded bg-muted px-1 font-mono text-xs">onClick</code> and takes{" "}
+            <code className="rounded bg-muted px-1 font-mono text-xs">opensSheet</code> — the hand cursor too (TableRow,
+            DataTableRow, CardListItem). In focus mode a page link takes the zoom-out cursor instead: a click brings the
+            view back. CardListLink is the same in a CardList.
           </p>
           <ComponentPreview
             align="start"
@@ -538,13 +608,36 @@ export function TableDocContent() {
                 <Table>
                   <TableBody>
                     {[
-                      { customer: "Ahmed Khan", id: "INV-001", amount: "PKR 12,000", status: "Paid", variant: "green", due: "Paid Sep 28" },
-                      { customer: "Sara Ali", id: "INV-002", amount: "PKR 8,500", status: "Pending", variant: "amber", due: "Due Oct 30" },
-                      { customer: "Usman Raza", id: "INV-003", amount: "PKR 15,000", status: "Overdue", variant: "red", due: "Due Oct 3" },
+                      {
+                        customer: "Ahmed Khan",
+                        id: "INV-001",
+                        amount: "PKR 12,000",
+                        status: "Paid",
+                        variant: "green",
+                        due: "Paid Sep 28",
+                      },
+                      {
+                        customer: "Sara Ali",
+                        id: "INV-002",
+                        amount: "PKR 8,500",
+                        status: "Pending",
+                        variant: "amber",
+                        due: "Due Oct 30",
+                      },
+                      {
+                        customer: "Usman Raza",
+                        id: "INV-003",
+                        amount: "PKR 15,000",
+                        status: "Overdue",
+                        variant: "red",
+                        due: "Due Oct 3",
+                      },
                     ].map((row) => (
                       <TableRow key={row.id}>
                         <TableCell>
-                          <TableRowLink href={`?invoice=${row.id}`} scroll={false}>{row.customer}</TableRowLink>
+                          <TableRowLink href={`?invoice=${row.id}`} scroll={false}>
+                            {row.customer}
+                          </TableRowLink>
                         </TableCell>
                         <TableCell>{row.id}</TableCell>
                         <TableCell>{row.amount}</TableCell>
@@ -592,9 +685,7 @@ export function TableDocContent() {
                   </TableHeader>
                 </Table>
                 <EmptyBody>
-                  <div className="px-6 py-12 text-center text-sm text-muted-foreground">
-                    No records found.
-                  </div>
+                  <div className="px-6 py-12 text-center text-sm text-muted-foreground">No records found.</div>
                 </EmptyBody>
               </TableWrapper>
             </div>
@@ -603,23 +694,17 @@ export function TableDocContent() {
 
         {/* ── TableWrapper — Border ── */}
         <div className="space-y-3">
-          <h3 className="text-sm font-medium text-foreground">
-            TableWrapper — Border
-          </h3>
+          <h3 className="text-sm font-medium text-foreground">TableWrapper — Border</h3>
           <p className="text-xs text-muted-foreground">
-            Pass a{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">border</code>{" "}
-            object to add an accent border to the outer wrapper. Configure{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">side</code>,{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">stroke</code>, and{" "}
+            Pass a <code className="rounded bg-muted px-1 font-mono text-xs">border</code> object to add an accent
+            border to the outer wrapper. Configure <code className="rounded bg-muted px-1 font-mono text-xs">side</code>
+            , <code className="rounded bg-muted px-1 font-mono text-xs">stroke</code>, and{" "}
             <code className="rounded bg-muted px-1 font-mono text-xs">color</code>.
           </p>
 
           {/* top / orange — default */}
           <div className="space-y-1.5">
-            <p className="text-xs text-muted-foreground font-medium">
-              Top border · orange · stroke 3 (defaults)
-            </p>
+            <p className="text-xs text-muted-foreground font-medium">Top border · orange · stroke 3 (defaults)</p>
             <ComponentPreview
               align="start"
               code={`<TableWrapper border={{ side: "t", stroke: 3, color: "orange" }}>
@@ -643,9 +728,7 @@ export function TableDocContent() {
 
           {/* left / blue / stroke 2 */}
           <div className="space-y-1.5">
-            <p className="text-xs text-muted-foreground font-medium">
-              Left border · blue · stroke 2
-            </p>
+            <p className="text-xs text-muted-foreground font-medium">Left border · blue · stroke 2</p>
             <ComponentPreview
               align="start"
               code={`<TableWrapper border={{ side: "l", stroke: 2, color: "blue" }}>
@@ -669,9 +752,7 @@ export function TableDocContent() {
 
           {/* bottom / teal / stroke 1 */}
           <div className="space-y-1.5">
-            <p className="text-xs text-muted-foreground font-medium">
-              Bottom border · teal · stroke 1
-            </p>
+            <p className="text-xs text-muted-foreground font-medium">Bottom border · teal · stroke 1</p>
             <ComponentPreview
               align="start"
               code={`<TableWrapper border={{ side: "b", stroke: 1, color: "teal" }}>
@@ -695,9 +776,7 @@ export function TableDocContent() {
 
           {/* all / purple / stroke 2 */}
           <div className="space-y-1.5">
-            <p className="text-xs text-muted-foreground font-medium">
-              All sides · purple · stroke 2
-            </p>
+            <p className="text-xs text-muted-foreground font-medium">All sides · purple · stroke 2</p>
             <ComponentPreview
               align="start"
               code={`<TableWrapper border={{ side: "all", stroke: 2, color: "purple" }}>
@@ -721,9 +800,7 @@ export function TableDocContent() {
 
           {/* Color palette grid */}
           <div className="space-y-1.5">
-            <p className="text-xs text-muted-foreground font-medium">
-              All 8 accent colors (top border, stroke 3)
-            </p>
+            <p className="text-xs text-muted-foreground font-medium">All 8 accent colors (top border, stroke 3)</p>
             <ComponentPreview
               align="start"
               code={`// All available color values:
@@ -737,37 +814,35 @@ export function TableDocContent() {
 <TableWrapper border={{ color: "slate" }}>...</TableWrapper>`}
             >
               <div className="grid w-full grid-cols-2 gap-3">
-                {(["orange", "blue", "amber", "teal", "indigo", "purple", "red", "slate"] as const).map(
-                  (color) => (
-                    <div key={color} className="space-y-1">
-                      <p className="text-xs text-muted-foreground capitalize">{color}</p>
-                      <TableWrapper border={{ color }}>
-                        <Table>
-                          <TableHeader>
-                            <TableHeaderRow>
-                              <TableHead>Client</TableHead>
-                              <TableHead>Status</TableHead>
-                            </TableHeaderRow>
-                          </TableHeader>
-                          <TableBody>
-                            <TableRow>
-                              <TableCell>Ahmed Khan</TableCell>
-                              <TableCell>
-                                <SimpleBadge variant="green">Paid</SimpleBadge>
-                              </TableCell>
-                            </TableRow>
-                            <TableRow>
-                              <TableCell>Sara Ali</TableCell>
-                              <TableCell>
-                                <SimpleBadge variant="amber">Pending</SimpleBadge>
-                              </TableCell>
-                            </TableRow>
-                          </TableBody>
-                        </Table>
-                      </TableWrapper>
-                    </div>
-                  )
-                )}
+                {(["orange", "blue", "amber", "teal", "indigo", "purple", "red", "slate"] as const).map((color) => (
+                  <div key={color} className="space-y-1">
+                    <p className="text-xs text-muted-foreground capitalize">{color}</p>
+                    <TableWrapper border={{ color }}>
+                      <Table>
+                        <TableHeader>
+                          <TableHeaderRow>
+                            <TableHead>Client</TableHead>
+                            <TableHead>Status</TableHead>
+                          </TableHeaderRow>
+                        </TableHeader>
+                        <TableBody>
+                          <TableRow>
+                            <TableCell>Ahmed Khan</TableCell>
+                            <TableCell>
+                              <SimpleBadge variant="green">Paid</SimpleBadge>
+                            </TableCell>
+                          </TableRow>
+                          <TableRow>
+                            <TableCell>Sara Ali</TableCell>
+                            <TableCell>
+                              <SimpleBadge variant="amber">Pending</SimpleBadge>
+                            </TableCell>
+                          </TableRow>
+                        </TableBody>
+                      </Table>
+                    </TableWrapper>
+                  </div>
+                ))}
               </div>
             </ComponentPreview>
           </div>
@@ -775,21 +850,17 @@ export function TableDocContent() {
 
         {/* ── TableBody — Border ── */}
         <div className="space-y-3">
-          <h3 className="text-sm font-medium text-foreground">
-            TableBody — Border
-          </h3>
+          <h3 className="text-sm font-medium text-foreground">TableBody — Border</h3>
           <p className="text-xs text-muted-foreground">
             The <code className="rounded bg-muted px-1 font-mono text-xs">border</code> prop on{" "}
             <code className="rounded bg-muted px-1 font-mono text-xs">TableBody</code> applies to the{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">::before</code> pseudo-element that
-            forms the card background, giving the body panel its own accent edge.
+            <code className="rounded bg-muted px-1 font-mono text-xs">::before</code> pseudo-element that forms the card
+            background, giving the body panel its own accent edge.
           </p>
 
           {/* left / indigo */}
           <div className="space-y-1.5">
-            <p className="text-xs text-muted-foreground font-medium">
-              Left border · indigo · stroke 3
-            </p>
+            <p className="text-xs text-muted-foreground font-medium">Left border · indigo · stroke 3</p>
             <ComponentPreview
               align="start"
               code={`<TableWrapper>
@@ -818,9 +889,7 @@ export function TableDocContent() {
 
           {/* top / amber / stroke 2 */}
           <div className="space-y-1.5">
-            <p className="text-xs text-muted-foreground font-medium">
-              Top border · amber · stroke 2
-            </p>
+            <p className="text-xs text-muted-foreground font-medium">Top border · amber · stroke 2</p>
             <ComponentPreview
               align="start"
               code={`<TableBody border={{ side: "t", stroke: 2, color: "amber" }}>
@@ -844,9 +913,7 @@ export function TableDocContent() {
 
           {/* right / red */}
           <div className="space-y-1.5">
-            <p className="text-xs text-muted-foreground font-medium">
-              Right border · red · stroke 1
-            </p>
+            <p className="text-xs text-muted-foreground font-medium">Right border · red · stroke 1</p>
             <ComponentPreview
               align="start"
               code={`<TableBody border={{ side: "r", stroke: 1, color: "red" }}>
@@ -870,9 +937,7 @@ export function TableDocContent() {
 
           {/* all / teal / stroke 2 */}
           <div className="space-y-1.5">
-            <p className="text-xs text-muted-foreground font-medium">
-              All sides · teal · stroke 2
-            </p>
+            <p className="text-xs text-muted-foreground font-medium">All sides · teal · stroke 2</p>
             <ComponentPreview
               align="start"
               code={`<TableBody border={{ side: "all", stroke: 2, color: "teal" }}>
@@ -897,12 +962,10 @@ export function TableDocContent() {
 
         {/* ── TableBody — Background ── */}
         <div className="space-y-3">
-          <h3 className="text-sm font-medium text-foreground">
-            TableBody — Background
-          </h3>
+          <h3 className="text-sm font-medium text-foreground">TableBody — Background</h3>
           <p className="text-xs text-muted-foreground">
-            The <code className="rounded bg-muted px-1 font-mono text-xs">bg</code> prop paints a background
-            onto the <code className="rounded bg-muted px-1 font-mono text-xs">::before</code> panel. Configure{" "}
+            The <code className="rounded bg-muted px-1 font-mono text-xs">bg</code> prop paints a background onto the{" "}
+            <code className="rounded bg-muted px-1 font-mono text-xs">::before</code> panel. Configure{" "}
             <code className="rounded bg-muted px-1 font-mono text-xs">style</code> (gradient type or solid),{" "}
             <code className="rounded bg-muted px-1 font-mono text-xs">side</code> (direction),{" "}
             <code className="rounded bg-muted px-1 font-mono text-xs">color</code>, and{" "}
@@ -937,9 +1000,7 @@ export function TableDocContent() {
 
           {/* linear to-t / blue */}
           <div className="space-y-1.5">
-            <p className="text-xs text-muted-foreground font-medium">
-              Linear · top · blue → transparent
-            </p>
+            <p className="text-xs text-muted-foreground font-medium">Linear · top · blue → transparent</p>
             <ComponentPreview
               align="start"
               code={`<TableBody bg={{ side: "t", color: "blue" }}>
@@ -963,9 +1024,7 @@ export function TableDocContent() {
 
           {/* radial / purple */}
           <div className="space-y-1.5">
-            <p className="text-xs text-muted-foreground font-medium">
-              Radial · purple → transparent
-            </p>
+            <p className="text-xs text-muted-foreground font-medium">Radial · purple → transparent</p>
             <ComponentPreview
               align="start"
               code={`<TableBody bg={{ style: "radial", color: "purple" }}>
@@ -989,9 +1048,7 @@ export function TableDocContent() {
 
           {/* solid / teal */}
           <div className="space-y-1.5">
-            <p className="text-xs text-muted-foreground font-medium">
-              Solid · teal
-            </p>
+            <p className="text-xs text-muted-foreground font-medium">Solid · teal</p>
             <ComponentPreview
               align="start"
               code={`<TableBody bg={{ style: "solid", color: "teal" }}>
@@ -1030,37 +1087,35 @@ export function TableDocContent() {
 <TableBody bg={{ color: "slate" }}>...</TableBody>`}
             >
               <div className="grid w-full grid-cols-2 gap-3">
-                {(["orange", "blue", "amber", "teal", "indigo", "purple", "red", "slate"] as const).map(
-                  (color) => (
-                    <div key={color} className="space-y-1">
-                      <p className="text-xs text-muted-foreground capitalize">{color}</p>
-                      <TableWrapper>
-                        <Table>
-                          <TableHeader>
-                            <TableHeaderRow>
-                              <TableHead>Client</TableHead>
-                              <TableHead>Status</TableHead>
-                            </TableHeaderRow>
-                          </TableHeader>
-                          <TableBody bg={{ color }}>
-                            <TableRow>
-                              <TableCell>Ahmed Khan</TableCell>
-                              <TableCell>
-                                <SimpleBadge variant="green">Paid</SimpleBadge>
-                              </TableCell>
-                            </TableRow>
-                            <TableRow>
-                              <TableCell>Sara Ali</TableCell>
-                              <TableCell>
-                                <SimpleBadge variant="amber">Pending</SimpleBadge>
-                              </TableCell>
-                            </TableRow>
-                          </TableBody>
-                        </Table>
-                      </TableWrapper>
-                    </div>
-                  )
-                )}
+                {(["orange", "blue", "amber", "teal", "indigo", "purple", "red", "slate"] as const).map((color) => (
+                  <div key={color} className="space-y-1">
+                    <p className="text-xs text-muted-foreground capitalize">{color}</p>
+                    <TableWrapper>
+                      <Table>
+                        <TableHeader>
+                          <TableHeaderRow>
+                            <TableHead>Client</TableHead>
+                            <TableHead>Status</TableHead>
+                          </TableHeaderRow>
+                        </TableHeader>
+                        <TableBody bg={{ color }}>
+                          <TableRow>
+                            <TableCell>Ahmed Khan</TableCell>
+                            <TableCell>
+                              <SimpleBadge variant="green">Paid</SimpleBadge>
+                            </TableCell>
+                          </TableRow>
+                          <TableRow>
+                            <TableCell>Sara Ali</TableCell>
+                            <TableCell>
+                              <SimpleBadge variant="amber">Pending</SimpleBadge>
+                            </TableCell>
+                          </TableRow>
+                        </TableBody>
+                      </Table>
+                    </TableWrapper>
+                  </div>
+                ))}
               </div>
             </ComponentPreview>
           </div>
@@ -1068,20 +1123,16 @@ export function TableDocContent() {
 
         {/* ── Border + Background Combined ── */}
         <div className="space-y-3">
-          <h3 className="text-sm font-medium text-foreground">
-            Combined — Border &amp; Background
-          </h3>
+          <h3 className="text-sm font-medium text-foreground">Combined — Border &amp; Background</h3>
           <p className="text-xs text-muted-foreground">
             <code className="rounded bg-muted px-1 font-mono text-xs">border</code> and{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">bg</code> can be used together on the
-            same <code className="rounded bg-muted px-1 font-mono text-xs">TableBody</code>.
+            <code className="rounded bg-muted px-1 font-mono text-xs">bg</code> can be used together on the same{" "}
+            <code className="rounded bg-muted px-1 font-mono text-xs">TableBody</code>.
           </p>
 
           {/* left teal border + teal bg */}
           <div className="space-y-1.5">
-            <p className="text-xs text-muted-foreground font-medium">
-              Left border · teal + teal gradient
-            </p>
+            <p className="text-xs text-muted-foreground font-medium">Left border · teal + teal gradient</p>
             <ComponentPreview
               align="start"
               code={`<TableBody
@@ -1097,10 +1148,7 @@ export function TableDocContent() {
                     <TableHeader>
                       <SampleHeaders />
                     </TableHeader>
-                    <TableBody
-                      border={{ side: "l", stroke: 3, color: "teal" }}
-                      bg={{ color: "teal" }}
-                    >
+                    <TableBody border={{ side: "l", stroke: 3, color: "teal" }} bg={{ color: "teal" }}>
                       <SampleRows />
                     </TableBody>
                   </Table>
@@ -1142,9 +1190,7 @@ export function TableDocContent() {
 
           {/* indigo left border + indigo bg on TableBody */}
           <div className="space-y-1.5">
-            <p className="text-xs text-muted-foreground font-medium">
-              Left border · indigo + radial indigo gradient
-            </p>
+            <p className="text-xs text-muted-foreground font-medium">Left border · indigo + radial indigo gradient</p>
             <ComponentPreview
               align="start"
               code={`<TableBody
@@ -1207,20 +1253,14 @@ export function TableDocContent() {
 
         {/* ── Accent Styles Playground ── */}
         <div className="space-y-3">
-          <h3 className="text-sm font-medium text-foreground">
-            Accent Styles — Border &amp; Background
-          </h3>
+          <h3 className="text-sm font-medium text-foreground">Accent Styles — Border &amp; Background</h3>
           <p className="text-xs text-muted-foreground">
-            <code className="rounded bg-muted px-1 font-mono text-xs">TableWrapper</code>{" "}
-            accepts a{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">border</code>{" "}
-            prop.{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">TableBody</code>{" "}
-            accepts both{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">border</code>{" "}
-            and{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">bg</code>.
-            Toggle each option below and see the result live.
+            <code className="rounded bg-muted px-1 font-mono text-xs">TableWrapper</code> accepts a{" "}
+            <code className="rounded bg-muted px-1 font-mono text-xs">border</code> prop.{" "}
+            <code className="rounded bg-muted px-1 font-mono text-xs">TableBody</code> accepts both{" "}
+            <code className="rounded bg-muted px-1 font-mono text-xs">border</code> and{" "}
+            <code className="rounded bg-muted px-1 font-mono text-xs">bg</code>. Toggle each option below and see the
+            result live.
           </p>
           <TableAccentPlayground />
         </div>
@@ -1235,12 +1275,27 @@ export function TableDocContent() {
           <h3 className="text-sm font-medium text-foreground">Table</h3>
           <PropsTable
             props={[
-              { name: "scrollable", type: "boolean", default: "false", description: "Enables scroll on the table container." },
+              {
+                name: "scrollable",
+                type: "boolean",
+                default: "false",
+                description: "Enables scroll on the table container.",
+              },
               { name: "vertical", type: "boolean", default: "false", description: "Enables vertical (y-axis) scroll." },
-              { name: "horizontal", type: "boolean", default: "true", description: "Enables horizontal (x-axis) scroll." },
+              {
+                name: "horizontal",
+                type: "boolean",
+                default: "true",
+                description: "Enables horizontal (x-axis) scroll.",
+              },
               { name: "height", type: "number", description: "Max height in px when vertical scroll is enabled." },
               { name: "minHeight", type: "number", description: "Minimum height in px for the table container." },
-              { name: "visibleRows", type: "number", description: "Shows this many body rows whole, then scrolls vertically — measured, so rows of any height fit. Needs no scrollable/vertical and takes over from height. No cap while there are this many rows or fewer." },
+              {
+                name: "visibleRows",
+                type: "number",
+                description:
+                  "Shows this many body rows whole, then scrolls vertically — measured, so rows of any height fit. Needs no scrollable/vertical and takes over from height. No cap while there are this many rows or fewer.",
+              },
             ]}
           />
         </div>
@@ -1250,7 +1305,13 @@ export function TableDocContent() {
           <h3 className="text-sm font-medium text-foreground">TableHeaderRow</h3>
           <PropsTable
             props={[
-              { name: "size", type: "'default' | 'lg'", default: "'default'", description: "default: a fixed 40px row of column labels. lg: 16px vertical padding, height from the content — for a header that carries a title and subtitle." },
+              {
+                name: "size",
+                type: "'default' | 'lg'",
+                default: "'default'",
+                description:
+                  "default: a fixed 40px row of column labels. lg: 16px vertical padding, height from the content — for a header that carries a title and subtitle.",
+              },
             ]}
           />
         </div>
@@ -1260,7 +1321,11 @@ export function TableDocContent() {
           <h3 className="text-sm font-medium text-foreground">TableWrapper</h3>
           <PropsTable
             props={[
-              { name: "border", type: "BorderConfig", description: "Optional accent border on the outer wrapper. Omit to render without a border." },
+              {
+                name: "border",
+                type: "BorderConfig",
+                description: "Optional accent border on the outer wrapper. Omit to render without a border.",
+              },
             ]}
           />
         </div>
@@ -1270,8 +1335,17 @@ export function TableDocContent() {
           <h3 className="text-sm font-medium text-foreground">TableBody</h3>
           <PropsTable
             props={[
-              { name: "border", type: "BorderConfig", description: "Optional accent border applied to the ::before panel element." },
-              { name: "bg", type: "BgConfig", description: "Optional background on the ::before panel element. Removes the solid bg-background when set." },
+              {
+                name: "border",
+                type: "BorderConfig",
+                description: "Optional accent border applied to the ::before panel element.",
+              },
+              {
+                name: "bg",
+                type: "BgConfig",
+                description:
+                  "Optional background on the ::before panel element. Removes the solid bg-background when set.",
+              },
             ]}
           />
         </div>
@@ -1281,9 +1355,25 @@ export function TableDocContent() {
           <h3 className="text-sm font-medium text-foreground">BorderConfig</h3>
           <PropsTable
             props={[
-              { name: "side", type: "'t' | 'l' | 'r' | 'b' | 'all'", default: "'t'", description: "Which side the border appears on. t = top, l = left, r = right, b = bottom, all = all sides." },
-              { name: "stroke", type: "1 | 2 | 3", default: "3", description: "Border thickness. 1 = 1px, 2 = 2px, 3 = 3px." },
-              { name: "color", type: "'blue' | 'amber' | 'purple' | 'red' | 'teal' | 'orange' | 'indigo' | 'slate'", default: "'orange'", description: "Accent color of the border at 60% opacity." },
+              {
+                name: "side",
+                type: "'t' | 'l' | 'r' | 'b' | 'all'",
+                default: "'t'",
+                description:
+                  "Which side the border appears on. t = top, l = left, r = right, b = bottom, all = all sides.",
+              },
+              {
+                name: "stroke",
+                type: "1 | 2 | 3",
+                default: "3",
+                description: "Border thickness. 1 = 1px, 2 = 2px, 3 = 3px.",
+              },
+              {
+                name: "color",
+                type: "'blue' | 'amber' | 'purple' | 'red' | 'teal' | 'orange' | 'indigo' | 'slate'",
+                default: "'orange'",
+                description: "Accent color of the border at 60% opacity.",
+              },
             ]}
           />
         </div>
@@ -1293,15 +1383,36 @@ export function TableDocContent() {
           <h3 className="text-sm font-medium text-foreground">BgConfig</h3>
           <PropsTable
             props={[
-              { name: "style", type: "'linear' | 'radial' | 'conic' | 'solid'", default: "'linear'", description: "Background type. solid applies a flat color; linear/radial/conic apply a gradient." },
-              { name: "side", type: "'t' | 'l' | 'r' | 'b' | 'all'", default: "'b'", description: "Gradient direction (only meaningful for linear). t = top, b = bottom, l = left, r = right." },
-              { name: "color", type: "'blue' | 'amber' | 'purple' | 'red' | 'teal' | 'orange' | 'indigo' | 'slate'", default: "'orange'", description: "Start color of the gradient at 7% opacity (or the solid fill color)." },
-              { name: "to", type: "'transparent' | 'white' | 'black' | AccentColor", default: "'transparent'", description: "End stop color for gradients. Accent colors resolve to 500/60 opacity. Ignored when style is solid." },
+              {
+                name: "style",
+                type: "'linear' | 'radial' | 'conic' | 'solid'",
+                default: "'linear'",
+                description: "Background type. solid applies a flat color; linear/radial/conic apply a gradient.",
+              },
+              {
+                name: "side",
+                type: "'t' | 'l' | 'r' | 'b' | 'all'",
+                default: "'b'",
+                description:
+                  "Gradient direction (only meaningful for linear). t = top, b = bottom, l = left, r = right.",
+              },
+              {
+                name: "color",
+                type: "'blue' | 'amber' | 'purple' | 'red' | 'teal' | 'orange' | 'indigo' | 'slate'",
+                default: "'orange'",
+                description: "Start color of the gradient at 7% opacity (or the solid fill color).",
+              },
+              {
+                name: "to",
+                type: "'transparent' | 'white' | 'black' | AccentColor",
+                default: "'transparent'",
+                description:
+                  "End stop color for gradients. Accent colors resolve to 500/60 opacity. Ignored when style is solid.",
+              },
             ]}
           />
         </div>
       </div>
-
     </div>
   );
 }

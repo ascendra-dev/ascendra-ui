@@ -36,9 +36,7 @@ export function StepperProvider({ steps, onSubmit, children }: StepperProviderPr
   }
 
   return (
-    <StepperContext.Provider
-      value={{ steps, currentStep, goToStep, handleNext, handlePrevious, isSubmitting }}
-    >
+    <StepperContext.Provider value={{ steps, currentStep, goToStep, handleNext, handlePrevious, isSubmitting }}>
       {children}
     </StepperContext.Provider>
   );

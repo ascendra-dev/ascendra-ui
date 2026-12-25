@@ -38,25 +38,15 @@ const [date, setDate] = useState<Date | undefined>(undefined);
         <div className="space-y-3">
           <h3 className="text-sm font-medium text-foreground">Editable</h3>
           <p className="text-xs text-muted-foreground">
-            Pass{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">editable</code> to add a pencil button. The field still
-            looks and opens the calendar like any date picker; the pencil — or
-            typing a digit on the focused field — switches it to a text box in
-            dd/mm/yyyy (/, - or . all work). Blur or Enter reads it and returns
-            to the normal display; unreadable text reverts, empty clears, Escape
-            cancels.{" "}
+            Pass <code className="rounded bg-muted px-1 font-mono text-xs">editable</code> to add a pencil button. The
+            field still looks and opens the calendar like any date picker; the pencil — or typing a digit on the focused
+            field — switches it to a text box in dd/mm/yyyy (/, - or . all work). Blur or Enter reads it and returns to
+            the normal display; unreadable text reverts, empty clears, Escape cancels.{" "}
             <code className="rounded bg-muted px-1 font-mono text-xs">dateFormat</code> sets the typed day/month order.
           </p>
-          <ComponentPreview
-            code={`<DatePicker value={date} onChange={setDate} editable showClear />`}
-          >
+          <ComponentPreview code={`<DatePicker value={date} onChange={setDate} editable showClear />`}>
             <div className="w-64">
-              <DatePicker
-                value={editableDate}
-                onChange={setEditableDate}
-                editable
-                showClear
-              />
+              <DatePicker value={editableDate} onChange={setEditableDate} editable showClear />
             </div>
           </ComponentPreview>
         </div>
@@ -65,43 +55,24 @@ const [date, setDate] = useState<Date | undefined>(undefined);
         <div className="space-y-3">
           <h3 className="text-sm font-medium text-foreground">Clearable</h3>
           <p className="text-xs text-muted-foreground">
-            Pass{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              showClear
-            </code>{" "}
-            to show a × while a value is set. Clicking it, or pressing
-            Backspace/Delete on the focused trigger, clears the value without
-            opening the calendar. The query filter panel turns it on for every
-            optional date field.
+            Pass <code className="rounded bg-muted px-1 font-mono text-xs">showClear</code> to show a × while a value is
+            set. Clicking it, or pressing Backspace/Delete on the focused trigger, clears the value without opening the
+            calendar. The query filter panel turns it on for every optional date field.
           </p>
-          <ComponentPreview
-            code={`<DatePicker value={date} onChange={setDate} showClear />`}
-          >
+          <ComponentPreview code={`<DatePicker value={date} onChange={setDate} showClear />`}>
             <div className="w-64">
-              <DatePicker
-                value={clearableDate}
-                onChange={setClearableDate}
-                showClear
-              />
+              <DatePicker value={clearableDate} onChange={setClearableDate} showClear />
             </div>
           </ComponentPreview>
         </div>
 
         {/* With year/month dropdown */}
         <div className="space-y-3">
-          <h3 className="text-sm font-medium text-foreground">
-            With year/month dropdown
-          </h3>
+          <h3 className="text-sm font-medium text-foreground">With year/month dropdown</h3>
           <p className="text-xs text-muted-foreground">
-            Pass{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              fromYear
-            </code>{" "}
-            and{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              toYear
-            </code>{" "}
-            to enable a month/year dropdown inside the calendar popover.
+            Pass <code className="rounded bg-muted px-1 font-mono text-xs">fromYear</code> and{" "}
+            <code className="rounded bg-muted px-1 font-mono text-xs">toYear</code> to enable a month/year dropdown
+            inside the calendar popover.
           </p>
           <ComponentPreview
             code={`<DatePicker
@@ -112,12 +83,7 @@ const [date, setDate] = useState<Date | undefined>(undefined);
 />`}
           >
             <div className="w-64">
-              <DatePicker
-                value={dateDropdown}
-                onChange={setDateDropdown}
-                fromYear={2020}
-                toYear={2030}
-              />
+              <DatePicker value={dateDropdown} onChange={setDateDropdown} fromYear={2020} toYear={2030} />
             </div>
           </ComponentPreview>
         </div>
@@ -136,15 +102,9 @@ const [date, setDate] = useState<Date | undefined>(undefined);
         <div className="space-y-3">
           <h3 className="text-sm font-medium text-foreground">Invalid state</h3>
           <p className="text-xs text-muted-foreground">
-            Set{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              invalid
-            </code>{" "}
-            to apply a destructive outline — pair with a{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              FieldError
-            </code>{" "}
-            message below the picker.
+            Set <code className="rounded bg-muted px-1 font-mono text-xs">invalid</code> to apply a destructive outline
+            — pair with a <code className="rounded bg-muted px-1 font-mono text-xs">FieldError</code> message below the
+            picker.
           </p>
           <ComponentPreview code={`<DatePicker invalid />`}>
             <div className="w-64">

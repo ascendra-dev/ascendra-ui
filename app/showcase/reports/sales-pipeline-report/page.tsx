@@ -39,67 +39,55 @@ import {
   KpiTile,
   KpiValue,
 } from "@/ascendra-ui";
-import {
-  ChartContainer,
-  ChartTooltip,
-  ChartTooltipContent,
-  type ChartConfig,
-} from "@/ascendra-ui/shadcn";
-import {
-  Bar,
-  CartesianGrid,
-  ComposedChart,
-  Line,
-  XAxis,
-  YAxis,
-} from "recharts";
+import { ChartContainer, ChartTooltip, ChartTooltipContent, type ChartConfig } from "@/ascendra-ui/shadcn";
+import { Bar, CartesianGrid, ComposedChart, Line, XAxis, YAxis } from "recharts";
 
 // ─── KPIs ─────────────────────────────────────────────────────────────────────
 
 const kpis = [
-  { label: "Pipeline Value",  value: "$8.4M",  sub: "Active deals"        },
-  { label: "Deals Won",       value: "47",     sub: "YTD closed-won"      },
-  { label: "Avg. Deal Size",  value: "$128K",  sub: "+14% vs prior year"  },
-  { label: "Win Rate",        value: "32.4%",  sub: "+3.1 pp vs prior yr" },
+  { label: "Pipeline Value", value: "$8.4M", sub: "Active deals" },
+  { label: "Deals Won", value: "47", sub: "YTD closed-won" },
+  { label: "Avg. Deal Size", value: "$128K", sub: "+14% vs prior year" },
+  { label: "Win Rate", value: "32.4%", sub: "+3.1 pp vs prior yr" },
 ];
 
 // ─── Pipeline funnel ──────────────────────────────────────────────────────────
 
 const stages = [
-  { stage: "Prospect",     deals: 214, value: 27.4, pct: 100 },
-  { stage: "Qualified",    deals: 118, value: 15.2, pct:  56 },
-  { stage: "Proposal",     deals:  72, value:  9.8, pct:  34 },
-  { stage: "Negotiation",  deals:  38, value:  5.6, pct:  18 },
-  { stage: "Closed Won",   deals:  24, value:  3.1, pct:  11 },
+  { stage: "Prospect", deals: 214, value: 27.4, pct: 100 },
+  { stage: "Qualified", deals: 118, value: 15.2, pct: 56 },
+  { stage: "Proposal", deals: 72, value: 9.8, pct: 34 },
+  { stage: "Negotiation", deals: 38, value: 5.6, pct: 18 },
+  { stage: "Closed Won", deals: 24, value: 3.1, pct: 11 },
 ];
 
 // ─── Rep performance ──────────────────────────────────────────────────────────
 
 const reps = [
-  { name: "Daniela Reyes",   quota: 1_200, attained: 1_418, deals: 14, avgSize: 101 },
-  { name: "Marcus Okafor",   quota: 1_000, attained: 1_102, deals: 11, avgSize: 100 },
-  { name: "Sara Lindqvist",  quota: 1_400, attained: 1_376, deals: 13, avgSize: 106 },
-  { name: "James Whitmore",  quota:   900, attained:   715, deals:  8, avgSize:  89 },
-  { name: "Priya Mehta",     quota: 1_100, attained:   932, deals:  9, avgSize: 104 },
-  { name: "Tobias Braun",    quota:   800, attained:   876, deals: 10, avgSize:  88 },
+  { name: "Daniela Reyes", quota: 1_200, attained: 1_418, deals: 14, avgSize: 101 },
+  { name: "Marcus Okafor", quota: 1_000, attained: 1_102, deals: 11, avgSize: 100 },
+  { name: "Sara Lindqvist", quota: 1_400, attained: 1_376, deals: 13, avgSize: 106 },
+  { name: "James Whitmore", quota: 900, attained: 715, deals: 8, avgSize: 89 },
+  { name: "Priya Mehta", quota: 1_100, attained: 932, deals: 9, avgSize: 104 },
+  { name: "Tobias Braun", quota: 800, attained: 876, deals: 10, avgSize: 88 },
 ];
 
 // ─── Monthly bookings vs target ───────────────────────────────────────────────
 
 const bookings = [
-  { month: "Jan", actual: 520,  target: 580 },
-  { month: "Feb", actual: 490,  target: 580 },
-  { month: "Mar", actual: 680,  target: 620 },
-  { month: "Apr", actual: 610,  target: 640 },
-  { month: "May", actual: 720,  target: 660 },
-  { month: "Jun", actual: 840,  target: 700 },
-  { month: "Jul", actual: 775,  target: 720 },
-  { month: "Aug", actual: 690,  target: 740 },
+  { month: "Jan", actual: 520, target: 580 },
+  { month: "Feb", actual: 490, target: 580 },
+  { month: "Mar", actual: 680, target: 620 },
+  { month: "Apr", actual: 610, target: 640 },
+  { month: "May", actual: 720, target: 660 },
+  { month: "Jun", actual: 840, target: 700 },
+  { month: "Jul", actual: 775, target: 720 },
+  { month: "Aug", actual: 690, target: 740 },
 ];
 
 const bookingsConfig: ChartConfig = {
   actual: { label: "Actual Bookings", color: "var(--chart-1)" },
-  target: { label: "Target",          color: "var(--chart-2)" },
+  target: { label: "Target", color: "var(--chart-2)" },
 };
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
@@ -111,7 +99,6 @@ function fmt(n: number) {
 function attainPct(attained: number, quota: number) {
   return Math.round((attained / quota) * 100);
 }
-
 
 // ─── Pipeline Funnel ─────────────────────────────────────────────────────────
 
@@ -125,14 +112,11 @@ function PipelineFunnel() {
           <div key={s.stage}>
             {dropOff !== null && (
               <div className="mb-1 flex items-center gap-2 pl-2 text-[0.6875rem] text-muted-foreground/70">
-                <span className="h-px w-4 bg-muted-foreground/30" />
-                –{dropOff} deals dropped
+                <span className="h-px w-4 bg-muted-foreground/30" />–{dropOff} deals dropped
               </div>
             )}
             <div className="flex items-center gap-3">
-              <span className="w-28 shrink-0 text-right text-sm font-medium text-foreground">
-                {s.stage}
-              </span>
+              <span className="w-28 shrink-0 text-right text-sm font-medium text-foreground">{s.stage}</span>
               <div className="relative flex-1">
                 <div className="h-9 w-full rounded bg-muted/40" />
                 <div
@@ -140,12 +124,8 @@ function PipelineFunnel() {
                   style={{ width: `${(s.pct / max) * 100}%` }}
                 />
                 <div className="absolute inset-0 flex items-center justify-between px-3">
-                  <span className="text-xs font-semibold text-white drop-shadow">
-                    {s.deals} deals
-                  </span>
-                  <span className="text-xs font-semibold text-white drop-shadow">
-                    {fmt(s.value * 1000)}
-                  </span>
+                  <span className="text-xs font-semibold text-white drop-shadow">{s.deals} deals</span>
+                  <span className="text-xs font-semibold text-white drop-shadow">{fmt(s.value * 1000)}</span>
                 </div>
               </div>
             </div>
@@ -164,7 +144,6 @@ export default function SalesPipelineReportPage() {
       <BackLink href="/showcase/reports">Report Gallery</BackLink>
 
       <ReportDocumentWrapper>
-
         {/* ── Document Header ──────────────────────────────────────────────── */}
         <Card>
           <CardPanel border={{ color: "orange" }}>
@@ -207,7 +186,9 @@ export default function SalesPipelineReportPage() {
         <div>
           <ReportSectionHeader>
             <CardHeaderTitle>Pipeline by Stage</CardHeaderTitle>
-            <CardHeaderSubtitle>Active deals count and estimated value descending through conversion stages</CardHeaderSubtitle>
+            <CardHeaderSubtitle>
+              Active deals count and estimated value descending through conversion stages
+            </CardHeaderSubtitle>
           </ReportSectionHeader>
           <PipelineFunnel />
         </div>
@@ -282,24 +263,9 @@ export default function SalesPipelineReportPage() {
           <CardPanel>
             <div className="p-6">
               <ChartContainer config={bookingsConfig} className="h-56 w-full">
-                <ComposedChart
-                  data={bookings}
-                  margin={{ top: 4, right: 16, left: 0, bottom: 0 }}
-                  barCategoryGap="36%"
-                >
-                  <CartesianGrid
-                    vertical={false}
-                    stroke="var(--border)"
-                    strokeOpacity={0.6}
-                    strokeWidth={0.5}
-                  />
-                  <XAxis
-                    dataKey="month"
-                    tickLine={false}
-                    axisLine={false}
-                    tick={{ fontSize: 11 }}
-                    dy={6}
-                  />
+                <ComposedChart data={bookings} margin={{ top: 4, right: 16, left: 0, bottom: 0 }} barCategoryGap="36%">
+                  <CartesianGrid vertical={false} stroke="var(--border)" strokeOpacity={0.6} strokeWidth={0.5} />
+                  <XAxis dataKey="month" tickLine={false} axisLine={false} tick={{ fontSize: 11 }} dy={6} />
                   <YAxis
                     tickLine={false}
                     axisLine={false}
@@ -318,12 +284,7 @@ export default function SalesPipelineReportPage() {
                       />
                     }
                   />
-                  <Bar
-                    dataKey="actual"
-                    fill="var(--chart-1)"
-                    fillOpacity={0.85}
-                    radius={[3, 3, 0, 0]}
-                  />
+                  <Bar dataKey="actual" fill="var(--chart-1)" fillOpacity={0.85} radius={[3, 3, 0, 0]} />
                   <Line
                     dataKey="target"
                     stroke="var(--chart-2)"
@@ -335,7 +296,9 @@ export default function SalesPipelineReportPage() {
                 </ComposedChart>
               </ChartContainer>
               <ChartLegendGroup align="left" className="mt-3">
-                <ChartLegend variant="chart-1" shape="square">Actual Bookings</ChartLegend>
+                <ChartLegend variant="chart-1" shape="square">
+                  Actual Bookings
+                </ChartLegend>
                 <ChartTargetLegend variant="chart-2">Target</ChartTargetLegend>
               </ChartLegendGroup>
             </div>
@@ -355,7 +318,6 @@ export default function SalesPipelineReportPage() {
             </ReportDocumentFooterLineRight>
           </ReportDocumentFooterLine>
         </ReportDocumentFooter>
-
       </ReportDocumentWrapper>
       <ReportPdfExportButton fileName="sales-pipeline-report" />
     </>

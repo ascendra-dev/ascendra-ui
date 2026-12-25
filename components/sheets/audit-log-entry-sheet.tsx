@@ -1,7 +1,25 @@
 "use client";
 
 import { LuCircleAlert } from "react-icons/lu";
-import { Button, Sheet, SheetBody, SheetClose, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetKey, SheetProperties, SheetSection, SheetSectionHeader, SheetTitle, SheetTrigger, SheetValue, SimpleAlert, SimpleBadge } from "@/ascendra-ui";
+import {
+  Button,
+  Sheet,
+  SheetBody,
+  SheetClose,
+  SheetContent,
+  SheetDescription,
+  SheetFooter,
+  SheetHeader,
+  SheetKey,
+  SheetProperties,
+  SheetSection,
+  SheetSectionHeader,
+  SheetTitle,
+  SheetTrigger,
+  SheetValue,
+  SimpleAlert,
+  SimpleBadge,
+} from "@/ascendra-ui";
 
 const payload = `{
   "actor_id": "usr_9d3b2f",
@@ -31,9 +49,7 @@ export default function AuditLogEntrySheet() {
               High
             </SimpleBadge>
           </div>
-          <SheetDescription>
-            Audit event · May 27, 2025 at 09:14 UTC
-          </SheetDescription>
+          <SheetDescription>Audit event · May 27, 2025 at 09:14 UTC</SheetDescription>
         </SheetHeader>
         <SheetBody>
           <SheetSection>
@@ -43,17 +59,13 @@ export default function AuditLogEntrySheet() {
               <SheetKey>Actor</SheetKey>
               <SheetValue>admin@company.com</SheetValue>
               <SheetKey>Actor ID</SheetKey>
-              <SheetValue className="font-mono text-muted-foreground">
-                usr_9d3b2f
-              </SheetValue>
+              <SheetValue className="font-mono text-muted-foreground">usr_9d3b2f</SheetValue>
               <SheetKey>Target User</SheetKey>
               <SheetValue>priya.nair@company.com</SheetValue>
               <SheetKey>Resource</SheetKey>
               <SheetValue>role:admin</SheetValue>
               <SheetKey>IP Address</SheetKey>
-              <SheetValue className="font-mono text-muted-foreground">
-                104.28.55.12
-              </SheetValue>
+              <SheetValue className="font-mono text-muted-foreground">104.28.55.12</SheetValue>
               <SheetKey>Timestamp</SheetKey>
               <SheetValue>2025-05-27 09:14:32 UTC</SheetValue>
               <SheetKey>Method</SheetKey>
@@ -62,8 +74,7 @@ export default function AuditLogEntrySheet() {
           </SheetSection>
           <SheetSection className="flex flex-col gap-5">
             <SimpleAlert variant="warning" icon={LuCircleAlert}>
-              This action granted elevated permissions and triggered a
-              compliance notification.
+              This action granted elevated permissions and triggered a compliance notification.
             </SimpleAlert>
             <div>
               <SheetSectionHeader>Event Payload</SheetSectionHeader>

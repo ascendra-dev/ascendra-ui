@@ -1,9 +1,9 @@
-'use client';
+"use client";
 
-import { useState, useEffect } from 'react';
-import { cn } from '@/ascendra-ui/shadcn';
-import { copyToClipboard } from '@/ascendra-ui';
-import { LuCopy, LuCheck } from 'react-icons/lu';
+import { useState, useEffect } from "react";
+import { cn } from "@/ascendra-ui/shadcn";
+import { copyToClipboard } from "@/ascendra-ui";
+import { LuCopy, LuCheck } from "react-icons/lu";
 
 type Props = {
   code: string;
@@ -20,9 +20,12 @@ let _hlPromise: Promise<HL> | null = null;
 function getHighlighter(): Promise<HL> {
   if (_hl) return Promise.resolve(_hl);
   if (!_hlPromise) {
-    _hlPromise = import('shiki')
+    _hlPromise = import("shiki")
       .then(({ createHighlighter }) =>
-        createHighlighter({ themes: ['github-dark-dimmed'], langs: ['tsx', 'typescript', 'jsx', 'javascript', 'bash', 'css'] })
+        createHighlighter({
+          themes: ["github-dark-dimmed"],
+          langs: ["tsx", "typescript", "jsx", "javascript", "bash", "css"],
+        }),
       )
       .then((h) => {
         _hl = h as unknown as HL;
@@ -32,15 +35,15 @@ function getHighlighter(): Promise<HL> {
   return _hlPromise;
 }
 
-export function CodeBlock({ code, lang = 'tsx', label, className }: Props) {
+export function CodeBlock({ code, lang = "tsx", label, className }: Props) {
   const [copied, setCopied] = useState(false);
-  const [html, setHtml] = useState('');
+  const [html, setHtml] = useState("");
 
   useEffect(() => {
     let active = true;
     getHighlighter().then((h) => {
       if (!active) return;
-      setHtml(h.codeToHtml(code, { lang, theme: 'github-dark-dimmed' }));
+      setHtml(h.codeToHtml(code, { lang, theme: "github-dark-dimmed" }));
     });
     return () => {
       active = false;
@@ -54,21 +57,15 @@ export function CodeBlock({ code, lang = 'tsx', label, className }: Props) {
   };
 
   return (
-    <div className={cn('group relative', className)}>
-      {label && (
-        <p className="mb-1.5 text-xs font-medium text-muted-foreground">{label}</p>
-      )}
+    <div className={cn("group relative", className)}>
+      {label && <p className="mb-1.5 text-xs font-medium text-muted-foreground">{label}</p>}
       <div className="relative rounded-b-lg overflow-hidden bg-[oklch(0.14_0.01_286)] border border-white/6">
         <button
           onClick={handleCopy}
           title="Copy code"
           className="absolute top-3 right-3 z-10 flex h-6 w-6 items-center justify-center rounded-md bg-white/8 text-white/50 transition-all hover:bg-white/14 hover:text-white/80 opacity-0 group-hover:opacity-100"
         >
-          {copied ? (
-            <LuCheck className="h-3.5 w-3.5 text-green-400" />
-          ) : (
-            <LuCopy className="h-3.5 w-3.5" />
-          )}
+          {copied ? <LuCheck className="h-3.5 w-3.5 text-green-400" /> : <LuCopy className="h-3.5 w-3.5" />}
         </button>
         {html ? (
           <div

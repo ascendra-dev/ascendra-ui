@@ -1,7 +1,7 @@
-'use client';
+"use client";
 
-import { Tooltip, TooltipContent, TooltipTrigger } from '@/ascendra-ui/components/ui/tooltip';
-import { formatDateTime, type FormatDateTimeOptions } from '@/ascendra-ui/utils/common.util';
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/ascendra-ui/components/ui/tooltip";
+import { formatDateTime, type FormatDateTimeOptions } from "@/ascendra-ui/utils/common.util";
 
 export interface DateTimeProps extends FormatDateTimeOptions {
   value: string | Date;
@@ -24,8 +24,8 @@ export function DateTime({
   relativeFallbackDays,
   className,
   ...props
-}: DateTimeProps & Omit<React.ComponentPropsWithoutRef<'span'>, 'children'>) {
-  const date = typeof value === 'string' ? new Date(value) : value;
+}: DateTimeProps & Omit<React.ComponentPropsWithoutRef<"span">, "children">) {
+  const date = typeof value === "string" ? new Date(value) : value;
   const formatted = formatDateTime(date, { style, time, relativeFallbackDays });
 
   const content = (

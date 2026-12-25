@@ -14,11 +14,7 @@ import {
   DialogTitle,
 } from "@/ascendra-ui/components/ui/dialog";
 import { Input } from "@/ascendra-ui/components/ui/input";
-import {
-  Field,
-  FieldLabel,
-  FieldHint,
-} from "@/ascendra-ui/components/ui/field";
+import { Field, FieldLabel, FieldHint } from "@/ascendra-ui/components/ui/field";
 
 function capFirst(reg: { onChange: React.ChangeEventHandler<HTMLInputElement> } & Record<string, unknown>) {
   const { onChange, ...rest } = reg;
@@ -43,11 +39,7 @@ interface SaveQueryDialogProps {
   onSave: (name: string, description: string) => void;
 }
 
-export function SaveQueryDialog({
-  open,
-  onOpenChange,
-  onSave,
-}: SaveQueryDialogProps) {
+export function SaveQueryDialog({ open, onOpenChange, onSave }: SaveQueryDialogProps) {
   const {
     register,
     handleSubmit,
@@ -77,9 +69,7 @@ export function SaveQueryDialog({
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
           <DialogTitle>Save as My Query</DialogTitle>
-          <DialogDescription>
-            Save the current filter so it can be run directly next time.
-          </DialogDescription>
+          <DialogDescription>Save the current filter so it can be run directly next time.</DialogDescription>
         </DialogHeader>
 
         <DialogBody>

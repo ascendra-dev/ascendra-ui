@@ -84,12 +84,7 @@ import {
 
 import { formatAmount, formatDate } from "@/ascendra-ui/utils/common.util";
 import { DataTableGuide } from "./_guide";
-import {
-  LuCalendarClock,
-  LuNotebookPen,
-  LuTicketCheck,
-  LuTrash2,
-} from "react-icons/lu";
+import { LuCalendarClock, LuNotebookPen, LuTicketCheck, LuTrash2 } from "react-icons/lu";
 
 const statusVariant: Record<InvoiceStatus, "green" | "amber" | "red"> = {
   Paid: "green",
@@ -113,10 +108,7 @@ const INVOICE_COLUMNS: ColumnDef<Invoice>[] = [
 ];
 
 const INVOICE_QUERY_FUNCTIONS: QueryFunctionMap<Invoice> = Object.fromEntries(
-  PRESET_QUERIES.map((q) => [
-    q.id,
-    createPageQueryFn((params, page) => fetchMockInvoices(q.id, page, params)),
-  ]),
+  PRESET_QUERIES.map((q) => [q.id, createPageQueryFn((params, page) => fetchMockInvoices(q.id, page, params))]),
 );
 
 // Demonstrates dynamic fieldOptions — overrides static options in PRESET_QUERIES
@@ -164,8 +156,7 @@ export default function DataTableLabPage() {
         <PageHeaderGroup>
           <PageTitle>Data Table Lab</PageTitle>
           <PageSubtitle>
-            Fully-featured sandbox — switch queries, test filters, and verify
-            behaviour during refactoring.
+            Fully-featured sandbox — switch queries, test filters, and verify behaviour during refactoring.
           </PageSubtitle>
         </PageHeaderGroup>
       </PageHeader>
@@ -178,9 +169,7 @@ export default function DataTableLabPage() {
           <TabContent value="table-usage">
             <MainContent>
               <div className="flex flex-wrap items-center gap-2">
-                <span className="text-muted-foreground text-xs">
-                  Open by link:
-                </span>
+                <span className="text-muted-foreground text-xs">Open by link:</span>
                 {URL_TRIGGER_LINKS.map((link) => (
                   <Button key={link.label} variant="secondary" size="sm" asChild>
                     <Link href={`?${link.search}`}>{link.label}</Link>
@@ -206,11 +195,7 @@ export default function DataTableLabPage() {
                     <DataTableFilterDropdown />
                   </DataTableBarContent>
                   <DataTableBarAction>
-                    <DataTableExportButton
-                      exportFn={(_params, queryId) =>
-                        exportMockInvoices(queryId)
-                      }
-                    />
+                    <DataTableExportButton exportFn={(_params, queryId) => exportMockInvoices(queryId)} />
                   </DataTableBarAction>
                 </DataTableBar>
                 <DataTableFilterBar />
@@ -219,21 +204,15 @@ export default function DataTableLabPage() {
                     <DataTableHeader>
                       <DataTableHeaderRow>
                         <DataTableCheckboxHead />
-                        <DataTableHead column="invoiceNumber">
-                          Invoice #
-                        </DataTableHead>
-                        <DataTableHead column="clientName">
-                          Client
-                        </DataTableHead>
+                        <DataTableHead column="invoiceNumber">Invoice #</DataTableHead>
+                        <DataTableHead column="clientName">Client</DataTableHead>
                         <DataTableHead column="status" />
                         <DataTableHead column="amount" />
                         <DataTableHead column="dueDate" />
                         <DataTableHead column="issuedAt" />
                         <DataTableHeadAction
                           variant="visible"
-                          onAction={(id, selectedRowIds) =>
-                            console.log("head action:", id, selectedRowIds)
-                          }
+                          onAction={(id, selectedRowIds) => console.log("head action:", id, selectedRowIds)}
                         >
                           <DataTableBulkExportHeadAction />
                           <DropdownMenuSeparator />
@@ -247,72 +226,39 @@ export default function DataTableLabPage() {
                           <DataTableCheckboxCell rowId={String(row.id)} />
                           <DataTableCell column="invoiceNumber">
                             <div>
-                              <DataTableHighlight
-                                text={row.invoiceNumber}
-                                item={row}
-                                itemKey="invoiceNumber"
-                              />
+                              <DataTableHighlight text={row.invoiceNumber} item={row} itemKey="invoiceNumber" />
                               <div className="text-muted-foreground text-xs">
-                                <DataTableHighlight
-                                  text={row.title}
-                                  item={row}
-                                  itemKey="title"
-                                />
+                                <DataTableHighlight text={row.title} item={row} itemKey="title" />
                               </div>
                             </div>
                           </DataTableCell>
                           <DataTableCell column="clientName">
-                            <DataTableHighlight
-                              text={row.clientName}
-                              item={row}
-                              itemKey="clientName"
-                            />
+                            <DataTableHighlight text={row.clientName} item={row} itemKey="clientName" />
                           </DataTableCell>
                           <DataTableCell column="status">
-                            <SimpleBadge variant={statusVariant[row.status]}>
-                              {row.status}
-                            </SimpleBadge>
+                            <SimpleBadge variant={statusVariant[row.status]}>{row.status}</SimpleBadge>
                           </DataTableCell>
                           <DataTableCell column="amount">
-                            <DataTableHighlight
-                              text={formatAmount(row.amount)}
-                              item={row}
-                              itemKey="amount"
-                            />
+                            <DataTableHighlight text={formatAmount(row.amount)} item={row} itemKey="amount" />
                           </DataTableCell>
                           <DataTableCell column="dueDate">
-                            <DataTableHighlight
-                              text={formatDate(row.dueDate)}
-                              item={row}
-                              itemKey="dueDate"
-                            />
+                            <DataTableHighlight text={formatDate(row.dueDate)} item={row} itemKey="dueDate" />
                           </DataTableCell>
                           <DataTableCell column="issuedAt">
-                            <DataTableHighlight
-                              text={formatDate(row.issuedAt)}
-                              item={row}
-                              itemKey="issuedAt"
-                            />
+                            <DataTableHighlight text={formatDate(row.issuedAt)} item={row} itemKey="issuedAt" />
                           </DataTableCell>
                           <DataTableRowAction
                             variant="visible"
                             onAction={(id) =>
-                              id === "view"
-                                ? setSelected(row)
-                                : console.log("row action:", id, row.id)
+                              id === "view" ? setSelected(row) : console.log("row action:", id, row.id)
                             }
                           >
-                            <DropdownMenuLabel>
-                              Default row actions
-                            </DropdownMenuLabel>
+                            <DropdownMenuLabel>Default row actions</DropdownMenuLabel>
                             <DropdownMenuSeparator />
                             <DataTableViewRowAction />
                             <DataTableEditRowAction />
                             <DataTableDuplicateRowAction />
-                            <DataTableCopyValueAction
-                              title="Copy invoice number"
-                              value={row.invoiceNumber}
-                            />
+                            <DataTableCopyValueAction title="Copy invoice number" value={row.invoiceNumber} />
                             <DataTableDeleteRowAction />
                             <DropdownMenuSeparator />
                             <DataTableRunQueryAction
@@ -327,24 +273,14 @@ export default function DataTableLabPage() {
                               icon={<LuCalendarClock />}
                             />
                             <DropdownMenuSeparator />
-                            <DataTableRowActionItem
-                              id="set-default"
-                              icon={<LuTicketCheck />}
-                            >
+                            <DataTableRowActionItem id="set-default" icon={<LuTicketCheck />}>
                               Set as default role set
                             </DataTableRowActionItem>
-                            <DataTableRowActionItem
-                              id="edit"
-                              icon={<LuNotebookPen />}
-                            >
+                            <DataTableRowActionItem id="edit" icon={<LuNotebookPen />}>
                               Edit role set
                             </DataTableRowActionItem>
                             <DropdownMenuSeparator />
-                            <DataTableRowActionItem
-                              id="delete"
-                              icon={<LuTrash2 />}
-                              variant="destructive"
-                            >
+                            <DataTableRowActionItem id="delete" icon={<LuTrash2 />} variant="destructive">
                               Delete role set
                             </DataTableRowActionItem>
                           </DataTableRowAction>
@@ -360,10 +296,7 @@ export default function DataTableLabPage() {
                 {selected && (
                   <Sheet open lockScroll={false} onOpenChange={(open) => !open && setSelected(null)}>
                     <SheetContent>
-                      <DataTableSheetNavigator<Invoice>
-                        selectedId={String(selected.id)}
-                        onSelect={setSelected}
-                      />
+                      <DataTableSheetNavigator<Invoice> selectedId={String(selected.id)} onSelect={setSelected} />
                       <SheetHeader>
                         <SheetTitle>{selected.invoiceNumber}</SheetTitle>
                         <SheetDescription>{selected.title}</SheetDescription>

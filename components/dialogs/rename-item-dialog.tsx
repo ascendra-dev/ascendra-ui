@@ -1,7 +1,20 @@
 "use client";
 
 import { useState } from "react";
-import { Button, Dialog, DialogBody, DialogClose, DialogContent, DialogFooter, DialogHeader, DialogTitle, DialogTrigger, Field, FieldLabel, Input } from "@/ascendra-ui";
+import {
+  Button,
+  Dialog,
+  DialogBody,
+  DialogClose,
+  DialogContent,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+  Field,
+  FieldLabel,
+  Input,
+} from "@/ascendra-ui";
 
 export default function RenameItemDialog() {
   const [name, setName] = useState("Q4 Marketing Report");
@@ -18,12 +31,7 @@ export default function RenameItemDialog() {
         <DialogBody>
           <Field>
             <FieldLabel htmlFor="rename-input">Name</FieldLabel>
-            <Input
-              id="rename-input"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              autoFocus
-            />
+            <Input id="rename-input" value={name} onChange={(e) => setName(e.target.value)} autoFocus />
           </Field>
         </DialogBody>
         <DialogFooter>

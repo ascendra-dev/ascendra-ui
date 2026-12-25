@@ -1,33 +1,28 @@
-import Link from 'next/link';
-import { cn } from '@/ascendra-ui/shadcn';
+import Link from "next/link";
+import { cn } from "@/ascendra-ui/shadcn";
 
 const AVATAR_COLORS = [
-  '#F97316', // orange
-  '#EF4444', // red
-  '#EC4899', // pink
-  '#8B5CF6', // violet
-  '#6366F1', // indigo
-  '#3B82F6', // blue
-  '#06B6D4', // cyan
-  '#10B981', // emerald
-  '#84CC16', // lime
-  '#EAB308', // yellow
+  "#F97316", // orange
+  "#EF4444", // red
+  "#EC4899", // pink
+  "#8B5CF6", // violet
+  "#6366F1", // indigo
+  "#3B82F6", // blue
+  "#06B6D4", // cyan
+  "#10B981", // emerald
+  "#84CC16", // lime
+  "#EAB308", // yellow
 ];
 
 type NameAvatarProps = (
-  | (React.ComponentProps<typeof Link> & { href: React.ComponentProps<typeof Link>['href'] })
-  | (React.ComponentProps<'span'> & { href?: undefined })
+  | (React.ComponentProps<typeof Link> & { href: React.ComponentProps<typeof Link>["href"] })
+  | (React.ComponentProps<"span"> & { href?: undefined })
 ) & {
   name: string;
   size?: number;
 };
 
-export function NameAvatar({
-  name,
-  size = 28,
-  className,
-  ...props
-}: NameAvatarProps) {
+export function NameAvatar({ name, size = 28, className, ...props }: NameAvatarProps) {
   const initials = getInitials(name);
   const backgroundColor = getAvatarColor(name);
 
@@ -35,7 +30,7 @@ export function NameAvatar({
     <div
       style={{
         backgroundColor,
-        backgroundImage: 'linear-gradient(to bottom, rgba(255,255,255,0.08) 0%, rgba(0,0,0,0.04) 100%)',
+        backgroundImage: "linear-gradient(to bottom, rgba(255,255,255,0.08) 0%, rgba(0,0,0,0.04) 100%)",
         width: size,
         height: size,
       }}
@@ -46,9 +41,9 @@ export function NameAvatar({
   );
 
   if (props.href === undefined) {
-    const { href: _none, ...rest } = props as React.ComponentProps<'span'> & { href?: undefined };
+    const { href: _none, ...rest } = props as React.ComponentProps<"span"> & { href?: undefined };
     return (
-      <span data-slot="name-avatar" className={cn('inline-flex rounded-full', className)} {...rest}>
+      <span data-slot="name-avatar" className={cn("inline-flex rounded-full", className)} {...rest}>
         {circle}
       </span>
     );
@@ -57,8 +52,8 @@ export function NameAvatar({
     <Link
       data-slot="name-avatar"
       className={cn(
-        'rounded-full focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2',
-        className
+        "rounded-full focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2",
+        className,
       )}
       {...(props as React.ComponentProps<typeof Link>)}
     >
@@ -73,8 +68,8 @@ function getAvatarColor(name: string): string {
 }
 
 function getInitials(name: string): string {
-  const cleaned = name.trim().replace(/\s+/g, ' ');
-  const parts = cleaned.split(' ');
+  const cleaned = name.trim().replace(/\s+/g, " ");
+  const parts = cleaned.split(" ");
 
   if (parts.length === 1) {
     return parts[0].slice(0, 2).toUpperCase();

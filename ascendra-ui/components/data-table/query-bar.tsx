@@ -12,10 +12,7 @@ import {
   DropdownMenuTrigger,
 } from "@/ascendra-ui/components/ui/dropdown-menu";
 import { useQueryContext } from "@/ascendra-ui/providers/data-table-query/data-table-query.provider";
-import type {
-  QueryDef,
-  QueryGroup,
-} from "@/ascendra-ui/providers/data-table-query/data-table-query.types";
+import type { QueryDef, QueryGroup } from "@/ascendra-ui/providers/data-table-query/data-table-query.types";
 import { isFieldDef } from "@/ascendra-ui/providers/data-table-query/data-table-query.types";
 import {
   describeQueryCriteria,
@@ -24,13 +21,7 @@ import {
 } from "@/ascendra-ui/providers/data-table-query/query-criteria";
 import { cn } from "@/ascendra-ui/shadcn";
 import { copyToClipboard } from "@/ascendra-ui/utils/clipboard.util";
-import {
-  ArrowDown,
-  ArrowUp,
-  ChevronDown,
-  Loader2,
-  Sparkles,
-} from "lucide-react";
+import { ArrowDown, ArrowUp, ChevronDown, Loader2, Sparkles } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { LuCopy, LuCopyCheck, LuLayoutList } from "react-icons/lu";
 import { toast } from "@/ascendra-ui/components/common-ui/toast";
@@ -38,11 +29,7 @@ import { IoArrowBackCircleOutline } from "react-icons/io5";
 import { RxCrossCircled } from "react-icons/rx";
 import { FilterChip, FilterChipValue } from "./filter-chip";
 import { formatSortToken, parseSortToken } from "@/ascendra-ui/utils/order-by.util";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from "@/ascendra-ui/components/ui/tooltip";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/ascendra-ui/components/ui/tooltip";
 import { ManageQueriesDialog } from "./manage-queries-dialog";
 
 type ListedGroup = Exclude<QueryGroup, "trigger">;
@@ -79,22 +66,14 @@ export function QueryBar() {
     shownParams,
     fieldOptions[runSourceQuery.id],
   );
-  const appliedCount = runCriteria.criteria.filter(
-    (c) => !shownMuted.includes(c.name),
-  ).length;
+  const appliedCount = runCriteria.criteria.filter((c) => !shownMuted.includes(c.name)).length;
   // A trigger, or a query hidden in Manage Queries, can be showing without being listed — it goes last in its own
   // section (a trigger in Filters), selected like any other item.
-  const unlisted = queries.some((q) => q.id === confirmedQueryId)
-    ? null
-    : confirmedQuery;
-  const unlistedGroup =
-    unlisted?.group === "trigger" ? "filter" : unlisted?.group;
+  const unlisted = queries.some((q) => q.id === confirmedQueryId) ? null : confirmedQuery;
+  const unlistedGroup = unlisted?.group === "trigger" ? "filter" : unlisted?.group;
   const sections = GROUP_ORDER.map((group) => ({
     group,
-    items: [
-      ...queries.filter((q) => q.group === group),
-      ...(unlisted && unlistedGroup === group ? [unlisted] : []),
-    ],
+    items: [...queries.filter((q) => q.group === group), ...(unlisted && unlistedGroup === group ? [unlisted] : [])],
   })).filter((section) => section.items.length > 0);
 
   const [manageOpen, setManageOpen] = useState(false);
@@ -104,30 +83,17 @@ export function QueryBar() {
     <div className="flex items-center gap-1">
       <DropdownMenu open={menuOpen} onOpenChange={setMenuOpen}>
         <DropdownMenuTrigger asChild>
-          <Button
-            variant="secondary"
-            className="min-w-0 flex-1 justify-start gap-2 px-3 font-normal"
-          >
+          <Button variant="secondary" className="min-w-0 flex-1 justify-start gap-2 px-3 font-normal">
             {isLoading ? (
-              <Loader2
-                className="text-muted-foreground size-3 shrink-0 animate-spin"
-                strokeWidth={2}
-              />
+              <Loader2 className="text-muted-foreground size-3 shrink-0 animate-spin" strokeWidth={2} />
             ) : (
-              <Sparkles
-                className="text-muted-foreground size-3 shrink-0"
-                strokeWidth={2}
-              />
+              <Sparkles className="text-muted-foreground size-3 shrink-0" strokeWidth={2} />
             )}
             {!isInitializing && (
               <span className="flex min-w-0 flex-1 items-center gap-2">
-                <span className="text-foreground shrink-0 font-medium">
-                  {confirmedQuery.title}
-                </span>
+                <span className="text-foreground shrink-0 font-medium">{confirmedQuery.title}</span>
                 <span className="text-muted-foreground/60 shrink-0">·</span>
-                <span className="text-muted-foreground truncate">
-                  {confirmedQuery.description}
-                </span>
+                <span className="text-muted-foreground truncate">{confirmedQuery.description}</span>
                 {appliedCount > 0 && (
                   // The criteria chips' pill, slimmed so it doesn't add to the bar's height.
                   <FilterChip
@@ -147,15 +113,8 @@ export function QueryBar() {
             />
           </Button>
         </DropdownMenuTrigger>
-        <DropdownMenuContent
-          sideOffset={4}
-          align="start"
-          onCloseAutoFocus={(e) => e.preventDefault()}
-        >
-          <DropdownMenuRadioGroup
-            value={confirmedQueryId}
-            onValueChange={setActiveQueryId}
-          >
+        <DropdownMenuContent sideOffset={4} align="start" onCloseAutoFocus={(e) => e.preventDefault()}>
+          <DropdownMenuRadioGroup value={confirmedQueryId} onValueChange={setActiveQueryId}>
             {sections.map(({ group, items }, i) => (
               <div key={group}>
                 {i > 0 && <DropdownMenuSeparator />}
@@ -216,9 +175,7 @@ function QueryRadioItem({
           </span>
           {criteria && !readOnly && <CopyRunLinkButton />}
         </span>
-        <span className="text-muted-foreground text-xs">
-          {query.description}
-        </span>
+        <span className="text-muted-foreground text-xs">{query.description}</span>
         {hasCriteria && (
           <RunCriteria criteria={criteria} muted={muted} readOnly={readOnly} onRunChanged={onRunChanged} />
         )}
@@ -263,9 +220,7 @@ function RunCriteria({
         return (
           <FilterChip
             key={criterion.name}
-            label={
-              <span className={cn("text-muted-foreground", muted && MUTED_CLASS)}>{criterion.label}</span>
-            }
+            label={<span className={cn("text-muted-foreground", muted && MUTED_CLASS)}>{criterion.label}</span>}
             // Required fields can't be muted — the run needs them; nor can a run that's set aside.
             action={criterion.required || readOnly ? undefined : muteAction(criterion.name, criterion.label, muted)}
           >
@@ -321,8 +276,7 @@ function TruncatedText({
 }) {
   const ref = useRef<HTMLSpanElement>(null);
   const [open, setOpen] = useState(false);
-  const isTruncated = () =>
-    !!ref.current && ref.current.scrollWidth > ref.current.clientWidth;
+  const isTruncated = () => !!ref.current && ref.current.scrollWidth > ref.current.clientWidth;
   return (
     <Tooltip open={open} onOpenChange={(next) => setOpen(next && isTruncated())}>
       <TooltipTrigger asChild>
@@ -409,7 +363,10 @@ function SortDirectionButton({
         const key = parseSortToken(column.token);
         if (!key) return;
         const flipped = formatSortToken({ ...key, direction: key.direction === "desc" ? "asc" : "desc" });
-        setRunParam(name, tokens.map((t) => (t === column.token ? flipped : t)));
+        setRunParam(
+          name,
+          tokens.map((t) => (t === column.token ? flipped : t)),
+        );
         onToggled();
       }}
     >

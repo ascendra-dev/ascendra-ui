@@ -55,17 +55,11 @@ export function WithSheetIconDocContent() {
         <SectionHeader>Examples</SectionHeader>
 
         <div className="space-y-3">
-          <h3 className="text-sm font-medium text-foreground">
-            Display only
-          </h3>
+          <h3 className="text-sm font-medium text-foreground">Display only</h3>
           <p className="text-xs text-muted-foreground">
-            The icon only signals that a click opens a sheet — it adds no
-            click, label or tooltip. Put it inside your own{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              button
-            </code>
-            , which owns the click. Tab to the button: the icon also shows
-            while it&apos;s keyboard-focused.
+            The icon only signals that a click opens a sheet — it adds no click, label or tooltip. Put it inside your
+            own <code className="rounded bg-muted px-1 font-mono text-xs">button</code>, which owns the click. Tab to
+            the button: the icon also shows while it&apos;s keyboard-focused.
           </p>
           <ComponentPreview
             code={`<button type="button" onClick={openTraceSheet}>
@@ -80,25 +74,17 @@ export function WithSheetIconDocContent() {
               onClick={() => setOpened(rows[0].correlationId)}
             >
               <WithSheetIcon>
-                <IdText
-                  value={rows[0].correlationId}
-                  copyable={false}
-                  showTooltip={false}
-                />
+                <IdText value={rows[0].correlationId} copyable={false} showTooltip={false} />
               </WithSheetIcon>
             </button>
           </ComponentPreview>
         </div>
 
         <div className="space-y-3">
-          <h3 className="text-sm font-medium text-foreground">
-            A table cell
-          </h3>
+          <h3 className="text-sm font-medium text-foreground">A table cell</h3>
           <p className="text-xs text-muted-foreground">
-            The case that motivated it: a table where cells open different
-            sheets. The icon shows only for the hovered cell, not the whole
-            row — with several of these per row, a row-wide reveal would light
-            them all up at once.
+            The case that motivated it: a table where cells open different sheets. The icon shows only for the hovered
+            cell, not the whole row — with several of these per row, a row-wide reveal would light them all up at once.
           </p>
           <ComponentPreview
             code={`<SimpleTableCell>
@@ -133,11 +119,7 @@ export function WithSheetIconDocContent() {
                         onClick={() => setOpened(row.correlationId)}
                       >
                         <WithSheetIcon>
-                          <IdText
-                            value={row.correlationId}
-                            copyable={false}
-                            showTooltip={false}
-                          />
+                          <IdText value={row.correlationId} copyable={false} showTooltip={false} />
                         </WithSheetIcon>
                       </button>
                     </SimpleTableCell>

@@ -20,5 +20,5 @@ export function scrollCalendarIntoRoom(content: HTMLElement, topInset: number, s
   if (height <= roomBelow || height <= roomAbove) return;
 
   const scroll = Math.min(height - roomBelow + BOTTOM_GAP, top - topInset);
-  if (scroll > 0) window.scrollBy({ top: scroll, behavior: 'smooth' });
+  if (scroll > 0) window.scrollBy({ top: scroll, behavior: "smooth" });
 }

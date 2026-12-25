@@ -60,8 +60,7 @@ const timeline: {
   {
     time: "02:17",
     type: "Detection",
-    description:
-      "SIEM alert fired on anomalous API call volume from service account svc-data-pipeline-prod.",
+    description: "SIEM alert fired on anomalous API call volume from service account svc-data-pipeline-prod.",
   },
   {
     time: "02:24",
@@ -72,14 +71,12 @@ const timeline: {
   {
     time: "02:31",
     type: "Action",
-    description:
-      "Service account access revoked. Authentication token immediately invalidated.",
+    description: "Service account access revoked. Authentication token immediately invalidated.",
   },
   {
     time: "02:45",
     type: "Escalation",
-    description:
-      "Incident escalated to Tier 2 SOC and notified the CISO via on-call pager.",
+    description: "Incident escalated to Tier 2 SOC and notified the CISO via on-call pager.",
   },
   {
     time: "03:10",
@@ -90,20 +87,17 @@ const timeline: {
   {
     time: "03:42",
     type: "Action",
-    description:
-      "Threat hunting initiated across all service accounts. No additional compromise indicators found.",
+    description: "Threat hunting initiated across all service accounts. No additional compromise indicators found.",
   },
   {
     time: "04:15",
     type: "Escalation",
-    description:
-      "Legal and DPO notified as records potentially at risk. 72-hour GDPR notification window started.",
+    description: "Legal and DPO notified as records potentially at risk. 72-hour GDPR notification window started.",
   },
   {
     time: "05:00",
     type: "Action",
-    description:
-      "Password rotation completed for all service accounts in the affected domain. MFA enforced.",
+    description: "Password rotation completed for all service accounts in the affected domain. MFA enforced.",
   },
   {
     time: "06:39",
@@ -246,7 +240,6 @@ const priorityCls = {
   Medium: "text-muted-foreground",
 };
 
-
 // ─── Page ──────────────────────────────────────────────────────────────────────
 
 export default function SecurityIncidentReportPage() {
@@ -261,9 +254,7 @@ export default function SecurityIncidentReportPage() {
             <StatusDot variant="amber" />
             TLP:AMBER — Restricted Distribution
           </div>
-          <span className="opacity-70">
-            Share only with authorised stakeholders on a need-to-know basis
-          </span>
+          <span className="opacity-70">Share only with authorised stakeholders on a need-to-know basis</span>
         </SimpleAlert>
 
         {/* ── Document Header ──────────────────────────────────────────────── */}
@@ -272,9 +263,7 @@ export default function SecurityIncidentReportPage() {
             <ReportHeaderContent>
               <ReportHeaderBody>
                 <ReportHeaderBodyWrap>
-                  <ReportTitle>
-                    Post-Incident Report · {incident.id}
-                  </ReportTitle>
+                  <ReportTitle>Post-Incident Report · {incident.id}</ReportTitle>
                   <ReportTitleHeader>{incident.title}</ReportTitleHeader>
                 </ReportHeaderBodyWrap>
                 <SimpleBadge variant={"red"}>{incident.severity}</SimpleBadge>
@@ -309,33 +298,23 @@ export default function SecurityIncidentReportPage() {
           </ReportSectionHeader>
           <ReportSummary>
             <p>
-              On 14 August 2024 at 02:17 UTC, the Security Operations Centre
-              detected anomalous activity originating from a production service
-              account (
-              <span className="font-mono text-foreground">
-                svc-data-pipeline-prod
-              </span>
-              ). Investigation confirmed that the account credentials had been
-              compromised through an undisclosed vector, enabling an external
-              actor to authenticate to internal API endpoints and access data
-              stored in the customer analytics database and a temporary export
-              storage bucket.
+              On 14 August 2024 at 02:17 UTC, the Security Operations Centre detected anomalous activity originating
+              from a production service account (
+              <span className="font-mono text-foreground">svc-data-pipeline-prod</span>
+              ). Investigation confirmed that the account credentials had been compromised through an undisclosed
+              vector, enabling an external actor to authenticate to internal API endpoints and access data stored in the
+              customer analytics database and a temporary export storage bucket.
             </p>
             <p>
-              The account was revoked within 14 minutes of initial detection.
-              Full containment was achieved within 4 hours and 22 minutes.
-              Approximately 12,400 customer records were accessible during the
-              exposure window; forensic analysis indicates partial enumeration
-              of file names in the export bucket with no evidence of successful
-              exfiltration of the analytics database at this time.
-              Investigations are ongoing.
+              The account was revoked within 14 minutes of initial detection. Full containment was achieved within 4
+              hours and 22 minutes. Approximately 12,400 customer records were accessible during the exposure window;
+              forensic analysis indicates partial enumeration of file names in the export bucket with no evidence of
+              successful exfiltration of the analytics database at this time. Investigations are ongoing.
             </p>
             <p>
-              The Data Protection Officer has been notified. Under GDPR Article
-              33, the supervisory authority must be notified within 72 hours of
-              becoming aware of the breach where there is a likely risk to
-              individuals. A formal notification is being prepared. Six
-              remediation actions have been identified, of which two are in
+              The Data Protection Officer has been notified. Under GDPR Article 33, the supervisory authority must be
+              notified within 72 hours of becoming aware of the breach where there is a likely risk to individuals. A
+              formal notification is being prepared. Six remediation actions have been identified, of which two are in
               progress and one is already complete.
             </p>
           </ReportSummary>
@@ -360,16 +339,10 @@ export default function SecurityIncidentReportPage() {
                   {/* Content */}
                   <div className="pb-5">
                     <div className="flex flex-wrap items-center gap-2 mb-0.5">
-                      <span className="font-mono text-xs font-semibold text-foreground">
-                        {e.time}
-                      </span>
-                      <SimpleBadge variant={cls.badge}>
-                        {cls.label}
-                      </SimpleBadge>
+                      <span className="font-mono text-xs font-semibold text-foreground">{e.time}</span>
+                      <SimpleBadge variant={cls.badge}>{cls.label}</SimpleBadge>
                     </div>
-                    <p className="text-sm leading-relaxed text-muted-foreground">
-                      {e.description}
-                    </p>
+                    <p className="text-sm leading-relaxed text-muted-foreground">{e.description}</p>
                   </div>
                 </div>
               );
@@ -396,22 +369,12 @@ export default function SecurityIncidentReportPage() {
               <TableBody border={{}} bg={{}}>
                 {systems.map((s) => (
                   <TableRow key={s.system}>
-                    <TableCell className="font-mono text-xs font-medium text-foreground">
-                      {s.system}
-                    </TableCell>
-                    <TableCell className="text-sm text-muted-foreground">
-                      {s.role}
-                    </TableCell>
-                    <TableCell className="text-sm text-muted-foreground">
-                      {s.exposure}
-                    </TableCell>
-                    <TableCell className="text-sm font-medium text-foreground">
-                      {s.sensitivity}
-                    </TableCell>
+                    <TableCell className="font-mono text-xs font-medium text-foreground">{s.system}</TableCell>
+                    <TableCell className="text-sm text-muted-foreground">{s.role}</TableCell>
+                    <TableCell className="text-sm text-muted-foreground">{s.exposure}</TableCell>
+                    <TableCell className="text-sm font-medium text-foreground">{s.sensitivity}</TableCell>
                     <TableCell>
-                      <SimpleBadge variant={systemStatusCls[s.status]}>
-                        {s.status}
-                      </SimpleBadge>
+                      <SimpleBadge variant={systemStatusCls[s.status]}>{s.status}</SimpleBadge>
                     </TableCell>
                   </TableRow>
                 ))}
@@ -439,22 +402,12 @@ export default function SecurityIncidentReportPage() {
               <TableBody border={{}} bg={{}}>
                 {remediations.map((r) => (
                   <TableRow key={r.action}>
-                    <TableCell className="font-medium text-sm">
-                      {r.action}
-                    </TableCell>
-                    <TableCell className="text-sm text-muted-foreground">
-                      {r.owner}
-                    </TableCell>
-                    <TableCell className={`text-sm ${priorityCls[r.priority]}`}>
-                      {r.priority}
-                    </TableCell>
-                    <TableCell className="text-sm text-muted-foreground">
-                      {r.due}
-                    </TableCell>
+                    <TableCell className="font-medium text-sm">{r.action}</TableCell>
+                    <TableCell className="text-sm text-muted-foreground">{r.owner}</TableCell>
+                    <TableCell className={`text-sm ${priorityCls[r.priority]}`}>{r.priority}</TableCell>
+                    <TableCell className="text-sm text-muted-foreground">{r.due}</TableCell>
                     <TableCell>
-                      <SimpleBadge variant={actionStatusCls[r.status]}>
-                        {r.status}
-                      </SimpleBadge>
+                      <SimpleBadge variant={actionStatusCls[r.status]}>{r.status}</SimpleBadge>
                     </TableCell>
                   </TableRow>
                 ))}
@@ -492,13 +445,9 @@ export default function SecurityIncidentReportPage() {
               },
             ].map((item) => (
               <li key={item.n} className="flex gap-4 text-sm leading-relaxed">
-                <span className="mt-0.5 font-mono text-[0.6875rem] font-bold text-rose-500 shrink-0">
-                  {item.n}
-                </span>
+                <span className="mt-0.5 font-mono text-[0.6875rem] font-bold text-rose-500 shrink-0">{item.n}</span>
                 <p className="text-muted-foreground">
-                  <span className="font-semibold text-foreground">
-                    {item.heading} —{" "}
-                  </span>
+                  <span className="font-semibold text-foreground">{item.heading} — </span>
                   {item.body}
                 </p>
               </li>
@@ -508,13 +457,15 @@ export default function SecurityIncidentReportPage() {
 
         {/* ── TLP Footer ───────────────────────────────────────────────────── */}
         <ReportDocumentFooter>
-          <SimpleAlert variant="destructive" icon={false} className="justify-center font-bold uppercase tracking-widest">
+          <SimpleAlert
+            variant="destructive"
+            icon={false}
+            className="justify-center font-bold uppercase tracking-widest"
+          >
             TLP:AMBER — DO NOT SHARE BEYOND AUTHORISED RECIPIENTS
           </SimpleAlert>
           <ReportDocumentFooterLine>
-            <ReportDocumentFooterLineLeft>
-              Ascendra Security Operations Centre
-            </ReportDocumentFooterLineLeft>
+            <ReportDocumentFooterLineLeft>Ascendra Security Operations Centre</ReportDocumentFooterLineLeft>
             <ReportDocumentFooterLineRight>
               <span>{incident.id}</span>
               <span>·</span>

@@ -28,14 +28,9 @@ export function DateTimeDocContent() {
         <div className="space-y-3">
           <h3 className="text-sm font-medium text-foreground">Styles</h3>
           <p className="text-xs text-muted-foreground">
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              style
-            </code>{" "}
-            picks the same short/medium/long/relative formats{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              formatDateTime
-            </code>{" "}
-            supports.
+            <code className="rounded bg-muted px-1 font-mono text-xs">style</code> picks the same
+            short/medium/long/relative formats{" "}
+            <code className="rounded bg-muted px-1 font-mono text-xs">formatDateTime</code> supports.
           </p>
           <ComponentPreview
             code={`<DateTime value="${SAMPLE_ISO}" style="short" />
@@ -55,45 +50,24 @@ export function DateTimeDocContent() {
         <div className="space-y-3">
           <h3 className="text-sm font-medium text-foreground">With time</h3>
           <p className="text-xs text-muted-foreground">
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              time
-            </code>{" "}
-            appends time-of-day; ignored when{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              style
-            </code>{" "}
-            is{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              &quot;relative&quot;
-            </code>
-            .
+            <code className="rounded bg-muted px-1 font-mono text-xs">time</code> appends time-of-day; ignored when{" "}
+            <code className="rounded bg-muted px-1 font-mono text-xs">style</code> is{" "}
+            <code className="rounded bg-muted px-1 font-mono text-xs">&quot;relative&quot;</code>.
           </p>
-          <ComponentPreview
-            code={`<DateTime value="${SAMPLE_ISO}" time />`}
-          >
+          <ComponentPreview code={`<DateTime value="${SAMPLE_ISO}" time />`}>
             <DateTime value={SAMPLE_ISO} time />
           </ComponentPreview>
         </div>
 
         <div className="space-y-3">
-          <h3 className="text-sm font-medium text-foreground">
-            With tooltip
-          </h3>
+          <h3 className="text-sm font-medium text-foreground">With tooltip</h3>
           <p className="text-xs text-muted-foreground">
-            Pass{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              showTooltip
-            </code>{" "}
-            to reveal the original timestamp as a full ISO string on hover —
-            useful whenever the display format (especially{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              relative
-            </code>
-            ) hides precision a user may still want.
+            Pass <code className="rounded bg-muted px-1 font-mono text-xs">showTooltip</code> to reveal the original
+            timestamp as a full ISO string on hover — useful whenever the display format (especially{" "}
+            <code className="rounded bg-muted px-1 font-mono text-xs">relative</code>) hides precision a user may still
+            want.
           </p>
-          <ComponentPreview
-            code={`<DateTime value="${THREE_HOURS_AGO}" style="relative" showTooltip />`}
-          >
+          <ComponentPreview code={`<DateTime value="${THREE_HOURS_AGO}" style="relative" showTooltip />`}>
             <DateTime value={THREE_HOURS_AGO} style="relative" showTooltip />
           </ComponentPreview>
         </div>

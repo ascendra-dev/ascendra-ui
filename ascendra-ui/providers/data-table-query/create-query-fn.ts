@@ -1,5 +1,5 @@
-import type { CursorListResponse, PageListResponse } from '@/ascendra-ui/lib/api/types';
-import type { QueryFn, QueryParamValues } from './data-table-query.types';
+import type { CursorListResponse, PageListResponse } from "@/ascendra-ui/lib/api/types";
+import type { QueryFn, QueryParamValues } from "./data-table-query.types";
 
 /**
  * Adapts a page-based list endpoint (api-contract.md Rule 4) into a QueryFn — batch N is page N,

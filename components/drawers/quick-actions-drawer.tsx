@@ -1,19 +1,7 @@
 "use client";
 
-import {
-  LuPencil,
-  LuCopy,
-  LuShare2,
-  LuArchive,
-  LuTrash2,
-} from "react-icons/lu";
-import {
-  Drawer,
-  DrawerTrigger,
-  DrawerClose,
-  DrawerContent,
-  DrawerFooter,
-} from "@/ascendra-ui";
+import { LuPencil, LuCopy, LuShare2, LuArchive, LuTrash2 } from "react-icons/lu";
+import { Drawer, DrawerTrigger, DrawerClose, DrawerContent, DrawerFooter } from "@/ascendra-ui";
 import { Button, Item, ItemContent, ItemGroup, ItemMedia, ItemTitle } from "@/ascendra-ui";
 
 const actions = [
@@ -43,16 +31,10 @@ export default function QuickActionsDrawer() {
                   }`}
                 >
                   <ItemMedia variant="icon">
-                    <Icon
-                      className={`size-4 ${destructive ? "text-negative" : "text-muted-foreground"}`}
-                    />
+                    <Icon className={`size-4 ${destructive ? "text-negative" : "text-muted-foreground"}`} />
                   </ItemMedia>
                   <ItemContent>
-                    <ItemTitle
-                      className={destructive ? "text-negative font-normal" : "font-normal"}
-                    >
-                      {label}
-                    </ItemTitle>
+                    <ItemTitle className={destructive ? "text-negative font-normal" : "font-normal"}>{label}</ItemTitle>
                   </ItemContent>
                 </Item>
               </DrawerClose>

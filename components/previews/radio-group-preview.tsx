@@ -30,9 +30,7 @@ export function RadioGroupDocContent() {
 
         <div className="space-y-3">
           <h3 className="text-foreground text-sm font-medium">With Labels</h3>
-          <p className="text-muted-foreground text-xs">
-            Wrap items in labels for accessible selection.
-          </p>
+          <p className="text-muted-foreground text-xs">Wrap items in labels for accessible selection.</p>
           <ComponentPreview
             align="start"
             code={`<RadioGroup defaultValue="monthly">
@@ -60,19 +58,11 @@ export function RadioGroupDocContent() {
         </div>
 
         <div className="space-y-3">
-          <h3 className="text-foreground text-sm font-medium">
-            With Disabled Item
-          </h3>
+          <h3 className="text-foreground text-sm font-medium">With Disabled Item</h3>
           <p className="text-muted-foreground text-xs">
             Disable individual items by passing the{" "}
-            <code className="bg-muted rounded px-1 font-mono text-xs">
-              disabled
-            </code>{" "}
-            prop to{" "}
-            <code className="bg-muted rounded px-1 font-mono text-xs">
-              RadioGroupItem
-            </code>
-            .
+            <code className="bg-muted rounded px-1 font-mono text-xs">disabled</code> prop to{" "}
+            <code className="bg-muted rounded px-1 font-mono text-xs">RadioGroupItem</code>.
           </p>
           <ComponentPreview
             align="start"

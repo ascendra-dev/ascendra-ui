@@ -3,12 +3,16 @@
 import Link from "next/link";
 import { LuArrowLeft } from "react-icons/lu";
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid } from "recharts";
+import { ChartContainer, ChartTooltip, type ChartConfig } from "@/ascendra-ui/shadcn";
 import {
-  ChartContainer,
-  ChartTooltip,
-  type ChartConfig,
-} from "@/ascendra-ui/shadcn";
-import { Card, CardFooter, CardHeader, CardHeaderSubtitle, CardHeaderTitle, CardPanel, SimpleBadge } from "@/ascendra-ui";
+  Card,
+  CardFooter,
+  CardHeader,
+  CardHeaderSubtitle,
+  CardHeaderTitle,
+  CardPanel,
+  SimpleBadge,
+} from "@/ascendra-ui";
 
 // ─── Data ─────────────────────────────────────────────────────────────────────
 
@@ -77,13 +81,10 @@ export default function HistogramChartsPage() {
           <span className="h-1.5 w-1.5 rounded-full bg-primary" />
           Charts
         </div>
-        <h1 className="mb-3 text-2xl font-semibold tracking-tight text-foreground">
-          Histogram
-        </h1>
+        <h1 className="mb-3 text-2xl font-semibold tracking-tight text-foreground">Histogram</h1>
         <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground">
-          Frequency distributions across equal-width bins — built with a
-          standard BarChart and pre-binned data. Density and overlay variants
-          reveal shape, skew, and how two populations compare.
+          Frequency distributions across equal-width bins — built with a standard BarChart and pre-binned data. Density
+          and overlay variants reveal shape, skew, and how two populations compare.
         </p>
       </div>
 
@@ -95,8 +96,8 @@ export default function HistogramChartsPage() {
               <div>
                 <CardHeaderTitle>Basic Histogram</CardHeaderTitle>
                 <CardHeaderSubtitle>
-                  Response time distribution across equal 10ms bins. The peak at
-                  30–50ms indicates the most common latency range.
+                  Response time distribution across equal 10ms bins. The peak at 30–50ms indicates the most common
+                  latency range.
                 </CardHeaderSubtitle>
               </div>
               <SimpleBadge variant="default" className="shrink-0 mt-px">
@@ -107,53 +108,24 @@ export default function HistogramChartsPage() {
           <CardPanel>
             <div className="p-5">
               <ChartContainer config={basicConfig} className="h-72 w-full">
-                <BarChart
-                  data={basicBins}
-                  barCategoryGap="2%"
-                  margin={{ top: 4, right: 8, left: 0, bottom: 0 }}
-                >
-                  <CartesianGrid
-                    stroke="var(--border)"
-                    strokeOpacity={0.6}
-                    strokeWidth={0.5}
-                    vertical={false}
-                  />
-                  <XAxis
-                    dataKey="bin"
-                    tickLine={false}
-                    axisLine={false}
-                    tick={{ fontSize: 10 }}
-                    dy={6}
-                  />
-                  <YAxis
-                    tickLine={false}
-                    axisLine={false}
-                    tick={{ fontSize: 11 }}
-                    width={36}
-                  />
+                <BarChart data={basicBins} barCategoryGap="2%" margin={{ top: 4, right: 8, left: 0, bottom: 0 }}>
+                  <CartesianGrid stroke="var(--border)" strokeOpacity={0.6} strokeWidth={0.5} vertical={false} />
+                  <XAxis dataKey="bin" tickLine={false} axisLine={false} tick={{ fontSize: 10 }} dy={6} />
+                  <YAxis tickLine={false} axisLine={false} tick={{ fontSize: 11 }} width={36} />
                   <ChartTooltip
                     content={({ payload, label }) => {
                       if (!payload?.length) return null;
                       return (
                         <div className="rounded-lg border bg-background px-3 py-2 text-xs shadow-md">
-                          <div className="text-muted-foreground mb-1">
-                            {label}ms
-                          </div>
+                          <div className="text-muted-foreground mb-1">{label}ms</div>
                           <div className="text-muted-foreground">
-                            Count:{" "}
-                            <span className="text-foreground font-medium">
-                              {payload[0].value}
-                            </span>
+                            Count: <span className="text-foreground font-medium">{payload[0].value}</span>
                           </div>
                         </div>
                       );
                     }}
                   />
-                  <Bar
-                    dataKey="count"
-                    fill="var(--chart-1)"
-                    radius={[2, 2, 0, 0]}
-                  />
+                  <Bar dataKey="count" fill="var(--chart-1)" radius={[2, 2, 0, 0]} />
                 </BarChart>
               </ChartContainer>
             </div>
@@ -165,13 +137,10 @@ export default function HistogramChartsPage() {
           <CardHeader>
             <div className="flex items-start justify-between gap-3">
               <div>
-                <CardHeaderTitle>
-                  Density Histogram
-                </CardHeaderTitle>
+                <CardHeaderTitle>Density Histogram</CardHeaderTitle>
                 <CardHeaderSubtitle>
-                  Same distribution normalised to percentage of total — useful
-                  when comparing two datasets of different sizes on the same
-                  scale.
+                  Same distribution normalised to percentage of total — useful when comparing two datasets of different
+                  sizes on the same scale.
                 </CardHeaderSubtitle>
               </div>
               <SimpleBadge variant="blue" className="shrink-0 mt-px">
@@ -182,24 +151,9 @@ export default function HistogramChartsPage() {
           <CardPanel>
             <div className="p-5">
               <ChartContainer config={densityConfig} className="h-72 w-full">
-                <BarChart
-                  data={densityBins}
-                  barCategoryGap="2%"
-                  margin={{ top: 4, right: 8, left: 0, bottom: 0 }}
-                >
-                  <CartesianGrid
-                    stroke="var(--border)"
-                    strokeOpacity={0.6}
-                    strokeWidth={0.5}
-                    vertical={false}
-                  />
-                  <XAxis
-                    dataKey="bin"
-                    tickLine={false}
-                    axisLine={false}
-                    tick={{ fontSize: 10 }}
-                    dy={6}
-                  />
+                <BarChart data={densityBins} barCategoryGap="2%" margin={{ top: 4, right: 8, left: 0, bottom: 0 }}>
+                  <CartesianGrid stroke="var(--border)" strokeOpacity={0.6} strokeWidth={0.5} vertical={false} />
+                  <XAxis dataKey="bin" tickLine={false} axisLine={false} tick={{ fontSize: 10 }} dy={6} />
                   <YAxis
                     tickLine={false}
                     axisLine={false}
@@ -212,24 +166,15 @@ export default function HistogramChartsPage() {
                       if (!payload?.length) return null;
                       return (
                         <div className="rounded-lg border bg-background px-3 py-2 text-xs shadow-md">
-                          <div className="text-muted-foreground mb-1">
-                            {label}ms
-                          </div>
+                          <div className="text-muted-foreground mb-1">{label}ms</div>
                           <div className="text-muted-foreground">
-                            Frequency:{" "}
-                            <span className="text-foreground font-medium">
-                              {payload[0].value}%
-                            </span>
+                            Frequency: <span className="text-foreground font-medium">{payload[0].value}%</span>
                           </div>
                         </div>
                       );
                     }}
                   />
-                  <Bar
-                    dataKey="pct"
-                    fill="var(--chart-2)"
-                    radius={[2, 2, 0, 0]}
-                  />
+                  <Bar dataKey="pct" fill="var(--chart-2)" radius={[2, 2, 0, 0]} />
                 </BarChart>
               </ChartContainer>
             </div>
@@ -241,13 +186,10 @@ export default function HistogramChartsPage() {
           <CardHeader>
             <div className="flex items-start justify-between gap-3">
               <div>
-                <CardHeaderTitle>
-                  Overlapping Histograms
-                </CardHeaderTitle>
+                <CardHeaderTitle>Overlapping Histograms</CardHeaderTitle>
                 <CardHeaderSubtitle>
-                  Two user cohorts on the same axis with semi-transparent fills
-                  — Group A peaks earlier while Group B skews toward higher
-                  values.
+                  Two user cohorts on the same axis with semi-transparent fills — Group A peaks earlier while Group B
+                  skews toward higher values.
                 </CardHeaderSubtitle>
               </div>
               <SimpleBadge variant="green" className="shrink-0 mt-px">
@@ -264,66 +206,27 @@ export default function HistogramChartsPage() {
                   barGap={-24}
                   margin={{ top: 4, right: 8, left: 0, bottom: 0 }}
                 >
-                  <CartesianGrid
-                    stroke="var(--border)"
-                    strokeOpacity={0.6}
-                    strokeWidth={0.5}
-                    vertical={false}
-                  />
-                  <XAxis
-                    dataKey="bin"
-                    tickLine={false}
-                    axisLine={false}
-                    tick={{ fontSize: 10 }}
-                    dy={6}
-                  />
-                  <YAxis
-                    tickLine={false}
-                    axisLine={false}
-                    tick={{ fontSize: 11 }}
-                    width={36}
-                  />
+                  <CartesianGrid stroke="var(--border)" strokeOpacity={0.6} strokeWidth={0.5} vertical={false} />
+                  <XAxis dataKey="bin" tickLine={false} axisLine={false} tick={{ fontSize: 10 }} dy={6} />
+                  <YAxis tickLine={false} axisLine={false} tick={{ fontSize: 11 }} width={36} />
                   <ChartTooltip
                     content={({ payload, label }) => {
                       if (!payload?.length) return null;
                       return (
                         <div className="rounded-lg border bg-background px-3 py-2 text-xs shadow-md">
-                          <div className="text-muted-foreground mb-1 font-medium">
-                            {label}ms
-                          </div>
+                          <div className="text-muted-foreground mb-1 font-medium">{label}ms</div>
                           {payload.map((p) => (
-                            <div
-                              key={String(p.dataKey)}
-                              className="flex items-center gap-2 text-muted-foreground"
-                            >
-                              <span
-                                className="h-2 w-2 rounded-full shrink-0"
-                                style={{ background: p.color }}
-                              />
-                              {p.name}:{" "}
-                              <span className="text-foreground font-medium">
-                                {p.value}
-                              </span>
+                            <div key={String(p.dataKey)} className="flex items-center gap-2 text-muted-foreground">
+                              <span className="h-2 w-2 rounded-full shrink-0" style={{ background: p.color }} />
+                              {p.name}: <span className="text-foreground font-medium">{p.value}</span>
                             </div>
                           ))}
                         </div>
                       );
                     }}
                   />
-                  <Bar
-                    dataKey="a"
-                    name="Group A"
-                    fill="var(--chart-1)"
-                    fillOpacity={0.6}
-                    radius={[2, 2, 0, 0]}
-                  />
-                  <Bar
-                    dataKey="b"
-                    name="Group B"
-                    fill="var(--chart-3)"
-                    fillOpacity={0.6}
-                    radius={[2, 2, 0, 0]}
-                  />
+                  <Bar dataKey="a" name="Group A" fill="var(--chart-1)" fillOpacity={0.6} radius={[2, 2, 0, 0]} />
+                  <Bar dataKey="b" name="Group B" fill="var(--chart-3)" fillOpacity={0.6} radius={[2, 2, 0, 0]} />
                 </BarChart>
               </ChartContainer>
             </div>
@@ -331,10 +234,7 @@ export default function HistogramChartsPage() {
           <CardFooter>
             <div className="flex justify-center gap-6 w-full">
               {(["a", "b"] as const).map((key) => (
-                <div
-                  key={key}
-                  className="flex items-center gap-1.5 text-xs text-muted-foreground"
-                >
+                <div key={key} className="flex items-center gap-1.5 text-xs text-muted-foreground">
                   <span
                     className="h-2.5 w-2.5 rounded-sm shrink-0"
                     style={{

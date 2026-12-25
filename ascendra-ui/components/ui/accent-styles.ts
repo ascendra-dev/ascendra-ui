@@ -1,12 +1,4 @@
-export type AccentColor =
-  | "blue"
-  | "amber"
-  | "purple"
-  | "red"
-  | "teal"
-  | "orange"
-  | "indigo"
-  | "slate";
+export type AccentColor = "blue" | "amber" | "purple" | "red" | "teal" | "orange" | "indigo" | "slate";
 
 export type BorderSide = "t" | "l" | "r" | "b" | "all";
 export type BorderStroke = 1 | 2 | 3;
@@ -275,21 +267,14 @@ export function buildBorderClasses(border: BorderConfig): string {
   const side = border.side ?? "t";
   const stroke = border.stroke ?? 3;
   const color = border.color ?? "orange";
-  return [
-    "overflow-hidden",
-    BORDER_WIDTH[side][stroke],
-    BORDER_COLOR[side][color],
-  ].join(" ");
+  return ["overflow-hidden", BORDER_WIDTH[side][stroke], BORDER_COLOR[side][color]].join(" ");
 }
 
 export function buildBorderAfterClasses(border: BorderConfig): string {
   const side = border.side ?? "t";
   const stroke = border.stroke ?? 3;
   const color = border.color ?? "orange";
-  return [
-    AFTER_BORDER_WIDTH[side][stroke],
-    AFTER_BORDER_COLOR[side][color],
-  ].join(" ");
+  return [AFTER_BORDER_WIDTH[side][stroke], AFTER_BORDER_COLOR[side][color]].join(" ");
 }
 
 export function buildBgClasses(bg: BgConfig): string {
@@ -307,9 +292,5 @@ export function buildBgBeforeClasses(bg: BgConfig): string {
   if (style === "solid") return BEFORE_BG_SOLID[color];
   const side = bg.side ?? "b";
   const to = bg.to ?? "transparent";
-  return [
-    BEFORE_BG_GRADIENT_DIR[style][side],
-    BEFORE_BG_FROM[color],
-    BEFORE_BG_TO[to],
-  ].join(" ");
+  return [BEFORE_BG_GRADIENT_DIR[style][side], BEFORE_BG_FROM[color], BEFORE_BG_TO[to]].join(" ");
 }

@@ -13,11 +13,7 @@ import {
   ComboboxItem,
   ComboboxList,
 } from "@/ascendra-ui/components/ui/combobox";
-import {
-  formatSortToken,
-  parseSortToken,
-  type SortKey,
-} from "@/ascendra-ui/utils/order-by.util";
+import { formatSortToken, parseSortToken, type SortKey } from "@/ascendra-ui/utils/order-by.util";
 
 // Base UI's Chip uses a `value` prop at runtime but the TS type doesn't expose it
 const ComboboxChipItem = ComboboxChip as React.ComponentType<
@@ -60,58 +56,34 @@ export function SortField({
   disabled,
   onBlur,
 }: SortFieldProps) {
-  const keys = value
-    .map(parseSortToken)
-    .filter((key): key is SortKey => key !== null);
+  const keys = value.map(parseSortToken).filter((key): key is SortKey => key !== null);
   const selectedFields = keys.map((key) => key.field);
   const atMax = maxItems !== undefined && keys.length >= maxItems;
-  const labelOf = (field: string) =>
-    options.find((o) => o.value === field)?.label ?? field;
+  const labelOf = (field: string) => options.find((o) => o.value === field)?.label ?? field;
 
   // Selecting keeps each kept column's direction and adds a new one ascending, last.
   const handleFieldsChange = (fields: string[]) => {
     const byField = new Map(keys.map((key) => [key.field, key]));
-    onChange(
-      fields.map((field) =>
-        formatSortToken(byField.get(field) ?? { field, direction: "asc" }),
-      ),
-    );
+    onChange(fields.map((field) => formatSortToken(byField.get(field) ?? { field, direction: "asc" })));
   };
 
   const toggleDirection = (field: string) => {
     onChange(
       keys.map((key) =>
-        formatSortToken(
-          key.field === field
-            ? { field, direction: key.direction === "asc" ? "desc" : "asc" }
-            : key,
-        ),
+        formatSortToken(key.field === field ? { field, direction: key.direction === "asc" ? "desc" : "asc" } : key),
       ),
     );
   };
 
   return (
-    <Combobox
-      multiple
-      value={selectedFields}
-      onValueChange={handleFieldsChange}
-      disabled={disabled}
-    >
+    <Combobox multiple value={selectedFields} onValueChange={handleFieldsChange} disabled={disabled}>
       <ComboboxChips aria-invalid={invalid || undefined}>
         {keys.map((key, index) => {
           const label = labelOf(key.field);
           const descending = key.direction === "desc";
           return (
-            <ComboboxChipItem
-              key={key.field}
-              value={key.field}
-              data-slot="sort-field-chip"
-            >
-              {keys.length > 1 && (
-                <span className="text-muted-foreground tabular-nums">
-                  {index + 1}
-                </span>
-              )}
+            <ComboboxChipItem key={key.field} value={key.field} data-slot="sort-field-chip">
+              {keys.length > 1 && <span className="text-muted-foreground tabular-nums">{index + 1}</span>}
               {label}
               <button
                 type="button"
@@ -136,11 +108,7 @@ export function SortField({
             </ComboboxChipItem>
           );
         })}
-        <ComboboxChipsInput
-          id={id}
-          placeholder={keys.length ? "" : placeholder}
-          onBlur={onBlur}
-        />
+        <ComboboxChipsInput id={id} placeholder={keys.length ? "" : placeholder} onBlur={onBlur} />
       </ComboboxChips>
       <ComboboxContent>
         <ComboboxEmpty>No columns found.</ComboboxEmpty>

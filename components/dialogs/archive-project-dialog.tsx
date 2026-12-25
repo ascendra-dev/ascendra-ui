@@ -1,6 +1,17 @@
 "use client";
 
-import { Button, Dialog, DialogBody, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/ascendra-ui";
+import {
+  Button,
+  Dialog,
+  DialogBody,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/ascendra-ui";
 
 export default function ArchiveProjectDialog() {
   return (
@@ -11,9 +22,7 @@ export default function ArchiveProjectDialog() {
       <DialogContent>
         <DialogHeader>
           <DialogTitle>Archive Project</DialogTitle>
-          <DialogDescription>
-            This project will be hidden from your active workspace.
-          </DialogDescription>
+          <DialogDescription>This project will be hidden from your active workspace.</DialogDescription>
         </DialogHeader>
         <DialogBody>
           <ul className="space-y-2 text-muted-foreground">

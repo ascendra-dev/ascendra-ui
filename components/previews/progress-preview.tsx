@@ -28,12 +28,7 @@ function InteractiveStepper() {
     <div className="flex flex-col gap-5">
       <Stepper steps={ONBOARDING_STEPS} currentStep={step} />
       <div className="flex gap-2">
-        <Button
-          variant="secondary"
-          size="sm"
-          disabled={step === 0}
-          onClick={() => setStep((s) => Math.max(0, s - 1))}
-        >
+        <Button variant="secondary" size="sm" disabled={step === 0} onClick={() => setStep((s) => Math.max(0, s - 1))}>
           Back
         </Button>
         <Button
@@ -67,8 +62,7 @@ export function ProgressDocContent() {
         <div className="space-y-3">
           <h3 className="text-sm font-medium text-foreground">Sizes</h3>
           <p className="text-xs text-muted-foreground">
-            Four height options from{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">xs</code> (2 px) to{" "}
+            Four height options from <code className="rounded bg-muted px-1 font-mono text-xs">xs</code> (2 px) to{" "}
             <code className="rounded bg-muted px-1 font-mono text-xs">lg</code> (10 px).
           </p>
           <ComponentPreview
@@ -89,9 +83,7 @@ export function ProgressDocContent() {
 
         <div className="space-y-3">
           <h3 className="text-sm font-medium text-foreground">Color variants</h3>
-          <p className="text-xs text-muted-foreground">
-            Five semantic colors matching the design system palette.
-          </p>
+          <p className="text-xs text-muted-foreground">Five semantic colors matching the design system palette.</p>
           <ComponentPreview
             align="start"
             code={`<ProgressBar value={60} color="default" />
@@ -113,9 +105,8 @@ export function ProgressDocContent() {
         <div className="space-y-3">
           <h3 className="text-sm font-medium text-foreground">Indeterminate</h3>
           <p className="text-xs text-muted-foreground">
-            Pass{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">indeterminate</code>{" "}
-            when progress is unknown — the bar animates continuously.
+            Pass <code className="rounded bg-muted px-1 font-mono text-xs">indeterminate</code> when progress is unknown
+            — the bar animates continuously.
           </p>
           <ComponentPreview
             align="start"
@@ -136,9 +127,8 @@ export function ProgressDocContent() {
         <div className="space-y-3">
           <h3 className="text-sm font-medium text-foreground">Interactive onboarding</h3>
           <p className="text-xs text-muted-foreground">
-            Drive{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">currentStep</code>{" "}
-            with state. Completed steps show a checkmark; the active step is highlighted.
+            Drive <code className="rounded bg-muted px-1 font-mono text-xs">currentStep</code> with state. Completed
+            steps show a checkmark; the active step is highlighted.
           </p>
           <ComponentPreview
             align="start"
@@ -171,9 +161,8 @@ export function ProgressDocContent() {
         <div className="space-y-3">
           <h3 className="text-sm font-medium text-foreground">Error state</h3>
           <p className="text-xs text-muted-foreground">
-            Pass per-step{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">status</code>{" "}
-            manually to override the computed value — useful to flag a validation error.
+            Pass per-step <code className="rounded bg-muted px-1 font-mono text-xs">status</code> manually to override
+            the computed value — useful to flag a validation error.
           </p>
           <ComponentPreview
             align="start"
@@ -209,8 +198,18 @@ export function ProgressDocContent() {
             props={[
               { name: "value", type: "number", description: "Progress value 0–100. Omit for indeterminate." },
               { name: "size", type: "'xs' | 'sm' | 'md' | 'lg'", default: "'md'", description: "Bar height." },
-              { name: "color", type: "'default' | 'success' | 'warning' | 'destructive' | 'info'", default: "'default'", description: "Fill color." },
-              { name: "indeterminate", type: "boolean", default: "false", description: "Looping animation when progress is unknown." },
+              {
+                name: "color",
+                type: "'default' | 'success' | 'warning' | 'destructive' | 'info'",
+                default: "'default'",
+                description: "Fill color.",
+              },
+              {
+                name: "indeterminate",
+                type: "boolean",
+                default: "false",
+                description: "Looping animation when progress is unknown.",
+              },
             ]}
           />
         </div>
@@ -219,8 +218,16 @@ export function ProgressDocContent() {
           <h3 className="text-sm font-medium text-foreground">Stepper</h3>
           <PropsTable
             props={[
-              { name: "steps", type: "StepperItem[]", description: "Array of step objects with label, optional description, and optional status." },
-              { name: "currentStep", type: "number", description: "Active step index. Drives completed/active/pending status automatically." },
+              {
+                name: "steps",
+                type: "StepperItem[]",
+                description: "Array of step objects with label, optional description, and optional status.",
+              },
+              {
+                name: "currentStep",
+                type: "number",
+                description: "Active step index. Drives completed/active/pending status automatically.",
+              },
               { name: "className", type: "string", description: "Additional CSS classes." },
             ]}
           />

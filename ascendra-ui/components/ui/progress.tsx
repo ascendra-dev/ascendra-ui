@@ -23,8 +23,7 @@ const colorClasses = {
 
 // ─── Props ────────────────────────────────────────────────────────────────────
 
-export interface ProgressBarProps
-  extends React.ComponentPropsWithoutRef<typeof ProgressPrimitive.Root> {
+export interface ProgressBarProps extends React.ComponentPropsWithoutRef<typeof ProgressPrimitive.Root> {
   value?: number;
   size?: keyof typeof sizeClasses;
   color?: keyof typeof colorClasses;
@@ -45,11 +44,7 @@ export function ProgressBar({
     <ProgressPrimitive.Root
       data-slot="progress-bar"
       value={indeterminate ? undefined : value}
-      className={cn(
-        "relative w-full overflow-hidden rounded-full bg-secondary",
-        sizeClasses[size],
-        className,
-      )}
+      className={cn("relative w-full overflow-hidden rounded-full bg-secondary", sizeClasses[size], className)}
       {...props}
     >
       <ProgressPrimitive.Indicator
@@ -59,11 +54,7 @@ export function ProgressBar({
           colorClasses[color],
           indeterminate && "animate-progress-indeterminate origin-left",
         )}
-        style={
-          indeterminate
-            ? undefined
-            : { transform: `translateX(-${100 - (value ?? 0)}%)` }
-        }
+        style={indeterminate ? undefined : { transform: `translateX(-${100 - (value ?? 0)}%)` }}
       />
     </ProgressPrimitive.Root>
   );

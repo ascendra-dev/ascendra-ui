@@ -46,10 +46,10 @@ const FLASH_MS = 1600;
  */
 export function flashElement(el: Element) {
   const property = el instanceof SVGElement ? "fill" : "backgroundColor";
-  el.animate(
-    [{ [property]: "color-mix(in oklab, var(--primary) 18%, transparent)" }, { [property]: "transparent" }],
-    { duration: FLASH_MS, easing: "ease-out" },
-  );
+  el.animate([{ [property]: "color-mix(in oklab, var(--primary) 18%, transparent)" }, { [property]: "transparent" }], {
+    duration: FLASH_MS,
+    easing: "ease-out",
+  });
 }
 
 type ViewTransitionDocument = Document & {

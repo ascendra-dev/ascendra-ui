@@ -20,25 +20,14 @@ import FeatureAnnouncementDialog from "@/components/dialogs/feature-announcement
 import UpgradeRequiredDialog from "@/components/dialogs/upgrade-required-dialog";
 
 const typeColor: Record<DialogType, string> = {
-  Confirmation:
-    "bg-amber-500/10 text-amber-700 ring-amber-500/20 dark:text-amber-400 dark:ring-amber-500/30",
-  Destructive:
-    "bg-red-500/10 text-red-700 ring-red-500/20 dark:text-red-400 dark:ring-red-500/30",
-  Input:
-    "bg-blue-500/10 text-blue-700 ring-blue-500/20 dark:text-blue-400 dark:ring-blue-500/30",
-  Alert:
-    "bg-orange-500/10 text-orange-700 ring-orange-500/20 dark:text-orange-400 dark:ring-orange-500/30",
-  Feature:
-    "bg-purple-500/10 text-purple-700 ring-purple-500/20 dark:text-purple-400 dark:ring-purple-500/30",
+  Confirmation: "bg-amber-500/10 text-amber-700 ring-amber-500/20 dark:text-amber-400 dark:ring-amber-500/30",
+  Destructive: "bg-red-500/10 text-red-700 ring-red-500/20 dark:text-red-400 dark:ring-red-500/30",
+  Input: "bg-blue-500/10 text-blue-700 ring-blue-500/20 dark:text-blue-400 dark:ring-blue-500/30",
+  Alert: "bg-orange-500/10 text-orange-700 ring-orange-500/20 dark:text-orange-400 dark:ring-orange-500/30",
+  Feature: "bg-purple-500/10 text-purple-700 ring-purple-500/20 dark:text-purple-400 dark:ring-purple-500/30",
 };
 
-const ALL_TYPES: DialogType[] = [
-  "Confirmation",
-  "Destructive",
-  "Input",
-  "Alert",
-  "Feature",
-];
+const ALL_TYPES: DialogType[] = ["Confirmation", "Destructive", "Input", "Alert", "Feature"];
 
 const dialogComponents: Record<string, React.ComponentType> = {
   "archive-project": ArchiveProjectDialog,
@@ -58,10 +47,7 @@ const dialogComponents: Record<string, React.ComponentType> = {
 export default function DialogsGalleryPage() {
   const [activeType, setActiveType] = useState<DialogType | "All">("All");
 
-  const filtered =
-    activeType === "All"
-      ? dialogsConfig
-      : dialogsConfig.filter((d) => d.type === activeType);
+  const filtered = activeType === "All" ? dialogsConfig : dialogsConfig.filter((d) => d.type === activeType);
 
   return (
     <>
@@ -80,16 +66,11 @@ export default function DialogsGalleryPage() {
           <span className="h-1.5 w-1.5 rounded-full bg-primary" />
           Sample Dialogs
         </div>
-        <h1 className="mb-3 text-2xl font-semibold tracking-tight text-foreground">
-          Dialog Gallery
-        </h1>
+        <h1 className="mb-3 text-2xl font-semibold tracking-tight text-foreground">Dialog Gallery</h1>
         <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground">
           A curated set of{" "}
-          <span className="text-foreground font-medium">
-            {dialogsConfig.length} fully interactive dialogs
-          </span>{" "}
-          spanning alerts, confirmations, input capture, and feature gates.
-          Click any trigger to open the dialog live.
+          <span className="text-foreground font-medium">{dialogsConfig.length} fully interactive dialogs</span> spanning
+          alerts, confirmations, input capture, and feature gates. Click any trigger to open the dialog live.
         </p>
       </div>
 
@@ -103,9 +84,7 @@ export default function DialogsGalleryPage() {
           })),
         ].map(({ label, value }) => (
           <div key={label} className="flex flex-col gap-0.5">
-            <span className="text-2xl font-semibold text-foreground">
-              {value}
-            </span>
+            <span className="text-2xl font-semibold text-foreground">{value}</span>
             <span className="text-xs text-muted-foreground">{label}</span>
           </div>
         ))}
@@ -133,15 +112,10 @@ export default function DialogsGalleryPage() {
         {filtered.map((dialog) => {
           const Demo = dialogComponents[dialog.slug];
           return (
-            <div
-              key={dialog.slug}
-              className="flex flex-col gap-4 rounded-xl border bg-muted/30 p-5"
-            >
+            <div key={dialog.slug} className="flex flex-col gap-4 rounded-xl border bg-muted/30 p-5">
               {/* Header */}
               <div className="flex items-start justify-between gap-3">
-                <span className="font-medium text-foreground">
-                  {dialog.name}
-                </span>
+                <span className="font-medium text-foreground">{dialog.name}</span>
                 <span
                   className={`shrink-0 inline-flex items-center rounded-full px-2 py-0.5 text-[0.6875rem] font-medium ring-1 ring-inset ${typeColor[dialog.type]}`}
                 >
@@ -150,9 +124,7 @@ export default function DialogsGalleryPage() {
               </div>
 
               {/* Description */}
-              <p className="text-xs leading-relaxed text-muted-foreground line-clamp-2">
-                {dialog.description}
-              </p>
+              <p className="text-xs leading-relaxed text-muted-foreground line-clamp-2">{dialog.description}</p>
 
               {/* Components */}
               <div className="flex flex-wrap gap-1.5">
@@ -167,9 +139,7 @@ export default function DialogsGalleryPage() {
               </div>
 
               {/* Live trigger */}
-              <div className="border-border flex items-center border-t pt-4">
-                {Demo ? <Demo /> : null}
-              </div>
+              <div className="border-border flex items-center border-t pt-4">{Demo ? <Demo /> : null}</div>
             </div>
           );
         })}

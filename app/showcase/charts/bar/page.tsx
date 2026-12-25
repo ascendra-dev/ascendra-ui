@@ -3,22 +3,19 @@
 import { useState } from "react";
 import Link from "next/link";
 import { LuArrowLeft } from "react-icons/lu";
+import { BarChart, Bar, XAxis, YAxis, CartesianGrid, LabelList, Cell } from "recharts";
+import { ChartContainer, ChartTooltip, ChartTooltipContent, type ChartConfig } from "@/ascendra-ui/shadcn";
 import {
-  BarChart,
-  Bar,
-  XAxis,
-  YAxis,
-  CartesianGrid,
-  LabelList,
-  Cell,
-} from "recharts";
-import {
-  ChartContainer,
-  ChartTooltip,
-  ChartTooltipContent,
-  type ChartConfig,
-} from "@/ascendra-ui/shadcn";
-import { Card, CardFooter, CardFooterIcon, CardHeader, CardHeaderSubtitle, CardHeaderTitle, CardPanel, ChartBarLink, SimpleBadge } from "@/ascendra-ui";
+  Card,
+  CardFooter,
+  CardFooterIcon,
+  CardHeader,
+  CardHeaderSubtitle,
+  CardHeaderTitle,
+  CardPanel,
+  ChartBarLink,
+  SimpleBadge,
+} from "@/ascendra-ui";
 import { ChartSeriesLegend } from "@/components/charts/chart-series-legend";
 import { makeTooltipFormatter } from "@/components/charts/make-tooltip-formatter";
 
@@ -157,12 +154,8 @@ function fmtNum(v: number) {
 // ─── Page ──────────────────────────────────────────────────────────────────────
 
 export default function BarChartsPage() {
-  const [hiddenGrouped, setHiddenGrouped] = useState<Record<string, boolean>>(
-    {},
-  );
-  const [hiddenStacked, setHiddenStacked] = useState<Record<string, boolean>>(
-    {},
-  );
+  const [hiddenGrouped, setHiddenGrouped] = useState<Record<string, boolean>>({});
+  const [hiddenStacked, setHiddenStacked] = useState<Record<string, boolean>>({});
 
   return (
     <>
@@ -179,13 +172,10 @@ export default function BarChartsPage() {
           <span className="h-1.5 w-1.5 rounded-full bg-primary" />
           Charts
         </div>
-        <h1 className="mb-3 text-2xl font-semibold tracking-tight text-foreground">
-          Bar Charts
-        </h1>
+        <h1 className="mb-3 text-2xl font-semibold tracking-tight text-foreground">Bar Charts</h1>
         <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground">
-          Bar charts excel at categorical comparisons. Grouped bars highlight
-          differences; stacked bars show composition; horizontal layout handles
-          long labels gracefully.
+          Bar charts excel at categorical comparisons. Grouped bars highlight differences; stacked bars show
+          composition; horizontal layout handles long labels gracefully.
         </p>
       </div>
 
@@ -195,12 +185,9 @@ export default function BarChartsPage() {
           <CardHeader>
             <div className="flex items-start justify-between gap-3">
               <div>
-                <CardHeaderTitle>
-                  Grouped Vertical
-                </CardHeaderTitle>
+                <CardHeaderTitle>Grouped Vertical</CardHeaderTitle>
                 <CardHeaderSubtitle>
-                  Sales by channel across four quarters — side-by-side bars make
-                  within-period comparisons instant.
+                  Sales by channel across four quarters — side-by-side bars make within-period comparisons instant.
                 </CardHeaderSubtitle>
               </div>
               <SimpleBadge variant="default" className="shrink-0 mt-px">
@@ -211,24 +198,9 @@ export default function BarChartsPage() {
           <CardPanel>
             <div className="p-5">
               <ChartContainer config={groupedConfig} className="h-72 w-full">
-                <BarChart
-                  data={quarterlyData}
-                  barGap={4}
-                  margin={{ top: 4, right: 12, left: 0, bottom: 0 }}
-                >
-                  <CartesianGrid
-                    vertical={false}
-                    stroke="var(--border)"
-                    strokeOpacity={0.6}
-                    strokeWidth={0.5}
-                  />
-                  <XAxis
-                    dataKey="quarter"
-                    tickLine={false}
-                    axisLine={false}
-                    tick={{ fontSize: 11 }}
-                    dy={6}
-                  />
+                <BarChart data={quarterlyData} barGap={4} margin={{ top: 4, right: 12, left: 0, bottom: 0 }}>
+                  <CartesianGrid vertical={false} stroke="var(--border)" strokeOpacity={0.6} strokeWidth={0.5} />
+                  <XAxis dataKey="quarter" tickLine={false} axisLine={false} tick={{ fontSize: 11 }} dy={6} />
                   <YAxis
                     tickLine={false}
                     axisLine={false}
@@ -237,27 +209,10 @@ export default function BarChartsPage() {
                     width={42}
                   />
                   <ChartTooltip
-                    content={
-                      <ChartTooltipContent
-                        formatter={makeTooltipFormatter(
-                          groupedConfig,
-                          fmtDollar,
-                        )}
-                      />
-                    }
+                    content={<ChartTooltipContent formatter={makeTooltipFormatter(groupedConfig, fmtDollar)} />}
                   />
-                  <Bar
-                    dataKey="online"
-                    fill="var(--chart-1)"
-                    radius={[3, 3, 0, 0]}
-                    hide={hiddenGrouped["online"]}
-                  />
-                  <Bar
-                    dataKey="retail"
-                    fill="var(--chart-2)"
-                    radius={[3, 3, 0, 0]}
-                    hide={hiddenGrouped["retail"]}
-                  />
+                  <Bar dataKey="online" fill="var(--chart-1)" radius={[3, 3, 0, 0]} hide={hiddenGrouped["online"]} />
+                  <Bar dataKey="retail" fill="var(--chart-2)" radius={[3, 3, 0, 0]} hide={hiddenGrouped["retail"]} />
                   <Bar
                     dataKey="wholesale"
                     fill="var(--chart-6)"
@@ -283,12 +238,10 @@ export default function BarChartsPage() {
           <CardHeader>
             <div className="flex items-start justify-between gap-3">
               <div>
-                <CardHeaderTitle>
-                  Stacked Vertical
-                </CardHeaderTitle>
+                <CardHeaderTitle>Stacked Vertical</CardHeaderTitle>
                 <CardHeaderSubtitle>
-                  Monthly customer segments stacked — see total volume and how
-                  new, returning, and churned customers shift over time.
+                  Monthly customer segments stacked — see total volume and how new, returning, and churned customers
+                  shift over time.
                 </CardHeaderSubtitle>
               </div>
               <SimpleBadge variant="blue" className="shrink-0 mt-px">
@@ -299,49 +252,15 @@ export default function BarChartsPage() {
           <CardPanel>
             <div className="p-5">
               <ChartContainer config={stackedConfig} className="h-72 w-full">
-                <BarChart
-                  data={stackedData}
-                  margin={{ top: 4, right: 12, left: 0, bottom: 0 }}
-                >
-                  <CartesianGrid
-                    vertical={false}
-                    stroke="var(--border)"
-                    strokeOpacity={0.6}
-                    strokeWidth={0.5}
-                  />
-                  <XAxis
-                    dataKey="month"
-                    tickLine={false}
-                    axisLine={false}
-                    tick={{ fontSize: 11 }}
-                    dy={6}
-                  />
-                  <YAxis
-                    tickLine={false}
-                    axisLine={false}
-                    tick={{ fontSize: 11 }}
-                    tickFormatter={fmtNum}
-                    width={42}
-                  />
+                <BarChart data={stackedData} margin={{ top: 4, right: 12, left: 0, bottom: 0 }}>
+                  <CartesianGrid vertical={false} stroke="var(--border)" strokeOpacity={0.6} strokeWidth={0.5} />
+                  <XAxis dataKey="month" tickLine={false} axisLine={false} tick={{ fontSize: 11 }} dy={6} />
+                  <YAxis tickLine={false} axisLine={false} tick={{ fontSize: 11 }} tickFormatter={fmtNum} width={42} />
                   <ChartTooltip
-                    content={
-                      <ChartTooltipContent
-                        formatter={makeTooltipFormatter(stackedConfig, fmtNum)}
-                      />
-                    }
+                    content={<ChartTooltipContent formatter={makeTooltipFormatter(stackedConfig, fmtNum)} />}
                   />
-                  <Bar
-                    dataKey="new"
-                    stackId="a"
-                    fill="var(--chart-3)"
-                    hide={hiddenStacked["new"]}
-                  />
-                  <Bar
-                    dataKey="returning"
-                    stackId="a"
-                    fill="var(--chart-1)"
-                    hide={hiddenStacked["returning"]}
-                  />
+                  <Bar dataKey="new" stackId="a" fill="var(--chart-3)" hide={hiddenStacked["new"]} />
+                  <Bar dataKey="returning" stackId="a" fill="var(--chart-1)" hide={hiddenStacked["returning"]} />
                   <Bar
                     dataKey="churned"
                     stackId="a"
@@ -370,9 +289,8 @@ export default function BarChartsPage() {
               <div>
                 <CardHeaderTitle>Horizontal Bar</CardHeaderTitle>
                 <CardHeaderSubtitle>
-                  Traffic sources ranked by visit volume. Horizontal layout
-                  gives room for long channel labels and makes ranking
-                  immediately readable.
+                  Traffic sources ranked by visit volume. Horizontal layout gives room for long channel labels and makes
+                  ranking immediately readable.
                 </CardHeaderSubtitle>
               </div>
               <SimpleBadge variant="secondary" className="shrink-0 mt-px">
@@ -383,17 +301,8 @@ export default function BarChartsPage() {
           <CardPanel>
             <div className="p-5">
               <ChartContainer config={horizontalConfig} className="h-64 w-full">
-                <BarChart
-                  layout="vertical"
-                  data={horizontalData}
-                  margin={{ top: 4, right: 40, left: 0, bottom: 0 }}
-                >
-                  <CartesianGrid
-                    horizontal={false}
-                    stroke="var(--border)"
-                    strokeOpacity={0.6}
-                    strokeWidth={0.5}
-                  />
+                <BarChart layout="vertical" data={horizontalData} margin={{ top: 4, right: 40, left: 0, bottom: 0 }}>
+                  <CartesianGrid horizontal={false} stroke="var(--border)" strokeOpacity={0.6} strokeWidth={0.5} />
                   <XAxis
                     type="number"
                     tickLine={false}
@@ -410,22 +319,11 @@ export default function BarChartsPage() {
                     width={100}
                   />
                   <ChartTooltip
-                    content={
-                      <ChartTooltipContent
-                        formatter={makeTooltipFormatter(
-                          horizontalConfig,
-                          fmtNum,
-                        )}
-                      />
-                    }
+                    content={<ChartTooltipContent formatter={makeTooltipFormatter(horizontalConfig, fmtNum)} />}
                   />
                   <Bar dataKey="visits" radius={[0, 3, 3, 0]}>
                     {horizontalData.map((_entry, index) => (
-                      <Cell
-                        key={`cell-${index}`}
-                        fill="var(--chart-1)"
-                        fillOpacity={1 - index * 0.1}
-                      />
+                      <Cell key={`cell-${index}`} fill="var(--chart-1)" fillOpacity={1 - index * 0.1} />
                     ))}
                   </Bar>
                 </BarChart>
@@ -439,12 +337,10 @@ export default function BarChartsPage() {
           <CardHeader>
             <div className="flex items-start justify-between gap-3">
               <div>
-                <CardHeaderTitle>
-                  Bar with Value Labels
-                </CardHeaderTitle>
+                <CardHeaderTitle>Bar with Value Labels</CardHeaderTitle>
                 <CardHeaderSubtitle>
-                  Revenue per product category with values displayed directly on
-                  bars — no need to read the axis for exact figures.
+                  Revenue per product category with values displayed directly on bars — no need to read the axis for
+                  exact figures.
                 </CardHeaderSubtitle>
               </div>
               <SimpleBadge variant="green" className="shrink-0 mt-px">
@@ -455,23 +351,9 @@ export default function BarChartsPage() {
           <CardPanel>
             <div className="p-5">
               <ChartContainer config={labelConfig} className="h-60 w-full">
-                <BarChart
-                  data={labelData}
-                  margin={{ top: 20, right: 12, left: 0, bottom: 0 }}
-                >
-                  <CartesianGrid
-                    vertical={false}
-                    stroke="var(--border)"
-                    strokeOpacity={0.6}
-                    strokeWidth={0.5}
-                  />
-                  <XAxis
-                    dataKey="category"
-                    tickLine={false}
-                    axisLine={false}
-                    tick={{ fontSize: 11 }}
-                    dy={6}
-                  />
+                <BarChart data={labelData} margin={{ top: 20, right: 12, left: 0, bottom: 0 }}>
+                  <CartesianGrid vertical={false} stroke="var(--border)" strokeOpacity={0.6} strokeWidth={0.5} />
+                  <XAxis dataKey="category" tickLine={false} axisLine={false} tick={{ fontSize: 11 }} dy={6} />
                   <YAxis
                     tickLine={false}
                     axisLine={false}
@@ -480,17 +362,9 @@ export default function BarChartsPage() {
                     width={42}
                   />
                   <ChartTooltip
-                    content={
-                      <ChartTooltipContent
-                        formatter={makeTooltipFormatter(labelConfig, fmtDollar)}
-                      />
-                    }
+                    content={<ChartTooltipContent formatter={makeTooltipFormatter(labelConfig, fmtDollar)} />}
                   />
-                  <Bar
-                    dataKey="revenue"
-                    fill="var(--chart-1)"
-                    radius={[3, 3, 0, 0]}
-                  >
+                  <Bar dataKey="revenue" fill="var(--chart-1)" radius={[3, 3, 0, 0]}>
                     <LabelList
                       dataKey="revenue"
                       position="top"
@@ -511,8 +385,8 @@ export default function BarChartsPage() {
               <div>
                 <CardHeaderTitle>Waterfall</CardHeaderTitle>
                 <CardHeaderSubtitle>
-                  Revenue bridge from opening balance through gains and losses
-                  to net total — floating bars show each contributor in context.
+                  Revenue bridge from opening balance through gains and losses to net total — floating bars show each
+                  contributor in context.
                 </CardHeaderSubtitle>
               </div>
               <SimpleBadge variant="blue" className="shrink-0 mt-px">
@@ -523,23 +397,9 @@ export default function BarChartsPage() {
           <CardPanel>
             <div className="p-5">
               <ChartContainer config={waterfallConfig} className="h-72 w-full">
-                <BarChart
-                  data={waterfallData}
-                  margin={{ top: 4, right: 12, left: 0, bottom: 0 }}
-                >
-                  <CartesianGrid
-                    vertical={false}
-                    stroke="var(--border)"
-                    strokeOpacity={0.6}
-                    strokeWidth={0.5}
-                  />
-                  <XAxis
-                    dataKey="label"
-                    tickLine={false}
-                    axisLine={false}
-                    tick={{ fontSize: 11 }}
-                    dy={6}
-                  />
+                <BarChart data={waterfallData} margin={{ top: 4, right: 12, left: 0, bottom: 0 }}>
+                  <CartesianGrid vertical={false} stroke="var(--border)" strokeOpacity={0.6} strokeWidth={0.5} />
+                  <XAxis dataKey="label" tickLine={false} axisLine={false} tick={{ fontSize: 11 }} dy={6} />
                   <YAxis
                     tickLine={false}
                     axisLine={false}
@@ -558,9 +418,7 @@ export default function BarChartsPage() {
                       };
                       return (
                         <div className="rounded-lg border bg-background px-3 py-2 text-xs shadow-md">
-                          <div className="font-medium text-foreground mb-1">
-                            {d.label}
-                          </div>
+                          <div className="font-medium text-foreground mb-1">{d.label}</div>
                           {!d.isTotal && d.raw !== undefined && (
                             <div className="text-muted-foreground">
                               Change:{" "}
@@ -571,21 +429,13 @@ export default function BarChartsPage() {
                             </div>
                           )}
                           <div className="text-muted-foreground">
-                            Running total:{" "}
-                            <span className="text-foreground">
-                              {fmtDollar(d.total)}
-                            </span>
+                            Running total: <span className="text-foreground">{fmtDollar(d.total)}</span>
                           </div>
                         </div>
                       );
                     }}
                   />
-                  <Bar
-                    dataKey="base"
-                    stackId="w"
-                    fill="transparent"
-                    radius={0}
-                  />
+                  <Bar dataKey="base" stackId="w" fill="transparent" radius={0} />
                   <Bar dataKey="bar" stackId="w" radius={[3, 3, 0, 0]}>
                     {waterfallData.map((d, i) => (
                       <Cell
@@ -593,8 +443,7 @@ export default function BarChartsPage() {
                         fill={
                           d.isTotal
                             ? "var(--chart-2)"
-                            : (d as { raw?: number }).raw !== undefined &&
-                                (d as { raw: number }).raw < 0
+                            : (d as { raw?: number }).raw !== undefined && (d as { raw: number }).raw < 0
                               ? "var(--chart-5)"
                               : "var(--chart-3)"
                         }
@@ -609,24 +458,15 @@ export default function BarChartsPage() {
           <CardFooter>
             <div className="flex justify-center gap-5 w-full text-xs text-muted-foreground">
               <span className="flex items-center gap-1.5">
-                <span
-                  className="h-2.5 w-2.5 rounded-sm shrink-0"
-                  style={{ background: "var(--chart-3)" }}
-                />
+                <span className="h-2.5 w-2.5 rounded-sm shrink-0" style={{ background: "var(--chart-3)" }} />
                 Increase
               </span>
               <span className="flex items-center gap-1.5">
-                <span
-                  className="h-2.5 w-2.5 rounded-sm shrink-0"
-                  style={{ background: "var(--chart-5)" }}
-                />
+                <span className="h-2.5 w-2.5 rounded-sm shrink-0" style={{ background: "var(--chart-5)" }} />
                 Decrease
               </span>
               <span className="flex items-center gap-1.5">
-                <span
-                  className="h-2.5 w-2.5 rounded-sm shrink-0"
-                  style={{ background: "var(--chart-2)" }}
-                />
+                <span className="h-2.5 w-2.5 rounded-sm shrink-0" style={{ background: "var(--chart-2)" }} />
                 Total
               </span>
             </div>
@@ -640,8 +480,8 @@ export default function BarChartsPage() {
               <div>
                 <CardHeaderTitle>Diverging Bars</CardHeaderTitle>
                 <CardHeaderSubtitle>
-                  NPS segment scores on a centred axis — positive bars extend
-                  right for promoters, negative bars extend left for detractors.
+                  NPS segment scores on a centred axis — positive bars extend right for promoters, negative bars extend
+                  left for detractors.
                 </CardHeaderSubtitle>
               </div>
               <SimpleBadge variant="orange" className="shrink-0 mt-px">
@@ -651,21 +491,9 @@ export default function BarChartsPage() {
           </CardHeader>
           <CardPanel>
             <div className="p-5">
-              <ChartContainer
-                config={divergingBarConfig}
-                className="h-64 w-full"
-              >
-                <BarChart
-                  layout="vertical"
-                  data={divergingBarData}
-                  margin={{ top: 4, right: 40, left: 0, bottom: 0 }}
-                >
-                  <CartesianGrid
-                    horizontal={false}
-                    stroke="var(--border)"
-                    strokeOpacity={0.6}
-                    strokeWidth={0.5}
-                  />
+              <ChartContainer config={divergingBarConfig} className="h-64 w-full">
+                <BarChart layout="vertical" data={divergingBarData} margin={{ top: 4, right: 40, left: 0, bottom: 0 }}>
+                  <CartesianGrid horizontal={false} stroke="var(--border)" strokeOpacity={0.6} strokeWidth={0.5} />
                   <XAxis
                     type="number"
                     tickLine={false}
@@ -682,21 +510,11 @@ export default function BarChartsPage() {
                     width={96}
                   />
                   <ChartTooltip
-                    content={
-                      <ChartTooltipContent
-                        formatter={(v) => `${Number(v) > 0 ? "+" : ""}${v}`}
-                      />
-                    }
+                    content={<ChartTooltipContent formatter={(v) => `${Number(v) > 0 ? "+" : ""}${v}`} />}
                   />
                   <Bar dataKey="score" radius={[0, 3, 3, 0]}>
                     {divergingBarData.map((d, i) => (
-                      <Cell
-                        key={i}
-                        fill={
-                          d.score >= 0 ? "var(--chart-3)" : "var(--chart-5)"
-                        }
-                        fillOpacity={0.85}
-                      />
+                      <Cell key={i} fill={d.score >= 0 ? "var(--chart-3)" : "var(--chart-5)"} fillOpacity={0.85} />
                     ))}
                   </Bar>
                 </BarChart>
@@ -728,7 +546,9 @@ export default function BarChartsPage() {
                   <CartesianGrid vertical={false} stroke="var(--border)" strokeOpacity={0.6} strokeWidth={0.5} />
                   <XAxis dataKey="month" tickLine={false} axisLine={false} tick={{ fontSize: 11 }} dy={6} />
                   <YAxis tickLine={false} axisLine={false} tick={{ fontSize: 11 }} width={42} />
-                  <ChartTooltip content={<ChartTooltipContent formatter={makeTooltipFormatter(linkedConfig, fmtNum)} />} />
+                  <ChartTooltip
+                    content={<ChartTooltipContent formatter={makeTooltipFormatter(linkedConfig, fmtNum)} />}
+                  />
                   <Bar dataKey="new" stackId="m" fill="var(--chart-1)" />
                   {/* The top series of the stack carries the link — its column covers the whole stack. */}
                   <Bar

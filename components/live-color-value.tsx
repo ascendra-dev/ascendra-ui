@@ -32,8 +32,7 @@ export function LiveColorValue({ cssVar }: { cssVar: string }) {
 
   return (
     <span>
-      {resolvedTheme === "dark" ? "☾" : "☀"} {hex ?? "…"}{" "}
-      <span className="italic">(live)</span>
+      {resolvedTheme === "dark" ? "☾" : "☀"} {hex ?? "…"} <span className="italic">(live)</span>
     </span>
   );
 }

@@ -24,9 +24,7 @@ export function InputDocContent() {
 
         <div className="space-y-3">
           <h3 className="text-sm font-medium text-foreground">States</h3>
-          <p className="text-xs text-muted-foreground">
-            Default, with value, disabled, and readonly states.
-          </p>
+          <p className="text-xs text-muted-foreground">Default, with value, disabled, and readonly states.</p>
           <ComponentPreview
             align="start"
             code={`<Input placeholder="Placeholder text" />
@@ -46,16 +44,9 @@ export function InputDocContent() {
         <div className="space-y-3">
           <h3 className="text-sm font-medium text-foreground">Full Width</h3>
           <p className="text-xs text-muted-foreground">
-            Use{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              full
-            </code>{" "}
-            to expand to the container width.
+            Use <code className="rounded bg-muted px-1 font-mono text-xs">full</code> to expand to the container width.
           </p>
-          <ComponentPreview
-            align="start"
-            code={`<Input full placeholder="Full-width input" />`}
-          >
+          <ComponentPreview align="start" code={`<Input full placeholder="Full-width input" />`}>
             <div className="w-full max-w-sm">
               <Input full placeholder="Full-width input" />
             </div>
@@ -64,9 +55,7 @@ export function InputDocContent() {
 
         <div className="space-y-3">
           <h3 className="text-sm font-medium text-foreground">Types</h3>
-          <p className="text-xs text-muted-foreground">
-            Supports all native HTML input types.
-          </p>
+          <p className="text-xs text-muted-foreground">Supports all native HTML input types.</p>
           <ComponentPreview
             align="start"
             code={`<Input type="text" placeholder="Text" />
@@ -86,20 +75,11 @@ export function InputDocContent() {
         <div className="space-y-3">
           <h3 className="text-sm font-medium text-foreground">Invalid state</h3>
           <p className="text-xs text-muted-foreground">
-            Pass{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              aria-invalid={"{true}"}
-            </code>{" "}
-            to apply a destructive outline — pair with a{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              FieldError
-            </code>{" "}
-            message below the input.
+            Pass <code className="rounded bg-muted px-1 font-mono text-xs">aria-invalid={"{true}"}</code> to apply a
+            destructive outline — pair with a{" "}
+            <code className="rounded bg-muted px-1 font-mono text-xs">FieldError</code> message below the input.
           </p>
-          <ComponentPreview
-            align="start"
-            code={`<Input aria-invalid={true} defaultValue="invalid@" />`}
-          >
+          <ComponentPreview align="start" code={`<Input aria-invalid={true} defaultValue="invalid@" />`}>
             <div className="w-64">
               <Input aria-invalid={true} defaultValue="invalid@" />
             </div>

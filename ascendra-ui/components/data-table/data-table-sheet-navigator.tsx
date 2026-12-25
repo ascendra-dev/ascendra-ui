@@ -1,10 +1,12 @@
-'use client';
+"use client";
 
-import { SheetNavigator, type SheetNavigatorProps } from '@/ascendra-ui/components/ui/sheet-navigator';
-import { useDataTableData } from '@/ascendra-ui/providers/data-table/data-table.provider';
+import { SheetNavigator, type SheetNavigatorProps } from "@/ascendra-ui/components/ui/sheet-navigator";
+import { useDataTableData } from "@/ascendra-ui/providers/data-table/data-table.provider";
 
-export interface DataTableSheetNavigatorProps<T>
-  extends Omit<SheetNavigatorProps, 'index' | 'count' | 'onIndexChange' | 'onSelect'> {
+export interface DataTableSheetNavigatorProps<T> extends Omit<
+  SheetNavigatorProps,
+  "index" | "count" | "onIndexChange" | "onSelect"
+> {
   /** Id (per the provider's getRowId) of the row the sheet is showing. */
   selectedId: string;
   onSelect: (row: T) => void;
@@ -17,7 +19,7 @@ export interface DataTableSheetNavigatorProps<T>
  */
 export function DataTableSheetNavigator<T>({ selectedId, onSelect, ...props }: DataTableSheetNavigatorProps<T>) {
   const { pagedData, getRowId } = useDataTableData();
-  if (!getRowId) throw new Error('DataTableSheetNavigator needs getRowId on the DataTable provider');
+  if (!getRowId) throw new Error("DataTableSheetNavigator needs getRowId on the DataTable provider");
 
   const rows = pagedData as T[];
   const index = rows.findIndex((row) => getRowId(row) === selectedId);

@@ -5,7 +5,10 @@ import bundleAnalyzer from "@next/bundle-analyzer";
 const withBundleAnalyzer = bundleAnalyzer({ enabled: process.env.ANALYZE === "true" });
 
 // This machine's name, as Tailscale MagicDNS / Bonjour expose it: "zakas-macbook-air" and "zakas-macbook-air.local".
-const machine = os.hostname().toLowerCase().replace(/\.local$/, "");
+const machine = os
+  .hostname()
+  .toLowerCase()
+  .replace(/\.local$/, "");
 
 const nextConfig: NextConfig = {
   reactCompiler: true,

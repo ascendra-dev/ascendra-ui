@@ -1,12 +1,34 @@
 "use client";
 
-import { BackLink, Card, CardFooter, CardHeader, CardHeaderSubtitle, CardHeaderTitle, CardPanel, DashboardContent, KpiLabel, KpiTile, KpiTrend, KpiValue, PageHeader, PageHeaderAction, PageHeaderGroup, PageSubtitle, PageTitle, SimpleBadge, Table, TableBody, TableCell, TableHead, TableHeader, TableHeaderRow, TableRow, TableWrapper } from "@/ascendra-ui";
 import {
-  ChartContainer,
-  ChartTooltip,
-  ChartTooltipContent,
-  type ChartConfig,
-} from "@/ascendra-ui/shadcn";
+  BackLink,
+  Card,
+  CardFooter,
+  CardHeader,
+  CardHeaderSubtitle,
+  CardHeaderTitle,
+  CardPanel,
+  DashboardContent,
+  KpiLabel,
+  KpiTile,
+  KpiTrend,
+  KpiValue,
+  PageHeader,
+  PageHeaderAction,
+  PageHeaderGroup,
+  PageSubtitle,
+  PageTitle,
+  SimpleBadge,
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableHeaderRow,
+  TableRow,
+  TableWrapper,
+} from "@/ascendra-ui";
+import { ChartContainer, ChartTooltip, ChartTooltipContent, type ChartConfig } from "@/ascendra-ui/shadcn";
 import { ChartSeriesLegend } from "@/components/charts/chart-series-legend";
 import { makeTooltipFormatter } from "@/components/charts/make-tooltip-formatter";
 import { useState } from "react";
@@ -146,9 +168,7 @@ const costsConfig: ChartConfig = {
 
 // ─── Budget Attainment Gauge ──────────────────────────────────────────────────
 
-const budgetGaugeData = [
-  { name: "Budget", value: 108, fill: "var(--chart-2)" },
-];
+const budgetGaugeData = [{ name: "Budget", value: 108, fill: "var(--chart-2)" }];
 
 const budgetGaugeConfig: ChartConfig = {
   Budget: { label: "Attainment", color: "var(--chart-2)" },
@@ -259,8 +279,7 @@ export default function FinancialPnlPage() {
         <PageHeaderGroup>
           <PageTitle>Financial P&amp;L</PageTitle>
           <PageSubtitle>
-            Revenue, EBITDA, cost structure, and cash position — the CFO view
-            for a scaling company.
+            Revenue, EBITDA, cost structure, and cash position — the CFO view for a scaling company.
           </PageSubtitle>
         </PageHeaderGroup>
         <PageHeaderAction className="w-fit">
@@ -280,9 +299,7 @@ export default function FinancialPnlPage() {
                   <KpiLabel>{kpi.label}</KpiLabel>
                   <div className="mt-auto flex flex-col items-start gap-1 pt-4 lg:flex-row lg:flex-wrap lg:items-center lg:justify-between lg:gap-2">
                     <KpiValue>{kpi.value}</KpiValue>
-                    <KpiTrend direction={kpi.up ? "up" : "down"}>
-                      {kpi.delta}
-                    </KpiTrend>
+                    <KpiTrend direction={kpi.up ? "up" : "down"}>{kpi.delta}</KpiTrend>
                   </div>
                 </KpiTile>
               </CardPanel>
@@ -297,38 +314,20 @@ export default function FinancialPnlPage() {
             <Card className="h-full">
               <CardHeader>
                 <CardHeaderTitle>Costs &amp; EBITDA Margin</CardHeaderTitle>
-                <CardHeaderSubtitle>
-                  Monthly cost stack vs EBITDA margin % · trailing 12 months
-                </CardHeaderSubtitle>
+                <CardHeaderSubtitle>Monthly cost stack vs EBITDA margin % · trailing 12 months</CardHeaderSubtitle>
               </CardHeader>
               <CardPanel>
                 <div className="p-5">
                   <ChartContainer config={costsConfig} className="h-64 w-full">
-                    <ComposedChart
-                      data={costsData}
-                      margin={{ top: 4, right: 36, left: 0, bottom: 0 }}
-                    >
-                      <CartesianGrid
-                        vertical={false}
-                        stroke="var(--border)"
-                        strokeOpacity={0.6}
-                        strokeWidth={0.5}
-                      />
-                      <XAxis
-                        dataKey="month"
-                        tickLine={false}
-                        axisLine={false}
-                        tick={{ fontSize: 11 }}
-                        dy={6}
-                      />
+                    <ComposedChart data={costsData} margin={{ top: 4, right: 36, left: 0, bottom: 0 }}>
+                      <CartesianGrid vertical={false} stroke="var(--border)" strokeOpacity={0.6} strokeWidth={0.5} />
+                      <XAxis dataKey="month" tickLine={false} axisLine={false} tick={{ fontSize: 11 }} dy={6} />
                       <YAxis
                         yAxisId="left"
                         tickLine={false}
                         axisLine={false}
                         tick={{ fontSize: 11 }}
-                        tickFormatter={(v: number) =>
-                          `$${(v / 1000).toFixed(0)}M`
-                        }
+                        tickFormatter={(v: number) => `$${(v / 1000).toFixed(0)}M`}
                         width={44}
                       />
                       <YAxis
@@ -344,12 +343,8 @@ export default function FinancialPnlPage() {
                       <ChartTooltip
                         content={
                           <ChartTooltipContent
-                            formatter={makeTooltipFormatter(
-                              costsConfig,
-                              (v, k) =>
-                                k === "ebitdaPct"
-                                  ? `${v}%`
-                                  : `$${Number(v).toLocaleString()}k`,
+                            formatter={makeTooltipFormatter(costsConfig, (v, k) =>
+                              k === "ebitdaPct" ? `${v}%` : `$${Number(v).toLocaleString()}k`,
                             )}
                           />
                         }
@@ -396,9 +391,7 @@ export default function FinancialPnlPage() {
                   <ChartSeriesLegend
                     config={costsConfig}
                     hidden={hiddenCosts}
-                    onToggle={(k) =>
-                      setHiddenCosts((p) => ({ ...p, [k]: !p[k] }))
-                    }
+                    onToggle={(k) => setHiddenCosts((p) => ({ ...p, [k]: !p[k] }))}
                     className="mt-3 w-full"
                   />
                 </div>
@@ -411,10 +404,7 @@ export default function FinancialPnlPage() {
             <Card className="h-full">
               <CardPanel>
                 <div className="flex flex-1 flex-col items-center justify-center p-6">
-                  <ChartContainer
-                    config={budgetGaugeConfig}
-                    className="h-44 w-44"
-                  >
+                  <ChartContainer config={budgetGaugeConfig} className="h-44 w-44">
                     <RadialBarChart
                       cx="50%"
                       cy="50%"
@@ -425,16 +415,8 @@ export default function FinancialPnlPage() {
                       data={budgetGaugeData}
                       barSize={14}
                     >
-                      <PolarAngleAxis
-                        type="number"
-                        domain={[0, 150]}
-                        tick={false}
-                      />
-                      <RadialBar
-                        dataKey="value"
-                        cornerRadius={7}
-                        background={{ fill: "var(--muted)" }}
-                      />
+                      <PolarAngleAxis type="number" domain={[0, 150]} tick={false} />
+                      <RadialBar dataKey="value" cornerRadius={7} background={{ fill: "var(--muted)" }} />
                       <text
                         x="50%"
                         y="44%"
@@ -459,12 +441,8 @@ export default function FinancialPnlPage() {
                     </RadialBarChart>
                   </ChartContainer>
                   <div className="mt-1 flex flex-col items-center gap-1 text-xs text-muted-foreground">
-                    <span className="font-medium text-green-600 dark:text-green-400">
-                      +$640k above target
-                    </span>
-                    <span className="text-muted-foreground/60">
-                      Actual $8.64M vs $8.0M plan
-                    </span>
+                    <span className="font-medium text-green-600 dark:text-green-400">+$640k above target</span>
+                    <span className="text-muted-foreground/60">Actual $8.64M vs $8.0M plan</span>
                   </div>
                 </div>
               </CardPanel>
@@ -478,85 +456,36 @@ export default function FinancialPnlPage() {
             <Card className="h-full">
               <CardHeader>
                 <CardHeaderTitle>Revenue vs Expenses</CardHeaderTitle>
-                <CardHeaderSubtitle>
-                  Monthly revenue and total expenses · the gap represents EBITDA
-                </CardHeaderSubtitle>
+                <CardHeaderSubtitle>Monthly revenue and total expenses · the gap represents EBITDA</CardHeaderSubtitle>
               </CardHeader>
               <CardPanel>
                 <div className="p-5">
                   <ChartContainer config={revExpConfig} className="h-64 w-full">
-                    <AreaChart
-                      data={revExpData}
-                      margin={{ top: 4, right: 12, left: 0, bottom: 0 }}
-                    >
+                    <AreaChart data={revExpData} margin={{ top: 4, right: 12, left: 0, bottom: 0 }}>
                       <defs>
-                        <linearGradient
-                          id="revGradient"
-                          x1="0"
-                          y1="0"
-                          x2="0"
-                          y2="1"
-                        >
-                          <stop
-                            offset="5%"
-                            stopColor="var(--chart-1)"
-                            stopOpacity={0.3}
-                          />
-                          <stop
-                            offset="95%"
-                            stopColor="var(--chart-1)"
-                            stopOpacity={0.05}
-                          />
+                        <linearGradient id="revGradient" x1="0" y1="0" x2="0" y2="1">
+                          <stop offset="5%" stopColor="var(--chart-1)" stopOpacity={0.3} />
+                          <stop offset="95%" stopColor="var(--chart-1)" stopOpacity={0.05} />
                         </linearGradient>
-                        <linearGradient
-                          id="expGradient"
-                          x1="0"
-                          y1="0"
-                          x2="0"
-                          y2="1"
-                        >
-                          <stop
-                            offset="5%"
-                            stopColor="var(--chart-3)"
-                            stopOpacity={0.3}
-                          />
-                          <stop
-                            offset="95%"
-                            stopColor="var(--chart-3)"
-                            stopOpacity={0.05}
-                          />
+                        <linearGradient id="expGradient" x1="0" y1="0" x2="0" y2="1">
+                          <stop offset="5%" stopColor="var(--chart-3)" stopOpacity={0.3} />
+                          <stop offset="95%" stopColor="var(--chart-3)" stopOpacity={0.05} />
                         </linearGradient>
                       </defs>
-                      <CartesianGrid
-                        vertical={false}
-                        stroke="var(--border)"
-                        strokeOpacity={0.6}
-                        strokeWidth={0.5}
-                      />
-                      <XAxis
-                        dataKey="month"
-                        tickLine={false}
-                        axisLine={false}
-                        tick={{ fontSize: 11 }}
-                        dy={6}
-                      />
+                      <CartesianGrid vertical={false} stroke="var(--border)" strokeOpacity={0.6} strokeWidth={0.5} />
+                      <XAxis dataKey="month" tickLine={false} axisLine={false} tick={{ fontSize: 11 }} dy={6} />
                       <YAxis
                         tickLine={false}
                         axisLine={false}
                         tick={{ fontSize: 11 }}
-                        tickFormatter={(v: number) =>
-                          `$${(v / 1000).toFixed(0)}M`
-                        }
+                        tickFormatter={(v: number) => `$${(v / 1000).toFixed(0)}M`}
                         width={44}
                         domain={[400, 900]}
                       />
                       <ChartTooltip
                         content={
                           <ChartTooltipContent
-                            formatter={makeTooltipFormatter(
-                              revExpConfig,
-                              (v) => `$${Number(v).toLocaleString()}k`,
-                            )}
+                            formatter={makeTooltipFormatter(revExpConfig, (v) => `$${Number(v).toLocaleString()}k`)}
                           />
                         }
                       />
@@ -581,9 +510,7 @@ export default function FinancialPnlPage() {
                   <ChartSeriesLegend
                     config={revExpConfig}
                     hidden={hiddenRevExp}
-                    onToggle={(k) =>
-                      setHiddenRevExp((p) => ({ ...p, [k]: !p[k] }))
-                    }
+                    onToggle={(k) => setHiddenRevExp((p) => ({ ...p, [k]: !p[k] }))}
                     className="mt-3 w-full"
                   />
                 </div>
@@ -601,27 +528,10 @@ export default function FinancialPnlPage() {
                 <div className="flex flex-1 flex-col p-5">
                   <p className="mb-4 text-sm font-medium">Cash Flow</p>
                   <div className="flex-1 min-h-0">
-                    <ChartContainer
-                      config={cashFlowConfig}
-                      className="h-full w-full"
-                    >
-                      <ComposedChart
-                        data={cashFlowData}
-                        margin={{ top: 4, right: 44, left: 0, bottom: 0 }}
-                      >
-                        <CartesianGrid
-                          vertical={false}
-                          stroke="var(--border)"
-                          strokeOpacity={0.6}
-                          strokeWidth={0.5}
-                        />
-                        <XAxis
-                          dataKey="month"
-                          tickLine={false}
-                          axisLine={false}
-                          tick={{ fontSize: 11 }}
-                          dy={6}
-                        />
+                    <ChartContainer config={cashFlowConfig} className="h-full w-full">
+                      <ComposedChart data={cashFlowData} margin={{ top: 4, right: 44, left: 0, bottom: 0 }}>
+                        <CartesianGrid vertical={false} stroke="var(--border)" strokeOpacity={0.6} strokeWidth={0.5} />
+                        <XAxis dataKey="month" tickLine={false} axisLine={false} tick={{ fontSize: 11 }} dy={6} />
                         <YAxis
                           yAxisId="left"
                           tickLine={false}
@@ -636,20 +546,14 @@ export default function FinancialPnlPage() {
                           tickLine={false}
                           axisLine={false}
                           tick={{ fontSize: 11 }}
-                          tickFormatter={(v: number) =>
-                            `$${(v / 1000).toFixed(1)}M`
-                          }
+                          tickFormatter={(v: number) => `$${(v / 1000).toFixed(1)}M`}
                           width={44}
                         />
                         <ChartTooltip
                           content={
                             <ChartTooltipContent
-                              formatter={makeTooltipFormatter(
-                                cashFlowConfig,
-                                (v, k) =>
-                                  k === "balance"
-                                    ? `$${(Number(v) / 1000).toFixed(2)}M`
-                                    : `$${Number(v)}k`,
+                              formatter={makeTooltipFormatter(cashFlowConfig, (v, k) =>
+                                k === "balance" ? `$${(Number(v) / 1000).toFixed(2)}M` : `$${Number(v)}k`,
                               )}
                             />
                           }
@@ -658,11 +562,7 @@ export default function FinancialPnlPage() {
                           {cashFlowData.map((entry, i) => (
                             <Cell
                               key={i}
-                              fill={
-                                entry.net >= 0
-                                  ? "var(--chart-2)"
-                                  : "var(--destructive)"
-                              }
+                              fill={entry.net >= 0 ? "var(--chart-2)" : "var(--destructive)"}
                               fillOpacity={0.85}
                             />
                           ))}
@@ -681,10 +581,7 @@ export default function FinancialPnlPage() {
                   </div>
                 </div>
               </CardPanel>
-              <CardFooter>
-                Bars = monthly net cash · green positive · red negative · line =
-                running balance
-              </CardFooter>
+              <CardFooter>Bars = monthly net cash · green positive · red negative · line = running balance</CardFooter>
             </Card>
           </div>
 
@@ -692,9 +589,7 @@ export default function FinancialPnlPage() {
           <div className="col-span-12 md:col-span-8">
             <CardHeader>
               <CardHeaderTitle>P&amp;L Summary</CardHeaderTitle>
-              <CardHeaderSubtitle>
-                Quarterly and full-year · all figures in USD
-              </CardHeaderSubtitle>
+              <CardHeaderSubtitle>Quarterly and full-year · all figures in USD</CardHeaderSubtitle>
             </CardHeader>
             <TableWrapper>
               <Table scrollable horizontal visibleRows={5}>
@@ -713,25 +608,13 @@ export default function FinancialPnlPage() {
                   {pnlRows.map((row) => (
                     <TableRow key={row.item}>
                       <TableCell className="font-medium">{row.item}</TableCell>
-                      <TableCell className="text-right tabular-nums text-muted-foreground">
-                        {row.q1}
-                      </TableCell>
-                      <TableCell className="text-right tabular-nums text-muted-foreground">
-                        {row.q2}
-                      </TableCell>
-                      <TableCell className="text-right tabular-nums text-muted-foreground">
-                        {row.q3}
-                      </TableCell>
-                      <TableCell className="text-right tabular-nums text-muted-foreground">
-                        {row.q4}
-                      </TableCell>
-                      <TableCell className="text-right tabular-nums font-medium">
-                        {row.fy}
-                      </TableCell>
+                      <TableCell className="text-right tabular-nums text-muted-foreground">{row.q1}</TableCell>
+                      <TableCell className="text-right tabular-nums text-muted-foreground">{row.q2}</TableCell>
+                      <TableCell className="text-right tabular-nums text-muted-foreground">{row.q3}</TableCell>
+                      <TableCell className="text-right tabular-nums text-muted-foreground">{row.q4}</TableCell>
+                      <TableCell className="text-right tabular-nums font-medium">{row.fy}</TableCell>
                       <TableCell className="text-right">
-                        <SimpleBadge variant={row.up ? "green" : "red"}>
-                          {row.yoy}
-                        </SimpleBadge>
+                        <SimpleBadge variant={row.up ? "green" : "red"}>{row.yoy}</SimpleBadge>
                       </TableCell>
                     </TableRow>
                   ))}

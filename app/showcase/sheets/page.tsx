@@ -18,14 +18,10 @@ import ProductDetailsSheet from "@/components/sheets/product-details-sheet";
 import AccountSettingsSheet from "@/components/sheets/account-settings-sheet";
 
 const typeColor: Record<SheetType, string> = {
-  Detail:
-    "bg-blue-500/10 text-blue-700 ring-blue-500/20 dark:text-blue-400 dark:ring-blue-500/30",
-  Preview:
-    "bg-purple-500/10 text-purple-700 ring-purple-500/20 dark:text-purple-400 dark:ring-purple-500/30",
-  Activity:
-    "bg-amber-500/10 text-amber-700 ring-amber-500/20 dark:text-amber-400 dark:ring-amber-500/30",
-  Settings:
-    "bg-green-500/10 text-green-700 ring-green-500/20 dark:text-green-400 dark:ring-green-500/30",
+  Detail: "bg-blue-500/10 text-blue-700 ring-blue-500/20 dark:text-blue-400 dark:ring-blue-500/30",
+  Preview: "bg-purple-500/10 text-purple-700 ring-purple-500/20 dark:text-purple-400 dark:ring-purple-500/30",
+  Activity: "bg-amber-500/10 text-amber-700 ring-amber-500/20 dark:text-amber-400 dark:ring-amber-500/30",
+  Settings: "bg-green-500/10 text-green-700 ring-green-500/20 dark:text-green-400 dark:ring-green-500/30",
 };
 
 const ALL_TYPES: SheetType[] = ["Detail", "Preview", "Activity", "Settings"];
@@ -46,10 +42,7 @@ const sheetComponents: Record<string, React.ComponentType> = {
 export default function SheetsGalleryPage() {
   const [activeType, setActiveType] = useState<SheetType | "All">("All");
 
-  const filtered =
-    activeType === "All"
-      ? sheetsConfig
-      : sheetsConfig.filter((s) => s.type === activeType);
+  const filtered = activeType === "All" ? sheetsConfig : sheetsConfig.filter((s) => s.type === activeType);
 
   return (
     <>
@@ -68,16 +61,12 @@ export default function SheetsGalleryPage() {
           <span className="h-1.5 w-1.5 rounded-full bg-primary" />
           Sample Sheets
         </div>
-        <h1 className="mb-3 text-2xl font-semibold tracking-tight text-foreground">
-          Sheet Gallery
-        </h1>
+        <h1 className="mb-3 text-2xl font-semibold tracking-tight text-foreground">Sheet Gallery</h1>
         <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground">
           A curated set of{" "}
-          <span className="text-foreground font-medium">
-            {sheetsConfig.length} fully interactive sheets
-          </span>{" "}
-          spanning detail views, quick previews, activity feeds, and settings panels — across
-          multiple business domains. Click any trigger to open the sheet live.
+          <span className="text-foreground font-medium">{sheetsConfig.length} fully interactive sheets</span> spanning
+          detail views, quick previews, activity feeds, and settings panels — across multiple business domains. Click
+          any trigger to open the sheet live.
         </p>
       </div>
 
@@ -119,10 +108,7 @@ export default function SheetsGalleryPage() {
         {filtered.map((sheet) => {
           const Demo = sheetComponents[sheet.slug];
           return (
-            <div
-              key={sheet.slug}
-              className="flex flex-col gap-4 rounded-xl border bg-muted/30 p-5"
-            >
+            <div key={sheet.slug} className="flex flex-col gap-4 rounded-xl border bg-muted/30 p-5">
               {/* Header */}
               <div className="flex items-start justify-between gap-3">
                 <div className="flex flex-col gap-0.5">
@@ -137,9 +123,7 @@ export default function SheetsGalleryPage() {
               </div>
 
               {/* Description */}
-              <p className="text-xs leading-relaxed text-muted-foreground line-clamp-2">
-                {sheet.description}
-              </p>
+              <p className="text-xs leading-relaxed text-muted-foreground line-clamp-2">{sheet.description}</p>
 
               {/* Components */}
               <div className="flex flex-wrap gap-1.5">
@@ -154,9 +138,7 @@ export default function SheetsGalleryPage() {
               </div>
 
               {/* Live trigger */}
-              <div className="border-border flex items-center border-t pt-4">
-                {Demo ? <Demo /> : null}
-              </div>
+              <div className="border-border flex items-center border-t pt-4">{Demo ? <Demo /> : null}</div>
             </div>
           );
         })}

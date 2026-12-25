@@ -3,23 +3,8 @@
 import { useState } from "react";
 import Link from "next/link";
 import { LuArrowLeft } from "react-icons/lu";
-import {
-  LineChart,
-  Line,
-  XAxis,
-  YAxis,
-  CartesianGrid,
-  AreaChart,
-  Area,
-  ReferenceLine,
-  ReferenceArea,
-} from "recharts";
-import {
-  ChartContainer,
-  ChartTooltip,
-  ChartTooltipContent,
-  type ChartConfig,
-} from "@/ascendra-ui/shadcn";
+import { LineChart, Line, XAxis, YAxis, CartesianGrid, AreaChart, Area, ReferenceLine, ReferenceArea } from "recharts";
+import { ChartContainer, ChartTooltip, ChartTooltipContent, type ChartConfig } from "@/ascendra-ui/shadcn";
 import {
   Card,
   CardFooter,
@@ -155,13 +140,10 @@ export default function LineChartsPage() {
           <span className="h-1.5 w-1.5 rounded-full bg-primary" />
           Charts
         </div>
-        <h1 className="mb-3 text-2xl font-semibold tracking-tight text-foreground">
-          Line Charts
-        </h1>
+        <h1 className="mb-3 text-2xl font-semibold tracking-tight text-foreground">Line Charts</h1>
         <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground">
-          Line charts are ideal for continuous data over time — trends,
-          comparisons, and cumulative growth. Click legend labels to toggle
-          individual series.
+          Line charts are ideal for continuous data over time — trends, comparisons, and cumulative growth. Click legend
+          labels to toggle individual series.
         </p>
       </div>
 
@@ -173,8 +155,7 @@ export default function LineChartsPage() {
               <div>
                 <CardHeaderTitle>Single Line</CardHeaderTitle>
                 <CardHeaderSubtitle>
-                  Monthly revenue over a 12-month period. Clean baseline with
-                  grid and tooltip.
+                  Monthly revenue over a 12-month period. Clean baseline with grid and tooltip.
                 </CardHeaderSubtitle>
               </div>
               <SimpleBadge variant="secondary" className="shrink-0 mt-px">
@@ -185,23 +166,9 @@ export default function LineChartsPage() {
           <CardPanel>
             <div className="p-5">
               <ChartContainer config={singleConfig} className="h-65 w-full">
-                <LineChart
-                  data={singleData}
-                  margin={{ top: 4, right: 12, left: 0, bottom: 0 }}
-                >
-                  <CartesianGrid
-                    vertical={false}
-                    stroke="var(--border)"
-                    strokeOpacity={0.6}
-                    strokeWidth={0.5}
-                  />
-                  <XAxis
-                    dataKey="month"
-                    tickLine={false}
-                    axisLine={false}
-                    tick={{ fontSize: 11 }}
-                    dy={6}
-                  />
+                <LineChart data={singleData} margin={{ top: 4, right: 12, left: 0, bottom: 0 }}>
+                  <CartesianGrid vertical={false} stroke="var(--border)" strokeOpacity={0.6} strokeWidth={0.5} />
+                  <XAxis dataKey="month" tickLine={false} axisLine={false} tick={{ fontSize: 11 }} dy={6} />
                   <YAxis
                     tickLine={false}
                     axisLine={false}
@@ -210,14 +177,7 @@ export default function LineChartsPage() {
                     width={42}
                   />
                   <ChartTooltip
-                    content={
-                      <ChartTooltipContent
-                        formatter={makeTooltipFormatter(
-                          singleConfig,
-                          fmtDollar,
-                        )}
-                      />
-                    }
+                    content={<ChartTooltipContent formatter={makeTooltipFormatter(singleConfig, fmtDollar)} />}
                   />
                   <Line
                     type="monotone"
@@ -240,8 +200,8 @@ export default function LineChartsPage() {
               <div>
                 <CardHeaderTitle>Multi-Line</CardHeaderTitle>
                 <CardHeaderSubtitle>
-                  Revenue, expenses, and profit compared across 12 months. Click
-                  legend labels to toggle series visibility.
+                  Revenue, expenses, and profit compared across 12 months. Click legend labels to toggle series
+                  visibility.
                 </CardHeaderSubtitle>
               </div>
               <SimpleBadge variant="default" className="shrink-0 mt-px">
@@ -252,23 +212,9 @@ export default function LineChartsPage() {
           <CardPanel>
             <div className="p-5">
               <ChartContainer config={multiConfig} className="h-65 w-full">
-                <LineChart
-                  data={monthlyData}
-                  margin={{ top: 4, right: 12, left: 0, bottom: 0 }}
-                >
-                  <CartesianGrid
-                    vertical={false}
-                    stroke="var(--border)"
-                    strokeOpacity={0.6}
-                    strokeWidth={0.5}
-                  />
-                  <XAxis
-                    dataKey="month"
-                    tickLine={false}
-                    axisLine={false}
-                    tick={{ fontSize: 11 }}
-                    dy={6}
-                  />
+                <LineChart data={monthlyData} margin={{ top: 4, right: 12, left: 0, bottom: 0 }}>
+                  <CartesianGrid vertical={false} stroke="var(--border)" strokeOpacity={0.6} strokeWidth={0.5} />
+                  <XAxis dataKey="month" tickLine={false} axisLine={false} tick={{ fontSize: 11 }} dy={6} />
                   <YAxis
                     tickLine={false}
                     axisLine={false}
@@ -277,11 +223,7 @@ export default function LineChartsPage() {
                     width={42}
                   />
                   <ChartTooltip
-                    content={
-                      <ChartTooltipContent
-                        formatter={makeTooltipFormatter(multiConfig, fmtDollar)}
-                      />
-                    }
+                    content={<ChartTooltipContent formatter={makeTooltipFormatter(multiConfig, fmtDollar)} />}
                   />
                   {(["revenue", "expenses", "profit"] as const).map((key) => (
                     <Line
@@ -300,12 +242,7 @@ export default function LineChartsPage() {
             </div>
           </CardPanel>
           <CardFooter>
-            <ChartSeriesLegend
-              config={multiConfig}
-              hidden={hidden}
-              onToggle={toggle}
-              className="w-full"
-            />
+            <ChartSeriesLegend config={multiConfig} hidden={hidden} onToggle={toggle} className="w-full" />
           </CardFooter>
         </Card>
 
@@ -316,8 +253,7 @@ export default function LineChartsPage() {
               <div>
                 <CardHeaderTitle>Gradient Fill</CardHeaderTitle>
                 <CardHeaderSubtitle>
-                  Line with a subtle gradient fill underneath — conveys volume
-                  and momentum at a glance.
+                  Line with a subtle gradient fill underneath — conveys volume and momentum at a glance.
                 </CardHeaderSubtitle>
               </div>
               <SimpleBadge variant="blue" className="shrink-0 mt-px">
@@ -328,56 +264,18 @@ export default function LineChartsPage() {
           <CardPanel>
             <div className="p-5">
               <ChartContainer config={gradientConfig} className="h-65 w-full">
-                <AreaChart
-                  data={gradientData}
-                  margin={{ top: 4, right: 12, left: 0, bottom: 0 }}
-                >
+                <AreaChart data={gradientData} margin={{ top: 4, right: 12, left: 0, bottom: 0 }}>
                   <defs>
-                    <linearGradient
-                      id="gradVisitors"
-                      x1="0"
-                      y1="0"
-                      x2="0"
-                      y2="1"
-                    >
-                      <stop
-                        offset="5%"
-                        stopColor="var(--chart-1)"
-                        stopOpacity={0.2}
-                      />
-                      <stop
-                        offset="95%"
-                        stopColor="var(--chart-1)"
-                        stopOpacity={0}
-                      />
+                    <linearGradient id="gradVisitors" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="5%" stopColor="var(--chart-1)" stopOpacity={0.2} />
+                      <stop offset="95%" stopColor="var(--chart-1)" stopOpacity={0} />
                     </linearGradient>
                   </defs>
-                  <CartesianGrid
-                    vertical={false}
-                    stroke="var(--border)"
-                    strokeOpacity={0.6}
-                    strokeWidth={0.5}
-                  />
-                  <XAxis
-                    dataKey="month"
-                    tickLine={false}
-                    axisLine={false}
-                    tick={{ fontSize: 11 }}
-                    dy={6}
-                  />
-                  <YAxis
-                    tickLine={false}
-                    axisLine={false}
-                    tick={{ fontSize: 11 }}
-                    tickFormatter={fmtNum}
-                    width={42}
-                  />
+                  <CartesianGrid vertical={false} stroke="var(--border)" strokeOpacity={0.6} strokeWidth={0.5} />
+                  <XAxis dataKey="month" tickLine={false} axisLine={false} tick={{ fontSize: 11 }} dy={6} />
+                  <YAxis tickLine={false} axisLine={false} tick={{ fontSize: 11 }} tickFormatter={fmtNum} width={42} />
                   <ChartTooltip
-                    content={
-                      <ChartTooltipContent
-                        formatter={makeTooltipFormatter(gradientConfig, fmtNum)}
-                      />
-                    }
+                    content={<ChartTooltipContent formatter={makeTooltipFormatter(gradientConfig, fmtNum)} />}
                   />
                   <Area
                     type="monotone"
@@ -400,9 +298,8 @@ export default function LineChartsPage() {
               <div>
                 <CardHeaderTitle>Step Line</CardHeaderTitle>
                 <CardHeaderSubtitle>
-                  Weekly support tickets rendered as a step function — each
-                  value holds until the next data point, ideal for discrete
-                  state changes or inventory counts.
+                  Weekly support tickets rendered as a step function — each value holds until the next data point, ideal
+                  for discrete state changes or inventory counts.
                 </CardHeaderSubtitle>
               </div>
               <SimpleBadge variant="secondary" className="shrink-0 mt-px">
@@ -413,37 +310,12 @@ export default function LineChartsPage() {
           <CardPanel>
             <div className="p-5">
               <ChartContainer config={stepConfig} className="h-65 w-full">
-                <LineChart
-                  data={stepData}
-                  margin={{ top: 4, right: 12, left: 0, bottom: 0 }}
-                >
-                  <CartesianGrid
-                    vertical={false}
-                    stroke="var(--border)"
-                    strokeOpacity={0.6}
-                    strokeWidth={0.5}
-                  />
-                  <XAxis
-                    dataKey="week"
-                    tickLine={false}
-                    axisLine={false}
-                    tick={{ fontSize: 11 }}
-                    dy={6}
-                  />
-                  <YAxis
-                    tickLine={false}
-                    axisLine={false}
-                    tick={{ fontSize: 11 }}
-                    width={36}
-                  />
+                <LineChart data={stepData} margin={{ top: 4, right: 12, left: 0, bottom: 0 }}>
+                  <CartesianGrid vertical={false} stroke="var(--border)" strokeOpacity={0.6} strokeWidth={0.5} />
+                  <XAxis dataKey="week" tickLine={false} axisLine={false} tick={{ fontSize: 11 }} dy={6} />
+                  <YAxis tickLine={false} axisLine={false} tick={{ fontSize: 11 }} width={36} />
                   <ChartTooltip
-                    content={
-                      <ChartTooltipContent
-                        formatter={makeTooltipFormatter(stepConfig, (v) =>
-                          String(v),
-                        )}
-                      />
-                    }
+                    content={<ChartTooltipContent formatter={makeTooltipFormatter(stepConfig, (v) => String(v))} />}
                   />
                   <Line
                     type="stepAfter"
@@ -466,9 +338,8 @@ export default function LineChartsPage() {
               <div>
                 <CardHeaderTitle>Line + Reference Band</CardHeaderTitle>
                 <CardHeaderSubtitle>
-                  Monthly conversion rate with a target line and a shaded
-                  &quot;good&quot; zone — makes it immediately clear when
-                  performance is above or below goal.
+                  Monthly conversion rate with a target line and a shaded &quot;good&quot; zone — makes it immediately
+                  clear when performance is above or below goal.
                 </CardHeaderSubtitle>
               </div>
               <SimpleBadge variant="orange" className="shrink-0 mt-px">
@@ -479,23 +350,9 @@ export default function LineChartsPage() {
           <CardPanel>
             <div className="p-5">
               <ChartContainer config={refConfig} className="h-65 w-full">
-                <LineChart
-                  data={refData}
-                  margin={{ top: 4, right: 12, left: 0, bottom: 0 }}
-                >
-                  <CartesianGrid
-                    vertical={false}
-                    stroke="var(--border)"
-                    strokeOpacity={0.6}
-                    strokeWidth={0.5}
-                  />
-                  <XAxis
-                    dataKey="month"
-                    tickLine={false}
-                    axisLine={false}
-                    tick={{ fontSize: 11 }}
-                    dy={6}
-                  />
+                <LineChart data={refData} margin={{ top: 4, right: 12, left: 0, bottom: 0 }}>
+                  <CartesianGrid vertical={false} stroke="var(--border)" strokeOpacity={0.6} strokeWidth={0.5} />
+                  <XAxis dataKey="month" tickLine={false} axisLine={false} tick={{ fontSize: 11 }} dy={6} />
                   <YAxis
                     tickLine={false}
                     axisLine={false}
@@ -504,21 +361,9 @@ export default function LineChartsPage() {
                     width={36}
                   />
                   <ChartTooltip
-                    content={
-                      <ChartTooltipContent
-                        formatter={makeTooltipFormatter(
-                          refConfig,
-                          (v) => `${v}%`,
-                        )}
-                      />
-                    }
+                    content={<ChartTooltipContent formatter={makeTooltipFormatter(refConfig, (v) => `${v}%`)} />}
                   />
-                  <ReferenceArea
-                    y1={3.5}
-                    y2={6}
-                    fill="var(--chart-3)"
-                    fillOpacity={0.08}
-                  />
+                  <ReferenceArea y1={3.5} y2={6} fill="var(--chart-3)" fillOpacity={0.08} />
                   <ReferenceLine
                     y={3.5}
                     stroke="var(--chart-3)"

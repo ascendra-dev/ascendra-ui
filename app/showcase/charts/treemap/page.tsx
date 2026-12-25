@@ -118,15 +118,7 @@ function NestedContent(props: {
   index?: number;
   root?: { name: string };
 }) {
-  const {
-    x = 0,
-    y = 0,
-    width = 0,
-    height = 0,
-    name,
-    depth = 0,
-    index = 0,
-  } = props;
+  const { x = 0, y = 0, width = 0, height = 0, name, depth = 0, index = 0 } = props;
   if (width < 10 || height < 10) return null;
   const isParent = depth === 1;
   return (
@@ -137,9 +129,7 @@ function NestedContent(props: {
         width={width - 2}
         height={height - 2}
         style={{
-          fill: isParent
-            ? "var(--muted)"
-            : CHART_COLORS[index % CHART_COLORS.length],
+          fill: isParent ? "var(--muted)" : CHART_COLORS[index % CHART_COLORS.length],
           stroke: "var(--background)",
           strokeWidth: 2,
           opacity: isParent ? 0.4 : 0.82,
@@ -229,13 +219,10 @@ export default function TreemapChartsPage() {
           <span className="h-1.5 w-1.5 rounded-full bg-primary" />
           Charts
         </div>
-        <h1 className="mb-3 text-2xl font-semibold tracking-tight text-foreground">
-          Treemap
-        </h1>
+        <h1 className="mb-3 text-2xl font-semibold tracking-tight text-foreground">Treemap</h1>
         <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground">
-          Hierarchical data visualised as nested rectangles — cell area encodes
-          value, making dominant categories immediately visible without reading
-          numbers.
+          Hierarchical data visualised as nested rectangles — cell area encodes value, making dominant categories
+          immediately visible without reading numbers.
         </p>
       </div>
 
@@ -247,8 +234,8 @@ export default function TreemapChartsPage() {
               <div>
                 <CardHeaderTitle>Basic Treemap</CardHeaderTitle>
                 <CardHeaderSubtitle>
-                  Department headcount — each rectangle area is proportional to
-                  team size. Engineering and Sales dominate at a glance.
+                  Department headcount — each rectangle area is proportional to team size. Engineering and Sales
+                  dominate at a glance.
                 </CardHeaderSubtitle>
               </div>
               <SimpleBadge variant="default" className="shrink-0 mt-px">
@@ -260,12 +247,7 @@ export default function TreemapChartsPage() {
             <div className="p-5">
               <div className="h-72 w-full">
                 <ResponsiveContainer width="100%" height="100%">
-                  <Treemap
-                    data={basicData}
-                    dataKey="size"
-                    aspectRatio={4 / 3}
-                    content={<BasicContent />}
-                  />
+                  <Treemap data={basicData} dataKey="size" aspectRatio={4 / 3} content={<BasicContent />} />
                 </ResponsiveContainer>
               </div>
             </div>
@@ -279,8 +261,8 @@ export default function TreemapChartsPage() {
               <div>
                 <CardHeaderTitle>Nested Treemap</CardHeaderTitle>
                 <CardHeaderSubtitle>
-                  Two-level hierarchy showing business units (parent) and their
-                  sub-teams (children). Parent tiles act as grouping containers.
+                  Two-level hierarchy showing business units (parent) and their sub-teams (children). Parent tiles act
+                  as grouping containers.
                 </CardHeaderSubtitle>
               </div>
               <SimpleBadge variant="blue" className="shrink-0 mt-px">
@@ -292,12 +274,7 @@ export default function TreemapChartsPage() {
             <div className="p-5">
               <div className="h-72 w-full">
                 <ResponsiveContainer width="100%" height="100%">
-                  <Treemap
-                    data={nestedData}
-                    dataKey="size"
-                    aspectRatio={4 / 3}
-                    content={<NestedContent />}
-                  />
+                  <Treemap data={nestedData} dataKey="size" aspectRatio={4 / 3} content={<NestedContent />} />
                 </ResponsiveContainer>
               </div>
             </div>
@@ -309,13 +286,10 @@ export default function TreemapChartsPage() {
           <CardHeader>
             <div className="flex items-start justify-between gap-3">
               <div>
-                <CardHeaderTitle>
-                  Treemap with Labels
-                </CardHeaderTitle>
+                <CardHeaderTitle>Treemap with Labels</CardHeaderTitle>
                 <CardHeaderSubtitle>
-                  Programming language usage — each cell shows the name and
-                  usage count. Custom content renderer centres both the label
-                  and value inside each tile.
+                  Programming language usage — each cell shows the name and usage count. Custom content renderer centres
+                  both the label and value inside each tile.
                 </CardHeaderSubtitle>
               </div>
               <SimpleBadge variant="green" className="shrink-0 mt-px">
@@ -327,12 +301,7 @@ export default function TreemapChartsPage() {
             <div className="p-5">
               <div className="h-72 w-full">
                 <ResponsiveContainer width="100%" height="100%">
-                  <Treemap
-                    data={labelData}
-                    dataKey="size"
-                    aspectRatio={4 / 3}
-                    content={<LabelContent />}
-                  />
+                  <Treemap data={labelData} dataKey="size" aspectRatio={4 / 3} content={<LabelContent />} />
                 </ResponsiveContainer>
               </div>
             </div>

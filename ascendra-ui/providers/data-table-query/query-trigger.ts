@@ -1,6 +1,6 @@
-import { format, isValid, startOfDay } from 'date-fns';
-import type { DateRange } from 'react-day-picker';
-import { resolveDateExpr } from './date-expr';
+import { format, isValid, startOfDay } from "date-fns";
+import type { DateRange } from "react-day-picker";
+import { resolveDateExpr } from "./date-expr";
 import {
   isFieldDef,
   type FieldDef,
@@ -8,18 +8,18 @@ import {
   type QueryParamValues,
   type TriggerParams,
   type TriggerParamValue,
-} from './data-table-query.types';
+} from "./data-table-query.types";
 
 /** URL key used when a table doesn't set `urlKey`. */
-export const DEFAULT_QUERY_URL_KEY = 'q';
+export const DEFAULT_QUERY_URL_KEY = "q";
 
 /** A trigger that can't run — shown in the table's error state, never retried. */
 export class QueryTriggerError extends Error {
-  name = 'QueryTriggerError';
+  name = "QueryTriggerError";
 }
 
 const ISO_TIMESTAMP = /^\d{4}-\d{2}-\d{2}T/;
-const RANGE_SEPARATOR = '..';
+const RANGE_SEPARATOR = "..";
 
 /** A DateExpr (`'today'`, `'-7d'`, `'2026-07-01'`) or an ISO timestamp, as a Date; null when it's neither. */
 function parseDateString(value: string): Date | null {
@@ -36,41 +36,41 @@ function parseDateString(value: string): Date | null {
 
 function toDate(value: unknown): Date | null {
   if (value instanceof Date) return isValid(value) ? value : null;
-  return typeof value === 'string' ? parseDateString(value) : null;
+  return typeof value === "string" ? parseDateString(value) : null;
 }
 
 /** One param in a field's own value shape; undefined when it can't be read as that type. */
 function coerceFieldValue(field: FieldDef, value: TriggerParamValue): QueryParamValues[string] {
   switch (field.type) {
-    case 'text':
-    case 'select':
-    case 'radio':
-      return typeof value === 'string' ? value : undefined;
-    case 'number': {
-      const n = typeof value === 'string' && value.trim() !== '' ? Number(value) : value;
-      return typeof n === 'number' && Number.isFinite(n) ? n : undefined;
+    case "text":
+    case "select":
+    case "radio":
+      return typeof value === "string" ? value : undefined;
+    case "number": {
+      const n = typeof value === "string" && value.trim() !== "" ? Number(value) : value;
+      return typeof n === "number" && Number.isFinite(n) ? n : undefined;
     }
-    case 'checkbox':
-      if (typeof value === 'boolean') return value;
-      return value === 'true' ? true : value === 'false' ? false : undefined;
-    case 'multiselect':
-    case 'sort':
+    case "checkbox":
+      if (typeof value === "boolean") return value;
+      return value === "true" ? true : value === "false" ? false : undefined;
+    case "multiselect":
+    case "sort":
       if (Array.isArray(value)) return value;
-      return typeof value === 'string' ? value.split(',').filter(Boolean) : undefined;
-    case 'date':
+      return typeof value === "string" ? value.split(",").filter(Boolean) : undefined;
+    case "date":
       return toDate(value) ?? undefined;
-    case 'daterange': {
+    case "daterange": {
       let from: unknown;
       let to: unknown;
-      if (typeof value === 'string') {
+      if (typeof value === "string") {
         [from, to] = value.split(RANGE_SEPARATOR);
-      } else if (value && typeof value === 'object' && 'from' in value) {
+      } else if (value && typeof value === "object" && "from" in value) {
         ({ from, to } = value);
       } else {
         return undefined;
       }
       const fromDate = toDate(from);
-      const toDateValue = to === undefined || to === '' ? undefined : toDate(to);
+      const toDateValue = to === undefined || to === "" ? undefined : toDate(to);
       if (!fromDate || toDateValue === null) return undefined;
       return { from: fromDate, to: toDateValue } satisfies DateRange;
     }
@@ -135,19 +135,19 @@ export function stripQuerySearch(urlKey: string): void {
   const keys = [...new Set(url.searchParams.keys())].filter((key) => hasUrlKey(key, urlKey));
   if (keys.length === 0) return;
   for (const key of keys) url.searchParams.delete(key);
-  window.history.replaceState(null, '', url);
+  window.history.replaceState(null, "", url);
 }
 
 function encodeDate(value: Date | string): string {
-  if (typeof value === 'string') return value;
-  return startOfDay(value).getTime() === value.getTime() ? format(value, 'yyyy-MM-dd') : value.toISOString();
+  if (typeof value === "string") return value;
+  return startOfDay(value).getTime() === value.getTime() ? format(value, "yyyy-MM-dd") : value.toISOString();
 }
 
 function encodeParam(value: TriggerParamValue): string {
   if (value instanceof Date) return encodeDate(value);
-  if (Array.isArray(value)) return value.join(',');
-  if (typeof value === 'object') {
-    return `${encodeDate(value.from)}${RANGE_SEPARATOR}${value.to === undefined ? '' : encodeDate(value.to)}`;
+  if (Array.isArray(value)) return value.join(",");
+  if (typeof value === "object") {
+    return `${encodeDate(value.from)}${RANGE_SEPARATOR}${value.to === undefined ? "" : encodeDate(value.to)}`;
   }
   return String(value);
 }
@@ -156,8 +156,8 @@ function encodeParam(value: TriggerParamValue): string {
 export function toTriggerParams(values: QueryParamValues): TriggerParams {
   const params: TriggerParams = {};
   for (const [name, value] of Object.entries(values)) {
-    if (value === undefined || value === '' || (Array.isArray(value) && value.length === 0)) continue;
-    if (typeof value === 'object' && !(value instanceof Date) && !Array.isArray(value)) {
+    if (value === undefined || value === "" || (Array.isArray(value) && value.length === 0)) continue;
+    if (typeof value === "object" && !(value instanceof Date) && !Array.isArray(value)) {
       if (value.from) params[name] = { from: value.from, to: value.to };
       continue;
     }

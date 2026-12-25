@@ -1,17 +1,9 @@
-import { cn } from '@/ascendra-ui/shadcn';
-import { TopBarPopupLayer } from '../ui/popup-layer';
+import { cn } from "@/ascendra-ui/shadcn";
+import { TopBarPopupLayer } from "../ui/popup-layer";
 
-export function Nav({
-  className,
-  children,
-  ...props
-}: React.ComponentProps<'nav'>) {
+export function Nav({ className, children, ...props }: React.ComponentProps<"nav">) {
   return (
-    <nav
-      data-slot="nav"
-      className={cn('bg-background sticky top-0 z-100', className)}
-      {...props}
-    >
+    <nav data-slot="nav" className={cn("bg-background sticky top-0 z-100", className)} {...props}>
       <div className="bg-muted text-foreground relative">
         <div className="bg-(--nav-line) pointer-events-none absolute inset-x-0 bottom-0 h-px" />
         <div className="no-scrollbar overflow-x-auto">

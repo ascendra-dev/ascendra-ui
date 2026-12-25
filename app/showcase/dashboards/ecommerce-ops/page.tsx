@@ -1,25 +1,38 @@
 "use client";
 
-import { BackLink, Card, CardFooter, CardHeader, CardHeaderSubtitle, CardHeaderTitle, CardPanel, DashboardContent, KpiLabel, KpiTile, KpiTrend, KpiValue, PageHeader, PageHeaderAction, PageHeaderGroup, PageSubtitle, PageTitle, SimpleBadge, Table, TableBody, TableCell, TableHead, TableHeader, TableHeaderRow, TableRow, TableWrapper } from "@/ascendra-ui";
 import {
-  ChartContainer,
-  ChartTooltip,
-  ChartTooltipContent,
-  type ChartConfig,
-} from "@/ascendra-ui/shadcn";
+  BackLink,
+  Card,
+  CardFooter,
+  CardHeader,
+  CardHeaderSubtitle,
+  CardHeaderTitle,
+  CardPanel,
+  DashboardContent,
+  KpiLabel,
+  KpiTile,
+  KpiTrend,
+  KpiValue,
+  PageHeader,
+  PageHeaderAction,
+  PageHeaderGroup,
+  PageSubtitle,
+  PageTitle,
+  SimpleBadge,
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableHeaderRow,
+  TableRow,
+  TableWrapper,
+} from "@/ascendra-ui";
+import { ChartContainer, ChartTooltip, ChartTooltipContent, type ChartConfig } from "@/ascendra-ui/shadcn";
 import { ChartSeriesLegend } from "@/components/charts/chart-series-legend";
 import { makeTooltipFormatter } from "@/components/charts/make-tooltip-formatter";
 import { useState } from "react";
-import {
-  Bar,
-  BarChart,
-  CartesianGrid,
-  Line,
-  LineChart,
-  Treemap,
-  XAxis,
-  YAxis,
-} from "recharts";
+import { Bar, BarChart, CartesianGrid, Line, LineChart, Treemap, XAxis, YAxis } from "recharts";
 
 // ─── KPIs ─────────────────────────────────────────────────────────────────────
 
@@ -258,16 +271,7 @@ interface GmvCellProps {
 }
 
 function GmvCell(props: GmvCellProps) {
-  const {
-    x = 0,
-    y = 0,
-    width = 0,
-    height = 0,
-    name,
-    value,
-    fill,
-    depth,
-  } = props;
+  const { x = 0, y = 0, width = 0, height = 0, name, value, fill, depth } = props;
   if (depth !== 1 || !name || width < 2 || height < 2) return null;
   return (
     <g>
@@ -288,13 +292,7 @@ function GmvCell(props: GmvCellProps) {
         </text>
       )}
       {width > 54 && height > 42 && (
-        <text
-          x={x + 8}
-          y={y + 30}
-          fill="white"
-          fillOpacity={0.72}
-          fontSize={10}
-        >
+        <text x={x + 8} y={y + 30} fill="white" fillOpacity={0.72} fontSize={10}>
           {`$${((value ?? 0) / 1000).toFixed(0)}k`}
         </text>
       )}
@@ -316,8 +314,7 @@ export default function EcommerceOpsPage() {
         <PageHeaderGroup>
           <PageTitle>E-commerce Operations</PageTitle>
           <PageSubtitle>
-            Order volume, GMV, category performance, and return rates — the ops
-            view for a mid-size online retailer.
+            Order volume, GMV, category performance, and return rates — the ops view for a mid-size online retailer.
           </PageSubtitle>
         </PageHeaderGroup>
         <PageHeaderAction className="w-fit">
@@ -337,9 +334,7 @@ export default function EcommerceOpsPage() {
                   <KpiLabel>{kpi.label}</KpiLabel>
                   <div className="mt-auto flex flex-col items-start gap-1 pt-4 lg:flex-row lg:flex-wrap lg:items-center lg:justify-between lg:gap-2">
                     <KpiValue>{kpi.value}</KpiValue>
-                    <KpiTrend direction={kpi.up ? "up" : "down"}>
-                      {kpi.delta}
-                    </KpiTrend>
+                    <KpiTrend direction={kpi.up ? "up" : "down"}>{kpi.delta}</KpiTrend>
                   </div>
                 </KpiTile>
               </CardPanel>
@@ -353,26 +348,13 @@ export default function EcommerceOpsPage() {
             <Card className="h-full">
               <CardHeader>
                 <CardHeaderTitle>Daily Orders</CardHeaderTitle>
-                <CardHeaderSubtitle>
-                  52-week trend · orders placed with returns overlay
-                </CardHeaderSubtitle>
+                <CardHeaderSubtitle>52-week trend · orders placed with returns overlay</CardHeaderSubtitle>
               </CardHeader>
               <CardPanel>
                 <div className="p-5">
-                  <ChartContainer
-                    config={weeklyOrdersConfig}
-                    className="h-64 w-full"
-                  >
-                    <LineChart
-                      data={weeklyOrdersData}
-                      margin={{ top: 4, right: 12, left: 0, bottom: 0 }}
-                    >
-                      <CartesianGrid
-                        vertical={false}
-                        stroke="var(--border)"
-                        strokeOpacity={0.6}
-                        strokeWidth={0.5}
-                      />
+                  <ChartContainer config={weeklyOrdersConfig} className="h-64 w-full">
+                    <LineChart data={weeklyOrdersData} margin={{ top: 4, right: 12, left: 0, bottom: 0 }}>
+                      <CartesianGrid vertical={false} stroke="var(--border)" strokeOpacity={0.6} strokeWidth={0.5} />
                       <XAxis
                         dataKey="w"
                         tickLine={false}
@@ -382,19 +364,11 @@ export default function EcommerceOpsPage() {
                         tickFormatter={(w: number) => WEEK_MONTHS[w] ?? ""}
                         dy={6}
                       />
-                      <YAxis
-                        tickLine={false}
-                        axisLine={false}
-                        tick={{ fontSize: 11 }}
-                        width={40}
-                      />
+                      <YAxis tickLine={false} axisLine={false} tick={{ fontSize: 11 }} width={40} />
                       <ChartTooltip
                         content={
                           <ChartTooltipContent
-                            formatter={makeTooltipFormatter(
-                              weeklyOrdersConfig,
-                              (v) => v.toLocaleString(),
-                            )}
+                            formatter={makeTooltipFormatter(weeklyOrdersConfig, (v) => v.toLocaleString())}
                           />
                         }
                       />
@@ -421,9 +395,7 @@ export default function EcommerceOpsPage() {
                   <ChartSeriesLegend
                     config={weeklyOrdersConfig}
                     hidden={hiddenOrders}
-                    onToggle={(k) =>
-                      setHiddenOrders((p) => ({ ...p, [k]: !p[k] }))
-                    }
+                    onToggle={(k) => setHiddenOrders((p) => ({ ...p, [k]: !p[k] }))}
                     className="mt-3 w-full"
                   />
                 </div>
@@ -441,43 +413,21 @@ export default function EcommerceOpsPage() {
                 <div className="flex flex-1 flex-col p-5">
                   <p className="mb-4 text-sm font-medium">Orders by Category</p>
                   <div className="flex-1 min-h-0">
-                    <ChartContainer
-                      config={ordersByCatConfig}
-                      className="h-full w-full"
-                    >
-                      <BarChart
-                        data={ordersByCatData}
-                        margin={{ top: 4, right: 8, left: 0, bottom: 0 }}
-                      >
-                        <CartesianGrid
-                          vertical={false}
-                          stroke="var(--border)"
-                          strokeOpacity={0.6}
-                          strokeWidth={0.5}
-                        />
-                        <XAxis
-                          dataKey="cat"
-                          tickLine={false}
-                          axisLine={false}
-                          tick={{ fontSize: 11 }}
-                          dy={6}
-                        />
+                    <ChartContainer config={ordersByCatConfig} className="h-full w-full">
+                      <BarChart data={ordersByCatData} margin={{ top: 4, right: 8, left: 0, bottom: 0 }}>
+                        <CartesianGrid vertical={false} stroke="var(--border)" strokeOpacity={0.6} strokeWidth={0.5} />
+                        <XAxis dataKey="cat" tickLine={false} axisLine={false} tick={{ fontSize: 11 }} dy={6} />
                         <YAxis
                           tickLine={false}
                           axisLine={false}
                           tick={{ fontSize: 11 }}
-                          tickFormatter={(v: number) =>
-                            `${(v / 1000).toFixed(0)}k`
-                          }
+                          tickFormatter={(v: number) => `${(v / 1000).toFixed(0)}k`}
                           width={36}
                         />
                         <ChartTooltip
                           content={
                             <ChartTooltipContent
-                              formatter={makeTooltipFormatter(
-                                ordersByCatConfig,
-                                (v) => v.toLocaleString(),
-                              )}
+                              formatter={makeTooltipFormatter(ordersByCatConfig, (v) => v.toLocaleString())}
                             />
                           }
                         />
@@ -501,9 +451,7 @@ export default function EcommerceOpsPage() {
                   <ChartSeriesLegend
                     config={ordersByCatConfig}
                     hidden={hiddenCat}
-                    onToggle={(k) =>
-                      setHiddenCat((p) => ({ ...p, [k]: !p[k] }))
-                    }
+                    onToggle={(k) => setHiddenCat((p) => ({ ...p, [k]: !p[k] }))}
                     className="mt-3 w-full"
                   />
                 </div>
@@ -515,30 +463,20 @@ export default function EcommerceOpsPage() {
           <div className="col-span-12 md:col-span-6">
             <Card className="h-full">
               <CardHeader>
-                <CardHeaderTitle className="text-md">
-                  GMV by Category
-                </CardHeaderTitle>
+                <CardHeaderTitle className="text-md">GMV by Category</CardHeaderTitle>
               </CardHeader>
               <CardPanel>
                 <div className="p-5">
                   <ChartContainer config={{}} className="h-64 w-full">
-                    <Treemap
-                      data={gmvCatData}
-                      dataKey="value"
-                      content={<GmvCell />}
-                    >
+                    <Treemap data={gmvCatData} dataKey="value" content={<GmvCell />}>
                       <ChartTooltip
                         content={({ active, payload }) => {
                           if (!active || !payload?.length) return null;
-                          const d = payload[0]
-                            .payload as (typeof gmvCatData)[0];
+                          const d = payload[0].payload as (typeof gmvCatData)[0];
                           return (
                             <div className="bg-background border shadow-md rounded-lg px-3 py-2 text-xs">
                               <div className="flex items-center gap-1.5 mb-1">
-                                <span
-                                  className="h-2 w-2 rounded-[2px]"
-                                  style={{ background: d.fill }}
-                                />
+                                <span className="h-2 w-2 rounded-[2px]" style={{ background: d.fill }} />
                                 <span className="font-medium">{d.name}</span>
                               </div>
                               <span className="font-mono tabular-nums text-foreground">
@@ -552,9 +490,7 @@ export default function EcommerceOpsPage() {
                   </ChartContainer>
                 </div>
               </CardPanel>
-              <CardFooter>
-                Gross merchandise value share · trailing 12 months
-              </CardFooter>
+              <CardFooter>Gross merchandise value share · trailing 12 months</CardFooter>
             </Card>
           </div>
         </div>
@@ -566,25 +502,15 @@ export default function EcommerceOpsPage() {
             <Card className="h-full">
               <CardPanel>
                 <div className="flex flex-1 flex-col p-5">
-                  <p className="mb-4 text-sm font-medium">
-                    Order Value Distribution
-                  </p>
+                  <p className="mb-4 text-sm font-medium">Order Value Distribution</p>
                   <div className="flex-1 min-h-0">
-                    <ChartContainer
-                      config={histConfig}
-                      className="h-full w-full"
-                    >
+                    <ChartContainer config={histConfig} className="h-full w-full">
                       <BarChart
                         data={orderValueDistData}
                         barCategoryGap="3%"
                         margin={{ top: 4, right: 8, left: 0, bottom: 0 }}
                       >
-                        <CartesianGrid
-                          vertical={false}
-                          stroke="var(--border)"
-                          strokeOpacity={0.6}
-                          strokeWidth={0.5}
-                        />
+                        <CartesianGrid vertical={false} stroke="var(--border)" strokeOpacity={0.6} strokeWidth={0.5} />
                         <XAxis
                           dataKey="bin"
                           tickLine={false}
@@ -597,26 +523,17 @@ export default function EcommerceOpsPage() {
                           tickLine={false}
                           axisLine={false}
                           tick={{ fontSize: 11 }}
-                          tickFormatter={(v: number) =>
-                            `${(v / 1000).toFixed(0)}k`
-                          }
+                          tickFormatter={(v: number) => `${(v / 1000).toFixed(0)}k`}
                           width={36}
                         />
                         <ChartTooltip
                           content={
                             <ChartTooltipContent
-                              formatter={makeTooltipFormatter(histConfig, (v) =>
-                                v.toLocaleString(),
-                              )}
+                              formatter={makeTooltipFormatter(histConfig, (v) => v.toLocaleString())}
                             />
                           }
                         />
-                        <Bar
-                          dataKey="count"
-                          fill="var(--chart-1)"
-                          fillOpacity={0.85}
-                          radius={[3, 3, 0, 0]}
-                        />
+                        <Bar dataKey="count" fill="var(--chart-1)" fillOpacity={0.85} radius={[3, 3, 0, 0]} />
                       </BarChart>
                     </ChartContainer>
                   </div>
@@ -629,9 +546,7 @@ export default function EcommerceOpsPage() {
           <div className="col-span-12 md:col-span-8">
             <CardHeader>
               <CardHeaderTitle>Top Products</CardHeaderTitle>
-              <CardHeaderSubtitle>
-                Top 8 products by GMV · trailing 12 months
-              </CardHeaderSubtitle>
+              <CardHeaderSubtitle>Top 8 products by GMV · trailing 12 months</CardHeaderSubtitle>
             </CardHeader>
             <TableWrapper>
               <Table scrollable horizontal visibleRows={3}>
@@ -649,27 +564,13 @@ export default function EcommerceOpsPage() {
                   {topProducts.map((row) => (
                     <TableRow key={row.name}>
                       <TableCell className="font-medium">{row.name}</TableCell>
-                      <TableCell className="text-muted-foreground">
-                        {row.cat}
-                      </TableCell>
-                      <TableCell className="text-right tabular-nums">
-                        {row.units.toLocaleString()}
-                      </TableCell>
-                      <TableCell className="text-right font-mono tabular-nums">
-                        ${row.gmv.toLocaleString()}
-                      </TableCell>
-                      <TableCell className="text-right tabular-nums">
-                        {row.ret}%
-                      </TableCell>
+                      <TableCell className="text-muted-foreground">{row.cat}</TableCell>
+                      <TableCell className="text-right tabular-nums">{row.units.toLocaleString()}</TableCell>
+                      <TableCell className="text-right font-mono tabular-nums">${row.gmv.toLocaleString()}</TableCell>
+                      <TableCell className="text-right tabular-nums">{row.ret}%</TableCell>
                       <TableCell>
                         <SimpleBadge
-                          variant={
-                            row.trend === "Up"
-                              ? "green"
-                              : row.trend === "Down"
-                                ? "red"
-                                : "secondary"
-                          }
+                          variant={row.trend === "Up" ? "green" : row.trend === "Down" ? "red" : "secondary"}
                         >
                           {row.trend}
                         </SimpleBadge>

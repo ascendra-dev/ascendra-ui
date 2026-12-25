@@ -1,4 +1,4 @@
-import { addDays, addMonths, addWeeks, addYears, startOfDay } from 'date-fns';
+import { addDays, addMonths, addWeeks, addYears, startOfDay } from "date-fns";
 
 /**
  * A day written so a QueryDef stays serializable and never goes stale: `'today'`, a signed offset
@@ -14,12 +14,12 @@ const ADD = { d: addDays, w: addWeeks, m: addMonths, y: addYears } as const;
 /** Start (local midnight) of the day `expr` names. Throws on a malformed expression — a QueryDef bug. */
 export function resolveDateExpr(expr: DateExpr, now: Date = new Date()): Date {
   const today = startOfDay(now);
-  if (expr === 'today') return today;
+  if (expr === "today") return today;
 
   const offset = OFFSET.exec(expr);
   if (offset) {
     const [, sign, amount, unit] = offset;
-    return ADD[unit as keyof typeof ADD](today, Number(amount) * (sign === '-' ? -1 : 1));
+    return ADD[unit as keyof typeof ADD](today, Number(amount) * (sign === "-" ? -1 : 1));
   }
 
   const iso = ISO_DAY.exec(expr);

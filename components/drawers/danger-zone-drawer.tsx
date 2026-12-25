@@ -2,13 +2,7 @@
 
 import { useState } from "react";
 import { LuCircleAlert } from "react-icons/lu";
-import {
-  Drawer,
-  DrawerTrigger,
-  DrawerClose,
-  DrawerContent,
-  DrawerFooter,
-} from "@/ascendra-ui";
+import { Drawer, DrawerTrigger, DrawerClose, DrawerContent, DrawerFooter } from "@/ascendra-ui";
 import { Button, Input, SimpleAlert } from "@/ascendra-ui";
 
 const consequences = [
@@ -46,9 +40,7 @@ export default function DangerZoneDrawer() {
               Deleting your workspace is permanent. All data will be lost.
             </SimpleAlert>
             <div>
-              <p className="mb-2 text-xs font-medium text-muted-foreground">
-                What will be deleted
-              </p>
+              <p className="mb-2 text-xs font-medium text-muted-foreground">What will be deleted</p>
               <ul className="flex flex-col gap-1.5">
                 {consequences.map((c) => (
                   <li key={c} className="flex items-start gap-2 text-sm text-muted-foreground">
@@ -60,8 +52,7 @@ export default function DangerZoneDrawer() {
             </div>
             <div className="border-t border-border pt-4">
               <p className="mb-2 text-xs text-muted-foreground">
-                Type <span className="font-mono font-medium text-foreground">DELETE</span> to
-                confirm
+                Type <span className="font-mono font-medium text-foreground">DELETE</span> to confirm
               </p>
               <Input
                 value={value}

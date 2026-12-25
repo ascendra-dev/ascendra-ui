@@ -22,9 +22,7 @@ export function AsideContentDocContent() {
       >
         <div className="w-64">
           <AsideContent>
-            <p className="text-sm text-foreground font-medium">
-              Invoice Summary
-            </p>
+            <p className="text-sm text-foreground font-medium">Invoice Summary</p>
             <p className="text-xs text-muted-foreground">Total: PKR 45,000</p>
           </AsideContent>
         </div>
@@ -36,8 +34,7 @@ export function AsideContentDocContent() {
         <div className="space-y-3">
           <h3 className="text-sm font-medium text-foreground">Default</h3>
           <p className="text-xs text-muted-foreground">
-            Full-width on mobile with a card border; desktop renders without
-            border.
+            Full-width on mobile with a card border; desktop renders without border.
           </p>
           <ComponentPreview
             align="start"
@@ -52,16 +49,10 @@ export function AsideContentDocContent() {
           >
             <div className="w-64">
               <AsideContent>
-                <p className="text-sm font-medium text-foreground">
-                  Student Details
-                </p>
+                <p className="text-sm font-medium text-foreground">Student Details</p>
                 <div className="mt-2 space-y-1">
-                  <p className="text-xs text-muted-foreground">
-                    Name: Ali Hassan
-                  </p>
-                  <p className="text-xs text-muted-foreground">
-                    Class: Grade 5
-                  </p>
+                  <p className="text-xs text-muted-foreground">Name: Ali Hassan</p>
+                  <p className="text-xs text-muted-foreground">Class: Grade 5</p>
                   <p className="text-xs text-muted-foreground">Roll No: 23</p>
                 </div>
               </AsideContent>
@@ -72,11 +63,8 @@ export function AsideContentDocContent() {
         <div className="space-y-3">
           <h3 className="text-sm font-medium text-foreground">Dimmed</h3>
           <p className="text-xs text-muted-foreground">
-            Pass{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              dimmed
-            </code>{" "}
-            to reduce opacity and block pointer events on the aside.
+            Pass <code className="rounded bg-muted px-1 font-mono text-xs">dimmed</code> to reduce opacity and block
+            pointer events on the aside.
           </p>
           <ComponentPreview
             align="start"
@@ -87,12 +75,8 @@ export function AsideContentDocContent() {
           >
             <div className="w-64">
               <AsideContent dimmed>
-                <p className="text-sm font-medium text-foreground">
-                  Student Details
-                </p>
-                <p className="text-xs text-muted-foreground">
-                  Name: Ali Hassan
-                </p>
+                <p className="text-sm font-medium text-foreground">Student Details</p>
+                <p className="text-xs text-muted-foreground">Name: Ali Hassan</p>
               </AsideContent>
             </div>
           </ComponentPreview>

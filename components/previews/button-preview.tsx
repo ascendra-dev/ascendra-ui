@@ -74,9 +74,7 @@ export function ButtonDocContent() {
         {/* Disabled */}
         <div className="space-y-3">
           <h3 className="text-sm font-medium text-foreground">Disabled</h3>
-          <p className="text-xs text-muted-foreground">
-            Disabled state reduces opacity and blocks pointer events.
-          </p>
+          <p className="text-xs text-muted-foreground">Disabled state reduces opacity and blocks pointer events.</p>
           <ComponentPreview
             code={`<Button disabled>Disabled</Button>
 <Button variant="secondary" disabled>Disabled</Button>
@@ -96,15 +94,8 @@ export function ButtonDocContent() {
         <div className="space-y-3">
           <h3 className="text-sm font-medium text-foreground">As Link</h3>
           <p className="text-xs text-muted-foreground">
-            Use{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              asChild
-            </code>{" "}
-            with a Next.js{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              Link
-            </code>{" "}
-            to render a button-styled anchor.
+            Use <code className="rounded bg-muted px-1 font-mono text-xs">asChild</code> with a Next.js{" "}
+            <code className="rounded bg-muted px-1 font-mono text-xs">Link</code> to render a button-styled anchor.
           </p>
           <ComponentPreview
             code={`import Link from 'next/link';

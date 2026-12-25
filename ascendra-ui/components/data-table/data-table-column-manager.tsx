@@ -1,30 +1,32 @@
-'use client';
+"use client";
 
-import { useEffect, useRef, useState } from 'react';
-import { DropDownChevron } from '@/ascendra-ui/components/common-ui/drop-down-chevron';
-import { Button } from '@/ascendra-ui/components/ui/button';
-import { Checkbox } from '@/ascendra-ui/components/ui/checkbox';
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuTrigger,
-} from '@/ascendra-ui/components/ui/dropdown-menu';
-import { useDataTableColumns } from '@/ascendra-ui/providers/data-table/data-table.provider';
-import { LuCheck, LuLock, LuPin, LuSave, LuSettings } from 'react-icons/lu';
-import { RiDraggable } from 'react-icons/ri';
+import { useEffect, useRef, useState } from "react";
+import { DropDownChevron } from "@/ascendra-ui/components/common-ui/drop-down-chevron";
+import { Button } from "@/ascendra-ui/components/ui/button";
+import { Checkbox } from "@/ascendra-ui/components/ui/checkbox";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger } from "@/ascendra-ui/components/ui/dropdown-menu";
+import { useDataTableColumns } from "@/ascendra-ui/providers/data-table/data-table.provider";
+import { LuCheck, LuLock, LuPin, LuSave, LuSettings } from "react-icons/lu";
+import { RiDraggable } from "react-icons/ri";
 
 interface DataTableColumnManagerProps {
   icon?: boolean;
 }
 
 export function DataTableColumnManager({ icon = false }: DataTableColumnManagerProps) {
-  const { columns, toggleColumnActive, reorderColumns, saveColumnPreferences, isColumnPreferencesDirty } = useDataTableColumns();
+  const { columns, toggleColumnActive, reorderColumns, saveColumnPreferences, isColumnPreferencesDirty } =
+    useDataTableColumns();
   const dragKeyRef = useRef<string | null>(null);
   const [dragOverKey, setDragOverKey] = useState<string | null>(null);
   const [justSaved, setJustSaved] = useState(false);
   const savedTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  useEffect(() => () => { if (savedTimerRef.current) clearTimeout(savedTimerRef.current); }, []);
+  useEffect(
+    () => () => {
+      if (savedTimerRef.current) clearTimeout(savedTimerRef.current);
+    },
+    [],
+  );
 
   function handleSave() {
     saveColumnPreferences?.();
@@ -38,8 +40,8 @@ export function DataTableColumnManager({ icon = false }: DataTableColumnManagerP
       <DropdownMenuTrigger asChild className="group">
         <Button
           variant="secondary"
-          size={icon ? 'icon' : 'default'}
-          className={icon ? undefined : 'w-8 px-0 lg:w-auto lg:px-3'}
+          size={icon ? "icon" : "default"}
+          className={icon ? undefined : "w-8 px-0 lg:w-auto lg:px-3"}
         >
           <LuSettings />
           {!icon && <span className="hidden lg:inline">Columns</span>}
@@ -63,12 +65,12 @@ export function DataTableColumnManager({ icon = false }: DataTableColumnManagerP
               draggable={canDrag}
               onDragStart={(e) => {
                 dragKeyRef.current = String(col.key);
-                e.dataTransfer.effectAllowed = 'move';
+                e.dataTransfer.effectAllowed = "move";
               }}
               onDragOver={(e) => {
                 if (!canDropHere || !dragKeyRef.current) return;
                 e.preventDefault();
-                e.dataTransfer.dropEffect = 'move';
+                e.dataTransfer.dropEffect = "move";
                 setDragOverKey(String(col.key));
               }}
               onDrop={(e) => {
@@ -82,7 +84,7 @@ export function DataTableColumnManager({ icon = false }: DataTableColumnManagerP
                 dragKeyRef.current = null;
                 setDragOverKey(null);
               }}
-              className={`animate-in fade-in flex items-center justify-between overflow-hidden px-3 py-1 duration-150 ${isDropTarget ? 'border-primary border-t-2' : ''}`}
+              className={`animate-in fade-in flex items-center justify-between overflow-hidden px-3 py-1 duration-150 ${isDropTarget ? "border-primary border-t-2" : ""}`}
             >
               <div className="flex items-center gap-2">
                 <Checkbox

@@ -1,6 +1,17 @@
 "use client";
 
-import { Button, Dialog, DialogBody, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/ascendra-ui";
+import {
+  Button,
+  Dialog,
+  DialogBody,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/ascendra-ui";
 
 export default function DeleteRecordDialog() {
   return (
@@ -17,8 +28,8 @@ export default function DeleteRecordDialog() {
         </DialogHeader>
         <DialogBody>
           <p className="text-muted-foreground">
-            Once deleted, this record and all associated line items, attachments,
-            and audit history will be gone forever. This action cannot be undone.
+            Once deleted, this record and all associated line items, attachments, and audit history will be gone
+            forever. This action cannot be undone.
           </p>
         </DialogBody>
         <DialogFooter>

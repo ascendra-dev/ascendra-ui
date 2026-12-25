@@ -1,6 +1,6 @@
-'use client';
+"use client";
 
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useMemo, useState } from "react";
 
 export type FilterChip = { key: string; value: string | null };
 
@@ -15,9 +15,7 @@ export function useFilter<T>(data: T[]) {
   }, []);
 
   const setFilterValue = useCallback((key: string, value: string) => {
-    setFilters((prev) =>
-      prev.map((f) => (f.key === key ? { ...f, value } : f))
-    );
+    setFilters((prev) => prev.map((f) => (f.key === key ? { ...f, value } : f)));
   }, []);
 
   const removeFilter = useCallback((key: string) => {
@@ -37,15 +35,11 @@ export function useFilter<T>(data: T[]) {
       const pool =
         otherActive.length === 0
           ? data
-          : data.filter((row) =>
-              otherActive.every(
-                ({ key: k, value }) => String(row[k as keyof T]) === value
-              )
-            );
+          : data.filter((row) => otherActive.every(({ key: k, value }) => String(row[k as keyof T]) === value));
       const seen = new Set<string>();
       for (const row of pool) {
         const val = row[key as keyof T];
-        if (val !== null && val !== undefined && val !== '') {
+        if (val !== null && val !== undefined && val !== "") {
           seen.add(String(val));
         }
       }
@@ -57,15 +51,10 @@ export function useFilter<T>(data: T[]) {
   const filteredData = useMemo(() => {
     const active = filters.filter((f) => f.value !== null);
     if (active.length === 0) return data;
-    return data.filter((row) =>
-      active.every(({ key, value }) => String(row[key as keyof T]) === value)
-    );
+    return data.filter((row) => active.every(({ key, value }) => String(row[key as keyof T]) === value));
   }, [data, filters]);
 
-  const getOptionsFor = useCallback(
-    (key: string): string[] => optionsMap[key] ?? [],
-    [optionsMap]
-  );
+  const getOptionsFor = useCallback((key: string): string[] => optionsMap[key] ?? [], [optionsMap]);
 
   return {
     filters,

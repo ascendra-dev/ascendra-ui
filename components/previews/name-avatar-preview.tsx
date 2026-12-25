@@ -25,8 +25,7 @@ export function NameAvatarDocContent() {
         <div className="space-y-3">
           <h3 className="text-foreground text-sm font-medium">Auto Colors</h3>
           <p className="text-muted-foreground text-xs">
-            Each name gets a deterministic background color derived from a hash
-            of the name string.
+            Each name gets a deterministic background color derived from a hash of the name string.
           </p>
           <ComponentPreview
             code={`<NameAvatar name="Ahmed Khan" href="#" />
@@ -46,10 +45,7 @@ export function NameAvatarDocContent() {
         <div className="space-y-3">
           <h3 className="text-foreground text-sm font-medium">Sizes</h3>
           <p className="text-muted-foreground text-xs">
-            Control diameter in pixels via the{" "}
-            <code className="bg-muted rounded px-1 font-mono text-xs">
-              size
-            </code>{" "}
+            Control diameter in pixels via the <code className="bg-muted rounded px-1 font-mono text-xs">size</code>{" "}
             prop. Font scales proportionally.
           </p>
           <ComponentPreview
@@ -66,12 +62,8 @@ export function NameAvatarDocContent() {
         </div>
 
         <div className="space-y-3">
-          <h3 className="text-foreground text-sm font-medium">
-            Single-word Name
-          </h3>
-          <p className="text-muted-foreground text-xs">
-            Single-word names use the first two characters as initials.
-          </p>
+          <h3 className="text-foreground text-sm font-medium">Single-word Name</h3>
+          <p className="text-muted-foreground text-xs">Single-word names use the first two characters as initials.</p>
           <ComponentPreview
             code={`<NameAvatar name="Administrator" href="#" />
 <NameAvatar name="Support" href="#" />`}

@@ -36,12 +36,7 @@ import {
   KpiTrend,
   KpiValue,
 } from "@/ascendra-ui";
-import {
-  ChartContainer,
-  ChartTooltip,
-  ChartTooltipContent,
-  type ChartConfig,
-} from "@/ascendra-ui/shadcn";
+import { ChartContainer, ChartTooltip, ChartTooltipContent, type ChartConfig } from "@/ascendra-ui/shadcn";
 import { Bar, BarChart, CartesianGrid, XAxis, YAxis } from "recharts";
 
 // ─── Data ──────────────────────────────────────────────────────────────────────
@@ -91,13 +86,7 @@ const revChartConfig: ChartConfig = {
 
 // ─── Statement table types ─────────────────────────────────────────────────────
 
-type RowKind =
-  | "section"
-  | "data"
-  | "subtotal"
-  | "total"
-  | "spacer"
-  | "margin-pct";
+type RowKind = "section" | "data" | "subtotal" | "total" | "spacer" | "margin-pct";
 
 type StatRow = {
   kind: RowKind;
@@ -447,19 +436,12 @@ function fmtNum(v: number | string | null | undefined): string {
   return v.toLocaleString();
 }
 
-function fmtVariance(
-  fy24: number | string | null | undefined,
-  fy23: number | string | null | undefined,
-) {
-  if (typeof fy24 !== "number" || typeof fy23 !== "number")
-    return { amt: "—", pct: "—", positive: true };
+function fmtVariance(fy24: number | string | null | undefined, fy23: number | string | null | undefined) {
+  if (typeof fy24 !== "number" || typeof fy23 !== "number") return { amt: "—", pct: "—", positive: true };
   const amt = fy24 - fy23;
   const pct = fy23 !== 0 ? ((amt / Math.abs(fy23)) * 100).toFixed(1) : "—";
   return {
-    amt:
-      amt >= 0
-        ? `+${amt.toLocaleString()}`
-        : `(${Math.abs(amt).toLocaleString()})`,
+    amt: amt >= 0 ? `+${amt.toLocaleString()}` : `(${Math.abs(amt).toLocaleString()})`,
     pct: pct !== "—" ? `${amt >= 0 ? "+" : ""}${pct}%` : "—",
     positive: amt >= 0,
   };
@@ -496,10 +478,7 @@ function StatementTable({ rows }: { rows: StatRow[] }) {
             );
           }
 
-          const variance =
-            row.kind !== "margin-pct"
-              ? fmtVariance(row.fy2024, row.fy2023)
-              : null;
+          const variance = row.kind !== "margin-pct" ? fmtVariance(row.fy2024, row.fy2023) : null;
           const indent = row.indent === 1 ? "pl-4" : "";
 
           const rowCls =
@@ -507,28 +486,17 @@ function StatementTable({ rows }: { rows: StatRow[] }) {
               data: `grid grid-cols-[1fr_auto_auto_auto_auto] gap-x-4 py-1.5 text-sm border-b border-border/40 last:border-0 ${indent}`,
               subtotal:
                 "grid grid-cols-[1fr_auto_auto_auto_auto] gap-x-4 py-2 font-semibold text-sm border-t border-border",
-              total:
-                "grid grid-cols-[1fr_auto_auto_auto_auto] gap-x-4 py-2 font-bold border-t-2 border-border text-sm",
+              total: "grid grid-cols-[1fr_auto_auto_auto_auto] gap-x-4 py-2 font-bold border-t-2 border-border text-sm",
               "margin-pct": `grid grid-cols-[1fr_auto_auto_auto_auto] gap-x-4 py-1 text-xs text-muted-foreground ${indent}`,
             }[row.kind] ?? "";
 
           return (
             <div key={i} className={rowCls}>
-              <span
-                className={
-                  row.kind === "total" || row.kind === "subtotal"
-                    ? ""
-                    : "text-foreground"
-                }
-              >
+              <span className={row.kind === "total" || row.kind === "subtotal" ? "" : "text-foreground"}>
                 {row.label}
               </span>
-              <span className="w-24 text-right font-mono tabular-nums">
-                {fmtNum(row.fy2024)}
-              </span>
-              <span className="w-24 text-right font-mono tabular-nums text-muted-foreground">
-                {fmtNum(row.fy2023)}
-              </span>
+              <span className="w-24 text-right font-mono tabular-nums">{fmtNum(row.fy2024)}</span>
+              <span className="w-24 text-right font-mono tabular-nums text-muted-foreground">{fmtNum(row.fy2023)}</span>
               <span
                 className={`w-24 text-right font-mono tabular-nums text-xs ${variance ? (variance.positive ? "text-emerald-600 dark:text-emerald-400" : "text-rose-600 dark:text-rose-400") : "text-muted-foreground"}`}
               >
@@ -563,25 +531,17 @@ export default function AnnualFinancialStatementPage() {
                 <ReportHeaderBodyWrap>
                   <ReportTitle>Annual Financial Report</ReportTitle>
                   <ReportTitleHeader>Ascendra Holdings Ltd.</ReportTitleHeader>
-                  <ReportSubTitle>
-                    Fiscal Year Ended December 31, 2024
-                  </ReportSubTitle>
+                  <ReportSubTitle>Fiscal Year Ended December 31, 2024</ReportSubTitle>
                 </ReportHeaderBodyWrap>
                 <SimpleBadge variant={"red"}>Confidential</SimpleBadge>
               </ReportHeaderBody>
               <ReportHeaderFooter>
-                <ReportHeaderField label="Prepared by">
-                  Finance &amp; Accounting Team
-                </ReportHeaderField>
-                <ReportHeaderField label="Report Date">
-                  March 15, 2025
-                </ReportHeaderField>
+                <ReportHeaderField label="Prepared by">Finance &amp; Accounting Team</ReportHeaderField>
+                <ReportHeaderField label="Report Date">March 15, 2025</ReportHeaderField>
                 <ReportHeaderField label="Reviewed by">
                   Grant &amp; Associates LLP (External Auditors)
                 </ReportHeaderField>
-                <ReportHeaderField label="Currency">
-                  USD (amounts in thousands, unless noted)
-                </ReportHeaderField>
+                <ReportHeaderField label="Currency">USD (amounts in thousands, unless noted)</ReportHeaderField>
               </ReportHeaderFooter>
             </ReportHeaderContent>
           </CardPanel>
@@ -591,9 +551,7 @@ export default function AnnualFinancialStatementPage() {
         <div>
           <ReportSectionHeader>
             <CardHeaderTitle>Financial Highlights</CardHeaderTitle>
-            <CardHeaderSubtitle>
-              Key performance indicators for FY 2024 compared to prior year
-            </CardHeaderSubtitle>
+            <CardHeaderSubtitle>Key performance indicators for FY 2024 compared to prior year</CardHeaderSubtitle>
           </ReportSectionHeader>
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
             {highlights.map((h) => (
@@ -619,9 +577,7 @@ export default function AnnualFinancialStatementPage() {
         <div>
           <ReportSectionHeader>
             <CardHeaderTitle>Consolidated Income Statement</CardHeaderTitle>
-            <CardHeaderSubtitle>
-              In thousands USD ($000s) · Fiscal year ended December 31
-            </CardHeaderSubtitle>
+            <CardHeaderSubtitle>In thousands USD ($000s) · Fiscal year ended December 31</CardHeaderSubtitle>
           </ReportSectionHeader>
           <StatementTable rows={incomeRows} />
         </div>
@@ -630,12 +586,8 @@ export default function AnnualFinancialStatementPage() {
         <div>
           <Card>
             <CardHeader>
-              <CardHeaderTitle>
-                Quarterly Revenue — FY 2024 vs FY 2023
-              </CardHeaderTitle>
-              <CardHeaderSubtitle>
-                Total revenue by quarter · in thousands USD ($000s)
-              </CardHeaderSubtitle>
+              <CardHeaderTitle>Quarterly Revenue — FY 2024 vs FY 2023</CardHeaderTitle>
+              <CardHeaderSubtitle>Total revenue by quarter · in thousands USD ($000s)</CardHeaderSubtitle>
             </CardHeader>
             <CardPanel>
               <div className="p-6">
@@ -646,26 +598,13 @@ export default function AnnualFinancialStatementPage() {
                     barCategoryGap="28%"
                     barGap={4}
                   >
-                    <CartesianGrid
-                      vertical={false}
-                      stroke="var(--border)"
-                      strokeOpacity={0.6}
-                      strokeWidth={0.5}
-                    />
-                    <XAxis
-                      dataKey="quarter"
-                      tickLine={false}
-                      axisLine={false}
-                      tick={{ fontSize: 11 }}
-                      dy={6}
-                    />
+                    <CartesianGrid vertical={false} stroke="var(--border)" strokeOpacity={0.6} strokeWidth={0.5} />
+                    <XAxis dataKey="quarter" tickLine={false} axisLine={false} tick={{ fontSize: 11 }} dy={6} />
                     <YAxis
                       tickLine={false}
                       axisLine={false}
                       tick={{ fontSize: 11 }}
-                      tickFormatter={(v: number) =>
-                        `$${(v / 1000).toFixed(0)}M`
-                      }
+                      tickFormatter={(v: number) => `$${(v / 1000).toFixed(0)}M`}
                       width={44}
                     />
                     <ChartTooltip
@@ -673,29 +612,22 @@ export default function AnnualFinancialStatementPage() {
                         <ChartTooltipContent
                           formatter={(v, k) => [
                             `$${Number(v).toLocaleString()}K`,
-                            revChartConfig[k as keyof typeof revChartConfig]
-                              ?.label ?? k,
+                            revChartConfig[k as keyof typeof revChartConfig]?.label ?? k,
                           ]}
                         />
                       }
                     />
-                    <Bar
-                      dataKey="fy2024"
-                      fill="var(--chart-1)"
-                      fillOpacity={0.85}
-                      radius={[3, 3, 0, 0]}
-                    />
-                    <Bar
-                      dataKey="fy2023"
-                      fill="var(--chart-2)"
-                      fillOpacity={0.6}
-                      radius={[3, 3, 0, 0]}
-                    />
+                    <Bar dataKey="fy2024" fill="var(--chart-1)" fillOpacity={0.85} radius={[3, 3, 0, 0]} />
+                    <Bar dataKey="fy2023" fill="var(--chart-2)" fillOpacity={0.6} radius={[3, 3, 0, 0]} />
                   </BarChart>
                 </ChartContainer>
                 <ChartLegendGroup align="left" className="mt-3">
-                  <ChartLegend variant="chart-1" shape="square">FY 2024</ChartLegend>
-                  <ChartLegend variant="chart-2" shape="square">FY 2023</ChartLegend>
+                  <ChartLegend variant="chart-1" shape="square">
+                    FY 2024
+                  </ChartLegend>
+                  <ChartLegend variant="chart-2" shape="square">
+                    FY 2023
+                  </ChartLegend>
                 </ChartLegendGroup>
               </div>
             </CardPanel>
@@ -706,9 +638,7 @@ export default function AnnualFinancialStatementPage() {
         <div>
           <ReportSectionHeader>
             <CardHeaderTitle>Balance Sheet Summary</CardHeaderTitle>
-            <CardHeaderSubtitle>
-              As at December 31 · in thousands USD ($000s)
-            </CardHeaderSubtitle>
+            <CardHeaderSubtitle>As at December 31 · in thousands USD ($000s)</CardHeaderSubtitle>
           </ReportSectionHeader>
           <StatementTable rows={balanceSheetRows} />
         </div>
@@ -717,9 +647,7 @@ export default function AnnualFinancialStatementPage() {
         <div>
           <ReportSectionHeader>
             <CardHeaderTitle>Cash Flow Summary</CardHeaderTitle>
-            <CardHeaderSubtitle>
-              For the fiscal year ended December 31 · in thousands USD ($000s)
-            </CardHeaderSubtitle>
+            <CardHeaderSubtitle>For the fiscal year ended December 31 · in thousands USD ($000s)</CardHeaderSubtitle>
           </ReportSectionHeader>
           <StatementTable rows={cashFlowRows} />
         </div>
@@ -733,32 +661,26 @@ export default function AnnualFinancialStatementPage() {
             <ReportNote>
               <ReportNoteHeader>1. Basis of Preparation</ReportNoteHeader>
               <ReportNoteText>
-                These consolidated financial statements have been prepared in
-                accordance with Generally Accepted Accounting Principles (GAAP)
-                on a going-concern basis. All amounts are presented in thousands
-                of United States Dollars (USD) unless otherwise indicated.
+                These consolidated financial statements have been prepared in accordance with Generally Accepted
+                Accounting Principles (GAAP) on a going-concern basis. All amounts are presented in thousands of United
+                States Dollars (USD) unless otherwise indicated.
               </ReportNoteText>
             </ReportNote>
             <ReportNote>
               <ReportNoteHeader>2. Revenue Recognition</ReportNoteHeader>
               <ReportNoteText>
-                Product revenue is recognized at the point of delivery when
-                control transfers to the customer. Service revenue is recognized
-                over the term of the service agreement in accordance with ASC
-                606. Deferred revenue relating to multi-year contracts is
-                included in current and non-current liabilities as appropriate.
+                Product revenue is recognized at the point of delivery when control transfers to the customer. Service
+                revenue is recognized over the term of the service agreement in accordance with ASC 606. Deferred
+                revenue relating to multi-year contracts is included in current and non-current liabilities as
+                appropriate.
               </ReportNoteText>
             </ReportNote>
             <ReportNote>
-              <ReportNoteHeader>
-                3. Significant Accounting Policies
-              </ReportNoteHeader>
+              <ReportNoteHeader>3. Significant Accounting Policies</ReportNoteHeader>
               <ReportNoteText>
-                Property, plant and equipment are carried at cost less
-                accumulated depreciation. Depreciation is calculated on a
-                straight-line basis over estimated useful lives ranging from 3
-                to 15 years. Goodwill is tested annually for impairment. No
-                impairment was recognized in FY 2024 or FY 2023.
+                Property, plant and equipment are carried at cost less accumulated depreciation. Depreciation is
+                calculated on a straight-line basis over estimated useful lives ranging from 3 to 15 years. Goodwill is
+                tested annually for impairment. No impairment was recognized in FY 2024 or FY 2023.
               </ReportNoteText>
             </ReportNote>
           </ReportNotes>
@@ -767,16 +689,13 @@ export default function AnnualFinancialStatementPage() {
         {/* ── Document Footer ──────────────────────────────────────────────── */}
         <ReportDocumentFooter>
           <ReportDocumentFooterNote>
-            These financial statements have been prepared in accordance with
-            Generally Accepted Accounting Principles (GAAP). This document is
-            confidential and intended solely for the use of the Board of
-            Directors and authorized parties of Ascendra Holdings Ltd.
-            Unauthorized distribution or reproduction is strictly prohibited.
+            These financial statements have been prepared in accordance with Generally Accepted Accounting Principles
+            (GAAP). This document is confidential and intended solely for the use of the Board of Directors and
+            authorized parties of Ascendra Holdings Ltd. Unauthorized distribution or reproduction is strictly
+            prohibited.
           </ReportDocumentFooterNote>
           <ReportDocumentFooterLine>
-            <ReportDocumentFooterLineLeft>
-              Ascendra Holdings Ltd.
-            </ReportDocumentFooterLineLeft>
+            <ReportDocumentFooterLineLeft>Ascendra Holdings Ltd.</ReportDocumentFooterLineLeft>
             <ReportDocumentFooterLineRight>
               <span>Page 1 of 1</span>
               <span>·</span>

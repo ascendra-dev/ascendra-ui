@@ -3,15 +3,7 @@
 import { ComponentPreview } from "../component-preview";
 import { SectionHeader } from "../section-header";
 import { PropsTable } from "../props-table";
-import {
-  Card,
-  CardPanel,
-  KpiCaption,
-  KpiLabel,
-  KpiTile,
-  KpiTrend,
-  KpiValue,
-} from "@/ascendra-ui";
+import { Card, CardPanel, KpiCaption, KpiLabel, KpiTile, KpiTrend, KpiValue } from "@/ascendra-ui";
 import { registry } from "@/lib/registry";
 
 const meta = registry["kpi-tile"];
@@ -51,14 +43,11 @@ export function KpiTileDocContent() {
         <SectionHeader>Examples</SectionHeader>
 
         <div className="space-y-3">
-          <h3 className="text-sm font-medium text-foreground">
-            KpiValue sizes
-          </h3>
+          <h3 className="text-sm font-medium text-foreground">KpiValue sizes</h3>
           <p className="text-xs text-muted-foreground">
-            <code className="rounded bg-muted px-1 font-mono text-xs">xl</code>{" "}
-            for a dense multi-column report row up to{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">4xl</code>{" "}
-            for a hero KPI row — pick per row, not per app.
+            <code className="rounded bg-muted px-1 font-mono text-xs">xl</code> for a dense multi-column report row up
+            to <code className="rounded bg-muted px-1 font-mono text-xs">4xl</code> for a hero KPI row — pick per row,
+            not per app.
           </p>
           <ComponentPreview
             code={`<div className="flex flex-wrap items-end gap-6">
@@ -78,19 +67,12 @@ export function KpiTileDocContent() {
         </div>
 
         <div className="space-y-3">
-          <h3 className="text-sm font-medium text-foreground">
-            KpiTrend variants
-          </h3>
+          <h3 className="text-sm font-medium text-foreground">KpiTrend variants</h3>
           <p className="text-xs text-muted-foreground">
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              badge
-            </code>{" "}
-            (default) renders a SimpleBadge pill for a compact dashboard tile.{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              text
-            </code>{" "}
-            renders an inline colored label with no pill background, for an
-            oversized report-hero value where a pill would look heavy.
+            <code className="rounded bg-muted px-1 font-mono text-xs">badge</code> (default) renders a SimpleBadge pill
+            for a compact dashboard tile. <code className="rounded bg-muted px-1 font-mono text-xs">text</code> renders
+            an inline colored label with no pill background, for an oversized report-hero value where a pill would look
+            heavy.
           </p>
           <ComponentPreview
             code={`<div className="flex flex-wrap items-center gap-6">
@@ -114,16 +96,10 @@ export function KpiTileDocContent() {
         </div>
 
         <div className="space-y-3">
-          <h3 className="text-sm font-medium text-foreground">
-            Dashboard KPI row
-          </h3>
+          <h3 className="text-sm font-medium text-foreground">Dashboard KPI row</h3>
           <p className="text-xs text-muted-foreground">
-            The common shape — 4 tiles, each a bordered Card, badge trend pinned
-            to the bottom of the tile via{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              mt-auto
-            </code>{" "}
-            on its row.
+            The common shape — 4 tiles, each a bordered Card, badge trend pinned to the bottom of the tile via{" "}
+            <code className="rounded bg-muted px-1 font-mono text-xs">mt-auto</code> on its row.
           </p>
           <ComponentPreview
             code={`<div className="grid grid-cols-2 gap-4 md:grid-cols-4">
@@ -223,16 +199,11 @@ export function KpiTileDocContent() {
         </div>
 
         <div className="space-y-3">
-          <h3 className="text-sm font-medium text-foreground">
-            Report hero row — no Card wrapper
-          </h3>
+          <h3 className="text-sm font-medium text-foreground">Report hero row — no Card wrapper</h3>
           <p className="text-xs text-muted-foreground">
-            KpiTile doesn&apos;t assume a Card — for an oversized report
-            headline row, use it bare with a 4xl value, the{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              text
-            </code>{" "}
-            trend variant, and a KpiCaption naming the comparison period.
+            KpiTile doesn&apos;t assume a Card — for an oversized report headline row, use it bare with a 4xl value, the{" "}
+            <code className="rounded bg-muted px-1 font-mono text-xs">text</code> trend variant, and a KpiCaption naming
+            the comparison period.
           </p>
           <ComponentPreview
             code={`<div className="grid grid-cols-2 gap-6 sm:grid-cols-4">
@@ -284,15 +255,11 @@ export function KpiTileDocContent() {
         </div>
 
         <div className="space-y-3">
-          <h3 className="text-sm font-medium text-foreground">
-            Threshold warning
-          </h3>
+          <h3 className="text-sm font-medium text-foreground">Threshold warning</h3>
           <p className="text-xs text-muted-foreground">
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              variant=&quot;warning&quot;
-            </code>{" "}
-            on KpiValue colors the number amber when a metric has breached its
-            target — no trend badge needed, the caption states the miss.
+            <code className="rounded bg-muted px-1 font-mono text-xs">variant=&quot;warning&quot;</code> on KpiValue
+            colors the number amber when a metric has breached its target — no trend badge needed, the caption states
+            the miss.
           </p>
           <ComponentPreview
             code={`<div className="w-64">
@@ -315,9 +282,7 @@ export function KpiTileDocContent() {
                     <KpiValue size="3xl" variant="warning" className="mt-1.5">
                       91.4%
                     </KpiValue>
-                    <KpiCaption className="mt-1">
-                      -1.8 pp vs target 93%
-                    </KpiCaption>
+                    <KpiCaption className="mt-1">-1.8 pp vs target 93%</KpiCaption>
                   </KpiTile>
                 </CardPanel>
               </Card>

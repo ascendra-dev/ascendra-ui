@@ -16,11 +16,7 @@ function ControlledExample() {
 
   return (
     <div className="flex flex-col gap-4">
-      <RichTextEditor
-        value={html}
-        onChange={setHtml}
-        placeholder="Write your notes…"
-      />
+      <RichTextEditor value={html} onChange={setHtml} placeholder="Write your notes…" />
       <div className="flex items-center gap-2">
         <Button variant="primary" size="sm" onClick={() => setSubmitted(true)}>
           Submit
@@ -41,9 +37,7 @@ function ControlledExample() {
           <p className="mb-1 text-[0.6875rem] font-medium uppercase tracking-wider text-muted-foreground">
             HTML output
           </p>
-          <code className="break-all font-mono text-xs text-foreground">
-            {html}
-          </code>
+          <code className="break-all font-mono text-xs text-foreground">{html}</code>
         </div>
       )}
     </div>
@@ -68,15 +62,9 @@ export function RichTextEditorDocContent() {
         <SectionHeader>Examples</SectionHeader>
 
         <div className="space-y-3">
-          <h3 className="text-sm font-medium text-foreground">
-            Pre-populated content
-          </h3>
+          <h3 className="text-sm font-medium text-foreground">Pre-populated content</h3>
           <p className="text-xs text-muted-foreground">
-            Pass an HTML string as the initial{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              value
-            </code>
-            .
+            Pass an HTML string as the initial <code className="rounded bg-muted px-1 font-mono text-xs">value</code>.
           </p>
           <ComponentPreview
             align="start"
@@ -93,17 +81,10 @@ export function RichTextEditorDocContent() {
         <div className="space-y-3">
           <h3 className="text-sm font-medium text-foreground">Read-only</h3>
           <p className="text-xs text-muted-foreground">
-            Pass{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              readOnly
-            </code>{" "}
-            to hide the toolbar and disable editing. Matches the disabled input
-            styling.
+            Pass <code className="rounded bg-muted px-1 font-mono text-xs">readOnly</code> to hide the toolbar and
+            disable editing. Matches the disabled input styling.
           </p>
-          <ComponentPreview
-            align="start"
-            code={`<RichTextEditor value={content} readOnly />`}
-          >
+          <ComponentPreview align="start" code={`<RichTextEditor value={content} readOnly />`}>
             <div className="w-full">
               <RichTextEditor value={INITIAL_HTML} readOnly />
             </div>
@@ -111,25 +92,17 @@ export function RichTextEditorDocContent() {
         </div>
 
         <div className="space-y-3">
-          <h3 className="text-sm font-medium text-foreground">
-            Custom min-height
-          </h3>
+          <h3 className="text-sm font-medium text-foreground">Custom min-height</h3>
           <p className="text-xs text-muted-foreground">
-            Set{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              minHeight
-            </code>{" "}
-            (in px) to expand the writing surface for longer-form content.
+            Set <code className="rounded bg-muted px-1 font-mono text-xs">minHeight</code> (in px) to expand the writing
+            surface for longer-form content.
           </p>
           <ComponentPreview
             align="start"
             code={`<RichTextEditor placeholder="Detailed description…" minHeight={240} />`}
           >
             <div className="w-full">
-              <RichTextEditor
-                placeholder="Write a detailed description…"
-                minHeight={240}
-              />
+              <RichTextEditor placeholder="Write a detailed description…" minHeight={240} />
             </div>
           </ComponentPreview>
         </div>
@@ -137,11 +110,8 @@ export function RichTextEditorDocContent() {
         <div className="space-y-3">
           <h3 className="text-sm font-medium text-foreground">Inside Field</h3>
           <p className="text-xs text-muted-foreground">
-            Drops into a{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              Field
-            </code>{" "}
-            wrapper like any other input.
+            Drops into a <code className="rounded bg-muted px-1 font-mono text-xs">Field</code> wrapper like any other
+            input.
           </p>
           <ComponentPreview
             align="start"
@@ -161,24 +131,17 @@ export function RichTextEditorDocContent() {
                 <FieldLabel>
                   Release notes <span className="text-destructive">*</span>
                 </FieldLabel>
-                <RichTextEditor
-                  placeholder="What changed in this release?"
-                  minHeight={160}
-                />
+                <RichTextEditor placeholder="What changed in this release?" minHeight={160} />
               </Field>
             </div>
           </ComponentPreview>
         </div>
 
         <div className="space-y-3">
-          <h3 className="text-sm font-medium text-foreground">
-            Controlled — with HTML output
-          </h3>
+          <h3 className="text-sm font-medium text-foreground">Controlled — with HTML output</h3>
           <p className="text-xs text-muted-foreground">
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              onChange
-            </code>{" "}
-            fires with the full HTML string on every keystroke.
+            <code className="rounded bg-muted px-1 font-mono text-xs">onChange</code> fires with the full HTML string on
+            every keystroke.
           </p>
           <ComponentPreview
             align="start"
@@ -193,9 +156,7 @@ export function RichTextEditorDocContent() {
         </div>
 
         <div className="rounded-lg border bg-muted/30 p-5 text-xs leading-relaxed text-muted-foreground">
-          <p className="mb-2 font-medium text-foreground">
-            Usage with react-hook-form
-          </p>
+          <p className="mb-2 font-medium text-foreground">Usage with react-hook-form</p>
           <pre className="overflow-x-auto rounded bg-muted p-3 font-mono text-[0.6875rem] leading-relaxed">
             {`const { control } = useForm<{ body: string }>();
 

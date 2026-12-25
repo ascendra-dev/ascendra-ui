@@ -1,6 +1,6 @@
-import { type AxiosRequestConfig } from 'axios';
+import { type AxiosRequestConfig } from "axios";
 
-import { apiClient } from './client';
+import { apiClient } from "./client";
 
 /**
  * Thin wrappers over `apiClient` that resolve to the response body. Per api-contract.md Rule 3 the
@@ -29,9 +29,9 @@ export const api = {
   },
 };
 
-export { ApiError, isApiError } from './types';
-export { setAccessTokenProvider } from './client';
-export { fetchExport } from './fetch-export';
+export { ApiError, isApiError } from "./types";
+export { setAccessTokenProvider } from "./client";
+export { fetchExport } from "./fetch-export";
 export type {
   ApiErrorPayload,
   PageMeta,
@@ -40,4 +40,4 @@ export type {
   PageListResponse,
   CursorListResponse,
   ExportResult,
-} from './types';
+} from "./types";

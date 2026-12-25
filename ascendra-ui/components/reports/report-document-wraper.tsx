@@ -2,11 +2,7 @@
 
 import { cn } from "@/ascendra-ui/shadcn";
 
-export function ReportDocumentWrapper({
-  className,
-  children,
-  ...props
-}: React.ComponentProps<"div">) {
+export function ReportDocumentWrapper({ className, children, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       id="report-content"

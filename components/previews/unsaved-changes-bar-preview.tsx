@@ -15,15 +15,9 @@ function BasicDemo() {
   return (
     <div className="flex flex-col items-center gap-3">
       <p className="text-xs text-muted-foreground">
-        {isDirty
-          ? "The bar is visible at the bottom of the page."
-          : "Click the button to simulate a form change."}
+        {isDirty ? "The bar is visible at the bottom of the page." : "Click the button to simulate a form change."}
       </p>
-      <Button
-        variant={isDirty ? "secondary" : "primary"}
-        size="sm"
-        onClick={() => setIsDirty((d) => !d)}
-      >
+      <Button variant={isDirty ? "secondary" : "primary"} size="sm" onClick={() => setIsDirty((d) => !d)}>
         {isDirty ? "Discard changes" : "Make a change"}
       </Button>
       <UnsavedChangesBar
@@ -47,14 +41,9 @@ function InvalidDemo() {
   return (
     <div className="flex flex-col items-center gap-3">
       <p className="text-xs text-muted-foreground">
-        Clicking Save with an invalid form triggers a nudge and shows the
-        validation message.
+        Clicking Save with an invalid form triggers a nudge and shows the validation message.
       </p>
-      <Button
-        variant="secondary"
-        size="sm"
-        onClick={() => setIsDirty((d) => !d)}
-      >
+      <Button variant="secondary" size="sm" onClick={() => setIsDirty((d) => !d)}>
         {isDirty ? "Hide bar" : "Show bar"}
       </Button>
       <UnsavedChangesBar
@@ -103,24 +92,13 @@ const [isDirty, setIsDirty] = useState(false);
 
         {/* Invalid form */}
         <div className="space-y-3">
-          <h3 className="text-sm font-medium text-foreground">
-            Invalid form state
-          </h3>
+          <h3 className="text-sm font-medium text-foreground">Invalid form state</h3>
           <p className="text-xs text-muted-foreground">
-            When{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              isValid
-            </code>{" "}
-            is{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              false
-            </code>
-            , clicking Save triggers a nudge animation and shows the validation
-            message. Use{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              onInvalid
-            </code>{" "}
-            to trigger field-level error display in your form.
+            When <code className="rounded bg-muted px-1 font-mono text-xs">isValid</code> is{" "}
+            <code className="rounded bg-muted px-1 font-mono text-xs">false</code>, clicking Save triggers a nudge
+            animation and shows the validation message. Use{" "}
+            <code className="rounded bg-muted px-1 font-mono text-xs">onInvalid</code> to trigger field-level error
+            display in your form.
           </p>
           <ComponentPreview
             minHeight={120}
@@ -140,16 +118,10 @@ const [isDirty, setIsDirty] = useState(false);
 
         {/* Sidebar offset */}
         <div className="space-y-3">
-          <h3 className="text-sm font-medium text-foreground">
-            Sidebar offset
-          </h3>
+          <h3 className="text-sm font-medium text-foreground">Sidebar offset</h3>
           <p className="text-xs text-muted-foreground">
-            By default the bar centres relative to the full viewport. When a
-            sidebar is present, pass a{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              className
-            </code>{" "}
-            to shift the centering point:
+            By default the bar centres relative to the full viewport. When a sidebar is present, pass a{" "}
+            <code className="rounded bg-muted px-1 font-mono text-xs">className</code> to shift the centering point:
           </p>
           <div className="rounded-md border border-dashed p-4">
             <code className="font-mono text-xs text-muted-foreground">

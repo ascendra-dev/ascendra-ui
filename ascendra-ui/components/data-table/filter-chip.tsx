@@ -1,4 +1,4 @@
-import { cn } from '@/ascendra-ui/shadcn';
+import { cn } from "@/ascendra-ui/shadcn";
 
 /**
  * The pill that shows one applied filter — a page-level column filter (DataTableFilterItem) or one criterion of
@@ -19,7 +19,7 @@ export function FilterChip({
 }: {
   label: React.ReactNode;
   /** Button props for the icon + label, plus its icon. Omit for a chip that can't be removed. */
-  action?: React.ComponentProps<'button'> & { icon: React.ReactNode };
+  action?: React.ComponentProps<"button"> & { icon: React.ReactNode };
   className?: string;
   children?: React.ReactNode;
 }) {
@@ -29,14 +29,14 @@ export function FilterChip({
     <span
       data-slot="filter-chip"
       className={cn(
-        'bg-foreground/5 border-foreground/14 flex max-w-full items-center rounded-full border py-0.75 text-xs',
+        "bg-foreground/5 border-foreground/14 flex max-w-full items-center rounded-full border py-0.75 text-xs",
         className,
       )}
     >
       {action ? (
         <button
           type="button"
-          className={cn('flex shrink-0 cursor-pointer items-center gap-1 px-1.5', actionClassName)}
+          className={cn("flex shrink-0 cursor-pointer items-center gap-1 px-1.5", actionClassName)}
           {...actionProps}
         >
           {icon}
@@ -51,11 +51,11 @@ export function FilterChip({
 }
 
 /** The value side of a FilterChip, after the divider. Takes a ref and props, so it can be a dropdown trigger. */
-export function FilterChipValue({ className, ...props }: React.ComponentProps<'span'>) {
+export function FilterChipValue({ className, ...props }: React.ComponentProps<"span">) {
   return (
     <span
       data-slot="filter-chip-value"
-      className={cn('border-foreground/14 flex min-w-0 items-center gap-1 border-l px-1.5', className)}
+      className={cn("border-foreground/14 flex min-w-0 items-center gap-1 border-l px-1.5", className)}
       {...props}
     />
   );

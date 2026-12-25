@@ -60,10 +60,10 @@ export class ApiError extends Error {
      * Every message of a Rule 1 body, as sent, so a form can list a 400's messages one by one. `message` still
      * joins them with "; ".
      */
-    public readonly messages?: string[]
+    public readonly messages?: string[],
   ) {
     super(message);
-    this.name = 'ApiError';
+    this.name = "ApiError";
   }
 }
 

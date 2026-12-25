@@ -1,19 +1,17 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
-import { cn } from '@/ascendra-ui/shadcn';
-import { Tooltip, TooltipContent, TooltipTrigger } from '@/ascendra-ui/components/ui/tooltip';
-import { LuCopy, LuCheck, LuCopyCheck } from 'react-icons/lu';
-import { copyToClipboard } from '@/ascendra-ui/utils/clipboard.util';
+import { useState } from "react";
+import { cn } from "@/ascendra-ui/shadcn";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/ascendra-ui/components/ui/tooltip";
+import { LuCopy, LuCheck, LuCopyCheck } from "react-icons/lu";
+import { copyToClipboard } from "@/ascendra-ui/utils/clipboard.util";
 
 type WithCopyTextProps = {
   value?: string;
   opaque?: boolean;
   timeout?: number;
   showTooltip?: boolean;
-  onClick?: (
-    event: React.MouseEvent<HTMLSpanElement>
-  ) => void | Promise<string>;
+  onClick?: (event: React.MouseEvent<HTMLSpanElement>) => void | Promise<string>;
 };
 
 export function WithCopyText({
@@ -25,7 +23,7 @@ export function WithCopyText({
   className,
   children,
   ...props
-}: Omit<React.ComponentPropsWithoutRef<'span'>, 'onClick'> & WithCopyTextProps) {
+}: Omit<React.ComponentPropsWithoutRef<"span">, "onClick"> & WithCopyTextProps) {
   const [open, setOpen] = useState(false);
   const [copied, setCopied] = useState(false);
 
@@ -52,10 +50,7 @@ export function WithCopyText({
       onClick={handleCopy}
       onMouseEnter={() => showTooltip && setOpen(true)}
       onMouseLeave={() => showTooltip && setOpen(false)}
-      className={cn(
-        'group/tt inline-flex cursor-copy items-center gap-1 select-none',
-        className
-      )}
+      className={cn("group/tt inline-flex cursor-copy items-center gap-1 select-none", className)}
       {...props}
     >
       {children ?? value}
@@ -66,8 +61,8 @@ export function WithCopyText({
           <LuCopy
             className={cn(
               // Revealed on hover — and always shown on a touch screen, which has no hover.
-              'h-3.5 w-3.5 transition-opacity group-hover/row:opacity-100 group-hover/tt:opacity-100 pointer-coarse:opacity-100',
-              !opaque && 'opacity-0'
+              "h-3.5 w-3.5 transition-opacity group-hover/row:opacity-100 group-hover/tt:opacity-100 pointer-coarse:opacity-100",
+              !opaque && "opacity-0",
             )}
           />
         )}

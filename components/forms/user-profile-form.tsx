@@ -61,13 +61,8 @@ const generalSchema = z.object({
   firstName: z.string().min(1, "First name is required"),
   lastName: z.string().min(1, "Last name is required"),
   displayName: z.string(),
-  username: z
-    .string()
-    .regex(/^[a-zA-Z0-9-]*$/, "Only letters, numbers and hyphens allowed"),
-  email: z
-    .string()
-    .min(1, "Email is required")
-    .email("Enter a valid email address"),
+  username: z.string().regex(/^[a-zA-Z0-9-]*$/, "Only letters, numbers and hyphens allowed"),
+  email: z.string().min(1, "Email is required").email("Enter a valid email address"),
   phone: z.string(),
   bio: z.string().max(200, "Bio must be 200 characters or fewer"),
   website: z.string(),
@@ -96,14 +91,7 @@ type NotificationsValues = z.infer<typeof notificationsSchema>;
 
 // ─── Data ──────────────────────────────────────────────────────────────────────
 
-const LANGUAGES = [
-  "English",
-  "Spanish",
-  "French",
-  "German",
-  "Japanese",
-  "Portuguese",
-];
+const LANGUAGES = ["English", "Spanish", "French", "German", "Japanese", "Portuguese"];
 
 const TIMEZONES = [
   "America/New_York",
@@ -256,11 +244,7 @@ export default function UserProfileForm() {
   } = generalForm;
   const {
     control: pc,
-    formState: {
-      isDirty: preferencesDirty,
-      isValid: preferencesValid,
-      errors: pe,
-    },
+    formState: { isDirty: preferencesDirty, isValid: preferencesValid, errors: pe },
   } = preferencesForm;
   const {
     control: nc,
@@ -274,9 +258,7 @@ export default function UserProfileForm() {
       <PageHeader>
         <PageHeaderGroup>
           <PageTitle>User Profile</PageTitle>
-          <PageSubtitle>
-            Manage your personal information and account preferences.
-          </PageSubtitle>
+          <PageSubtitle>Manage your personal information and account preferences.</PageSubtitle>
         </PageHeaderGroup>
       </PageHeader>
 
@@ -300,9 +282,7 @@ export default function UserProfileForm() {
               <Card>
                 <CardHeader>
                   <CardHeaderTitle>Personal Information</CardHeaderTitle>
-                  <CardHeaderSubtitle>
-                    Update your name, contact details, and public profile.
-                  </CardHeaderSubtitle>
+                  <CardHeaderSubtitle>Update your name, contact details, and public profile.</CardHeaderSubtitle>
                 </CardHeader>
 
                 <CardPanel>
@@ -312,9 +292,7 @@ export default function UserProfileForm() {
                       <FieldGrid>
                         <Field>
                           <FieldLabelGroup>
-                            <FieldLabel htmlFor="first-name">
-                              First Name
-                            </FieldLabel>
+                            <FieldLabel htmlFor="first-name">First Name</FieldLabel>
                             <FieldInfo>First name info</FieldInfo>
                           </FieldLabelGroup>
                           <Controller
@@ -333,17 +311,12 @@ export default function UserProfileForm() {
                               />
                             )}
                           />
-                          <FieldHint
-                            error={ge.firstName as { message?: string }}
-                            mandatory
-                          />
+                          <FieldHint error={ge.firstName as { message?: string }} mandatory />
                         </Field>
 
                         <Field>
                           <FieldLabelGroup>
-                            <FieldLabel htmlFor="last-name">
-                              Last Name
-                            </FieldLabel>
+                            <FieldLabel htmlFor="last-name">Last Name</FieldLabel>
                             <FieldInfo breakPoint="sm" />
                           </FieldLabelGroup>
                           <Controller
@@ -362,16 +335,11 @@ export default function UserProfileForm() {
                               />
                             )}
                           />
-                          <FieldHint
-                            error={ge.lastName as { message?: string }}
-                            mandatory
-                          />
+                          <FieldHint error={ge.lastName as { message?: string }} mandatory />
                         </Field>
 
                         <Field>
-                          <FieldLabel htmlFor="display-name">
-                            Display Name
-                          </FieldLabel>
+                          <FieldLabel htmlFor="display-name">Display Name</FieldLabel>
                           <Controller
                             name="displayName"
                             control={gc}
@@ -407,9 +375,7 @@ export default function UserProfileForm() {
                               />
                             )}
                           />
-                          <FieldHint
-                            error={ge.username as { message?: string }}
-                          />
+                          <FieldHint error={ge.username as { message?: string }} />
                         </Field>
                       </FieldGrid>
                     </FieldSet>
@@ -426,15 +392,7 @@ export default function UserProfileForm() {
                         <Controller
                           name="email"
                           control={gc}
-                          render={({ field: f }) => (
-                            <Input
-                              id="email"
-                              full
-                              type="email"
-                              value={f.value}
-                              disabled
-                            />
-                          )}
+                          render={({ field: f }) => <Input id="email" full type="email" value={f.value} disabled />}
                         />
                         <FieldHint />
                       </Field>
@@ -511,10 +469,7 @@ export default function UserProfileForm() {
                   </CardPanelItem>
                 </CardPanel>
 
-                <CardFooter>
-                  Changes to your display name are visible to all team members
-                  immediately.
-                </CardFooter>
+                <CardFooter>Changes to your display name are visible to all team members immediately.</CardFooter>
               </Card>
             </MainContent>
 
@@ -537,8 +492,7 @@ export default function UserProfileForm() {
                 <CardHeader>
                   <CardHeaderTitle>Regional Settings</CardHeaderTitle>
                   <CardHeaderSubtitle>
-                    Set your language, timezone, and date/time formatting
-                    preferences.
+                    Set your language, timezone, and date/time formatting preferences.
                   </CardHeaderSubtitle>
                 </CardHeader>
 
@@ -553,11 +507,7 @@ export default function UserProfileForm() {
                             name="language"
                             control={pc}
                             render={({ field: f }) => (
-                              <Combobox
-                                items={LANGUAGES}
-                                value={f.value}
-                                onValueChange={(v) => f.onChange(v)}
-                              >
+                              <Combobox items={LANGUAGES} value={f.value} onValueChange={(v) => f.onChange(v)}>
                                 <ComboboxInput
                                   id="language"
                                   placeholder="Search language…"
@@ -566,9 +516,7 @@ export default function UserProfileForm() {
                                 />
                                 <ComboboxContent>
                                   <ComboboxList>
-                                    <ComboboxEmpty>
-                                      No results found.
-                                    </ComboboxEmpty>
+                                    <ComboboxEmpty>No results found.</ComboboxEmpty>
                                     <ComboboxCollection>
                                       {(lang: string) => (
                                         <ComboboxItem key={lang} value={lang}>
@@ -581,10 +529,7 @@ export default function UserProfileForm() {
                               </Combobox>
                             )}
                           />
-                          <FieldHint
-                            error={pe.language as { message?: string }}
-                            mandatory
-                          />
+                          <FieldHint error={pe.language as { message?: string }} mandatory />
                         </Field>
 
                         <Field>
@@ -593,11 +538,7 @@ export default function UserProfileForm() {
                             name="timezone"
                             control={pc}
                             render={({ field: f }) => (
-                              <Combobox
-                                items={TIMEZONES}
-                                value={f.value}
-                                onValueChange={(v) => f.onChange(v)}
-                              >
+                              <Combobox items={TIMEZONES} value={f.value} onValueChange={(v) => f.onChange(v)}>
                                 <ComboboxInput
                                   id="timezone"
                                   placeholder="Search timezone…"
@@ -606,9 +547,7 @@ export default function UserProfileForm() {
                                 />
                                 <ComboboxContent>
                                   <ComboboxList>
-                                    <ComboboxEmpty>
-                                      No results found.
-                                    </ComboboxEmpty>
+                                    <ComboboxEmpty>No results found.</ComboboxEmpty>
                                     <ComboboxCollection>
                                       {(tz: string) => (
                                         <ComboboxItem key={tz} value={tz}>
@@ -621,10 +560,7 @@ export default function UserProfileForm() {
                               </Combobox>
                             )}
                           />
-                          <FieldHint
-                            error={pe.timezone as { message?: string }}
-                            mandatory
-                          />
+                          <FieldHint error={pe.timezone as { message?: string }} mandatory />
                         </Field>
                       </FieldGrid>
                     </FieldSet>
@@ -634,9 +570,7 @@ export default function UserProfileForm() {
                   <CardPanelItem>
                     <FieldGroup>
                       <Field>
-                        <FieldLabel htmlFor="date-format">
-                          Date Format
-                        </FieldLabel>
+                        <FieldLabel htmlFor="date-format">Date Format</FieldLabel>
                         <Controller
                           name="dateFormat"
                           control={pc}
@@ -668,10 +602,7 @@ export default function UserProfileForm() {
                             </Select>
                           )}
                         />
-                        <FieldHint
-                          error={pe.dateFormat as { message?: string }}
-                          mandatory
-                        />
+                        <FieldHint error={pe.dateFormat as { message?: string }} mandatory />
                       </Field>
 
                       <FieldSet>
@@ -684,26 +615,13 @@ export default function UserProfileForm() {
                               value={f.value}
                               onValueChange={f.onChange}
                               onBlurCapture={(e: React.FocusEvent) => {
-                                if (
-                                  !e.currentTarget.contains(
-                                    e.relatedTarget as Node,
-                                  )
-                                )
-                                  f.onBlur();
+                                if (!e.currentTarget.contains(e.relatedTarget as Node)) f.onBlur();
                               }}
                               className="flex gap-4"
                             >
                               {TIME_FORMATS.map((opt) => (
-                                <Field
-                                  key={opt.value}
-                                  orientation="horizontal"
-                                  className="w-auto items-center"
-                                >
-                                  <RadioGroupItem
-                                    value={opt.value}
-                                    id={`time-format-${opt.value}`}
-                                    className="mb-1"
-                                  />
+                                <Field key={opt.value} orientation="horizontal" className="w-auto items-center">
+                                  <RadioGroupItem value={opt.value} id={`time-format-${opt.value}`} className="mb-1" />
                                   <FieldLabel
                                     htmlFor={`time-format-${opt.value}`}
                                     className="cursor-pointer font-normal"
@@ -715,10 +633,7 @@ export default function UserProfileForm() {
                             </RadioGroup>
                           )}
                         />
-                        <FieldHint
-                          error={pe.timeFormat as { message?: string }}
-                          mandatory
-                        />
+                        <FieldHint error={pe.timeFormat as { message?: string }} mandatory />
                       </FieldSet>
                     </FieldGroup>
                   </CardPanelItem>
@@ -729,9 +644,7 @@ export default function UserProfileForm() {
               <Card>
                 <CardHeader>
                   <CardHeaderTitle>Appearance</CardHeaderTitle>
-                  <CardHeaderSubtitle>
-                    Choose how Ascendra looks for you.
-                  </CardHeaderSubtitle>
+                  <CardHeaderSubtitle>Choose how Ascendra looks for you.</CardHeaderSubtitle>
                 </CardHeader>
 
                 <CardPanel>
@@ -746,30 +659,14 @@ export default function UserProfileForm() {
                             value={f.value}
                             onValueChange={f.onChange}
                             onBlurCapture={(e: React.FocusEvent) => {
-                              if (
-                                !e.currentTarget.contains(
-                                  e.relatedTarget as Node,
-                                )
-                              )
-                                f.onBlur();
+                              if (!e.currentTarget.contains(e.relatedTarget as Node)) f.onBlur();
                             }}
                             className="flex gap-4"
                           >
                             {THEMES.map((opt) => (
-                              <Field
-                                key={opt.value}
-                                orientation="horizontal"
-                                className="w-auto items-center"
-                              >
-                                <RadioGroupItem
-                                  value={opt.value}
-                                  id={`theme-${opt.value}`}
-                                  className="mb-1"
-                                />
-                                <FieldLabel
-                                  htmlFor={`theme-${opt.value}`}
-                                  className="cursor-pointer font-normal"
-                                >
+                              <Field key={opt.value} orientation="horizontal" className="w-auto items-center">
+                                <RadioGroupItem value={opt.value} id={`theme-${opt.value}`} className="mb-1" />
+                                <FieldLabel htmlFor={`theme-${opt.value}`} className="cursor-pointer font-normal">
                                   {opt.label}
                                 </FieldLabel>
                               </Field>
@@ -802,9 +699,7 @@ export default function UserProfileForm() {
               <Card>
                 <CardHeader>
                   <CardHeaderTitle>Email Notifications</CardHeaderTitle>
-                  <CardHeaderSubtitle>
-                    Choose which activity emails you&apos;d like to receive.
-                  </CardHeaderSubtitle>
+                  <CardHeaderSubtitle>Choose which activity emails you&apos;d like to receive.</CardHeaderSubtitle>
                 </CardHeader>
 
                 <CardPanel>
@@ -816,20 +711,9 @@ export default function UserProfileForm() {
                           name={name}
                           control={nc}
                           render={({ field: f }) => (
-                            <Field
-                              orientation="horizontal"
-                              className="items-center"
-                            >
-                              <Switch
-                                id={id}
-                                checked={f.value}
-                                onCheckedChange={f.onChange}
-                                onBlur={f.onBlur}
-                              />
-                              <FieldLabel
-                                htmlFor={id}
-                                className="cursor-pointer font-normal"
-                              >
+                            <Field orientation="horizontal" className="items-center">
+                              <Switch id={id} checked={f.value} onCheckedChange={f.onChange} onBlur={f.onBlur} />
+                              <FieldLabel htmlFor={id} className="cursor-pointer font-normal">
                                 {label}
                               </FieldLabel>
                             </Field>
@@ -845,9 +729,7 @@ export default function UserProfileForm() {
               <Card>
                 <CardHeader>
                   <CardHeaderTitle>In-App Notifications</CardHeaderTitle>
-                  <CardHeaderSubtitle>
-                    Control which notifications appear within the application.
-                  </CardHeaderSubtitle>
+                  <CardHeaderSubtitle>Control which notifications appear within the application.</CardHeaderSubtitle>
                 </CardHeader>
 
                 <CardPanel>
@@ -855,10 +737,7 @@ export default function UserProfileForm() {
                     <FieldGroup>
                       <Field orientation="horizontal" className="items-center">
                         <Switch id="system-alerts" checked={true} disabled />
-                        <FieldLabel
-                          htmlFor="system-alerts"
-                          className="font-normal opacity-50"
-                        >
+                        <FieldLabel htmlFor="system-alerts" className="font-normal opacity-50">
                           System alerts
                         </FieldLabel>
                       </Field>
@@ -869,20 +748,9 @@ export default function UserProfileForm() {
                           name={name}
                           control={nc}
                           render={({ field: f }) => (
-                            <Field
-                              orientation="horizontal"
-                              className="items-center"
-                            >
-                              <Switch
-                                id={id}
-                                checked={f.value}
-                                onCheckedChange={f.onChange}
-                                onBlur={f.onBlur}
-                              />
-                              <FieldLabel
-                                htmlFor={id}
-                                className="cursor-pointer font-normal"
-                              >
+                            <Field orientation="horizontal" className="items-center">
+                              <Switch id={id} checked={f.value} onCheckedChange={f.onChange} onBlur={f.onBlur} />
+                              <FieldLabel htmlFor={id} className="cursor-pointer font-normal">
                                 {label}
                               </FieldLabel>
                             </Field>
@@ -893,10 +761,7 @@ export default function UserProfileForm() {
                   </CardPanelItem>
                 </CardPanel>
 
-                <CardFooter>
-                  Notification settings apply across all devices linked to your
-                  account.
-                </CardFooter>
+                <CardFooter>Notification settings apply across all devices linked to your account.</CardFooter>
               </Card>
             </MainContent>
 

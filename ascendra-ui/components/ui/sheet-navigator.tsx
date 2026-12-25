@@ -1,10 +1,10 @@
-'use client';
+"use client";
 
-import * as React from 'react';
-import { LuChevronDown, LuChevronUp } from 'react-icons/lu';
-import { cn } from '@/ascendra-ui/shadcn';
+import * as React from "react";
+import { LuChevronDown, LuChevronUp } from "react-icons/lu";
+import { cn } from "@/ascendra-ui/shadcn";
 
-export interface SheetNavigatorProps extends Omit<React.ComponentProps<'div'>, 'children'> {
+export interface SheetNavigatorProps extends Omit<React.ComponentProps<"div">, "children"> {
   /** Zero-based position of the item the sheet is showing. */
   index: number;
   count: number;
@@ -16,7 +16,7 @@ export interface SheetNavigatorProps extends Omit<React.ComponentProps<'div'>, '
 function isEditable(target: EventTarget | null) {
   return (
     target instanceof HTMLElement &&
-    (target.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName))
+    (target.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName))
   );
 }
 
@@ -45,21 +45,21 @@ export function SheetNavigator({
     if (!keyboard) return;
     function onKeyDown(event: KeyboardEvent) {
       if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || isEditable(event.target)) return;
-      if (event.key !== 'ArrowUp' && event.key !== 'ArrowDown') return;
+      if (event.key !== "ArrowUp" && event.key !== "ArrowDown") return;
       event.preventDefault();
-      onArrowKey(event.key === 'ArrowUp' ? -1 : 1);
+      onArrowKey(event.key === "ArrowUp" ? -1 : 1);
     }
-    document.addEventListener('keydown', onKeyDown);
-    return () => document.removeEventListener('keydown', onKeyDown);
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
   }, [keyboard]);
 
   const buttonClass =
-    'text-muted-foreground hover:bg-accent hover:text-foreground cursor-pointer rounded-md p-1 transition-colors disabled:pointer-events-none disabled:opacity-40';
+    "text-muted-foreground hover:bg-accent hover:text-foreground cursor-pointer rounded-md p-1 transition-colors disabled:pointer-events-none disabled:opacity-40";
 
   return (
     <div
       data-slot="sheet-navigator"
-      className={cn('absolute top-4 right-11 flex items-center gap-0.5', className)}
+      className={cn("absolute top-4 right-11 flex items-center gap-0.5", className)}
       {...props}
     >
       <button

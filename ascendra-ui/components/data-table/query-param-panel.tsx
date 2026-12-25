@@ -21,10 +21,7 @@ import type {
   ParamItem,
   QueryParamValues,
 } from "@/ascendra-ui/providers/data-table-query/data-table-query.types";
-import {
-  buildDefaultValues,
-  buildZodSchema,
-} from "@/ascendra-ui/providers/data-table-query/query-params-schema";
+import { buildDefaultValues, buildZodSchema } from "@/ascendra-ui/providers/data-table-query/query-params-schema";
 import { isFieldDef } from "@/ascendra-ui/providers/data-table-query/data-table-query.types";
 import { cn } from "@/ascendra-ui/shadcn";
 import { BookmarkPlus, XIcon } from "lucide-react";
@@ -168,9 +165,7 @@ function QueryParamPanelInner() {
               <IoColorFilterOutline className="text-muted-foreground size-5 shrink-0" />
               <div className="flex flex-col">
                 <span className="text-sm font-medium">{activeQuery.title}</span>
-                <p className="text-muted-foreground mt-0.5 text-xs">
-                  {activeQuery.description}
-                </p>
+                <p className="text-muted-foreground mt-0.5 text-xs">{activeQuery.description}</p>
               </div>
             </div>
             <div className="flex shrink-0 items-center gap-2">
@@ -205,22 +200,14 @@ function QueryParamPanelInner() {
           open={saveDialogOpen}
           onOpenChange={setSaveDialogOpen}
           onSave={(name, description) => {
-            saveAsUserQuery(
-              activeQuery.id,
-              name,
-              description,
-              methods.getValues() as QueryParamValues,
-            );
+            saveAsUserQuery(activeQuery.id, name, description, methods.getValues() as QueryParamValues);
           }}
         />
         <CardPanel>
           <FormProvider {...methods}>
             <form noValidate>
               {groups.map((group, i) => (
-                <CardPanelItem
-                  key={i}
-                  className={cn(group.showTitle && "relative")}
-                >
+                <CardPanelItem key={i} className={cn(group.showTitle && "relative")}>
                   {group.showTitle && group.title && (
                     <>
                       <div className="pointer-events-none absolute inset-0 -top-px border-t border-dashed border-gray-400/50" />
@@ -229,12 +216,7 @@ function QueryParamPanelInner() {
                       </div>
                     </>
                   )}
-                  <div
-                    className={cn(
-                      "grid gap-5",
-                      getColumnsClass(activeQuery.columns),
-                    )}
-                  >
+                  <div className={cn("grid gap-5", getColumnsClass(activeQuery.columns))}>
                     {group.fields.map((field) => (
                       <div key={field.name} className={getSpanClass(field)}>
                         <QueryFieldRenderer field={field} />

@@ -1,12 +1,37 @@
 "use client";
 
-import { BackLink, Card, CardFooter, CardFooterIcon, CardHeader, CardHeaderSubtitle, CardHeaderTitle, CardPanel, ChartLegend, ChartLegendGroup, DashboardContent, KpiLabel, KpiTile, KpiTrend, KpiValue, PageHeader, PageHeaderAction, PageHeaderGroup, PageSubtitle, PageTitle, SimpleBadge, Table, TableBody, TableCell, TableHead, TableHeader, TableHeaderRow, TableRow, TableWrapper } from "@/ascendra-ui";
 import {
-  ChartContainer,
-  ChartTooltip,
-  ChartTooltipContent,
-  type ChartConfig,
-} from "@/ascendra-ui/shadcn";
+  BackLink,
+  Card,
+  CardFooter,
+  CardFooterIcon,
+  CardHeader,
+  CardHeaderSubtitle,
+  CardHeaderTitle,
+  CardPanel,
+  ChartLegend,
+  ChartLegendGroup,
+  DashboardContent,
+  KpiLabel,
+  KpiTile,
+  KpiTrend,
+  KpiValue,
+  PageHeader,
+  PageHeaderAction,
+  PageHeaderGroup,
+  PageSubtitle,
+  PageTitle,
+  SimpleBadge,
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableHeaderRow,
+  TableRow,
+  TableWrapper,
+} from "@/ascendra-ui";
+import { ChartContainer, ChartTooltip, ChartTooltipContent, type ChartConfig } from "@/ascendra-ui/shadcn";
 import { ChartSeriesLegend } from "@/components/charts/chart-series-legend";
 import { makeTooltipFormatter } from "@/components/charts/make-tooltip-formatter";
 import { useState } from "react";
@@ -49,10 +74,10 @@ const portfolioTypeData = [
 // ─── Geographic Allocation (Pie / Donut) ─────────────────────────────────────
 
 const geoData = [
-  { name: "City Centre",   value: 38, fill: "var(--chart-1)", variant: "chart-1" as const },
-  { name: "Suburban",      value: 31, fill: "var(--chart-2)", variant: "chart-2" as const },
+  { name: "City Centre", value: 38, fill: "var(--chart-1)", variant: "chart-1" as const },
+  { name: "Suburban", value: 31, fill: "var(--chart-2)", variant: "chart-2" as const },
   { name: "Commuter Belt", value: 21, fill: "var(--chart-3)", variant: "chart-3" as const },
-  { name: "Regional",      value: 10, fill: "var(--chart-4)", variant: "chart-4" as const },
+  { name: "Regional", value: 10, fill: "var(--chart-4)", variant: "chart-4" as const },
 ];
 
 // ─── Rental Income & Yield (Composed: Bar + Line) ────────────────────────────
@@ -122,11 +147,11 @@ const TYPE_COLORS: Record<string, string> = {
 };
 
 const TYPE_VARIANTS = {
-  Apartment:  "chart-1",
-  House:      "chart-2",
-  Office:     "chart-3",
-  Retail:     "chart-4",
-  "Mixed-use":"chart-1",
+  Apartment: "chart-1",
+  House: "chart-2",
+  Office: "chart-3",
+  Retail: "chart-4",
+  "Mixed-use": "chart-1",
 } as const;
 
 // ─── Properties table ─────────────────────────────────────────────────────────
@@ -268,16 +293,7 @@ interface PortfolioCellProps {
 }
 
 function PortfolioCell(props: PortfolioCellProps) {
-  const {
-    x = 0,
-    y = 0,
-    width = 0,
-    height = 0,
-    name,
-    value,
-    fill,
-    depth,
-  } = props;
+  const { x = 0, y = 0, width = 0, height = 0, name, value, fill, depth } = props;
   if (depth !== 1 || !name || width < 2 || height < 2) return null;
   return (
     <g>
@@ -298,13 +314,7 @@ function PortfolioCell(props: PortfolioCellProps) {
         </text>
       )}
       {width > 60 && height > 42 && (
-        <text
-          x={x + 8}
-          y={y + 30}
-          fill="white"
-          fillOpacity={0.72}
-          fontSize={10}
-        >
+        <text x={x + 8} y={y + 30} fill="white" fillOpacity={0.72} fontSize={10}>
           {`$${((value ?? 0) / 1000000).toFixed(1)}M`}
         </text>
       )}
@@ -325,8 +335,8 @@ export default function RealEstatePage() {
         <PageHeaderGroup>
           <PageTitle>Real Estate Portfolio</PageTitle>
           <PageSubtitle>
-            Portfolio value, rental yields, occupancy, and property performance
-            — the investment view for a UK residential and commercial portfolio.
+            Portfolio value, rental yields, occupancy, and property performance — the investment view for a UK
+            residential and commercial portfolio.
           </PageSubtitle>
         </PageHeaderGroup>
         <PageHeaderAction className="w-fit">
@@ -346,9 +356,7 @@ export default function RealEstatePage() {
                   <KpiLabel>{kpi.label}</KpiLabel>
                   <div className="mt-auto flex flex-col items-start gap-1 pt-4 lg:flex-row lg:flex-wrap lg:items-center lg:justify-between lg:gap-2">
                     <KpiValue>{kpi.value}</KpiValue>
-                    <KpiTrend direction={kpi.up ? "up" : "down"}>
-                      {kpi.delta}
-                    </KpiTrend>
+                    <KpiTrend direction={kpi.up ? "up" : "down"}>{kpi.delta}</KpiTrend>
                   </div>
                 </KpiTile>
               </CardPanel>
@@ -362,30 +370,20 @@ export default function RealEstatePage() {
           <div className="col-span-12 md:col-span-7">
             <Card className="h-full">
               <CardHeader>
-                <CardHeaderTitle className="text-sm">
-                  Portfolio by Type
-                </CardHeaderTitle>
+                <CardHeaderTitle className="text-sm">Portfolio by Type</CardHeaderTitle>
               </CardHeader>
               <CardPanel>
                 <div className="p-5">
                   <ChartContainer config={{}} className="h-64 w-full">
-                    <Treemap
-                      data={portfolioTypeData}
-                      dataKey="value"
-                      content={<PortfolioCell />}
-                    >
+                    <Treemap data={portfolioTypeData} dataKey="value" content={<PortfolioCell />}>
                       <ChartTooltip
                         content={({ active, payload }) => {
                           if (!active || !payload?.length) return null;
-                          const d = payload[0]
-                            .payload as (typeof portfolioTypeData)[0];
+                          const d = payload[0].payload as (typeof portfolioTypeData)[0];
                           return (
                             <div className="bg-background border shadow-md rounded-lg px-3 py-2 text-xs">
                               <div className="flex items-center gap-1.5 mb-1">
-                                <span
-                                  className="h-2 w-2 rounded-[2px]"
-                                  style={{ background: d.fill }}
-                                />
+                                <span className="h-2 w-2 rounded-[2px]" style={{ background: d.fill }} />
                                 <span className="font-medium">{d.name}</span>
                               </div>
                               <span className="font-mono tabular-nums text-foreground">
@@ -414,9 +412,7 @@ export default function RealEstatePage() {
                   <p className="text-sm font-medium">Geographic Allocation</p>
                   <div className="mt-auto">
                     <ChartContainer config={{}} className="h-36 w-full">
-                      <PieChart
-                        margin={{ top: 0, right: 0, bottom: 0, left: 0 }}
-                      >
+                      <PieChart margin={{ top: 0, right: 0, bottom: 0, left: 0 }}>
                         <Pie
                           data={geoData}
                           cx="50%"
@@ -434,15 +430,10 @@ export default function RealEstatePage() {
                             return (
                               <div className="bg-background border shadow-md rounded-lg px-3 py-2 text-xs">
                                 <div className="flex items-center gap-1.5 mb-1">
-                                  <span
-                                    className="h-2 w-2 rounded-[2px]"
-                                    style={{ background: d.fill }}
-                                  />
+                                  <span className="h-2 w-2 rounded-[2px]" style={{ background: d.fill }} />
                                   <span className="font-medium">{d.name}</span>
                                 </div>
-                                <span className="font-mono tabular-nums text-foreground">
-                                  {d.value}%
-                                </span>
+                                <span className="font-mono tabular-nums text-foreground">{d.value}%</span>
                               </div>
                             );
                           }}
@@ -451,14 +442,11 @@ export default function RealEstatePage() {
                     </ChartContainer>
                     <div className="mt-4 flex flex-col gap-2">
                       {geoData.map((d) => (
-                        <div
-                          key={d.name}
-                          className="flex items-center justify-between gap-2 text-xs"
-                        >
-                          <ChartLegend variant={d.variant} shape="square">{d.name}</ChartLegend>
-                          <span className="font-medium tabular-nums">
-                            {d.value}%
-                          </span>
+                        <div key={d.name} className="flex items-center justify-between gap-2 text-xs">
+                          <ChartLegend variant={d.variant} shape="square">
+                            {d.name}
+                          </ChartLegend>
+                          <span className="font-medium tabular-nums">{d.value}%</span>
                         </div>
                       ))}
                     </div>
@@ -476,38 +464,17 @@ export default function RealEstatePage() {
             <Card className="h-full">
               <CardPanel>
                 <div className="p-5">
-                  <p className="mb-4 text-sm font-medium">
-                    Rental Income & Yield
-                  </p>
-                  <ChartContainer
-                    config={rentalIncomeConfig}
-                    className="h-52 w-full"
-                  >
-                    <ComposedChart
-                      data={rentalIncomeData}
-                      margin={{ top: 4, right: 36, left: 0, bottom: 0 }}
-                    >
-                      <CartesianGrid
-                        vertical={false}
-                        stroke="var(--border)"
-                        strokeOpacity={0.6}
-                        strokeWidth={0.5}
-                      />
-                      <XAxis
-                        dataKey="month"
-                        tickLine={false}
-                        axisLine={false}
-                        tick={{ fontSize: 11 }}
-                        dy={6}
-                      />
+                  <p className="mb-4 text-sm font-medium">Rental Income & Yield</p>
+                  <ChartContainer config={rentalIncomeConfig} className="h-52 w-full">
+                    <ComposedChart data={rentalIncomeData} margin={{ top: 4, right: 36, left: 0, bottom: 0 }}>
+                      <CartesianGrid vertical={false} stroke="var(--border)" strokeOpacity={0.6} strokeWidth={0.5} />
+                      <XAxis dataKey="month" tickLine={false} axisLine={false} tick={{ fontSize: 11 }} dy={6} />
                       <YAxis
                         yAxisId="left"
                         tickLine={false}
                         axisLine={false}
                         tick={{ fontSize: 11 }}
-                        tickFormatter={(v: number) =>
-                          `$${(v / 1000).toFixed(0)}k`
-                        }
+                        tickFormatter={(v: number) => `$${(v / 1000).toFixed(0)}k`}
                         width={44}
                       />
                       <YAxis
@@ -523,12 +490,8 @@ export default function RealEstatePage() {
                       <ChartTooltip
                         content={
                           <ChartTooltipContent
-                            formatter={makeTooltipFormatter(
-                              rentalIncomeConfig,
-                              (v, k) =>
-                                k === "yield"
-                                  ? `${(v as number).toFixed(1)}%`
-                                  : `$${(v as number).toLocaleString()}`,
+                            formatter={makeTooltipFormatter(rentalIncomeConfig, (v, k) =>
+                              k === "yield" ? `${(v as number).toFixed(1)}%` : `$${(v as number).toLocaleString()}`,
                             )}
                           />
                         }
@@ -556,9 +519,7 @@ export default function RealEstatePage() {
                   <ChartSeriesLegend
                     config={rentalIncomeConfig}
                     hidden={hiddenRental}
-                    onToggle={(k) =>
-                      setHiddenRental((p) => ({ ...p, [k]: !p[k] }))
-                    }
+                    onToggle={(k) => setHiddenRental((p) => ({ ...p, [k]: !p[k] }))}
                     className="mt-3 w-full"
                   />
                 </div>
@@ -591,9 +552,7 @@ export default function RealEstatePage() {
                           tickLine={false}
                           axisLine={false}
                           tick={{ fontSize: 9 }}
-                          tickFormatter={(v: number) =>
-                            `$${(v / 1000000).toFixed(1)}M`
-                          }
+                          tickFormatter={(v: number) => `$${(v / 1000000).toFixed(1)}M`}
                         />
                         <YAxis
                           type="category"
@@ -606,8 +565,7 @@ export default function RealEstatePage() {
                         <ChartTooltip
                           content={({ active, payload }) => {
                             if (!active || !payload?.length) return null;
-                            const d = payload[0]
-                              .payload as (typeof propertiesByValueData)[0];
+                            const d = payload[0].payload as (typeof propertiesByValueData)[0];
                             return (
                               <div className="bg-background border shadow-md rounded-lg px-3 py-2 text-xs">
                                 <p className="font-medium mb-1">{d.name}</p>
@@ -620,11 +578,7 @@ export default function RealEstatePage() {
                         />
                         <Bar dataKey="value" radius={[0, 3, 3, 0]}>
                           {propertiesByValueData.map((entry, idx) => (
-                            <Cell
-                              key={`cell-${idx}`}
-                              fill={entry.fill}
-                              fillOpacity={0.82}
-                            />
+                            <Cell key={`cell-${idx}`} fill={entry.fill} fillOpacity={0.82} />
                           ))}
                         </Bar>
                       </BarChart>
@@ -646,14 +600,8 @@ export default function RealEstatePage() {
                   <p className="mb-4 text-sm font-medium">Price vs Area</p>
                   <div className="flex-1 min-h-0">
                     <ChartContainer config={{}} className="h-64 w-full">
-                      <ScatterChart
-                        margin={{ top: 8, right: 16, left: 0, bottom: 16 }}
-                      >
-                        <CartesianGrid
-                          stroke="var(--border)"
-                          strokeOpacity={0.6}
-                          strokeWidth={0.5}
-                        />
+                      <ScatterChart margin={{ top: 8, right: 16, left: 0, bottom: 16 }}>
+                        <CartesianGrid stroke="var(--border)" strokeOpacity={0.6} strokeWidth={0.5} />
                         <XAxis
                           type="number"
                           dataKey="area"
@@ -661,9 +609,7 @@ export default function RealEstatePage() {
                           tickLine={false}
                           axisLine={false}
                           tick={{ fontSize: 10 }}
-                          tickFormatter={(v: number) =>
-                            `${(v / 1000).toFixed(1)}k`
-                          }
+                          tickFormatter={(v: number) => `${(v / 1000).toFixed(1)}k`}
                           label={{
                             value: "Floor Area (ft²)",
                             position: "insideBottom",
@@ -682,45 +628,27 @@ export default function RealEstatePage() {
                           tickFormatter={(v: number) => `$${v}`}
                           width={44}
                         />
-                        <ZAxis
-                          type="number"
-                          dataKey="annualYield"
-                          range={[40, 200]}
-                          name="Yield"
-                        />
+                        <ZAxis type="number" dataKey="annualYield" range={[40, 200]} name="Yield" />
                         <ChartTooltip
                           content={({ active, payload }) => {
                             if (!active || !payload?.length) return null;
-                            const d = payload[0]
-                              .payload as (typeof priceVsAreaData)[0];
+                            const d = payload[0].payload as (typeof priceVsAreaData)[0];
                             return (
                               <div className="bg-background border shadow-md rounded-lg px-3 py-2 text-xs space-y-0.5">
                                 <p className="font-medium">{d.type}</p>
                                 <p className="text-muted-foreground">
                                   {d.area.toLocaleString()} ft² · ${d.ppsf}/sqft
                                 </p>
-                                <p className="text-muted-foreground">
-                                  Yield: {d.annualYield}%
-                                </p>
+                                <p className="text-muted-foreground">Yield: {d.annualYield}%</p>
                               </div>
                             );
                           }}
                         />
-                        {(
-                          [
-                            "Apartment",
-                            "House",
-                            "Office",
-                            "Retail",
-                            "Mixed-use",
-                          ] as const
-                        ).map((type) => (
+                        {(["Apartment", "House", "Office", "Retail", "Mixed-use"] as const).map((type) => (
                           <Scatter
                             key={type}
                             name={type}
-                            data={priceVsAreaData.filter(
-                              (d) => d.type === type,
-                            )}
+                            data={priceVsAreaData.filter((d) => d.type === type)}
                             fill={TYPE_COLORS[type]}
                             fillOpacity={0.75}
                           />
@@ -744,9 +672,7 @@ export default function RealEstatePage() {
           <div className="col-span-12 md:col-span-8">
             <CardHeader>
               <CardHeaderTitle>Properties</CardHeaderTitle>
-              <CardHeaderSubtitle>
-                Full portfolio · 12 properties
-              </CardHeaderSubtitle>
+              <CardHeaderSubtitle>Full portfolio · 12 properties</CardHeaderSubtitle>
             </CardHeader>
             <TableWrapper>
               <Table scrollable horizontal visibleRows={4}>
@@ -766,33 +692,19 @@ export default function RealEstatePage() {
                   {properties.map((row) => (
                     <TableRow key={row.name}>
                       <TableCell className="font-medium">{row.name}</TableCell>
-                      <TableCell className="text-muted-foreground">
-                        {row.type}
-                      </TableCell>
-                      <TableCell className="text-muted-foreground">
-                        {row.location}
-                      </TableCell>
+                      <TableCell className="text-muted-foreground">{row.type}</TableCell>
+                      <TableCell className="text-muted-foreground">{row.location}</TableCell>
                       <TableCell className="text-right font-mono tabular-nums">
                         ${(row.value / 1000000).toFixed(1)}M
                       </TableCell>
                       <TableCell className="text-right font-mono tabular-nums">
                         ${row.rental.toLocaleString()}
                       </TableCell>
-                      <TableCell className="text-right tabular-nums">
-                        {row.yield}%
-                      </TableCell>
-                      <TableCell className="tabular-nums text-muted-foreground">
-                        {row.occupancy}
-                      </TableCell>
+                      <TableCell className="text-right tabular-nums">{row.yield}%</TableCell>
+                      <TableCell className="tabular-nums text-muted-foreground">{row.occupancy}</TableCell>
                       <TableCell>
                         <SimpleBadge
-                          variant={
-                            row.status === "Tenanted"
-                              ? "green"
-                              : row.status === "Vacant"
-                                ? "red"
-                                : "secondary"
-                          }
+                          variant={row.status === "Tenanted" ? "green" : row.status === "Vacant" ? "red" : "secondary"}
                         >
                           {row.status}
                         </SimpleBadge>

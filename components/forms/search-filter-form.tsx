@@ -57,16 +57,7 @@ interface FilterValues {
 
 // ─── Data ──────────────────────────────────────────────────────────────────────
 
-const CATEGORIES = [
-  "Analytics",
-  "Design",
-  "Development",
-  "Finance",
-  "HR",
-  "Marketing",
-  "Operations",
-  "Sales",
-];
+const CATEGORIES = ["Analytics", "Design", "Development", "Finance", "HR", "Marketing", "Operations", "Sales"];
 
 const SORT_OPTIONS = [
   { value: "newest", label: "Newest first" },
@@ -118,9 +109,7 @@ export default function SearchFilterForm() {
       <PageHeader>
         <PageHeaderGroup>
           <PageTitle>Search &amp; Filter</PageTitle>
-          <PageSubtitle>
-            Narrow down results using the filters below.
-          </PageSubtitle>
+          <PageSubtitle>Narrow down results using the filters below.</PageSubtitle>
         </PageHeaderGroup>
       </PageHeader>
 
@@ -131,10 +120,7 @@ export default function SearchFilterForm() {
               <Card>
                 <CardHeader>
                   <CardHeaderTitle>Filters</CardHeaderTitle>
-                  <CardHeaderSubtitle>
-                    Combine filters to find exactly what you&apos;re looking
-                    for.
-                  </CardHeaderSubtitle>
+                  <CardHeaderSubtitle>Combine filters to find exactly what you&apos;re looking for.</CardHeaderSubtitle>
                 </CardHeader>
 
                 <CardPanel>
@@ -189,11 +175,7 @@ export default function SearchFilterForm() {
                         name="categories"
                         control={control}
                         render={({ field: f }) => (
-                          <Combobox
-                            items={CATEGORIES}
-                            value={f.value}
-                            onValueChange={(v) => f.onChange(v)}
-                          >
+                          <Combobox items={CATEGORIES} value={f.value} onValueChange={(v) => f.onChange(v)}>
                             <ComboboxInput
                               id="categories"
                               placeholder="All categories"
@@ -229,20 +211,14 @@ export default function SearchFilterForm() {
                           name={name}
                           control={control}
                           render={({ field: f }) => (
-                            <Field
-                              orientation="horizontal"
-                              className="items-baseline"
-                            >
+                            <Field orientation="horizontal" className="items-baseline">
                               <Checkbox
                                 id={`status-${name}`}
                                 checked={f.value}
                                 onCheckedChange={f.onChange}
                                 onBlur={f.onBlur}
                               />
-                              <FieldLabel
-                                htmlFor={`status-${name}`}
-                                className="cursor-pointer font-normal"
-                              >
+                              <FieldLabel htmlFor={`status-${name}`} className="cursor-pointer font-normal">
                                 {label}
                               </FieldLabel>
                             </Field>
@@ -264,30 +240,14 @@ export default function SearchFilterForm() {
                             value={f.value}
                             onValueChange={f.onChange}
                             onBlurCapture={(e: React.FocusEvent) => {
-                              if (
-                                !e.currentTarget.contains(
-                                  e.relatedTarget as Node,
-                                )
-                              )
-                                f.onBlur();
+                              if (!e.currentTarget.contains(e.relatedTarget as Node)) f.onBlur();
                             }}
                             className="flex flex-col"
                           >
                             {SORT_OPTIONS.map((opt) => (
-                              <Field
-                                key={opt.value}
-                                orientation="horizontal"
-                                className="items-center"
-                              >
-                                <RadioGroupItem
-                                  value={opt.value}
-                                  id={`sort-${opt.value}`}
-                                  className="mb-1"
-                                />
-                                <FieldLabel
-                                  htmlFor={`sort-${opt.value}`}
-                                  className="cursor-pointer font-normal"
-                                >
+                              <Field key={opt.value} orientation="horizontal" className="items-center">
+                                <RadioGroupItem value={opt.value} id={`sort-${opt.value}`} className="mb-1" />
+                                <FieldLabel htmlFor={`sort-${opt.value}`} className="cursor-pointer font-normal">
                                   {opt.label}
                                 </FieldLabel>
                               </Field>
@@ -312,8 +272,7 @@ export default function SearchFilterForm() {
 
               {resultCount !== null && (
                 <SimpleAlert variant="secondary">
-                  Showing <strong>{resultCount} results</strong> for your
-                  filters.
+                  Showing <strong>{resultCount} results</strong> for your filters.
                 </SimpleAlert>
               )}
             </MainContent>

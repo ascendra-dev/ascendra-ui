@@ -21,11 +21,7 @@ export function ImportChip({ importStatement }: { importStatement: string }) {
         aria-label="Copy import statement"
         className="shrink-0 text-muted-foreground transition-colors hover:text-foreground"
       >
-        {copied ? (
-          <LuCheck className="h-3.5 w-3.5 text-green-500" />
-        ) : (
-          <LuCopy className="h-3.5 w-3.5" />
-        )}
+        {copied ? <LuCheck className="h-3.5 w-3.5 text-green-500" /> : <LuCopy className="h-3.5 w-3.5" />}
       </button>
     </div>
   );

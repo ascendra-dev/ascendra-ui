@@ -21,9 +21,7 @@ export function ReportHeaderFooter({
         data-slot="report-header-footer"
         className={cn(
           "mt-5 border-t pt-4 text-xs",
-          stacked
-            ? "grid grid-cols-2 gap-x-8 gap-y-4 sm:grid-cols-3"
-            : "flex flex-wrap gap-4",
+          stacked ? "grid grid-cols-2 gap-x-8 gap-y-4 sm:grid-cols-3" : "flex flex-wrap gap-4",
           className,
         )}
         {...props}

@@ -44,15 +44,20 @@ const [orderBy, setOrderBy] = useState<string[]>(["issuedAt:desc", "amount"]);
         <div className="space-y-3">
           <h3 className="text-sm font-medium text-foreground">At most two columns</h3>
           <p className="text-xs text-muted-foreground">
-            Set{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">maxItems</code>{" "}
-            to cap how many columns can be sorted on — the rest are disabled in the list once it&apos;s reached.
+            Set <code className="rounded bg-muted px-1 font-mono text-xs">maxItems</code> to cap how many columns can be
+            sorted on — the rest are disabled in the list once it&apos;s reached.
           </p>
           <ComponentPreview
             code={`<SortField value={capped} onChange={setCapped} options={invoiceColumns} maxItems={2} placeholder="Sort invoices by…" />`}
           >
             <div className="w-full max-w-md">
-              <SortField value={capped} onChange={setCapped} options={invoiceColumns} maxItems={2} placeholder="Sort invoices by…" />
+              <SortField
+                value={capped}
+                onChange={setCapped}
+                options={invoiceColumns}
+                maxItems={2}
+                placeholder="Sort invoices by…"
+              />
             </div>
           </ComponentPreview>
         </div>

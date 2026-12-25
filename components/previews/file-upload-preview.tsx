@@ -59,11 +59,9 @@ export function FileUploadDocContent() {
         <div className="space-y-3">
           <h3 className="text-sm font-medium text-foreground">With restrictions</h3>
           <p className="text-xs text-muted-foreground">
-            Pass{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">accept</code>{" "}
-            and{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">maxSize</code>{" "}
-            for client-side validation before the upload callback fires.
+            Pass <code className="rounded bg-muted px-1 font-mono text-xs">accept</code> and{" "}
+            <code className="rounded bg-muted px-1 font-mono text-xs">maxSize</code> for client-side validation before
+            the upload callback fires.
           </p>
           <ComponentPreview
             align="start"
@@ -75,12 +73,7 @@ export function FileUploadDocContent() {
 />`}
           >
             <div className="w-full max-w-md">
-              <FileUpload
-                variant="dropzone"
-                accept=".pdf,.docx,.xlsx"
-                maxSize={10 * 1024 * 1024}
-                multiple
-              />
+              <FileUpload variant="dropzone" accept=".pdf,.docx,.xlsx" maxSize={10 * 1024 * 1024} multiple />
             </div>
           </ComponentPreview>
         </div>
@@ -89,8 +82,7 @@ export function FileUploadDocContent() {
           <h3 className="text-sm font-medium text-foreground">Controlled states</h3>
           <p className="text-xs text-muted-foreground">
             All five states rendered statically. Pass{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">state</code>{" "}
-            to drive the appearance externally.
+            <code className="rounded bg-muted px-1 font-mono text-xs">state</code> to drive the appearance externally.
           </p>
           <ComponentPreview
             align="start"
@@ -114,11 +106,7 @@ export function FileUploadDocContent() {
               </div>
               <div>
                 <p className="mb-2 text-xs font-medium text-muted-foreground">Error</p>
-                <FileUpload
-                  variant="dropzone"
-                  state="error"
-                  errorMessage="document.pdf exceeds max size of 5.0 MB."
-                />
+                <FileUpload variant="dropzone" state="error" errorMessage="document.pdf exceeds max size of 5.0 MB." />
               </div>
             </div>
           </ComponentPreview>
@@ -148,10 +136,7 @@ const [progress, setProgress] = useState(0);
 
         <div className="space-y-3">
           <h3 className="text-sm font-medium text-foreground">Disabled</h3>
-          <ComponentPreview
-            align="start"
-            code={`<FileUpload variant="dropzone" disabled />`}
-          >
+          <ComponentPreview align="start" code={`<FileUpload variant="dropzone" disabled />`}>
             <div className="w-full max-w-md">
               <FileUpload variant="dropzone" disabled />
             </div>
@@ -200,12 +185,7 @@ const [progress, setProgress] = useState(0);
           >
             <div className="flex flex-col gap-3">
               <FileUpload variant="inline" multiple />
-              <FileUpload
-                variant="inline"
-                multiple
-                state="error"
-                errorMessage="Maximum 3 files allowed."
-              />
+              <FileUpload variant="inline" multiple state="error" errorMessage="Maximum 3 files allowed." />
               <FileUpload variant="inline" multiple disabled />
             </div>
           </ComponentPreview>
@@ -217,8 +197,7 @@ const [progress, setProgress] = useState(0);
 
         <div className="space-y-3">
           <p className="text-xs text-muted-foreground">
-            All three variants drop into the{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">Field</code>{" "}
+            All three variants drop into the <code className="rounded bg-muted px-1 font-mono text-xs">Field</code>{" "}
             compound component like any other input.
           </p>
           <ComponentPreview
@@ -253,14 +232,32 @@ const [progress, setProgress] = useState(0);
         <SectionHeader>Props</SectionHeader>
         <PropsTable
           props={[
-            { name: "variant", type: "'dropzone' | 'button' | 'inline'", default: "'dropzone'", description: "Layout variant." },
-            { name: "accept", type: "string", description: "Comma-separated accepted file extensions or MIME types (e.g. '.pdf,.docx')." },
+            {
+              name: "variant",
+              type: "'dropzone' | 'button' | 'inline'",
+              default: "'dropzone'",
+              description: "Layout variant.",
+            },
+            {
+              name: "accept",
+              type: "string",
+              description: "Comma-separated accepted file extensions or MIME types (e.g. '.pdf,.docx').",
+            },
             { name: "maxSize", type: "number", description: "Max file size in bytes. Validated client-side." },
             { name: "multiple", type: "boolean", default: "false", description: "Allow selecting multiple files." },
-            { name: "state", type: "'idle' | 'dragover' | 'uploading' | 'success' | 'error'", default: "'idle'", description: "Controlled state override." },
+            {
+              name: "state",
+              type: "'idle' | 'dragover' | 'uploading' | 'success' | 'error'",
+              default: "'idle'",
+              description: "Controlled state override.",
+            },
             { name: "uploadProgress", type: "number", description: "Progress 0–100 shown during uploading state." },
             { name: "errorMessage", type: "string", description: "Error text displayed in error state." },
-            { name: "onFiles", type: "(files: File[]) => void", description: "Called with validated file array when files are selected." },
+            {
+              name: "onFiles",
+              type: "(files: File[]) => void",
+              description: "Called with validated file array when files are selected.",
+            },
             { name: "disabled", type: "boolean", default: "false", description: "Disables all interactions." },
           ]}
         />

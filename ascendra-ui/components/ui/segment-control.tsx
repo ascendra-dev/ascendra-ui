@@ -1,7 +1,7 @@
-'use client';
+"use client";
 
-import * as React from 'react';
-import { cn } from '@/ascendra-ui/shadcn';
+import * as React from "react";
+import { cn } from "@/ascendra-ui/shadcn";
 
 export interface Segment {
   value: string;
@@ -12,7 +12,7 @@ export interface Segment {
 interface SegmentControlContextValue {
   value: string;
   select: (value: string) => void;
-  size: 'sm' | 'default';
+  size: "sm" | "default";
   disabled?: boolean;
 }
 
@@ -20,7 +20,7 @@ const SegmentControlContext = React.createContext<SegmentControlContextValue | n
 
 function useSegmentControl() {
   const context = React.useContext(SegmentControlContext);
-  if (!context) throw new Error('SegmentControlItem must be used inside <SegmentControl>');
+  if (!context) throw new Error("SegmentControlItem must be used inside <SegmentControl>");
   return context;
 }
 
@@ -36,13 +36,13 @@ function SegmentControl({
   value: valueProp,
   defaultValue,
   onValueChange,
-  size = 'default',
+  size = "default",
   disabled,
-  'aria-label': ariaLabel = 'Options',
+  "aria-label": ariaLabel = "Options",
   className,
   children,
   ...props
-}: Omit<React.ComponentProps<'div'>, 'defaultValue' | 'onChange'> & {
+}: Omit<React.ComponentProps<"div">, "defaultValue" | "onChange"> & {
   /** The segments, in order — each rendered as a SegmentControlItem. Omit to compose items as children. */
   segments?: readonly Segment[];
   /** The chosen segment (controlled). */
@@ -50,12 +50,12 @@ function SegmentControl({
   /** The initially chosen segment (uncontrolled). Defaults to the first of `segments`. */
   defaultValue?: string;
   onValueChange?: (value: string) => void;
-  size?: 'sm' | 'default';
+  size?: "sm" | "default";
   disabled?: boolean;
   /** The group's name for screen readers — what the choice is about, e.g. "Period". */
-  'aria-label'?: string;
+  "aria-label"?: string;
 }) {
-  const [uncontrolled, setUncontrolled] = React.useState(defaultValue ?? segments?.[0]?.value ?? '');
+  const [uncontrolled, setUncontrolled] = React.useState(defaultValue ?? segments?.[0]?.value ?? "");
   const isControlled = valueProp !== undefined;
   const value = isControlled ? valueProp : uncontrolled;
   const ref = React.useRef<HTMLDivElement>(null);
@@ -68,7 +68,8 @@ function SegmentControl({
 
   // Arrow keys move the choice along (wrapping), as in a native radio group — and focus follows it.
   const onKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
-    const step = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 0;
+    const step =
+      e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : e.key === "ArrowLeft" || e.key === "ArrowUp" ? -1 : 0;
     if (!step || disabled) return;
     const items = [...(ref.current?.querySelectorAll<HTMLButtonElement>('[role="radio"]:not(:disabled)') ?? [])];
     const current = items.findIndex((item) => item.dataset.value === value);
@@ -88,12 +89,12 @@ function SegmentControl({
         data-slot="segment-control"
         aria-disabled={disabled || undefined}
         className={cn(
-          'inline-flex w-fit items-center gap-0.5 rounded-[0.5rem] p-0.5',
+          "inline-flex w-fit items-center gap-0.5 rounded-[0.5rem] p-0.5",
           // A sunken track: in light mode a translucent darkening (so it shows on white and on muted surfaces alike)
           // with a top inner shadow; in dark mode the muted surface with a faint rim.
-          'bg-(--umbra-6) shadow-[inset_0_1px_1px_rgba(0,0,0,0.06)]',
-          'dark:bg-muted dark:shadow-[inset_0_0_0_1px_rgba(255,255,255,0.06)]',
-          disabled && 'opacity-50',
+          "bg-(--umbra-6) shadow-[inset_0_1px_1px_rgba(0,0,0,0.06)]",
+          "dark:bg-muted dark:shadow-[inset_0_0_0_1px_rgba(255,255,255,0.06)]",
+          disabled && "opacity-50",
           className,
         )}
         onKeyDown={onKeyDown}
@@ -117,7 +118,7 @@ function SegmentControlItem({
   className,
   children,
   ...props
-}: Omit<React.ComponentProps<'button'>, 'value' | 'type' | 'onClick'> & { value: string }) {
+}: Omit<React.ComponentProps<"button">, "value" | "type" | "onClick"> & { value: string }) {
   const { value: chosen, select, size, disabled: disabledCtx } = useSegmentControl();
   const checked = chosen === value;
   const disabled = disabledProp ?? disabledCtx;
@@ -128,24 +129,24 @@ function SegmentControlItem({
       role="radio"
       aria-checked={checked}
       data-slot="segment-control-item"
-      data-state={checked ? 'checked' : 'unchecked'}
+      data-state={checked ? "checked" : "unchecked"}
       data-value={value}
       disabled={disabled}
       // Only the chosen segment is a tab stop; arrow keys reach the rest (roving tabindex).
       tabIndex={checked ? 0 : -1}
       className={cn(
-        'inline-flex items-center justify-center gap-1.5 whitespace-nowrap font-medium transition-all',
-        'focus-visible:outline-primary focus-visible:outline-2 focus-visible:outline-offset-1',
-        'disabled:cursor-not-allowed',
-        size === 'sm' ? 'h-6 rounded-[0.3125rem] px-2.5 text-xs' : 'h-7 rounded-[0.375rem] px-3 text-sm',
+        "inline-flex items-center justify-center gap-1.5 whitespace-nowrap font-medium transition-all",
+        "focus-visible:outline-primary focus-visible:outline-2 focus-visible:outline-offset-1",
+        "disabled:cursor-not-allowed",
+        size === "sm" ? "h-6 rounded-[0.3125rem] px-2.5 text-xs" : "h-7 rounded-[0.375rem] px-3 text-sm",
         checked
           ? [
-              'bg-secondary text-foreground cursor-default',
+              "bg-secondary text-foreground cursor-default",
               // The secondary button's raised surface — the chosen segment reads as pressed out of the track.
-              'shadow-[0_0_0_0.5px_rgba(0,0,0,0.12),0_2px_4px_-1px_rgba(0,0,0,0.10),0_1px_1px_rgba(0,0,0,0.04)]',
-              'dark:shadow-[inset_0_1px_0.5px_0_rgba(255,255,255,0.05),0_2px_2px_-1px_rgba(0,0,0,0.16),0_4px_4px_-2px_rgba(0,0,0,0.24),0_0_0_1px_rgba(0,0,0,0.1)]',
+              "shadow-[0_0_0_0.5px_rgba(0,0,0,0.12),0_2px_4px_-1px_rgba(0,0,0,0.10),0_1px_1px_rgba(0,0,0,0.04)]",
+              "dark:shadow-[inset_0_1px_0.5px_0_rgba(255,255,255,0.05),0_2px_2px_-1px_rgba(0,0,0,0.16),0_4px_4px_-2px_rgba(0,0,0,0.24),0_0_0_1px_rgba(0,0,0,0.1)]",
             ]
-          : 'text-zinc-600 dark:text-muted-foreground hover:text-foreground cursor-pointer',
+          : "text-zinc-600 dark:text-muted-foreground hover:text-foreground cursor-pointer",
         className,
       )}
       onClick={() => select(value)}

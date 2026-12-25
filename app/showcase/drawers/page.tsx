@@ -16,14 +16,10 @@ import NotificationCenterDrawer from "@/components/drawers/notification-center-d
 import DangerZoneDrawer from "@/components/drawers/danger-zone-drawer";
 
 const typeColor: Record<DrawerType, string> = {
-  Action:
-    "bg-red-500/10 text-red-700 ring-red-500/20 dark:text-red-400 dark:ring-red-500/30",
-  Panel:
-    "bg-blue-500/10 text-blue-700 ring-blue-500/20 dark:text-blue-400 dark:ring-blue-500/30",
-  Preview:
-    "bg-purple-500/10 text-purple-700 ring-purple-500/20 dark:text-purple-400 dark:ring-purple-500/30",
-  Input:
-    "bg-green-500/10 text-green-700 ring-green-500/20 dark:text-green-400 dark:ring-green-500/30",
+  Action: "bg-red-500/10 text-red-700 ring-red-500/20 dark:text-red-400 dark:ring-red-500/30",
+  Panel: "bg-blue-500/10 text-blue-700 ring-blue-500/20 dark:text-blue-400 dark:ring-blue-500/30",
+  Preview: "bg-purple-500/10 text-purple-700 ring-purple-500/20 dark:text-purple-400 dark:ring-purple-500/30",
+  Input: "bg-green-500/10 text-green-700 ring-green-500/20 dark:text-green-400 dark:ring-green-500/30",
 };
 
 const ALL_TYPES: DrawerType[] = ["Action", "Panel", "Preview", "Input"];
@@ -42,10 +38,7 @@ const drawerComponents: Record<string, React.ComponentType> = {
 export default function DrawersGalleryPage() {
   const [activeType, setActiveType] = useState<DrawerType | "All">("All");
 
-  const filtered =
-    activeType === "All"
-      ? drawersConfig
-      : drawersConfig.filter((d) => d.type === activeType);
+  const filtered = activeType === "All" ? drawersConfig : drawersConfig.filter((d) => d.type === activeType);
 
   return (
     <>
@@ -64,17 +57,12 @@ export default function DrawersGalleryPage() {
           <span className="h-1.5 w-1.5 rounded-full bg-primary" />
           Sample Drawers
         </div>
-        <h1 className="mb-3 text-2xl font-semibold tracking-tight text-foreground">
-          Drawer Gallery
-        </h1>
+        <h1 className="mb-3 text-2xl font-semibold tracking-tight text-foreground">Drawer Gallery</h1>
         <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground">
           A curated set of{" "}
-          <span className="text-foreground font-medium">
-            {drawersConfig.length} fully interactive drawers
-          </span>{" "}
-          covering action sheets, filter panels, content previews with snap points, and input
-          capture — all edge-attached and built for touch-first interactions. Click any trigger to
-          open the drawer live.
+          <span className="text-foreground font-medium">{drawersConfig.length} fully interactive drawers</span> covering
+          action sheets, filter panels, content previews with snap points, and input capture — all edge-attached and
+          built for touch-first interactions. Click any trigger to open the drawer live.
         </p>
       </div>
 
@@ -116,10 +104,7 @@ export default function DrawersGalleryPage() {
         {filtered.map((drawer) => {
           const Demo = drawerComponents[drawer.slug];
           return (
-            <div
-              key={drawer.slug}
-              className="flex flex-col gap-4 rounded-xl border bg-muted/30 p-5"
-            >
+            <div key={drawer.slug} className="flex flex-col gap-4 rounded-xl border bg-muted/30 p-5">
               {/* Header */}
               <div className="flex items-start justify-between gap-3">
                 <div className="flex flex-col gap-0.5">
@@ -134,9 +119,7 @@ export default function DrawersGalleryPage() {
               </div>
 
               {/* Description */}
-              <p className="text-xs leading-relaxed text-muted-foreground line-clamp-2">
-                {drawer.description}
-              </p>
+              <p className="text-xs leading-relaxed text-muted-foreground line-clamp-2">{drawer.description}</p>
 
               {/* Components */}
               <div className="flex flex-wrap gap-1.5">
@@ -151,9 +134,7 @@ export default function DrawersGalleryPage() {
               </div>
 
               {/* Live trigger */}
-              <div className="border-border flex items-center border-t pt-4">
-                {Demo ? <Demo /> : null}
-              </div>
+              <div className="border-border flex items-center border-t pt-4">{Demo ? <Demo /> : null}</div>
             </div>
           );
         })}

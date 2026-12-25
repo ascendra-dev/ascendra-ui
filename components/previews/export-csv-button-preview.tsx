@@ -48,34 +48,20 @@ export function ExportCsvButtonDocContent() {
         <div className="space-y-3">
           <h3 className="text-sm font-medium text-foreground">Icon only</h3>
           <p className="text-xs text-muted-foreground">
-            Pass{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              iconOnly
-            </code>{" "}
-            to hide the label —{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              title
-            </code>{" "}
-            still applies, as the button&apos;s accessible name instead of
-            visible text.
+            Pass <code className="rounded bg-muted px-1 font-mono text-xs">iconOnly</code> to hide the label —{" "}
+            <code className="rounded bg-muted px-1 font-mono text-xs">title</code> still applies, as the button&apos;s
+            accessible name instead of visible text.
           </p>
-          <ComponentPreview
-            code={`<ExportCsvButton data={rows} iconOnly title="Export as CSV" />`}
-          >
+          <ComponentPreview code={`<ExportCsvButton data={rows} iconOnly title="Export as CSV" />`}>
             <ExportCsvButton data={SAMPLE_ROWS} iconOnly title="Export as CSV" />
           </ComponentPreview>
         </div>
 
         <div className="space-y-3">
-          <h3 className="text-sm font-medium text-foreground">
-            Custom label, excluded column, and filename
-          </h3>
+          <h3 className="text-sm font-medium text-foreground">Custom label, excluded column, and filename</h3>
           <p className="text-xs text-muted-foreground">
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              exclude
-            </code>{" "}
-            omits a key from the exported columns without needing to
-            reshape the data first.
+            <code className="rounded bg-muted px-1 font-mono text-xs">exclude</code> omits a key from the exported
+            columns without needing to reshape the data first.
           </p>
           <ComponentPreview
             code={`<ExportCsvButton
@@ -85,26 +71,16 @@ export function ExportCsvButtonDocContent() {
   filename="invoices.csv"
 />`}
           >
-            <ExportCsvButton
-              data={SAMPLE_ROWS}
-              title="Download invoices"
-              exclude={["id"]}
-              filename="invoices.csv"
-            />
+            <ExportCsvButton data={SAMPLE_ROWS} title="Download invoices" exclude={["id"]} filename="invoices.csv" />
           </ComponentPreview>
         </div>
 
         <div className="space-y-3">
-          <h3 className="text-sm font-medium text-foreground">
-            Calling downloadCsv directly
-          </h3>
+          <h3 className="text-sm font-medium text-foreground">Calling downloadCsv directly</h3>
           <p className="text-xs text-muted-foreground">
-            Skip the component entirely and wire the same utility into your
-            own button, menu item, or keyboard shortcut —{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              ExportCsvButton
-            </code>{" "}
-            is a convenience wrapper, not the only way in.
+            Skip the component entirely and wire the same utility into your own button, menu item, or keyboard shortcut
+            — <code className="rounded bg-muted px-1 font-mono text-xs">ExportCsvButton</code> is a convenience wrapper,
+            not the only way in.
           </p>
           <ComponentPreview
             code={`import { downloadCsv } from "@/ascendra-ui/utils/common.util";

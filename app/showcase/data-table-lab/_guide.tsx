@@ -7,11 +7,7 @@ import { SectionHeader } from "@/components/section-header";
 // ─── Shared primitives ────────────────────────────────────────────────────────
 
 function Code({ children }: { children: React.ReactNode }) {
-  return (
-    <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs text-foreground">
-      {children}
-    </code>
-  );
+  return <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs text-foreground">{children}</code>;
 }
 
 function CodeBlock({ children, lang = "tsx" }: { children: string; lang?: string }) {
@@ -27,15 +23,15 @@ function CodeBlock({ children, lang = "tsx" }: { children: string; lang?: string
         if (active) setHtml(result);
       });
     });
-    return () => { active = false; };
+    return () => {
+      active = false;
+    };
   }, [children, lang, resolvedTheme]);
 
   if (!html) {
     return (
       <div className="overflow-x-auto rounded-lg border bg-muted/40 p-4">
-        <pre className="whitespace-pre font-mono text-xs leading-relaxed text-foreground">
-          {children}
-        </pre>
+        <pre className="whitespace-pre font-mono text-xs leading-relaxed text-foreground">{children}</pre>
       </div>
     );
   }
@@ -78,18 +74,12 @@ function PropRow({ name, type, required, defaultVal, description }: PropRowProps
       <div className="flex items-start gap-2 shrink-0 sm:w-56">
         <code className="font-mono text-xs text-foreground">{name}</code>
         {required && (
-          <span className="rounded bg-primary/10 px-1 py-0.5 font-mono text-[0.6rem] text-primary">
-            required
-          </span>
+          <span className="rounded bg-primary/10 px-1 py-0.5 font-mono text-[0.6rem] text-primary">required</span>
         )}
       </div>
       <div className="flex flex-1 flex-col gap-0.5">
         <code className="font-mono text-[0.6875rem] text-muted-foreground">{type}</code>
-        {defaultVal && (
-          <span className="font-mono text-[0.6rem] text-muted-foreground/60">
-            default: {defaultVal}
-          </span>
-        )}
+        {defaultVal && <span className="font-mono text-[0.6rem] text-muted-foreground/60">default: {defaultVal}</span>}
         <p className="text-xs text-muted-foreground leading-relaxed">{description}</p>
       </div>
     </div>
@@ -108,11 +98,9 @@ function ArchitectureSection() {
       <SectionHeader>Architecture Overview</SectionHeader>
       <p className="text-sm text-muted-foreground leading-relaxed">
         The data table system is split into two independent layers. The{" "}
-        <strong className="text-foreground">provider layer</strong> owns all
-        state — data, search, filters, sort, pagination, and selection. The{" "}
-        <strong className="text-foreground">component layer</strong> reads from
-        context and renders. Components self-exclude when their column is hidden;
-        there is no prop-drilling.
+        <strong className="text-foreground">provider layer</strong> owns all state — data, search, filters, sort,
+        pagination, and selection. The <strong className="text-foreground">component layer</strong> reads from context
+        and renders. Components self-exclude when their column is hidden; there is no prop-drilling.
       </p>
 
       <CodeBlock lang="text">{`Data flow (top → bottom)
@@ -134,9 +122,8 @@ DataTableDataContext     — pagedData, totalFiltered, pagination, isLoading
 DataTableSelectionContext — selectedRows, isAllSelected, toggleRow …`}</CodeBlock>
 
       <p className="text-xs text-muted-foreground leading-relaxed">
-        The query layer (<Code>DataTableQueryProvider</Code>) sits above{" "}
-        <Code>DataTableProvider</Code> and feeds it data + loading state via{" "}
-        <Code>useOptionalQueryContext()</Code>. The convenience wrapper{" "}
+        The query layer (<Code>DataTableQueryProvider</Code>) sits above <Code>DataTableProvider</Code> and feeds it
+        data + loading state via <Code>useOptionalQueryContext()</Code>. The convenience wrapper{" "}
         <Code>DataTableWithQueryProvider</Code> combines both into one component.
       </p>
     </div>
@@ -148,9 +135,8 @@ function QuickStartSection() {
     <div className="space-y-4">
       <SectionHeader>Quick Start — Static Data</SectionHeader>
       <p className="text-sm text-muted-foreground leading-relaxed">
-        The smallest working table: pass <Code>data</Code> and{" "}
-        <Code>columns</Code> to <Code>DataTableProvider</Code>, then render the
-        compound components inside.
+        The smallest working table: pass <Code>data</Code> and <Code>columns</Code> to <Code>DataTableProvider</Code>,
+        then render the compound components inside.
       </p>
 
       <CodeBlock>{`import { DataTableProvider } from "@/ascendra-ui";
@@ -193,11 +179,10 @@ export function UsersTable() {
 }`}</CodeBlock>
 
       <Note>
-        <strong>Column order in JSX matches column order on screen.</strong>{" "}
-        The <Code>DataTableHeaderRow</Code> and <Code>DataTableRow</Code>{" "}
-        automatically re-order their children to match the active column order
-        (which may change when the user reorders via <Code>DataTableColumnManager</Code>).
-        Always render cells in the same JSX order as your column definitions for predictability.
+        <strong>Column order in JSX matches column order on screen.</strong> The <Code>DataTableHeaderRow</Code> and{" "}
+        <Code>DataTableRow</Code> automatically re-order their children to match the active column order (which may
+        change when the user reorders via <Code>DataTableColumnManager</Code>). Always render cells in the same JSX
+        order as your column definitions for predictability.
       </Note>
     </div>
   );
@@ -208,8 +193,8 @@ function ColumnDefsSection() {
     <div className="space-y-4">
       <SectionHeader>Column Definitions — ColumnDef&lt;T&gt;</SectionHeader>
       <p className="text-sm text-muted-foreground leading-relaxed">
-        Passed as the <Code>columns</Code> prop on any provider. Each entry
-        describes one column — its key, display label, and behavioural flags.
+        Passed as the <Code>columns</Code> prop on any provider. Each entry describes one column — its key, display
+        label, and behavioural flags.
       </p>
 
       <PropTable>
@@ -284,16 +269,32 @@ function ProviderSection() {
       <div className="space-y-3">
         <h3 className="text-sm font-medium text-foreground">DataTableProvider</h3>
         <p className="text-xs text-muted-foreground leading-relaxed">
-          Use when you already have data in scope (fetched by SWR, React Query,
-          or passed from a server component). The table manages search, filter,
-          sort, and pagination internally.
+          Use when you already have data in scope (fetched by SWR, React Query, or passed from a server component). The
+          table manages search, filter, sort, and pagination internally.
         </p>
         <PropTable>
           <PropRow name="columns" type="ColumnDef<T>[]" required description="Column definitions array." />
-          <PropRow name="data" type="T[]" description="Array of items. Omit when using DataTableQueryProvider as the parent (it injects data automatically)." />
-          <PropRow name="isLoading" type="boolean" description="Forces the loading skeleton. Pass your external loading state here if not using the query provider." />
-          <PropRow name="getRowId" type="(row: T) => string" description="A stable unique string per row — used by row selection, DataTableSheetNavigator and the active-row highlight. On its own it does not turn selection on." />
-          <PropRow name="selectable" type="boolean" defaultVal="false" description="Turns on row selection (needs getRowId). Without it, DataTableCheckboxHead/Cell render nothing and DataTableHeadAction has no Select all / Clear all." />
+          <PropRow
+            name="data"
+            type="T[]"
+            description="Array of items. Omit when using DataTableQueryProvider as the parent (it injects data automatically)."
+          />
+          <PropRow
+            name="isLoading"
+            type="boolean"
+            description="Forces the loading skeleton. Pass your external loading state here if not using the query provider."
+          />
+          <PropRow
+            name="getRowId"
+            type="(row: T) => string"
+            description="A stable unique string per row — used by row selection, DataTableSheetNavigator and the active-row highlight. On its own it does not turn selection on."
+          />
+          <PropRow
+            name="selectable"
+            type="boolean"
+            defaultVal="false"
+            description="Turns on row selection (needs getRowId). Without it, DataTableCheckboxHead/Cell render nothing and DataTableHeadAction has no Select all / Clear all."
+          />
         </PropTable>
       </div>
 
@@ -301,21 +302,52 @@ function ProviderSection() {
       <div className="space-y-3">
         <h3 className="text-sm font-medium text-foreground">DataTableWithQueryProvider</h3>
         <p className="text-xs text-muted-foreground leading-relaxed">
-          The all-in-one wrapper for query-driven tables. Combines{" "}
-          <Code>DataTableQueryProvider</Code> (manages query state, React Query
-          fetch, param panel) with <Code>DataTableProvider</Code> (manages
-          search, filter, sort, pagination, selection).
+          The all-in-one wrapper for query-driven tables. Combines <Code>DataTableQueryProvider</Code> (manages query
+          state, React Query fetch, param panel) with <Code>DataTableProvider</Code> (manages search, filter, sort,
+          pagination, selection).
         </p>
         <PropTable>
-          <PropRow name="queries" type="QueryDef[]" required description="All available query definitions. See Query System section for QueryDef shape." />
-          <PropRow name="queryFunctions" type="QueryFunctionMap<T>" required description="Map of queryId → async fetch function. Each function receives the confirmed params and must return T[]." />
+          <PropRow
+            name="queries"
+            type="QueryDef[]"
+            required
+            description="All available query definitions. See Query System section for QueryDef shape."
+          />
+          <PropRow
+            name="queryFunctions"
+            type="QueryFunctionMap<T>"
+            required
+            description="Map of queryId → async fetch function. Each function receives the confirmed params and must return T[]."
+          />
           <PropRow name="columns" type="ColumnDef<T>[]" required description="Column definitions." />
-          <PropRow name="fieldOptions" type="FieldOptionsMap" description="Optional dynamic field options for QueryParamPanel. Overrides static options defined in QueryDef.params." />
-          <PropRow name="data" type="T[]" description="Override data (e.g. SSR-prefetched or optimistic). Takes precedence over query results." />
+          <PropRow
+            name="fieldOptions"
+            type="FieldOptionsMap"
+            description="Optional dynamic field options for QueryParamPanel. Overrides static options defined in QueryDef.params."
+          />
+          <PropRow
+            name="data"
+            type="T[]"
+            description="Override data (e.g. SSR-prefetched or optimistic). Takes precedence over query results."
+          />
           <PropRow name="isLoading" type="boolean" description="Override loading state." />
-          <PropRow name="getRowId" type="(row: T) => string" description="A stable unique string per row — for selection and the sheet navigator." />
-          <PropRow name="selectable" type="boolean" defaultVal="false" description="Turns on row selection (needs getRowId). See Row Selection section." />
-          <PropRow name="urlKey" type="string" defaultVal="'q'" description="Prefix of the URL params that trigger a query on load. Give each table on a page its own key. See Triggering Queries." />
+          <PropRow
+            name="getRowId"
+            type="(row: T) => string"
+            description="A stable unique string per row — for selection and the sheet navigator."
+          />
+          <PropRow
+            name="selectable"
+            type="boolean"
+            defaultVal="false"
+            description="Turns on row selection (needs getRowId). See Row Selection section."
+          />
+          <PropRow
+            name="urlKey"
+            type="string"
+            defaultVal="'q'"
+            description="Prefix of the URL params that trigger a query on load. Give each table on a page its own key. See Triggering Queries."
+          />
         </PropTable>
 
         <CodeBlock>{`<DataTableWithQueryProvider
@@ -334,9 +366,8 @@ function ProviderSection() {
       <div className="space-y-3">
         <h3 className="text-sm font-medium text-foreground">QueryFunctionMap</h3>
         <p className="text-xs text-muted-foreground leading-relaxed">
-          A plain object mapping each query ID to an async function. The
-          function receives the confirmed param values and must resolve to{" "}
-          <Code>T[]</Code>.
+          A plain object mapping each query ID to an async function. The function receives the confirmed param values
+          and must resolve to <Code>T[]</Code>.
         </p>
         <CodeBlock>{`const QUERY_FUNCTIONS: QueryFunctionMap<Invoice> = {
   "all-invoices": () => fetchInvoices(),
@@ -353,9 +384,8 @@ function TableStructureSection() {
     <div className="space-y-6">
       <SectionHeader>Table Structure</SectionHeader>
       <p className="text-sm text-muted-foreground leading-relaxed">
-        The table is composed of semantic compound components that mirror the
-        HTML table structure. Each component reads its state from the nearest
-        provider — no explicit prop-threading needed.
+        The table is composed of semantic compound components that mirror the HTML table structure. Each component reads
+        its state from the nearest provider — no explicit prop-threading needed.
       </p>
 
       <CodeBlock lang="tsx">{`<DataTableWrapper>               ← hides content while QueryParamPanel is open
@@ -389,9 +419,21 @@ function TableStructureSection() {
       <div className="space-y-2">
         <p className="text-xs font-medium text-foreground">DataTable props</p>
         <PropTable>
-          <PropRow name="scrollable" type="boolean" description="Enables a scroll container. Required for sticky headers or fixed height." />
-          <PropRow name="horizontal" type="boolean" description="Enables horizontal overflow scroll (useful for wide tables)." />
-          <PropRow name="vertical" type="boolean" description="Enables vertical overflow scroll. Combine with height." />
+          <PropRow
+            name="scrollable"
+            type="boolean"
+            description="Enables a scroll container. Required for sticky headers or fixed height."
+          />
+          <PropRow
+            name="horizontal"
+            type="boolean"
+            description="Enables horizontal overflow scroll (useful for wide tables)."
+          />
+          <PropRow
+            name="vertical"
+            type="boolean"
+            description="Enables vertical overflow scroll. Combine with height."
+          />
           <PropRow name="height" type="number" description="Max-height of the scroll container in px." />
         </PropTable>
       </div>
@@ -400,8 +442,17 @@ function TableStructureSection() {
       <div className="space-y-2">
         <p className="text-xs font-medium text-foreground">DataTableHead props</p>
         <PropTable>
-          <PropRow name="column" type="string" required description="Column key (must match a key in your ColumnDef array). Controls visibility toggling and sort." />
-          <PropRow name="children" type="React.ReactNode" description="Override the column label from ColumnDef. If omitted, the label from ColumnDef is used." />
+          <PropRow
+            name="column"
+            type="string"
+            required
+            description="Column key (must match a key in your ColumnDef array). Controls visibility toggling and sort."
+          />
+          <PropRow
+            name="children"
+            type="React.ReactNode"
+            description="Override the column label from ColumnDef. If omitted, the label from ColumnDef is used."
+          />
         </PropTable>
       </div>
 
@@ -409,18 +460,25 @@ function TableStructureSection() {
       <div className="space-y-2">
         <p className="text-xs font-medium text-foreground">DataTableCell props</p>
         <PropTable>
-          <PropRow name="column" type="string" required description="Column key. The cell self-hides when the column is inactive — no conditional rendering needed." />
-          <PropRow name="children" type="React.ReactNode" description="Cell content. Use DataTableHighlight inside for search match highlighting." />
+          <PropRow
+            name="column"
+            type="string"
+            required
+            description="Column key. The cell self-hides when the column is inactive — no conditional rendering needed."
+          />
+          <PropRow
+            name="children"
+            type="React.ReactNode"
+            description="Cell content. Use DataTableHighlight inside for search match highlighting."
+          />
         </PropTable>
       </div>
 
       <Warn>
-        <strong>Do not wrap DataTableCell or DataTableHead</strong> in custom
-        components, <Code>React.memo</Code>, or fragments when passing them as
-        direct children of <Code>DataTableRow</Code> /{" "}
-        <Code>DataTableHeaderRow</Code>. Those components inspect the{" "}
-        <Code>column</Code> prop of their immediate children to handle ordering.
-        Wrapping hides the prop and causes cells to be silently dropped.
+        <strong>Do not wrap DataTableCell or DataTableHead</strong> in custom components, <Code>React.memo</Code>, or
+        fragments when passing them as direct children of <Code>DataTableRow</Code> / <Code>DataTableHeaderRow</Code>.
+        Those components inspect the <Code>column</Code> prop of their immediate children to handle ordering. Wrapping
+        hides the prop and causes cells to be silently dropped.
       </Warn>
     </div>
   );
@@ -431,9 +489,8 @@ function ToolbarSection() {
     <div className="space-y-6">
       <SectionHeader>Toolbar Components</SectionHeader>
       <p className="text-sm text-muted-foreground leading-relaxed">
-        <Code>DataTableBar</Code> is the layout wrapper for the toolbar row. It
-        splits into a content slot (left) and an action slot (right). When the
-        query param panel is open, the bar hides automatically.
+        <Code>DataTableBar</Code> is the layout wrapper for the toolbar row. It splits into a content slot (left) and an
+        action slot (right). When the query param panel is open, the bar hides automatically.
       </p>
 
       <CodeBlock lang="tsx">{`<DataTableBar>
@@ -489,12 +546,8 @@ function ToolbarSection() {
           },
         ].map(({ name, description }) => (
           <div key={name} className="flex flex-col gap-1">
-            <code className="text-xs font-mono font-medium text-foreground">
-              {name}
-            </code>
-            <p className="text-xs text-muted-foreground leading-relaxed">
-              {description}
-            </p>
+            <code className="text-xs font-mono font-medium text-foreground">{name}</code>
+            <p className="text-xs text-muted-foreground leading-relaxed">{description}</p>
           </div>
         ))}
       </div>
@@ -507,13 +560,10 @@ function SelectionSection() {
     <div className="space-y-4">
       <SectionHeader>Row Selection</SectionHeader>
       <p className="text-sm text-muted-foreground leading-relaxed">
-        Row selection is opt-in. Pass <Code>selectable</Code> and{" "}
-        <Code>getRowId</Code> to the provider to enable it. Without{" "}
-        <Code>selectable</Code>, the checkbox components render nothing and{" "}
-        <Code>DataTableHeadAction</Code> offers no Select all / Clear all — a{" "}
-        <Code>getRowId</Code> given only for the sheet navigator doesn&apos;t make rows
-        selectable. A head action with nothing to offer renders an empty header
-        cell, so its column still lines up.
+        Row selection is opt-in. Pass <Code>selectable</Code> and <Code>getRowId</Code> to the provider to enable it.
+        Without <Code>selectable</Code>, the checkbox components render nothing and <Code>DataTableHeadAction</Code>{" "}
+        offers no Select all / Clear all — a <Code>getRowId</Code> given only for the sheet navigator doesn&apos;t make
+        rows selectable. A head action with nothing to offer renders an empty header cell, so its column still lines up.
       </p>
 
       <CodeBlock>{`// 1. Enable selection — selectable + getRowId on the provider
@@ -554,16 +604,38 @@ function SelectionSection() {
 </DataTableProvider>`}</CodeBlock>
 
       <div className="space-y-2">
-        <p className="text-xs font-medium text-foreground">
-          useDataTableSelection() — returned values
-        </p>
+        <p className="text-xs font-medium text-foreground">useDataTableSelection() — returned values</p>
         <PropTable>
-          <PropRow name="selectedRows" type="Set<string>" description="IDs of all currently selected rows. Use .size to count, spread to get an array." />
-          <PropRow name="selectedData" type="T[]" description="The selected rows themselves, from every page of the loaded data — what a bar action acts on (a row picked on another page is included)." />
-          <PropRow name="selectionEnabled" type="boolean" description="True when the provider has selectable and getRowId." />
-          <PropRow name="isAllSelected" type="boolean" description="True when every row on the current page is selected." />
-          <PropRow name="isIndeterminate" type="boolean" description="True when some but not all current-page rows are selected. Used to show the indeterminate checkbox state." />
-          <PropRow name="isRowSelected" type="(id: string) => boolean" description="Check if a specific row ID is selected." />
+          <PropRow
+            name="selectedRows"
+            type="Set<string>"
+            description="IDs of all currently selected rows. Use .size to count, spread to get an array."
+          />
+          <PropRow
+            name="selectedData"
+            type="T[]"
+            description="The selected rows themselves, from every page of the loaded data — what a bar action acts on (a row picked on another page is included)."
+          />
+          <PropRow
+            name="selectionEnabled"
+            type="boolean"
+            description="True when the provider has selectable and getRowId."
+          />
+          <PropRow
+            name="isAllSelected"
+            type="boolean"
+            description="True when every row on the current page is selected."
+          />
+          <PropRow
+            name="isIndeterminate"
+            type="boolean"
+            description="True when some but not all current-page rows are selected. Used to show the indeterminate checkbox state."
+          />
+          <PropRow
+            name="isRowSelected"
+            type="(id: string) => boolean"
+            description="Check if a specific row ID is selected."
+          />
           <PropRow name="toggleRow" type="(id: string) => void" description="Add or remove a row from the selection." />
           <PropRow name="selectAll" type="() => void" description="Select all rows on the current page." />
           <PropRow name="clearSelection" type="() => void" description="Clear the entire selection." />
@@ -571,12 +643,10 @@ function SelectionSection() {
       </div>
 
       <Note>
-        <strong>Select-all scope is the current page only.</strong> Selecting
-        all pages simultaneously requires collecting IDs outside the provider
-        and calling a separate action — this is intentional to avoid loading all
-        data client-side. If you need cross-page select-all, fetch all IDs from
-        the server and populate <Code>selectedRows</Code> via a custom context
-        wrapper.
+        <strong>Select-all scope is the current page only.</strong> Selecting all pages simultaneously requires
+        collecting IDs outside the provider and calling a separate action — this is intentional to avoid loading all
+        data client-side. If you need cross-page select-all, fetch all IDs from the server and populate{" "}
+        <Code>selectedRows</Code> via a custom context wrapper.
       </Note>
     </div>
   );
@@ -587,22 +657,19 @@ function ActionsSection() {
     <div className="space-y-6">
       <SectionHeader>Row & Head Actions</SectionHeader>
       <p className="text-sm text-muted-foreground leading-relaxed">
-        Two action column components slot into the table header and body. Each
-        renders a three-dot button that opens a dropdown of items.{" "}
-        <Code>DataTableHeadAction</Code> sits in the header and is
-        selection-aware; <Code>DataTableRowAction</Code> sits in each body row
-        and operates on that single row.
+        Two action column components slot into the table header and body. Each renders a three-dot button that opens a
+        dropdown of items. <Code>DataTableHeadAction</Code> sits in the header and is selection-aware;{" "}
+        <Code>DataTableRowAction</Code> sits in each body row and operates on that single row.
       </p>
 
       {/* DataTableHeadAction */}
       <div className="space-y-3">
         <h3 className="text-sm font-medium text-foreground">DataTableHeadAction</h3>
         <p className="text-xs text-muted-foreground leading-relaxed">
-          Renders a <Code>&lt;th&gt;</Code> with a dropdown trigger. Internally
-          calls <Code>useDataTableSelection()</Code> — no props needed to wire up
-          selection. When rows are selected, a <em>&quot;X rows selected&quot;</em> label
-          appears at the top of the dropdown. The column is automatically placed
-          last by <Code>orderChildrenByColumn</Code>.
+          Renders a <Code>&lt;th&gt;</Code> with a dropdown trigger. Internally calls{" "}
+          <Code>useDataTableSelection()</Code> — no props needed to wire up selection. When rows are selected, a{" "}
+          <em>&quot;X rows selected&quot;</em> label appears at the top of the dropdown. The column is automatically
+          placed last by <Code>orderChildrenByColumn</Code>.
         </p>
         <PropTable>
           <PropRow
@@ -628,10 +695,24 @@ function ActionsSection() {
       <div className="space-y-3">
         <h3 className="text-sm font-medium text-foreground">DataTableHeadActionItem</h3>
         <PropTable>
-          <PropRow name="id" type="string" required description="Passed as the first argument to onAction when this item is selected." />
+          <PropRow
+            name="id"
+            type="string"
+            required
+            description="Passed as the first argument to onAction when this item is selected."
+          />
           <PropRow name="icon" type="React.ReactNode" description="Optional icon rendered before the label." />
-          <PropRow name="variant" type="'default' | 'destructive'" defaultVal="'default'" description="'destructive' renders the item in red." />
-          <PropRow name="disabled" type="boolean" description="Explicitly disable the item. Takes precedence over the auto-disable behaviour." />
+          <PropRow
+            name="variant"
+            type="'default' | 'destructive'"
+            defaultVal="'default'"
+            description="'destructive' renders the item in red."
+          />
+          <PropRow
+            name="disabled"
+            type="boolean"
+            description="Explicitly disable the item. Takes precedence over the auto-disable behaviour."
+          />
           <PropRow
             name="selectionIndependent"
             type="boolean"
@@ -645,15 +726,41 @@ function ActionsSection() {
       <div className="space-y-3">
         <h3 className="text-sm font-medium text-foreground">Head action presets</h3>
         <p className="text-xs text-muted-foreground leading-relaxed">
-          All presets accept the same props as <Code>DataTableHeadActionItem</Code> and forward them via spread, so you can override any default.
+          All presets accept the same props as <Code>DataTableHeadActionItem</Code> and forward them via spread, so you
+          can override any default.
         </p>
         <div className="rounded-lg border divide-y">
           {[
-            { name: "DataTableBulkExportHeadAction", id: "bulk-export", label: "Export selected rows", note: "Disabled when no rows selected." },
-            { name: "DataTableBulkDeleteHeadAction", id: "bulk-delete", label: "Delete selected rows", note: "Destructive. Disabled when no rows selected." },
-            { name: "DataTableExportHeadAction", id: "export", label: "Export", note: "Selection-independent — always enabled." },
-            { name: "DataTableRefreshHeadAction", id: "refresh", label: "Refresh", note: "Selection-independent — always enabled." },
-            { name: "DataTableManageColumnsHeadAction", id: "manage-columns", label: "Manage columns", note: "Selection-independent — always enabled." },
+            {
+              name: "DataTableBulkExportHeadAction",
+              id: "bulk-export",
+              label: "Export selected rows",
+              note: "Disabled when no rows selected.",
+            },
+            {
+              name: "DataTableBulkDeleteHeadAction",
+              id: "bulk-delete",
+              label: "Delete selected rows",
+              note: "Destructive. Disabled when no rows selected.",
+            },
+            {
+              name: "DataTableExportHeadAction",
+              id: "export",
+              label: "Export",
+              note: "Selection-independent — always enabled.",
+            },
+            {
+              name: "DataTableRefreshHeadAction",
+              id: "refresh",
+              label: "Refresh",
+              note: "Selection-independent — always enabled.",
+            },
+            {
+              name: "DataTableManageColumnsHeadAction",
+              id: "manage-columns",
+              label: "Manage columns",
+              note: "Selection-independent — always enabled.",
+            },
           ].map(({ name, id, label, note }) => (
             <div key={name} className="px-4 py-3 space-y-0.5">
               <code className="font-mono text-xs font-medium text-foreground">{name}</code>
@@ -669,10 +776,9 @@ function ActionsSection() {
       <div className="space-y-3">
         <h3 className="text-sm font-medium text-foreground">DataTableRowAction</h3>
         <p className="text-xs text-muted-foreground leading-relaxed">
-          Renders a <Code>&lt;td&gt;</Code> with a dropdown trigger. Operates on
-          a single row — the caller closes over the row in <Code>onAction</Code>.
-          Place it as the last child of <Code>DataTableRow</Code>; it carries the
-          same <Code>isLastColumn</Code> marker as <Code>DataTableHeadAction</Code>.
+          Renders a <Code>&lt;td&gt;</Code> with a dropdown trigger. Operates on a single row — the caller closes over
+          the row in <Code>onAction</Code>. Place it as the last child of <Code>DataTableRow</Code>; it carries the same{" "}
+          <Code>isLastColumn</Code> marker as <Code>DataTableHeadAction</Code>.
         </p>
         <PropTable>
           <PropRow
@@ -748,16 +854,30 @@ function HighlightSection() {
     <div className="space-y-4">
       <SectionHeader>Search Highlighting</SectionHeader>
       <p className="text-sm text-muted-foreground leading-relaxed">
-        <Code>DataTableHighlight</Code> wraps a text string and highlights the
-        portion that matches the current search term. In fuzzy mode it uses the
-        exact match ranges from Fuse.js; in exact mode it falls back to
-        substring matching.
+        <Code>DataTableHighlight</Code> wraps a text string and highlights the portion that matches the current search
+        term. In fuzzy mode it uses the exact match ranges from Fuse.js; in exact mode it falls back to substring
+        matching.
       </p>
 
       <PropTable>
-        <PropRow name="text" type="string" required description="The full string to display (e.g. row.clientName formatted as a string)." />
-        <PropRow name="item" type="unknown" required description="The row object. Passed to getRanges to look up pre-computed match indices." />
-        <PropRow name="itemKey" type="PropertyKey" required description="The field key on the row (e.g. 'clientName'). Must match the column key." />
+        <PropRow
+          name="text"
+          type="string"
+          required
+          description="The full string to display (e.g. row.clientName formatted as a string)."
+        />
+        <PropRow
+          name="item"
+          type="unknown"
+          required
+          description="The row object. Passed to getRanges to look up pre-computed match indices."
+        />
+        <PropRow
+          name="itemKey"
+          type="PropertyKey"
+          required
+          description="The field key on the row (e.g. 'clientName'). Must match the column key."
+        />
       </PropTable>
 
       <CodeBlock>{`<DataTableCell column="clientName">
@@ -778,9 +898,8 @@ function HighlightSection() {
 </DataTableCell>`}</CodeBlock>
 
       <Note>
-        Match highlighting only works when the search term is non-empty. When
-        there is no active search, <Code>DataTableHighlight</Code> renders the
-        text as-is with no wrapper elements.
+        Match highlighting only works when the search term is non-empty. When there is no active search,{" "}
+        <Code>DataTableHighlight</Code> renders the text as-is with no wrapper elements.
       </Note>
     </div>
   );
@@ -791,9 +910,8 @@ function StateDisplaySection() {
     <div className="space-y-4">
       <SectionHeader>State Display Components</SectionHeader>
       <p className="text-sm text-muted-foreground leading-relaxed">
-        Place these sibling to <Code>DataTable</Code> inside{" "}
-        <Code>DataTableWrapper</Code>. Each component reads from context and
-        self-shows or self-hides — no conditional rendering required.
+        Place these sibling to <Code>DataTable</Code> inside <Code>DataTableWrapper</Code>. Each component reads from
+        context and self-shows or self-hides — no conditional rendering required.
       </p>
 
       <div className="space-y-4">
@@ -801,25 +919,23 @@ function StateDisplaySection() {
           <div className="px-4 py-3 space-y-1">
             <code className="font-mono text-xs font-medium text-foreground">DataTableLoadingBody</code>
             <p className="text-xs text-muted-foreground">
-              Shows a centered spinner + &quot;Loading …&quot; message. Visible when{" "}
-              <Code>isLoading === true</Code>. No props.
+              Shows a centered spinner + &quot;Loading …&quot; message. Visible when <Code>isLoading === true</Code>. No
+              props.
             </p>
           </div>
           <div className="px-4 py-3 space-y-1">
             <code className="font-mono text-xs font-medium text-foreground">DataTableEmptyBody</code>
             <p className="text-xs text-muted-foreground">
-              Shown when loading is done and <Code>pagedData</Code> is empty.
-              Accepts optional <Code>icon</Code>, <Code>title</Code>, and{" "}
-              <Code>description</Code> props to customise the message.
+              Shown when loading is done and <Code>pagedData</Code> is empty. Accepts optional <Code>icon</Code>,{" "}
+              <Code>title</Code>, and <Code>description</Code> props to customise the message.
             </p>
           </div>
           <div className="px-4 py-3 space-y-1">
             <code className="font-mono text-xs font-medium text-foreground">DataTableErrorBody</code>
             <p className="text-xs text-muted-foreground">
-              Shown when the query provider reports an error. Displays the error
-              message and a Retry button. Accepts optional <Code>title</Code>{" "}
-              and <Code>description</Code> props to override defaults. Only
-              meaningful when using the query layer.
+              Shown when the query provider reports an error. Displays the error message and a Retry button. Accepts
+              optional <Code>title</Code> and <Code>description</Code> props to override defaults. Only meaningful when
+              using the query layer.
             </p>
           </div>
         </div>
@@ -846,28 +962,58 @@ function QuerySystemSection() {
     <div className="space-y-6">
       <SectionHeader>Query System</SectionHeader>
       <p className="text-sm text-muted-foreground leading-relaxed">
-        The query layer extends the table with a switchable query interface.
-        Users pick a query from <Code>QueryBar</Code>, fill in parameters in{" "}
-        <Code>QueryParamPanel</Code>, and run it. Results flow into the table
-        automatically. Queries can be grouped and have optional batch navigation.
+        The query layer extends the table with a switchable query interface. Users pick a query from{" "}
+        <Code>QueryBar</Code>, fill in parameters in <Code>QueryParamPanel</Code>, and run it. Results flow into the
+        table automatically. Queries can be grouped and have optional batch navigation.
       </p>
 
       {/* QueryDef shape */}
       <div className="space-y-3">
         <h3 className="text-sm font-medium text-foreground">QueryDef</h3>
         <p className="text-xs text-muted-foreground leading-relaxed">
-          Each object in the <Code>queries</Code> array defines one available
-          query.
+          Each object in the <Code>queries</Code> array defines one available query.
         </p>
         <PropTable>
-          <PropRow name="id" type="string" required description="Unique identifier. Used as the key in queryFunctions and fieldOptions maps." />
-          <PropRow name="title" type="string" required description="Short display name shown in QueryBar and the param panel header." />
-          <PropRow name="description" type="string" required description="One-line description shown below the title in QueryBar." />
-          <PropRow name="group" type="'query' | 'user-query' | 'filter' | 'trigger'" required description="Groups queries into sections in the QueryBar dropdown. 'filter' queries require param confirmation before running. 'trigger' queries are never listed — they run only via runQuery() or the URL." />
-          <PropRow name="params" type="ParamItem[]" description="Form fields rendered in QueryParamPanel. If omitted, the panel is skipped and the query runs immediately." />
+          <PropRow
+            name="id"
+            type="string"
+            required
+            description="Unique identifier. Used as the key in queryFunctions and fieldOptions maps."
+          />
+          <PropRow
+            name="title"
+            type="string"
+            required
+            description="Short display name shown in QueryBar and the param panel header."
+          />
+          <PropRow
+            name="description"
+            type="string"
+            required
+            description="One-line description shown below the title in QueryBar."
+          />
+          <PropRow
+            name="group"
+            type="'query' | 'user-query' | 'filter' | 'trigger'"
+            required
+            description="Groups queries into sections in the QueryBar dropdown. 'filter' queries require param confirmation before running. 'trigger' queries are never listed — they run only via runQuery() or the URL."
+          />
+          <PropRow
+            name="params"
+            type="ParamItem[]"
+            description="Form fields rendered in QueryParamPanel. If omitted, the panel is skipped and the query runs immediately."
+          />
           <PropRow name="info" type="string" description="Informational text shown in the panel footer." />
-          <PropRow name="columns" type="ColumnsConfig" description="Grid column layout for the param form. E.g. { sm: 1, md: 2, lg: 3 }." />
-          <PropRow name="queryOptions" type="QueryOptions" description="React Query options — staleTime, retry, gcTime, refetchOnWindowFocus." />
+          <PropRow
+            name="columns"
+            type="ColumnsConfig"
+            description="Grid column layout for the param form. E.g. { sm: 1, md: 2, lg: 3 }."
+          />
+          <PropRow
+            name="queryOptions"
+            type="QueryOptions"
+            description="React Query options — staleTime, retry, gcTime, refetchOnWindowFocus."
+          />
         </PropTable>
       </div>
 
@@ -875,31 +1021,84 @@ function QuerySystemSection() {
       <div className="space-y-3">
         <h3 className="text-sm font-medium text-foreground">FieldDef (params items)</h3>
         <p className="text-xs text-muted-foreground leading-relaxed">
-          Each item in <Code>params</Code> is either a <Code>FieldDef</Code>{" "}
-          (an input) or a <Code>SectionBreak</Code> (a visual divider with an
-          optional floating label).
+          Each item in <Code>params</Code> is either a <Code>FieldDef</Code> (an input) or a <Code>SectionBreak</Code>{" "}
+          (a visual divider with an optional floating label).
         </p>
         <PropTable>
-          <PropRow name="name" type="string" required description="Field name — key under which the value appears in QueryParamValues." />
+          <PropRow
+            name="name"
+            type="string"
+            required
+            description="Field name — key under which the value appears in QueryParamValues."
+          />
           <PropRow name="label" type="string" required description="Human-readable label rendered above the input." />
-          <PropRow name="type" type="'text' | 'number' | 'select' | 'multiselect' | 'date' | 'daterange' | 'checkbox' | 'radio' | 'sort'" required description="Controls which input component is rendered." />
-          <PropRow name="options" type="SelectOption[]" description="Static options for select / multiselect / radio fields." />
-          <PropRow name="required" type="boolean" description="Marks the field required in the Zod schema — validation fails on submit if empty." />
-          <PropRow name="mandatory" type="boolean" description="Shows a red 'Mandatory' badge (visual only — combine with required for actual validation)." />
+          <PropRow
+            name="type"
+            type="'text' | 'number' | 'select' | 'multiselect' | 'date' | 'daterange' | 'checkbox' | 'radio' | 'sort'"
+            required
+            description="Controls which input component is rendered."
+          />
+          <PropRow
+            name="options"
+            type="SelectOption[]"
+            description="Static options for select / multiselect / radio fields."
+          />
+          <PropRow
+            name="required"
+            type="boolean"
+            description="Marks the field required in the Zod schema — validation fails on submit if empty."
+          />
+          <PropRow
+            name="mandatory"
+            type="boolean"
+            description="Shows a red 'Mandatory' badge (visual only — combine with required for actual validation)."
+          />
           <PropRow name="optional" type="boolean" description="Shows a grey 'Optional' badge." />
-          <PropRow name="span" type="1 | 2 | 'full'" description="Grid column span for the field within the form layout." />
+          <PropRow
+            name="span"
+            type="1 | 2 | 'full'"
+            description="Grid column span for the field within the form layout."
+          />
           <PropRow name="placeholder" type="string" description="Placeholder text for text/number inputs." />
-          <PropRow name="checkboxLabel" type="string" description="checkbox: the text beside the box. With it, label sits above like other fields and the box lines up with the inputs in its row." />
+          <PropRow
+            name="checkboxLabel"
+            type="string"
+            description="checkbox: the text beside the box. With it, label sits above like other fields and the box lines up with the inputs in its row."
+          />
           <PropRow name="description" type="string" description="Helper text rendered below the input." />
-          <PropRow name="info" type="string" description="Subtitle shown above the input (used for contextual hints)." />
+          <PropRow
+            name="info"
+            type="string"
+            description="Subtitle shown above the input (used for contextual hints)."
+          />
           <PropRow name="min / max" type="number" description="Min/max constraints for number inputs." />
           <PropRow name="minLength / maxLength" type="number" description="Length constraints for text inputs." />
-          <PropRow name="pattern / patternMessage" type="string" description="text: regex source the whole value must match, and the message when it doesn't (default '<label> is not in the expected format'). An empty optional field skips it." />
+          <PropRow
+            name="pattern / patternMessage"
+            type="string"
+            description="text: regex source the whole value must match, and the message when it doesn't (default '<label> is not in the expected format'). An empty optional field skips it."
+          />
           <PropRow name="maxItems" type="number" description="multiselect / sort: most items that may be selected." />
-          <PropRow name="minDate / maxDate" type="DateExpr" description="date / daterange: earliest / latest allowed day, inclusive. 'today', a signed offset ('-90d', '+1d', '-2w', '-6m', '-1y') or 'YYYY-MM-DD' — resolved when the form opens, so it never goes stale. Out-of-range days are disabled in the picker and rejected with a message." />
-          <PropRow name="maxRangeDays" type="number" description="daterange: longest allowed range, counting both ends. Once a start is picked, days beyond it are disabled; a longer range is rejected with a message. A required daterange also needs both ends." />
-          <PropRow name="editable" type="boolean" description="date / daterange: adds a pencil that switches the field to a dd/mm/yyyy text box (a range in one field), read on blur/Enter; unreadable text reverts, empty clears. Clicking the field still opens the calendar." />
-          <PropRow name="defaultValue" type="FieldDefaultValue" description="Starting value, and what Reset restores — a value of the field's own type; date takes a DateExpr, daterange { from: DateExpr; to?: DateExpr }. A saved draft for the query wins over it." />
+          <PropRow
+            name="minDate / maxDate"
+            type="DateExpr"
+            description="date / daterange: earliest / latest allowed day, inclusive. 'today', a signed offset ('-90d', '+1d', '-2w', '-6m', '-1y') or 'YYYY-MM-DD' — resolved when the form opens, so it never goes stale. Out-of-range days are disabled in the picker and rejected with a message."
+          />
+          <PropRow
+            name="maxRangeDays"
+            type="number"
+            description="daterange: longest allowed range, counting both ends. Once a start is picked, days beyond it are disabled; a longer range is rejected with a message. A required daterange also needs both ends."
+          />
+          <PropRow
+            name="editable"
+            type="boolean"
+            description="date / daterange: adds a pencil that switches the field to a dd/mm/yyyy text box (a range in one field), read on blur/Enter; unreadable text reverts, empty clears. Clicking the field still opens the calendar."
+          />
+          <PropRow
+            name="defaultValue"
+            type="FieldDefaultValue"
+            description="Starting value, and what Reset restores — a value of the field's own type; date takes a DateExpr, daterange { from: DateExpr; to?: DateExpr }. A saved draft for the query wins over it."
+          />
         </PropTable>
       </div>
 
@@ -907,15 +1106,12 @@ function QuerySystemSection() {
       <div className="space-y-3">
         <h3 className="text-sm font-medium text-foreground">Sort fields</h3>
         <p className="text-xs text-muted-foreground leading-relaxed">
-          A <Code>type: &apos;sort&apos;</Code> param renders <Code>SortField</Code>:
-          the columns to sort by as chips in priority order, each with an
-          ascending / descending toggle (new columns start ascending). Its{" "}
-          <Code>options</Code> are the sortable columns. The value is a list of
-          sort tokens — <Code>&apos;amount&apos;</Code> for ascending,{" "}
-          <Code>&apos;issuedAt:desc&apos;</Code> for descending — so a default,
-          a saved query or a trigger URL (<Code>q.orderBy=issuedAt:desc,amount</Code>)
-          all carry it as-is. Send it with <Code>toOrderBy</Code>, which gives the
-          API contract&apos;s <Code>orderBy</Code> param.
+          A <Code>type: &apos;sort&apos;</Code> param renders <Code>SortField</Code>: the columns to sort by as chips in
+          priority order, each with an ascending / descending toggle (new columns start ascending). Its{" "}
+          <Code>options</Code> are the sortable columns. The value is a list of sort tokens —{" "}
+          <Code>&apos;amount&apos;</Code> for ascending, <Code>&apos;issuedAt:desc&apos;</Code> for descending — so a
+          default, a saved query or a trigger URL (<Code>q.orderBy=issuedAt:desc,amount</Code>) all carry it as-is. Send
+          it with <Code>toOrderBy</Code>, which gives the API contract&apos;s <Code>orderBy</Code> param.
         </p>
         <CodeBlock>{`// In the QueryDef's params
 {
@@ -943,9 +1139,8 @@ createPageQueryFn((params, page) =>
       <div className="space-y-2">
         <h3 className="text-sm font-medium text-foreground">SectionBreak</h3>
         <p className="text-xs text-muted-foreground leading-relaxed">
-          Insert a visual separator between groups of fields. Set{" "}
-          <Code>showTitle: true</Code> to render the title as a floating pill
-          label.
+          Insert a visual separator between groups of fields. Set <Code>showTitle: true</Code> to render the title as a
+          floating pill label.
         </p>
         <CodeBlock>{`{ _type: "section", title: "Date Range", showTitle: true }`}</CodeBlock>
       </div>
@@ -989,10 +1184,9 @@ createPageQueryFn((params, page) =>
       <div className="space-y-3">
         <h3 className="text-sm font-medium text-foreground">Dynamic field options (FieldOptionsMap)</h3>
         <p className="text-xs text-muted-foreground leading-relaxed">
-          Override static <Code>options</Code> in a FieldDef at runtime.
-          Provide a <Code>FieldOptionsMap</Code> to the provider. Each entry can
-          be a static array (e.g. server-fetched) or a resolver function that
-          receives the current form values and returns options dynamically.
+          Override static <Code>options</Code> in a FieldDef at runtime. Provide a <Code>FieldOptionsMap</Code> to the
+          provider. Each entry can be a static array (e.g. server-fetched) or a resolver function that receives the
+          current form values and returns options dynamically.
         </p>
         <CodeBlock>{`const FIELD_OPTIONS: FieldOptionsMap = {
   // "by-status" query, "statuses" field — static override (e.g. loaded from API)
@@ -1025,28 +1219,24 @@ createPageQueryFn((params, page) =>
           <div className="px-4 py-3 space-y-1">
             <code className="font-mono text-xs font-medium text-foreground">QueryBar</code>
             <p className="text-xs text-muted-foreground">
-              Dropdown button showing the active query title and description.
-              Lists all queries grouped by their <Code>group</Code>. A running
-              trigger shows as the last filter, and a running query hidden in
-              Manage Queries as the last item of its section. Shows a loading
-              spinner while fetching. No props.
+              Dropdown button showing the active query title and description. Lists all queries grouped by their{" "}
+              <Code>group</Code>. A running trigger shows as the last filter, and a running query hidden in Manage
+              Queries as the last item of its section. Shows a loading spinner while fetching. No props.
             </p>
           </div>
           <div className="px-4 py-3 space-y-1">
             <code className="font-mono text-xs font-medium text-foreground">QueryParamPanel</code>
             <p className="text-xs text-muted-foreground">
-              Rendered automatically when the active query has{" "}
-              <Code>params</Code> and no confirmed values yet. Shows a
-              react-hook-form grid form with a &quot;Run Query&quot; button. Disappears
-              after submission; reappears when the user resets. No props.
+              Rendered automatically when the active query has <Code>params</Code> and no confirmed values yet. Shows a
+              react-hook-form grid form with a &quot;Run Query&quot; button. Disappears after submission; reappears when
+              the user resets. No props.
             </p>
           </div>
           <div className="px-4 py-3 space-y-1">
             <code className="font-mono text-xs font-medium text-foreground">BatchNavigator</code>
             <p className="text-xs text-muted-foreground">
-              Shows &quot;Batch X of Y&quot; navigation when the query has multiple
-              batches. Hides itself when <Code>confirmedParams</Code> is null
-              (panel still open). No props.
+              Shows &quot;Batch X of Y&quot; navigation when the query has multiple batches. Hides itself when{" "}
+              <Code>confirmedParams</Code> is null (panel still open). No props.
             </p>
           </div>
         </div>
@@ -1060,23 +1250,19 @@ function TriggeringSection() {
     <div className="space-y-6">
       <SectionHeader>Triggering Queries</SectionHeader>
       <p className="text-sm text-muted-foreground leading-relaxed">
-        Any <Code>query</Code>, <Code>filter</Code> or <Code>trigger</Code> can
-        be run without the user picking it — from a component inside the
-        provider, or from a link. Queries hidden in Manage Queries run too;
-        saved user queries can&apos;t be triggered. A triggered run is one-off:
-        it isn&apos;t saved as the table&apos;s last run, so a plain visit later
-        restores whatever ran before.
+        Any <Code>query</Code>, <Code>filter</Code> or <Code>trigger</Code> can be run without the user picking it —
+        from a component inside the provider, or from a link. Queries hidden in Manage Queries run too; saved user
+        queries can&apos;t be triggered. A triggered run is one-off: it isn&apos;t saved as the table&apos;s last run,
+        so a plain visit later restores whatever ran before.
       </p>
 
       <div className="space-y-3">
         <h3 className="text-sm font-medium text-foreground">From inside the provider — runQuery</h3>
         <p className="text-xs text-muted-foreground leading-relaxed">
-          A <Code>query</Code> takes no params — its backend applies its own
-          defaults. A <Code>filter</Code> or <Code>trigger</Code> takes its field
-          values; any left out fall back to the field&apos;s{" "}
-          <Code>defaultValue</Code>. Dates take a <Code>Date</Code>, a date
-          expression (<Code>&apos;-7d&apos;</Code>, <Code>&apos;today&apos;</Code>,{" "}
-          <Code>&apos;2026-07-01&apos;</Code>) or an ISO timestamp.
+          A <Code>query</Code> takes no params — its backend applies its own defaults. A <Code>filter</Code> or{" "}
+          <Code>trigger</Code> takes its field values; any left out fall back to the field&apos;s{" "}
+          <Code>defaultValue</Code>. Dates take a <Code>Date</Code>, a date expression (<Code>&apos;-7d&apos;</Code>,{" "}
+          <Code>&apos;today&apos;</Code>, <Code>&apos;2026-07-01&apos;</Code>) or an ISO timestamp.
         </p>
         <CodeBlock>{`// In a row action menu — drill down from the row (a fresh run; default icon: a filter)
 <DataTableRunQueryAction
@@ -1093,13 +1279,10 @@ runQuery('by-status', { statuses: ['Overdue'] });`}</CodeBlock>
       <div className="space-y-3">
         <h3 className="text-sm font-medium text-foreground">From a link — the URL</h3>
         <p className="text-xs text-muted-foreground leading-relaxed">
-          The table reads <Code>?q=&lt;queryId&gt;&amp;q.&lt;field&gt;=&lt;value&gt;</Code>{" "}
-          on load (and on later same-page navigations), runs it, then removes
-          those params from the address bar — Back goes to the page the link
-          was on. Multiselect is comma-separated, a date range is{" "}
-          <Code>from..to</Code>. Build links with <Code>buildQuerySearch</Code>{" "}
-          rather than by hand. Two tables on one page need different{" "}
-          <Code>urlKey</Code>s.
+          The table reads <Code>?q=&lt;queryId&gt;&amp;q.&lt;field&gt;=&lt;value&gt;</Code> on load (and on later
+          same-page navigations), runs it, then removes those params from the address bar — Back goes to the page the
+          link was on. Multiselect is comma-separated, a date range is <Code>from..to</Code>. Build links with{" "}
+          <Code>buildQuerySearch</Code> rather than by hand. Two tables on one page need different <Code>urlKey</Code>s.
         </p>
         <CodeBlock>{`import { buildQuerySearch } from "@/ascendra-ui";
 
@@ -1116,26 +1299,21 @@ buildQuerySearch("by-date", { range: "-7d..today" }, "refunds");
       <div className="space-y-3">
         <h3 className="text-sm font-medium text-foreground">Trigger queries</h3>
         <p className="text-xs text-muted-foreground leading-relaxed">
-          A <Code>group: &apos;trigger&apos;</Code> query is never listed in
-          QueryBar or Manage Queries and never opens the param form — its{" "}
-          <Code>params</Code> only say how to read and check the values. It
-          needs its own entry in <Code>queryFunctions</Code>. Once run, it shows
-          selected as the last item under Filters in QueryBar.
+          A <Code>group: &apos;trigger&apos;</Code> query is never listed in QueryBar or Manage Queries and never opens
+          the param form — its <Code>params</Code> only say how to read and check the values. It needs its own entry in{" "}
+          <Code>queryFunctions</Code>. Once run, it shows selected as the last item under Filters in QueryBar.
         </p>
       </div>
 
       <Note>
-        The caller is responsible for valid params. An unknown query id, an
-        unknown param, a param on a <Code>query</Code>, or a value that
-        can&apos;t be read as its field&apos;s type shows in the table&apos;s
-        error state (no Retry) and nothing runs. A value that fails a rule
-        (required, min, maxItems …) only logs a warning — the run goes ahead
-        and the backend decides.
+        The caller is responsible for valid params. An unknown query id, an unknown param, a param on a{" "}
+        <Code>query</Code>, or a value that can&apos;t be read as its field&apos;s type shows in the table&apos;s error
+        state (no Retry) and nothing runs. A value that fails a rule (required, min, maxItems …) only logs a warning —
+        the run goes ahead and the backend decides.
       </Note>
       <Warn>
-        URL values end up in browser history, server and CDN logs, and
-        analytics. Never put personal or sensitive values (emails, account
-        numbers, card data) in a trigger URL — use runQuery for those.
+        URL values end up in browser history, server and CDN logs, and analytics. Never put personal or sensitive values
+        (emails, account numbers, card data) in a trigger URL — use runQuery for those.
       </Warn>
     </div>
   );
@@ -1146,11 +1324,9 @@ function HooksSection() {
     <div className="space-y-4">
       <SectionHeader>Hooks Reference</SectionHeader>
       <p className="text-sm text-muted-foreground leading-relaxed">
-        All hooks must be called inside a component that is a descendant of the
-        relevant provider. The granular hooks (e.g.{" "}
-        <Code>useDataTableSearch</Code>) only trigger re-renders when their
-        specific slice changes. Use <Code>useDataTableContext()</Code> only when
-        you need multiple slices in one component.
+        All hooks must be called inside a component that is a descendant of the relevant provider. The granular hooks
+        (e.g. <Code>useDataTableSearch</Code>) only trigger re-renders when their specific slice changes. Use{" "}
+        <Code>useDataTableContext()</Code> only when you need multiple slices in one component.
       </p>
 
       <div className="rounded-lg border divide-y">
@@ -1183,22 +1359,26 @@ function HooksSection() {
           {
             name: "useDataTableSelection()",
             returns: "DataTableSelectionContextValue",
-            description: "selectedRows, selectedData, isAllSelected, isIndeterminate, isRowSelected, toggleRow, selectAll, clearSelection, selectionEnabled",
+            description:
+              "selectedRows, selectedData, isAllSelected, isIndeterminate, isRowSelected, toggleRow, selectAll, clearSelection, selectionEnabled",
           },
           {
             name: "useDataTableContext()",
             returns: "DataTableContextValue",
-            description: "All of the above merged. Re-renders on any context change. Prefer granular hooks in components.",
+            description:
+              "All of the above merged. Re-renders on any context change. Prefer granular hooks in components.",
           },
           {
             name: "useDataTable<T>()",
             returns: "DataTableState<T>",
-            description: "Generic typed version of useDataTableContext. columns and sortConfig are typed to T — use this in consumer pages that need typed access.",
+            description:
+              "Generic typed version of useDataTableContext. columns and sortConfig are typed to T — use this in consumer pages that need typed access.",
           },
           {
             name: "useQueryContext()",
             returns: "QueryContextValue",
-            description: "Query provider state: activeQuery, confirmedParams, isLoading, isError, refetch, runQuery, currentBatch, goNextBatch, goPrevBatch …",
+            description:
+              "Query provider state: activeQuery, confirmedParams, isLoading, isError, refetch, runQuery, currentBatch, goNextBatch, goPrevBatch …",
           },
         ].map(({ name, returns, description }) => (
           <div key={name} className="flex flex-col gap-0.5 px-4 py-3">
@@ -1225,12 +1405,10 @@ function GotchasSection() {
             title: "Wrapping cells breaks column ordering",
             body: (
               <>
-                <Code>DataTableRow</Code> and <Code>DataTableHeaderRow</Code>{" "}
-                inspect the <Code>column</Code> prop of their immediate React
-                children to order them correctly. If you wrap a{" "}
-                <Code>DataTableCell</Code> in a fragment, <Code>React.memo</Code>
-                , or a custom component, the prop is invisible and the cell is
-                silently dropped. Pass cells as direct children only.
+                <Code>DataTableRow</Code> and <Code>DataTableHeaderRow</Code> inspect the <Code>column</Code> prop of
+                their immediate React children to order them correctly. If you wrap a <Code>DataTableCell</Code> in a
+                fragment, <Code>React.memo</Code>, or a custom component, the prop is invisible and the cell is silently
+                dropped. Pass cells as direct children only.
               </>
             ),
           },
@@ -1238,11 +1416,9 @@ function GotchasSection() {
             title: "Selection needs selectable and getRowId",
             body: (
               <>
-                <Code>DataTableCheckboxHead</Code> and{" "}
-                <Code>DataTableCheckboxCell</Code> render nothing unless the
-                provider has both <Code>selectable</Code> and{" "}
-                <Code>getRowId</Code> — no error, just empty space (actually
-                zero width). Pass both when you add checkbox components.
+                <Code>DataTableCheckboxHead</Code> and <Code>DataTableCheckboxCell</Code> render nothing unless the
+                provider has both <Code>selectable</Code> and <Code>getRowId</Code> — no error, just empty space
+                (actually zero width). Pass both when you add checkbox components.
               </>
             ),
           },
@@ -1250,12 +1426,10 @@ function GotchasSection() {
             title: "DataTableWrapper hides the table during param entry",
             body: (
               <>
-                Wrap the table and all its state-display siblings inside{" "}
-                <Code>DataTableWrapper</Code>. It hides everything while{" "}
-                <Code>QueryParamPanel</Code> is open. If you place{" "}
-                <Code>DataTableWrapper</Code> too narrowly (e.g. around only the
-                table but not <Code>DataTableFoot</Code>), the footer will
-                remain visible during param entry.
+                Wrap the table and all its state-display siblings inside <Code>DataTableWrapper</Code>. It hides
+                everything while <Code>QueryParamPanel</Code> is open. If you place <Code>DataTableWrapper</Code> too
+                narrowly (e.g. around only the table but not <Code>DataTableFoot</Code>), the footer will remain visible
+                during param entry.
               </>
             ),
           },
@@ -1263,11 +1437,10 @@ function GotchasSection() {
             title: "Filter group queries require explicit confirmation",
             body: (
               <>
-                Queries with <Code>group: &quot;filter&quot;</Code> are not fetched until
-                the user clicks &quot;Run Query&quot; in <Code>QueryParamPanel</Code>.
-                This is intentional — filter queries often send expensive
-                requests. Use <Code>group: &quot;query&quot;</Code> for queries that
-                should run immediately on selection.
+                Queries with <Code>group: &quot;filter&quot;</Code> are not fetched until the user clicks &quot;Run
+                Query&quot; in <Code>QueryParamPanel</Code>. This is intentional — filter queries often send expensive
+                requests. Use <Code>group: &quot;query&quot;</Code> for queries that should run immediately on
+                selection.
               </>
             ),
           },
@@ -1275,11 +1448,9 @@ function GotchasSection() {
             title: "pagedData, not data, drives the table",
             body: (
               <>
-                <Code>DataTableBody</Code> renders <Code>pagedData</Code> — the
-                current page slice after search → filter → sort → paginate.
-                If you build a custom body using <Code>useDataTableData()</Code>
-                , use <Code>pagedData</Code>. Using the raw{" "}
-                <Code>data</Code> prop directly bypasses all processing.
+                <Code>DataTableBody</Code> renders <Code>pagedData</Code> — the current page slice after search → filter
+                → sort → paginate. If you build a custom body using <Code>useDataTableData()</Code>, use{" "}
+                <Code>pagedData</Code>. Using the raw <Code>data</Code> prop directly bypasses all processing.
               </>
             ),
           },
@@ -1287,23 +1458,16 @@ function GotchasSection() {
             title: "DataTableHighlight needs the row object, not just the text",
             body: (
               <>
-                In fuzzy mode, match ranges are keyed by{" "}
-                <Code>(item reference, key)</Code> in a WeakMap. Pass the
-                original row object as <Code>item</Code>. If you transform or
-                copy the row before passing it, the WeakMap lookup will miss and
-                highlighting will silently fall back to substring matching.
+                In fuzzy mode, match ranges are keyed by <Code>(item reference, key)</Code> in a WeakMap. Pass the
+                original row object as <Code>item</Code>. If you transform or copy the row before passing it, the
+                WeakMap lookup will miss and highlighting will silently fall back to substring matching.
               </>
             ),
           },
         ].map(({ title, body }) => (
-          <div
-            key={title}
-            className="rounded-lg border bg-muted/20 px-4 py-3 space-y-1"
-          >
+          <div key={title} className="rounded-lg border bg-muted/20 px-4 py-3 space-y-1">
             <p className="text-xs font-medium text-foreground">{title}</p>
-            <p className="text-xs text-muted-foreground leading-relaxed">
-              {body}
-            </p>
+            <p className="text-xs text-muted-foreground leading-relaxed">{body}</p>
           </div>
         ))}
       </div>
@@ -1331,11 +1495,10 @@ export function DataTableGuide() {
       <HooksSection />
       <GotchasSection />
       <p className="border-t pt-6 text-xs text-muted-foreground">
-        All provider code lives in{" "}
-        <Code>ascendra-ui/providers/data-table/</Code> and{" "}
-        <Code>ascendra-ui/providers/data-table-query/</Code>. Components live
-        in <Code>ascendra-ui/components/data-table/</Code>. The interactive lab
-        on the Table Usage tab is the canonical reference implementation.
+        All provider code lives in <Code>ascendra-ui/providers/data-table/</Code> and{" "}
+        <Code>ascendra-ui/providers/data-table-query/</Code>. Components live in{" "}
+        <Code>ascendra-ui/components/data-table/</Code>. The interactive lab on the Table Usage tab is the canonical
+        reference implementation.
       </p>
     </div>
   );

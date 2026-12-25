@@ -15,14 +15,14 @@
  *
  * Below `lg` neither applies — the small-screen layout is full width with the slide-in menu.
  */
-export type LayoutMode = 'centered' | 'full-width';
-export type SideBarSize = 'expanded' | 'rail';
+export type LayoutMode = "centered" | "full-width";
+export type SideBarSize = "expanded" | "rail";
 
-export const LAYOUT_MODES: LayoutMode[] = ['centered', 'full-width'];
+export const LAYOUT_MODES: LayoutMode[] = ["centered", "full-width"];
 
-const LAYOUT_KEY = 'ascendra:layout-mode';
-const SIZE_KEY = 'ascendra:side-bar-size';
-const CHANGE_EVENT = 'ascendra:layout-mode-change';
+const LAYOUT_KEY = "ascendra:layout-mode";
+const SIZE_KEY = "ascendra:side-bar-size";
+const CHANGE_EVENT = "ascendra:layout-mode-change";
 
 /**
  * Runs before first paint (PageLayout renders it inline), so a saved mode never flashes the default layout first.
@@ -40,23 +40,23 @@ function store(key: string, value: string) {
 }
 
 export function readLayoutMode(): LayoutMode {
-  return document.documentElement.getAttribute('data-layout') === 'full-width' ? 'full-width' : 'centered';
+  return document.documentElement.getAttribute("data-layout") === "full-width" ? "full-width" : "centered";
 }
 
 export function setLayoutMode(mode: LayoutMode): void {
-  if (mode === 'centered') document.documentElement.removeAttribute('data-layout');
-  else document.documentElement.setAttribute('data-layout', mode);
+  if (mode === "centered") document.documentElement.removeAttribute("data-layout");
+  else document.documentElement.setAttribute("data-layout", mode);
   store(LAYOUT_KEY, mode);
   window.dispatchEvent(new Event(CHANGE_EVENT));
 }
 
 export function readSideBarSize(): SideBarSize {
-  return document.documentElement.getAttribute('data-sidebar-size') === 'rail' ? 'rail' : 'expanded';
+  return document.documentElement.getAttribute("data-sidebar-size") === "rail" ? "rail" : "expanded";
 }
 
 export function setSideBarSize(size: SideBarSize): void {
-  if (size === 'expanded') document.documentElement.removeAttribute('data-sidebar-size');
-  else document.documentElement.setAttribute('data-sidebar-size', size);
+  if (size === "expanded") document.documentElement.removeAttribute("data-sidebar-size");
+  else document.documentElement.setAttribute("data-sidebar-size", size);
   store(SIZE_KEY, size);
   window.dispatchEvent(new Event(CHANGE_EVENT));
 }

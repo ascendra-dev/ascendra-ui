@@ -62,15 +62,10 @@ export function CommandPalette({
               {gi > 0 && <CommandSeparator />}
               <CommandGroup heading={group.label}>
                 {group.items.map((item) => (
-                  <CommandItem
-                    key={item.id}
-                    onSelect={() => handleSelect(item)}
-                  >
+                  <CommandItem key={item.id} onSelect={() => handleSelect(item)}>
                     {item.icon && <item.icon className="size-4 text-muted-foreground" />}
                     {item.label}
-                    {item.shortcut && (
-                      <CommandShortcut>{item.shortcut}</CommandShortcut>
-                    )}
+                    {item.shortcut && <CommandShortcut>{item.shortcut}</CommandShortcut>}
                   </CommandItem>
                 ))}
               </CommandGroup>

@@ -257,12 +257,8 @@ function ColorSwatch({ token }: { token: ColorToken }) {
       <div className={`h-12 w-full border-b ${token.twBg}`} />
       <div className="space-y-0.5 p-2.5">
         <p className="text-xs font-medium text-foreground">{token.name}</p>
-        <p className="font-mono text-[0.6875rem] text-muted-foreground">
-          {token.cssVar}
-        </p>
-        <p className="font-mono text-[0.6875rem] text-muted-foreground">
-          {token.twBg}
-        </p>
+        <p className="font-mono text-[0.6875rem] text-muted-foreground">{token.cssVar}</p>
+        <p className="font-mono text-[0.6875rem] text-muted-foreground">{token.twBg}</p>
         <p className="pt-0.5 font-mono text-[0.6rem] text-muted-foreground/60">
           {token.lightApprox === null ? (
             <LiveColorValue cssVar={token.cssVar} />
@@ -281,16 +277,10 @@ function ColorSwatch({ token }: { token: ColorToken }) {
 function RadiusSwatch({ token }: { token: RadiusToken }) {
   return (
     <div className="flex flex-col items-center gap-2">
-      <div
-        className={`h-12 w-16 border-2 border-primary/40 bg-primary/10 ${token.twClass}`}
-      />
+      <div className={`h-12 w-16 border-2 border-primary/40 bg-primary/10 ${token.twClass}`} />
       <div className="text-center">
-        <p className="font-mono text-xs font-medium text-foreground">
-          {token.name}
-        </p>
-        <p className="font-mono text-[0.6rem] text-muted-foreground">
-          {token.value}
-        </p>
+        <p className="font-mono text-xs font-medium text-foreground">{token.name}</p>
+        <p className="font-mono text-[0.6rem] text-muted-foreground">{token.value}</p>
       </div>
     </div>
   );
@@ -303,10 +293,7 @@ export default function DesignTokensPage() {
     <>
       {/* Breadcrumb */}
       <p className="mb-8 text-xs text-muted-foreground">
-        <Link
-          href="/showcase"
-          className="hover:text-foreground transition-colors"
-        >
+        <Link href="/showcase" className="hover:text-foreground transition-colors">
           Overview
         </Link>
         <span className="mx-1.5">/</span>
@@ -317,16 +304,11 @@ export default function DesignTokensPage() {
 
       {/* Heading */}
       <div className="mb-8">
-        <h1 className="mb-1.5 text-2xl font-semibold tracking-tight text-foreground">
-          Design Tokens
-        </h1>
+        <h1 className="mb-1.5 text-2xl font-semibold tracking-tight text-foreground">Design Tokens</h1>
         <p className="text-sm text-muted-foreground">
           OKLCH-based semantic token system defined in{" "}
-          <code className="rounded bg-muted px-1 font-mono text-xs">
-            app/globals.css
-          </code>
-          . All swatches switch automatically with the dark-mode toggle —
-          colours are driven by live CSS variables, not static values.
+          <code className="rounded bg-muted px-1 font-mono text-xs">app/globals.css</code>. All swatches switch
+          automatically with the dark-mode toggle — colours are driven by live CSS variables, not static values.
         </p>
       </div>
 
@@ -336,18 +318,9 @@ export default function DesignTokensPage() {
           <SectionHeader>Semantic Colors</SectionHeader>
           <p className="text-xs text-muted-foreground">
             shadcn/ui base tokens mapped via{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              @theme inline
-            </code>{" "}
-            to Tailwind utilities (
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              bg-primary
-            </code>
-            ,{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              text-muted-foreground
-            </code>
-            , etc.).
+            <code className="rounded bg-muted px-1 font-mono text-xs">@theme inline</code> to Tailwind utilities (
+            <code className="rounded bg-muted px-1 font-mono text-xs">bg-primary</code>,{" "}
+            <code className="rounded bg-muted px-1 font-mono text-xs">text-muted-foreground</code>, etc.).
           </p>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
             {semanticColors.map((token) => (
@@ -361,14 +334,8 @@ export default function DesignTokensPage() {
           <SectionHeader>Brand Colors</SectionHeader>
           <p className="text-xs text-muted-foreground">
             Intent-based semantic aliases. Light and dark values differ — see{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              .dark
-            </code>{" "}
-            overrides in{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              globals.css
-            </code>
-            .
+            <code className="rounded bg-muted px-1 font-mono text-xs">.dark</code> overrides in{" "}
+            <code className="rounded bg-muted px-1 font-mono text-xs">globals.css</code>.
           </p>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
             {brandColors.map((token) => (
@@ -382,10 +349,8 @@ export default function DesignTokensPage() {
           <SectionHeader>Border Radius Scale</SectionHeader>
           <p className="text-xs text-muted-foreground">
             All steps derived from a single base variable{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              --radius: 0.625rem
-            </code>{" "}
-            (10px). Changing the base shifts every step at once.
+            <code className="rounded bg-muted px-1 font-mono text-xs">--radius: 0.625rem</code> (10px). Changing the
+            base shifts every step at once.
           </p>
           <div className="flex flex-wrap gap-6 pt-2">
             {radiusTokens.map((token) => (
@@ -401,49 +366,30 @@ export default function DesignTokensPage() {
           {/* Font families */}
           <p className="text-xs font-medium text-foreground">Font families</p>
           <p className="text-xs text-muted-foreground">
-            Injected by{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              next/font
-            </code>{" "}
-            in the root layout and exposed as CSS variables.
+            Injected by <code className="rounded bg-muted px-1 font-mono text-xs">next/font</code> in the root layout
+            and exposed as CSS variables.
           </p>
           <div className="space-y-3">
             <div className="rounded-lg border p-4">
               <p className="mb-2 font-mono text-[0.6875rem] text-muted-foreground">
                 --font-sans · <span className="italic">body / UI text</span>
               </p>
-              <p className="text-sm text-foreground">
-                The quick brown fox jumps over the lazy dog. 0123456789
-              </p>
+              <p className="text-sm text-foreground">The quick brown fox jumps over the lazy dog. 0123456789</p>
             </div>
             <div className="rounded-lg border p-4">
               <p className="mb-2 font-mono text-[0.6875rem] text-muted-foreground">
                 --font-mono · <span className="italic">code blocks</span>
               </p>
-              <p className="font-mono text-sm text-foreground">
-                const token = &quot;var(--primary)&quot;;
-              </p>
+              <p className="font-mono text-sm text-foreground">const token = &quot;var(--primary)&quot;;</p>
             </div>
           </div>
 
           {/* Semantic type scale */}
-          <p className="pt-2 text-xs font-medium text-foreground">
-            Semantic type scale
-          </p>
+          <p className="pt-2 text-xs font-medium text-foreground">Semantic type scale</p>
           <p className="text-xs text-muted-foreground">
-            Defined in{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              @theme inline
-            </code>{" "}
-            — available as Tailwind utilities (
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              text-body
-            </code>
-            ,{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              text-heading
-            </code>
-            , etc.) and as CSS vars.
+            Defined in <code className="rounded bg-muted px-1 font-mono text-xs">@theme inline</code> — available as
+            Tailwind utilities (<code className="rounded bg-muted px-1 font-mono text-xs">text-body</code>,{" "}
+            <code className="rounded bg-muted px-1 font-mono text-xs">text-heading</code>, etc.) and as CSS vars.
           </p>
           <div className="rounded-lg border overflow-hidden">
             <div className="grid grid-cols-[140px_80px_80px_1fr] gap-4 border-b bg-muted/50 px-4 py-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
@@ -535,19 +481,10 @@ export default function DesignTokensPage() {
                   },
                 },
               ].map((row) => (
-                <div
-                  key={row.token}
-                  className="grid grid-cols-[140px_80px_80px_1fr] items-baseline gap-4 px-4 py-3"
-                >
-                  <code className="font-mono text-[0.6875rem] text-foreground">
-                    {row.token}
-                  </code>
-                  <span className="font-mono text-xs text-muted-foreground">
-                    {row.size}
-                  </span>
-                  <span className="font-mono text-xs text-muted-foreground">
-                    {row.lh}
-                  </span>
+                <div key={row.token} className="grid grid-cols-[140px_80px_80px_1fr] items-baseline gap-4 px-4 py-3">
+                  <code className="font-mono text-[0.6875rem] text-foreground">{row.token}</code>
+                  <span className="font-mono text-xs text-muted-foreground">{row.size}</span>
+                  <span className="font-mono text-xs text-muted-foreground">{row.lh}</span>
                   <span style={row.style} className="text-foreground">
                     {row.role}
                   </span>
@@ -561,8 +498,8 @@ export default function DesignTokensPage() {
         <div className="space-y-4">
           <SectionHeader>Spacing Scale</SectionHeader>
           <p className="text-xs text-muted-foreground">
-            One layout spacing token controls horizontal padding across the entire
-            app. It responds to screen size automatically.
+            One layout spacing token controls horizontal padding across the entire app. It responds to screen size
+            automatically.
           </p>
           <div className="space-y-3">
             <div className="rounded-lg border overflow-hidden">
@@ -573,44 +510,25 @@ export default function DesignTokensPage() {
               </div>
               <div className="divide-y">
                 <div className="grid grid-cols-[160px_1fr_1fr] gap-4 px-4 py-3 text-sm">
-                  <code className="font-mono text-xs text-foreground">
-                    --app-layout-spacing
-                  </code>
+                  <code className="font-mono text-xs text-foreground">--app-layout-spacing</code>
                   <span className="text-foreground">1.5rem (24px)</span>
-                  <span className="text-muted-foreground">
-                    Mobile — default
-                  </span>
+                  <span className="text-muted-foreground">Mobile — default</span>
                 </div>
                 <div className="grid grid-cols-[160px_1fr_1fr] gap-4 px-4 py-3 text-sm">
-                  <code className="font-mono text-xs text-foreground">
-                    --app-layout-spacing
-                  </code>
+                  <code className="font-mono text-xs text-foreground">--app-layout-spacing</code>
                   <span className="text-foreground">2.5rem (40px)</span>
-                  <span className="text-muted-foreground">
-                    Tablet / desktop (md+)
-                  </span>
+                  <span className="text-muted-foreground">Tablet / desktop (md+)</span>
                 </div>
               </div>
             </div>
             <div className="rounded-lg border p-4 space-y-1.5">
-              <p className="font-mono text-xs font-medium text-foreground">
-                .app-container
-              </p>
+              <p className="font-mono text-xs font-medium text-foreground">.app-container</p>
               <p className="text-xs text-muted-foreground">
-                CSS class defined in{" "}
-                <code className="rounded bg-muted px-1 font-mono">
-                  globals.css
-                </code>
-                . Applies responsive horizontal padding via{" "}
-                <code className="rounded bg-muted px-1 font-mono">
-                  --app-layout-spacing
-                </code>{" "}
-                and caps width at{" "}
-                <code className="rounded bg-muted px-1 font-mono">
-                  max-w-6xl
-                </code>
-                . Use this on the outermost div of any full-viewport-width page
-                that lives outside the showcase sidebar layout.
+                CSS class defined in <code className="rounded bg-muted px-1 font-mono">globals.css</code>. Applies
+                responsive horizontal padding via{" "}
+                <code className="rounded bg-muted px-1 font-mono">--app-layout-spacing</code> and caps width at{" "}
+                <code className="rounded bg-muted px-1 font-mono">max-w-6xl</code>. Use this on the outermost div of any
+                full-viewport-width page that lives outside the showcase sidebar layout.
               </p>
               <div className="mt-2 rounded bg-muted px-3 py-2 font-mono text-xs text-foreground">
                 {`<div className="app-container">`}
@@ -627,10 +545,8 @@ export default function DesignTokensPage() {
         <div className="space-y-4">
           <SectionHeader>Chart Color Mapping</SectionHeader>
           <p className="text-xs text-muted-foreground">
-            Eight chart variables map to semantic intent. Always use them in
-            order (chart-1 first) to keep visual language consistent across
-            charts. Dark mode values are neon-boosted for legibility on dark
-            backgrounds.
+            Eight chart variables map to semantic intent. Always use them in order (chart-1 first) to keep visual
+            language consistent across charts. Dark mode values are neon-boosted for legibility on dark backgrounds.
           </p>
           <div className="rounded-lg border overflow-hidden">
             <div className="grid grid-cols-[60px_120px_1fr_1fr] gap-4 border-b bg-muted/50 px-4 py-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
@@ -702,49 +618,33 @@ export default function DesignTokensPage() {
                   key={row.token}
                   className="grid grid-cols-[60px_120px_1fr_1fr] items-center gap-4 px-4 py-3 text-sm"
                 >
-                  <code className="font-mono text-xs text-foreground">
-                    {row.token}
-                  </code>
+                  <code className="font-mono text-xs text-foreground">{row.token}</code>
                   <div className="flex items-center gap-2">
-                    <div
-                      className={`h-6 w-6 rounded border ${row.bg}`}
-                      style={{ background: `var(--${row.token})` }}
-                    />
+                    <div className={`h-6 w-6 rounded border ${row.bg}`} style={{ background: `var(--${row.token})` }} />
                     <span className="font-mono text-[0.6rem] text-muted-foreground leading-tight break-all">
                       {row.lightOklch}
                     </span>
                   </div>
                   <span className="text-foreground">{row.role}</span>
-                  <span className="text-muted-foreground text-xs">
-                    {row.dark}
-                  </span>
+                  <span className="text-muted-foreground text-xs">{row.dark}</span>
                 </div>
               ))}
             </div>
           </div>
           <p className="text-xs text-muted-foreground">
-            When adding a new chart, use{" "}
-            <code className="rounded bg-muted px-1 font-mono">chart-1</code>{" "}
-            through{" "}
-            <code className="rounded bg-muted px-1 font-mono">chart-8</code>{" "}
-            as{" "}
-            <code className="rounded bg-muted px-1 font-mono">
-              stroke=&#34;var(--chart-1)&#34;
-            </code>{" "}
-            — never hard-code hex or named colors in chart components.
+            When adding a new chart, use <code className="rounded bg-muted px-1 font-mono">chart-1</code> through{" "}
+            <code className="rounded bg-muted px-1 font-mono">chart-8</code> as{" "}
+            <code className="rounded bg-muted px-1 font-mono">stroke=&#34;var(--chart-1)&#34;</code> — never hard-code
+            hex or named colors in chart components.
           </p>
         </div>
 
         {/* ── Source note ── */}
         <p className="border-t pt-6 text-xs text-muted-foreground">
-          All values are defined in{" "}
-          <code className="rounded bg-muted px-1 font-mono">
-            app/globals.css
-          </code>
-          . Edit the{" "}
+          All values are defined in <code className="rounded bg-muted px-1 font-mono">app/globals.css</code>. Edit the{" "}
           <code className="rounded bg-muted px-1 font-mono">:root</code> and{" "}
-          <code className="rounded bg-muted px-1 font-mono">.dark</code> blocks
-          to update light and dark mode values globally.
+          <code className="rounded bg-muted px-1 font-mono">.dark</code> blocks to update light and dark mode values
+          globally.
         </p>
       </div>
     </>

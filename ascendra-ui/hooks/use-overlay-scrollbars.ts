@@ -1,11 +1,11 @@
-'use client';
+"use client";
 
-import * as React from 'react';
-import { OverlayScrollbars, type PartialOptions } from 'overlayscrollbars';
-import 'overlayscrollbars/overlayscrollbars.css';
-import './overlay-scrollbars.css';
+import * as React from "react";
+import { OverlayScrollbars, type PartialOptions } from "overlayscrollbars";
+import "overlayscrollbars/overlayscrollbars.css";
+import "./overlay-scrollbars.css";
 
-type Overflow = NonNullable<PartialOptions['overflow']>;
+type Overflow = NonNullable<PartialOptions["overflow"]>;
 
 /**
  * Script-drawn scrollbars that float over the content — no gutter beside it — on every device, touch included:
@@ -20,7 +20,7 @@ type Overflow = NonNullable<PartialOptions['overflow']>;
 export function useOverlayScrollbars(
   host: React.RefObject<HTMLElement | null>,
   viewport: React.RefObject<HTMLElement | null>,
-  { x = 'hidden', y = 'hidden', enabled = true }: Overflow & { enabled?: boolean }
+  { x = "hidden", y = "hidden", enabled = true }: Overflow & { enabled?: boolean },
 ) {
   React.useEffect(() => {
     if (!enabled || !host.current || !viewport.current) return;
@@ -28,8 +28,8 @@ export function useOverlayScrollbars(
       { target: host.current, elements: { viewport: viewport.current } },
       {
         overflow: { x, y },
-        scrollbars: { theme: 'os-theme-ascendra', autoHide: 'move', autoHideDelay: 800, clickScroll: true },
-      }
+        scrollbars: { theme: "os-theme-ascendra", autoHide: "move", autoHideDelay: 800, clickScroll: true },
+      },
     );
     return () => instance.destroy();
   }, [host, viewport, x, y, enabled]);

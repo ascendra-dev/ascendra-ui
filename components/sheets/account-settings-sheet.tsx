@@ -1,7 +1,22 @@
 "use client";
 
 import { useState } from "react";
-import { Button, Sheet, SheetBody, SheetClose, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetSection, SheetSectionHeader, SheetTitle, SheetTrigger, SimpleBadge, Switch } from "@/ascendra-ui";
+import {
+  Button,
+  Sheet,
+  SheetBody,
+  SheetClose,
+  SheetContent,
+  SheetDescription,
+  SheetFooter,
+  SheetHeader,
+  SheetSection,
+  SheetSectionHeader,
+  SheetTitle,
+  SheetTrigger,
+  SimpleBadge,
+  Switch,
+} from "@/ascendra-ui";
 
 type Settings = {
   publicProfile: boolean;
@@ -40,10 +55,7 @@ function SettingRow({
     <div className="flex items-start justify-between gap-4">
       <div className="flex flex-col gap-0.5">
         <div className="flex items-center gap-2">
-          <label
-            htmlFor={id}
-            className="cursor-pointer text-sm font-medium text-foreground"
-          >
+          <label htmlFor={id} className="cursor-pointer text-sm font-medium text-foreground">
             {label}
           </label>
           {badge}
@@ -57,8 +69,7 @@ function SettingRow({
 
 export default function AccountSettingsSheet() {
   const [settings, setSettings] = useState<Settings>(defaultSettings);
-  const set = (key: keyof Settings) => (v: boolean) =>
-    setSettings((s) => ({ ...s, [key]: v }));
+  const set = (key: keyof Settings) => (v: boolean) => setSettings((s) => ({ ...s, [key]: v }));
 
   return (
     <Sheet onOpenChange={() => setSettings(defaultSettings)}>
@@ -68,9 +79,7 @@ export default function AccountSettingsSheet() {
       <SheetContent>
         <SheetHeader>
           <SheetTitle>Account Settings</SheetTitle>
-          <SheetDescription>
-            Manage your privacy, security, and notification preferences.
-          </SheetDescription>
+          <SheetDescription>Manage your privacy, security, and notification preferences.</SheetDescription>
         </SheetHeader>
         <SheetBody>
           <SheetSection>

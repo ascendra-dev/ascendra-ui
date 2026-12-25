@@ -1,10 +1,10 @@
-'use client';
+"use client";
 
-import React, { createContext, useContext, useLayoutEffect, useRef, useState } from 'react';
-import { createPortal } from 'react-dom';
-import { cn } from '@/ascendra-ui/shadcn';
-import { useSideBar } from './side-bar';
-import { FLYOUT_CLOSE_DELAY, useSideBarMenu } from './side-bar-menu';
+import React, { createContext, useContext, useLayoutEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
+import { cn } from "@/ascendra-ui/shadcn";
+import { useSideBar } from "./side-bar";
+import { FLYOUT_CLOSE_DELAY, useSideBarMenu } from "./side-bar-menu";
 
 const FlyoutContext = createContext(false);
 
@@ -42,21 +42,21 @@ function Flyout({ className, children }: { className?: string; children: React.R
       });
     };
     const frame = requestAnimationFrame(place);
-    if (anchor === document.activeElement && anchor.matches(':focus-visible')) {
-      ref.current.querySelector<HTMLElement>('a[href]')?.focus();
+    if (anchor === document.activeElement && anchor.matches(":focus-visible")) {
+      ref.current.querySelector<HTMLElement>("a[href]")?.focus();
     }
     const closeOutside = (e: PointerEvent) => {
       const target = e.target as Node;
       if (!ref.current?.contains(target) && !anchor.contains(target)) closeFlyout?.();
     };
-    window.addEventListener('scroll', place, true);
-    window.addEventListener('resize', place);
-    document.addEventListener('pointerdown', closeOutside);
+    window.addEventListener("scroll", place, true);
+    window.addEventListener("resize", place);
+    document.addEventListener("pointerdown", closeOutside);
     return () => {
       cancelAnimationFrame(frame);
-      window.removeEventListener('scroll', place, true);
-      window.removeEventListener('resize', place);
-      document.removeEventListener('pointerdown', closeOutside);
+      window.removeEventListener("scroll", place, true);
+      window.removeEventListener("resize", place);
+      document.removeEventListener("pointerdown", closeOutside);
     };
   }, [open, anchor, closeFlyout]);
 
@@ -67,22 +67,22 @@ function Flyout({ className, children }: { className?: string; children: React.R
       <div
         ref={ref}
         data-slot="side-bar-menu-flyout"
-        data-state={open ? 'open' : 'closed'}
+        data-state={open ? "open" : "closed"}
         hidden={!open}
-        style={position ? { top: position.top, left: position.left } : { visibility: 'hidden' }}
+        style={position ? { top: position.top, left: position.left } : { visibility: "hidden" }}
         onMouseEnter={menu.openFlyout}
         onMouseLeave={() => menu.closeFlyout(FLYOUT_CLOSE_DELAY)}
         onKeyDown={(e) => {
-          if (e.key !== 'Escape') return;
+          if (e.key !== "Escape") return;
           menu.closeFlyout();
           anchor?.focus();
         }}
         className={cn(
-          'bg-popover text-popover-foreground fixed z-200 max-h-[calc(100svh-1rem)] w-56 overflow-y-auto rounded-xl p-1.5 text-sm',
-          'shadow-[0_0_0_1px_var(--umbra-8),0_4px_6px_-2px_var(--umbra-8),0_12px_24px_-6px_var(--umbra-12)]',
-          'dark:shadow-[0_0_0_1px_rgba(255,255,255,0.1),0_12px_24px_-6px_rgba(0,0,0,0.5)]',
-          'data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:slide-in-from-left-1',
-          className
+          "bg-popover text-popover-foreground fixed z-200 max-h-[calc(100svh-1rem)] w-56 overflow-y-auto rounded-xl p-1.5 text-sm",
+          "shadow-[0_0_0_1px_var(--umbra-8),0_4px_6px_-2px_var(--umbra-8),0_12px_24px_-6px_var(--umbra-12)]",
+          "dark:shadow-[0_0_0_1px_rgba(255,255,255,0.1),0_12px_24px_-6px_rgba(0,0,0,0.5)]",
+          "data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:slide-in-from-left-1",
+          className,
         )}
       >
         <div data-slot="side-bar-menu-flyout-title" className="text-foreground px-3 pt-1.5 pb-1 font-medium">
@@ -91,11 +91,11 @@ function Flyout({ className, children }: { className?: string; children: React.R
         <Items>{children}</Items>
       </div>
     </FlyoutContext.Provider>,
-    document.body
+    document.body,
   );
 }
 
-export function SideBarMenuContent({ className, children, ...props }: React.ComponentProps<'div'>) {
+export function SideBarMenuContent({ className, children, ...props }: React.ComponentProps<"div">) {
   const { railed } = useSideBar();
   if (railed) return <Flyout className={className}>{children}</Flyout>;
 
@@ -103,9 +103,9 @@ export function SideBarMenuContent({ className, children, ...props }: React.Comp
     <div
       data-slot="side-bar-menu-content"
       className={cn(
-        'max-h-0 overflow-hidden p-[0.5px] opacity-0 transition-all duration-500 ease-in-out group-data-[open=true]:max-h-200 group-data-[open=true]:opacity-100',
-        'rail:hidden',
-        className
+        "max-h-0 overflow-hidden p-[0.5px] opacity-0 transition-all duration-500 ease-in-out group-data-[open=true]:max-h-200 group-data-[open=true]:opacity-100",
+        "rail:hidden",
+        className,
       )}
       {...props}
     >

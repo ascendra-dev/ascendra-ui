@@ -85,8 +85,22 @@ const LEVEL_BADGE: Record<ThemeCheck["level"], { variant: "positive" | "warning"
 };
 
 const MODE_SEGMENTS = [
-  { value: "light", label: <span className="inline-flex items-center gap-1.5"><LuSun /> Light mode</span> },
-  { value: "dark", label: <span className="inline-flex items-center gap-1.5"><LuMoon /> Dark mode</span> },
+  {
+    value: "light",
+    label: (
+      <span className="inline-flex items-center gap-1.5">
+        <LuSun /> Light mode
+      </span>
+    ),
+  },
+  {
+    value: "dark",
+    label: (
+      <span className="inline-flex items-center gap-1.5">
+        <LuMoon /> Dark mode
+      </span>
+    ),
+  },
 ];
 
 const LIBRARY_DEFAULT: ThemeModes = { light: DEFAULT_THEME_SETTINGS, dark: DEFAULT_THEME_SETTINGS };
@@ -118,9 +132,24 @@ function Heading({ children }: { children: React.ReactNode }) {
   );
 }
 
-function Row({ label, hint, children, disabled }: { label: string; hint?: string; children: React.ReactNode; disabled?: boolean }) {
+function Row({
+  label,
+  hint,
+  children,
+  disabled,
+}: {
+  label: string;
+  hint?: string;
+  children: React.ReactNode;
+  disabled?: boolean;
+}) {
   return (
-    <div className={cn("flex flex-col gap-2 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-6", disabled && "opacity-50")}>
+    <div
+      className={cn(
+        "flex flex-col gap-2 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-6",
+        disabled && "opacity-50",
+      )}
+    >
       <div className="min-w-0">
         <div className="text-sm font-medium text-foreground">{label}</div>
         {hint && <div className="text-xs text-muted-foreground">{hint}</div>}
@@ -136,7 +165,10 @@ function PresetSwatch({ settings }: { settings: ThemeSettings }) {
     settings.sideBar === "plain"
       ? "var(--muted)"
       : `linear-gradient(165deg, oklch(from ${p} 0.38 calc(c * 0.95) h), oklch(from ${p} 0.22 calc(c * 0.62) h))`;
-  const grey = settings.neutrals === "tinted" ? `oklch(from ${p} 0.9437 calc(c * ${settings.tint * 3}) h)` : "var(--color-gray-200)";
+  const grey =
+    settings.neutrals === "tinted"
+      ? `oklch(from ${p} 0.9437 calc(c * ${settings.tint * 3}) h)`
+      : "var(--color-gray-200)";
   return (
     <div className="flex h-16 overflow-hidden rounded-md ring-1 ring-(--umbra-8)">
       <div className="w-1/4" style={{ background: side }} />
@@ -172,7 +204,7 @@ function ThemeCards({
             className={cn(
               "relative flex flex-col gap-3 rounded-xl bg-muted p-3 ring-1 ring-transparent transition",
               "has-[[data-choose]:hover]:ring-(--umbra-12)",
-              active && "ring-2 ring-primary has-[[data-choose]:hover]:ring-primary"
+              active && "ring-2 ring-primary has-[[data-choose]:hover]:ring-primary",
             )}
           >
             <button
@@ -184,7 +216,7 @@ function ThemeCards({
               }}
               className={cn(
                 "flex flex-col gap-3 rounded-md text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
-                active ? "cursor-default" : "cursor-pointer"
+                active ? "cursor-default" : "cursor-pointer",
               )}
             >
               <PresetSwatch settings={theme.settings} />
@@ -223,13 +255,32 @@ function ThemeCards({
   );
 }
 
-const CHART_DATA = Array.from({ length: 8 }, (_, i) => ({ name: `${i + 1}`, value: [62, 48, 71, 39, 55, 66, 44, 58][i] }));
+const CHART_DATA = Array.from({ length: 8 }, (_, i) => ({
+  name: `${i + 1}`,
+  value: [62, 48, 71, 39, 55, 66, 44, 58][i],
+}));
 const CHART_CONFIG = { value: { label: "Value" } } satisfies ChartConfig;
 
-type PreviewRow = { id: string; name: string; reference: string; plan: string; due: string; status: "paid" | "due" | "overdue"; amount: number };
+type PreviewRow = {
+  id: string;
+  name: string;
+  reference: string;
+  plan: string;
+  due: string;
+  status: "paid" | "due" | "overdue";
+  amount: number;
+};
 
 const PREVIEW_ROWS: PreviewRow[] = [
-  { id: "1", name: "Ayesha Siddiqui", reference: "R-1042", plan: "Standard", due: "10 Jan", status: "paid", amount: 4500 },
+  {
+    id: "1",
+    name: "Ayesha Siddiqui",
+    reference: "R-1042",
+    plan: "Standard",
+    due: "10 Jan",
+    status: "paid",
+    amount: 4500,
+  },
   { id: "2", name: "Bilal Ahmed", reference: "R-1043", plan: "Standard", due: "10 Jan", status: "due", amount: 3200 },
   { id: "3", name: "Sara Khan", reference: "R-1044", plan: "Premium", due: "15 Jan", status: "overdue", amount: 5100 },
   { id: "4", name: "Omar Farooq", reference: "R-1045", plan: "Basic", due: "15 Jan", status: "paid", amount: 2800 },
@@ -349,9 +400,15 @@ function MorePreviews() {
                 <TabTrigger value="history">History</TabTrigger>
                 <TabTrigger value="notes">Notes</TabTrigger>
               </TabList>
-              <TabContent value="overview" className="mt-4 text-sm text-muted-foreground">The first tab&apos;s content.</TabContent>
-              <TabContent value="history" className="mt-4 text-sm text-muted-foreground">The second tab&apos;s content.</TabContent>
-              <TabContent value="notes" className="mt-4 text-sm text-muted-foreground">The third tab&apos;s content.</TabContent>
+              <TabContent value="overview" className="mt-4 text-sm text-muted-foreground">
+                The first tab&apos;s content.
+              </TabContent>
+              <TabContent value="history" className="mt-4 text-sm text-muted-foreground">
+                The second tab&apos;s content.
+              </TabContent>
+              <TabContent value="notes" className="mt-4 text-sm text-muted-foreground">
+                The third tab&apos;s content.
+              </TabContent>
             </Tabs>
           </div>
         </CardPanel>
@@ -372,10 +429,18 @@ function Preview() {
           <div className="flex flex-col gap-4 p-4">
             <div className="flex flex-wrap gap-2">
               <Button size="sm">Save</Button>
-              <Button size="sm" variant="secondary">Cancel</Button>
-              <Button size="sm" variant="destructive">Delete</Button>
-              <Button size="sm" variant="ghost">More</Button>
-              <Button size="sm" variant="link">Details</Button>
+              <Button size="sm" variant="secondary">
+                Cancel
+              </Button>
+              <Button size="sm" variant="destructive">
+                Delete
+              </Button>
+              <Button size="sm" variant="ghost">
+                More
+              </Button>
+              <Button size="sm" variant="link">
+                Details
+              </Button>
             </div>
             <Input placeholder="Full name" full />
             <div className="flex flex-wrap items-center gap-6 text-sm">
@@ -423,10 +488,18 @@ function Preview() {
               <SimpleBadge variant="secondary">Draft</SimpleBadge>
             </div>
             <div className="flex flex-wrap items-center gap-4 text-xs text-muted-foreground">
-              <span className="flex items-center gap-1.5"><StatusDot variant="primary" /> Brand</span>
-              <span className="flex items-center gap-1.5"><StatusDot variant="positive" /> Online</span>
-              <span className="flex items-center gap-1.5"><StatusDot variant="warning" /> Syncing</span>
-              <span className="flex items-center gap-1.5"><StatusDot variant="red" /> Offline</span>
+              <span className="flex items-center gap-1.5">
+                <StatusDot variant="primary" /> Brand
+              </span>
+              <span className="flex items-center gap-1.5">
+                <StatusDot variant="positive" /> Online
+              </span>
+              <span className="flex items-center gap-1.5">
+                <StatusDot variant="warning" /> Syncing
+              </span>
+              <span className="flex items-center gap-1.5">
+                <StatusDot variant="red" /> Offline
+              </span>
             </div>
             <SimpleAlert variant="success">Payment received.</SimpleAlert>
             <SimpleAlert variant="warning">3 payments are due this week.</SimpleAlert>
@@ -550,7 +623,8 @@ export function ThemeBuilder({
     }
   };
 
-  const refusalOf = (error: unknown) => (error instanceof Error && error.message ? error.message : "Couldn't save the theme. Try again.");
+  const refusalOf = (error: unknown) =>
+    error instanceof Error && error.message ? error.message : "Couldn't save the theme. Try again.";
 
   const saveAs = async () => {
     if (!name.trim()) return;
@@ -581,7 +655,7 @@ export function ThemeBuilder({
   const customized = !started || !sameThemeSettings(started.settings, settings);
   const checks = useMemo(() => checkThemeSettings(settings, mode), [settings, mode]);
   const problems = useMemo(() => (pending && !pending.clears ? themeProblems(pending.modes) : []), [pending]);
-  const problemText = problems.map((p) => `${p.check.label} (${p.mode} mode, ${p.check.detail})`).join('; ');
+  const problemText = problems.map((p) => `${p.check.label} (${p.mode} mode, ${p.check.detail})`).join("; ");
   const tinted = settings.neutrals === "tinted";
   const otherName = other;
   const sameAsOther = sameThemeSettings(settings, current[other]);
@@ -595,7 +669,12 @@ export function ThemeBuilder({
           and dark mode each keep their own settings — you&apos;re editing the mode on screen.
         </p>
         <div className="flex flex-wrap items-center gap-3">
-          <SegmentControl segments={MODE_SEGMENTS} value={mode} onValueChange={(v) => setTheme(v)} aria-label="Mode to edit" />
+          <SegmentControl
+            segments={MODE_SEGMENTS}
+            value={mode}
+            onValueChange={(v) => setTheme(v)}
+            aria-label="Mode to edit"
+          />
           <Button variant="ghost" size="sm" onClick={copyToOther} disabled={sameAsOther}>
             <LuCopy /> {sameAsOther ? `Same as ${otherName} mode` : `Use for ${otherName} mode too`}
           </Button>
@@ -613,11 +692,17 @@ export function ThemeBuilder({
       <section className="space-y-4">
         <Heading>Your {mode} themes</Heading>
         {yours.length > 0 ? (
-          <ThemeCards themes={yours} current={settings.preset} customized={customized} onChoose={choose} onRemove={remove} />
+          <ThemeCards
+            themes={yours}
+            current={settings.preset}
+            customized={customized}
+            onChoose={choose}
+            onRemove={remove}
+          />
         ) : (
           <p className="text-xs text-muted-foreground">
-            You haven&apos;t saved a {mode} theme yet. Fine-tune a preset below, give it a name and save it — it shows here
-            whenever {mode} mode is on.
+            You haven&apos;t saved a {mode} theme yet. Fine-tune a preset below, give it a name and save it — it shows
+            here whenever {mode} mode is on.
           </p>
         )}
         <form
@@ -651,12 +736,18 @@ export function ThemeBuilder({
         <Card>
           <CardHeader>
             <CardHeaderTitle>Settings</CardHeaderTitle>
-            <CardHeaderSubtitle>For {mode} mode — {otherName} mode keeps its own</CardHeaderSubtitle>
+            <CardHeaderSubtitle>
+              For {mode} mode — {otherName} mode keeps its own
+            </CardHeaderSubtitle>
           </CardHeader>
           <CardPanel>
             <div className="divide-y divide-border px-4">
               <Row label="Brand colour" hint={settings.primary}>
-                <ColorPicker value={settings.primary} onChange={(primary) => update({ primary })} presets={BRAND_COLOURS} />
+                <ColorPicker
+                  value={settings.primary}
+                  onChange={(primary) => update({ primary })}
+                  presets={BRAND_COLOURS}
+                />
               </Row>
               <Row label="Neutrals" hint="Classic keeps the standard greys; tinted derives every grey from the brand">
                 <SegmentControl
@@ -670,7 +761,13 @@ export function ThemeBuilder({
                 />
               </Row>
               <Row label="Tint strength" hint="How much of the brand the greys carry" disabled={!tinted}>
-                <SegmentControl size="sm" disabled={!tinted} segments={TINTS} value={String(settings.tint)} onValueChange={(v) => update({ tint: Number(v) })} />
+                <SegmentControl
+                  size="sm"
+                  disabled={!tinted}
+                  segments={TINTS}
+                  value={String(settings.tint)}
+                  onValueChange={(v) => update({ tint: Number(v) })}
+                />
               </Row>
               <Row label="Focus" hint="A focused field's glow and edge — neutral by default">
                 <SegmentControl
@@ -684,7 +781,12 @@ export function ThemeBuilder({
                 />
               </Row>
               <Row label="Corners" hint="How round boxes, buttons and fields are">
-                <SegmentControl size="sm" segments={RADII} value={String(settings.radius)} onValueChange={(v) => update({ radius: Number(v) })} />
+                <SegmentControl
+                  size="sm"
+                  segments={RADII}
+                  value={String(settings.radius)}
+                  onValueChange={(v) => update({ radius: Number(v) })}
+                />
               </Row>
               <Row label="Sidebar" hint="Branded and texture float as a card">
                 <SegmentControl
@@ -700,11 +802,20 @@ export function ThemeBuilder({
               </Row>
               {settings.sideBar === "texture" && (
                 <Row label="Texture" hint="Tiled under the brand colour">
-                  <TexturePicker value={settings.sideBarTexture} onChange={(sideBarTexture) => update({ sideBarTexture })} />
+                  <TexturePicker
+                    value={settings.sideBarTexture}
+                    onChange={(sideBarTexture) => update({ sideBarTexture })}
+                  />
                 </Row>
               )}
-              <Row label="Keep status colours apart from the brand" hint="Moves success to another hue when the brand is green">
-                <Switch checked={settings.fixStatusClash} onCheckedChange={(fixStatusClash) => update({ fixStatusClash })} />
+              <Row
+                label="Keep status colours apart from the brand"
+                hint="Moves success to another hue when the brand is green"
+              >
+                <Switch
+                  checked={settings.fixStatusClash}
+                  onCheckedChange={(fixStatusClash) => update({ fixStatusClash })}
+                />
               </Row>
             </div>
           </CardPanel>
@@ -716,8 +827,8 @@ export function ThemeBuilder({
         <Preview />
         <div className="space-y-2">
           <p className="text-xs text-muted-foreground">
-            A data table: hover a row; the second row is the active one; the name column stays put when the table scrolls
-            sideways.
+            A data table: hover a row; the second row is the active one; the name column stays put when the table
+            scrolls sideways.
           </p>
           <TablePreview />
         </div>
@@ -727,8 +838,8 @@ export function ThemeBuilder({
       <section className="space-y-4">
         <Heading>Checks</Heading>
         <p className="text-xs text-muted-foreground">
-          Text contrast against the WCAG 4.5:1 minimum for normal text, and whether a status colour can be mistaken for the
-          brand — for {mode} mode, against its own page colours.
+          Text contrast against the WCAG 4.5:1 minimum for normal text, and whether a status colour can be mistaken for
+          the brand — for {mode} mode, against its own page colours.
         </p>
         {problems.length > 0 && (
           <SimpleAlert variant="destructive">
@@ -765,7 +876,13 @@ export function ThemeBuilder({
 }
 
 /** The sidebar textures as swatches, each over the brand colour as the sidebar shows it, with their credits beneath. */
-function TexturePicker({ value, onChange }: { value: ThemeSettings["sideBarTexture"]; onChange: (id: ThemeSettings["sideBarTexture"]) => void }) {
+function TexturePicker({
+  value,
+  onChange,
+}: {
+  value: ThemeSettings["sideBarTexture"];
+  onChange: (id: ThemeSettings["sideBarTexture"]) => void;
+}) {
   const credits = SIDEBAR_TEXTURES.filter((t) => t.credit).map((t) => `${t.name} ${t.credit}`);
   return (
     <div className="flex flex-col items-end gap-2">
@@ -781,7 +898,7 @@ function TexturePicker({ value, onChange }: { value: ThemeSettings["sideBarTextu
             onClick={() => onChange(t.id)}
             className={cn(
               "size-12 rounded-md ring-1 ring-border outline-offset-2 transition-[outline-color] focus-visible:outline-2 focus-visible:outline-ring",
-              value === t.id && "outline-2 outline-primary"
+              value === t.id && "outline-2 outline-primary",
             )}
             data-sidebar-texture-swatch={t.id}
           />

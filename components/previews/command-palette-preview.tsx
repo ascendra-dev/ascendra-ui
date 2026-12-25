@@ -7,16 +7,7 @@ import { PropsTable } from "../props-table";
 import { CommandPalette, useCommandPalette } from "@/ascendra-ui";
 import type { CommandPaletteGroup } from "@/ascendra-ui";
 import { Button } from "@/ascendra-ui";
-import {
-  FileText,
-  Settings,
-  Users,
-  BarChart2,
-  Plus,
-  Search,
-  Trash2,
-  LogOut,
-} from "lucide-react";
+import { FileText, Settings, Users, BarChart2, Plus, Search, Trash2, LogOut } from "lucide-react";
 
 const GROUPS: CommandPaletteGroup[] = [
   {
@@ -52,14 +43,10 @@ function PaletteDemo() {
   return (
     <>
       <Button variant="secondary" size="sm" onClick={() => setOpen(true)}>
-        Open palette <kbd className="ml-1.5 rounded bg-muted px-1 font-mono text-[0.6875rem] text-muted-foreground">⌘K</kbd>
+        Open palette{" "}
+        <kbd className="ml-1.5 rounded bg-muted px-1 font-mono text-[0.6875rem] text-muted-foreground">⌘K</kbd>
       </Button>
-      <CommandPalette
-        open={open}
-        onOpenChange={setOpen}
-        groups={GROUPS}
-        placeholder="Search commands…"
-      />
+      <CommandPalette open={open} onOpenChange={setOpen} groups={GROUPS} placeholder="Search commands…" />
     </>
   );
 }
@@ -97,15 +84,10 @@ function App() {
         <div className="space-y-3">
           <h3 className="text-sm font-medium text-foreground">Custom groups</h3>
           <p className="text-xs text-muted-foreground">
-            Pass any{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">groups</code>{" "}
-            array. Each group has a{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">label</code>{" "}
-            and an{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">items</code>{" "}
-            array. Items support{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">icon</code>{" "}
-            and{" "}
+            Pass any <code className="rounded bg-muted px-1 font-mono text-xs">groups</code> array. Each group has a{" "}
+            <code className="rounded bg-muted px-1 font-mono text-xs">label</code> and an{" "}
+            <code className="rounded bg-muted px-1 font-mono text-xs">items</code> array. Items support{" "}
+            <code className="rounded bg-muted px-1 font-mono text-xs">icon</code> and{" "}
             <code className="rounded bg-muted px-1 font-mono text-xs">shortcut</code>.
           </p>
           <ComponentPreview
@@ -169,8 +151,18 @@ function App() {
             { name: "open", type: "boolean", description: "Controlled open state." },
             { name: "onOpenChange", type: "(open: boolean) => void", description: "Called when open state changes." },
             { name: "groups", type: "CommandPaletteGroup[]", description: "Array of grouped command items." },
-            { name: "placeholder", type: "string", default: "'Search commands…'", description: "Search input placeholder." },
-            { name: "emptyMessage", type: "string", default: "'No results found.'", description: "Message shown when no items match." },
+            {
+              name: "placeholder",
+              type: "string",
+              default: "'Search commands…'",
+              description: "Search input placeholder.",
+            },
+            {
+              name: "emptyMessage",
+              type: "string",
+              default: "'No results found.'",
+              description: "Message shown when no items match.",
+            },
           ]}
         />
       </div>

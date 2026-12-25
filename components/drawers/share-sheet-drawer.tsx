@@ -1,15 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import {
-  LuLink,
-  LuMail,
-  LuSlack,
-  LuFileText,
-  LuTable,
-  LuExternalLink,
-  LuCheck,
-} from "react-icons/lu";
+import { LuLink, LuMail, LuSlack, LuFileText, LuTable, LuExternalLink, LuCheck } from "react-icons/lu";
 import {
   Drawer,
   DrawerTrigger,
@@ -62,9 +54,7 @@ export default function ShareSheetDrawer() {
                   >
                     <div
                       className={`flex h-12 w-12 items-center justify-center rounded-xl border transition-colors ${
-                        isActive
-                          ? "border-primary/20 bg-primary/10"
-                          : "border-border bg-muted/40"
+                        isActive ? "border-primary/20 bg-primary/10" : "border-border bg-muted/40"
                       }`}
                     >
                       {isActive ? (

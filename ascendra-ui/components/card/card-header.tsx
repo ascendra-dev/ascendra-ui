@@ -19,29 +19,20 @@ const toggleClasses = cn(
 );
 
 /** What a click on the header leaves alone — the header's own controls take their clicks. */
-const INTERACTIVE = "button, a, input, select, textarea, [role=button], [role=checkbox], [role=switch], [role=menuitem]";
+const INTERACTIVE =
+  "button, a, input, select, textarea, [role=button], [role=checkbox], [role=switch], [role=menuitem]";
 
 /**
  * A collapseable card folds on a click anywhere on its header (not on a control inside it, nor when text was being
  * selected); the chevron is the keyboard's way in. With `maximizable` too, only the maximize toggle shows at rest — the
  * chevron fades in beside it on hover or keyboard focus, and stays on a touch screen.
  */
-export function CardHeader({
-  className,
-  children,
-  onClick,
-  ...props
-}: React.ComponentProps<"header">) {
+export function CardHeader({ className, children, onClick, ...props }: React.ComponentProps<"header">) {
   const { collapseable, collapsed, onToggle, maximizable, maximized, onToggleMaximize } = useCardContext();
 
   if (!collapseable && !maximizable) {
     return (
-      <header
-        data-slot="card-header"
-        className={cn(headerClasses, className)}
-        onClick={onClick}
-        {...props}
-      >
+      <header data-slot="card-header" className={cn(headerClasses, className)} onClick={onClick} {...props}>
         {children}
       </header>
     );

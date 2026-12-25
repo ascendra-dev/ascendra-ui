@@ -1,28 +1,18 @@
 import Link from "next/link";
-import {
-  LuArrowLeft,
-  LuLayoutDashboard,
-  LuChartLine,
-  LuTable2,
-} from "react-icons/lu";
+import { LuArrowLeft, LuLayoutDashboard, LuChartLine, LuTable2 } from "react-icons/lu";
 import { Card, CardHeader, CardHeaderTitle, CardPanel } from "@/ascendra-ui";
 import type { DashboardMeta, LayoutCell } from "@/lib/types";
 
 // ─── Domain styling ────────────────────────────────────────────────────────────
 
 const domainColor: Record<string, string> = {
-  "SaaS / Startup":
-    "bg-blue-500/10 text-blue-700 ring-blue-500/20 dark:text-blue-400 dark:ring-blue-500/30",
-  "Retail / E-commerce":
-    "bg-amber-500/10 text-amber-700 ring-amber-500/20 dark:text-amber-400 dark:ring-amber-500/30",
+  "SaaS / Startup": "bg-blue-500/10 text-blue-700 ring-blue-500/20 dark:text-blue-400 dark:ring-blue-500/30",
+  "Retail / E-commerce": "bg-amber-500/10 text-amber-700 ring-amber-500/20 dark:text-amber-400 dark:ring-amber-500/30",
   "Marketing / Growth":
     "bg-purple-500/10 text-purple-700 ring-purple-500/20 dark:text-purple-400 dark:ring-purple-500/30",
-  "Finance / CFO":
-    "bg-green-500/10 text-green-700 ring-green-500/20 dark:text-green-400 dark:ring-green-500/30",
-  "Finance / Trading":
-    "bg-red-500/10 text-red-700 ring-red-500/20 dark:text-red-400 dark:ring-red-500/30",
-  "Healthcare / Clinical":
-    "bg-teal-500/10 text-teal-700 ring-teal-500/20 dark:text-teal-400 dark:ring-teal-500/30",
+  "Finance / CFO": "bg-green-500/10 text-green-700 ring-green-500/20 dark:text-green-400 dark:ring-green-500/30",
+  "Finance / Trading": "bg-red-500/10 text-red-700 ring-red-500/20 dark:text-red-400 dark:ring-red-500/30",
+  "Healthcare / Clinical": "bg-teal-500/10 text-teal-700 ring-teal-500/20 dark:text-teal-400 dark:ring-teal-500/30",
   "People Operations":
     "bg-indigo-500/10 text-indigo-700 ring-indigo-500/20 dark:text-indigo-400 dark:ring-indigo-500/30",
   "Engineering / SRE":
@@ -67,21 +57,14 @@ const colSpanClass: Record<number, string> = {
 // ─── Height helper ─────────────────────────────────────────────────────────────
 
 function cellHeightClass(cell: LayoutCell): string {
-  const h =
-    cell.height ?? (cell.cols === 12 ? "lg" : cell.cols <= 4 ? "sm" : "md");
+  const h = cell.height ?? (cell.cols === 12 ? "lg" : cell.cols <= 4 ? "sm" : "md");
   return { xl: "h-80", lg: "h-64", md: "h-52", sm: "h-40" }[h];
 }
 
 // ─── Component ─────────────────────────────────────────────────────────────────
 
-export function DashboardComingSoon({
-  dashboard,
-}: {
-  dashboard: DashboardMeta;
-}) {
-  const domainCls =
-    domainColor[dashboard.domain] ??
-    "bg-muted text-muted-foreground ring-border";
+export function DashboardComingSoon({ dashboard }: { dashboard: DashboardMeta }) {
+  const domainCls = domainColor[dashboard.domain] ?? "bg-muted text-muted-foreground ring-border";
 
   return (
     <>
@@ -103,18 +86,14 @@ export function DashboardComingSoon({
           </div>
         </div>
         <div className="mb-2 flex flex-wrap items-center gap-3">
-          <h1 className="text-2xl font-semibold tracking-tight text-foreground">
-            {dashboard.name}
-          </h1>
+          <h1 className="text-2xl font-semibold tracking-tight text-foreground">{dashboard.name}</h1>
           <span
             className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 ring-inset ${domainCls}`}
           >
             {dashboard.domain}
           </span>
         </div>
-        <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground">
-          {dashboard.description}
-        </p>
+        <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground">{dashboard.description}</p>
       </div>
 
       <div className="flex flex-col gap-4">
@@ -126,9 +105,7 @@ export function DashboardComingSoon({
                 <div className="p-5">
                   <p className="mb-3 text-xs text-muted-foreground">{kpi}</p>
                   <div className="flex items-end justify-between gap-2">
-                    <span className="text-2xl font-semibold tracking-tight text-muted-foreground/25">
-                      —
-                    </span>
+                    <span className="text-2xl font-semibold tracking-tight text-muted-foreground/25">—</span>
                     <span className="mb-0.5 rounded-full bg-muted px-2 py-0.5 text-[0.6875rem] text-muted-foreground/40">
                       — %
                     </span>
@@ -143,20 +120,13 @@ export function DashboardComingSoon({
         {dashboard.layout.map((row, ri) => (
           <div key={ri} className="grid grid-cols-12 gap-4">
             {row.map((cell) => (
-              <div
-                key={cell.title}
-                className={`col-span-12 ${colSpanClass[cell.cols] ?? "md:col-span-12"}`}
-              >
+              <div key={cell.title} className={`col-span-12 ${colSpanClass[cell.cols] ?? "md:col-span-12"}`}>
                 <Card>
                   <CardHeader>
-                    <CardHeaderTitle>
-                      {cell.title}
-                    </CardHeaderTitle>
+                    <CardHeaderTitle>{cell.title}</CardHeaderTitle>
                   </CardHeader>
                   <CardPanel>
-                    <div
-                      className={`${cellHeightClass(cell)} flex items-center justify-center`}
-                    >
+                    <div className={`${cellHeightClass(cell)} flex items-center justify-center`}>
                       <div className="flex flex-col items-center gap-2">
                         {cell.type === "table" ? (
                           <LuTable2 className="size-5 text-muted-foreground/25" />
@@ -164,9 +134,7 @@ export function DashboardComingSoon({
                           <LuChartLine className="size-5 text-muted-foreground/25" />
                         )}
                         <p className="text-[0.6875rem] text-muted-foreground/40">
-                          {cell.type === "table"
-                            ? "Table placeholder"
-                            : "Chart placeholder"}
+                          {cell.type === "table" ? "Table placeholder" : "Chart placeholder"}
                         </p>
                       </div>
                     </div>
@@ -181,10 +149,7 @@ export function DashboardComingSoon({
       {/* Meta footer */}
       <div className="mt-8 flex flex-wrap items-center gap-4 border-t pt-6 text-xs text-muted-foreground">
         <span>
-          <span className="font-medium text-foreground">
-            {dashboard.chartTypes.length}
-          </span>{" "}
-          chart types
+          <span className="font-medium text-foreground">{dashboard.chartTypes.length}</span> chart types
         </span>
         <span className="text-border">·</span>
         <span>

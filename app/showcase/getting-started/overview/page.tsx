@@ -56,16 +56,11 @@ export default function ShowcasePage() {
           <span className="h-1.5 w-1.5 rounded-full bg-primary" />
           Ascendra Design System
         </div>
-        <h1 className="mb-3 text-3xl font-semibold tracking-tight text-foreground">
-          Component Showcase
-        </h1>
+        <h1 className="mb-3 text-3xl font-semibold tracking-tight text-foreground">Component Showcase</h1>
         <p className="max-w-xl text-sm leading-relaxed text-muted-foreground">
           A reference for all custom components in{" "}
-          <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs">
-            ascendra-ui/components/
-          </code>
-          . Each entry includes a live preview, copyable code, import path, and
-          props table.
+          <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs">ascendra-ui/components/</code>. Each entry
+          includes a live preview, copyable code, import path, and props table.
         </p>
       </div>
 
@@ -111,11 +106,7 @@ export default function ShowcasePage() {
               {category.items.map((item) => (
                 <Link
                   key={item.slug}
-                  href={
-                    item.slug === ""
-                      ? "/showcase/overview"
-                      : `/showcase/${item.slug}`
-                  }
+                  href={item.slug === "" ? "/showcase/overview" : `/showcase/${item.slug}`}
                   className="rounded-sm bg-muted px-1.5 py-0.5 text-[0.6875rem] text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   {item.name}
@@ -128,11 +119,8 @@ export default function ShowcasePage() {
 
       {/* Footer note */}
       <p className="mt-12 text-xs text-muted-foreground">
-        All components live in{" "}
-        <code className="rounded bg-muted px-1 font-mono">
-          ascendra-ui/components/
-        </code>{" "}
-        and are built on Radix UI + Tailwind CSS v4.
+        All components live in <code className="rounded bg-muted px-1 font-mono">ascendra-ui/components/</code> and are
+        built on Radix UI + Tailwind CSS v4.
       </p>
     </>
   );

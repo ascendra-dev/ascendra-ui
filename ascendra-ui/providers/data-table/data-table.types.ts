@@ -1,9 +1,9 @@
-import type { FilterChip } from './use-filter.hook';
-import type { PaginationState } from './use-pagination.hook';
-import type { ColumnPin, PinLayout } from './data-table.pins';
+import type { FilterChip } from "./use-filter.hook";
+import type { PaginationState } from "./use-pagination.hook";
+import type { ColumnPin, PinLayout } from "./data-table.pins";
 
-export type ColumnType = 'string' | 'number' | 'date';
-export type SortDirection = 'asc' | 'desc';
+export type ColumnType = "string" | "number" | "date";
+export type SortDirection = "asc" | "desc";
 
 export interface ColumnDef<T> {
   key: keyof T;
@@ -32,7 +32,7 @@ export interface ColumnDef<T> {
    * highlighting in agreement with what's actually on screen.
    */
   /** Right-aligns the column — its header and every cell — e.g. a count, so the digits line up. Default left. */
-  align?: 'left' | 'right';
+  align?: "left" | "right";
   searchValue?: (value: T[keyof T], row: T) => string;
 }
 

@@ -4,21 +4,9 @@ import { useEffect, useMemo } from "react";
 import { useFormContext, Controller, useWatch } from "react-hook-form";
 import type { DateRange } from "react-day-picker";
 
-import {
-  Field,
-  FieldLabel,
-  FieldHint,
-  FieldLabelGroup,
-  FieldInfo,
-} from "@/ascendra-ui/components/ui/field";
+import { Field, FieldLabel, FieldHint, FieldLabelGroup, FieldInfo } from "@/ascendra-ui/components/ui/field";
 import { Input } from "@/ascendra-ui/components/ui/input";
-import {
-  Select,
-  SelectTrigger,
-  SelectValue,
-  SelectContent,
-  SelectItem,
-} from "@/ascendra-ui/components/ui/select";
+import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from "@/ascendra-ui/components/ui/select";
 import {
   Combobox,
   ComboboxChips,
@@ -39,10 +27,7 @@ import { DateRangePicker } from "@/ascendra-ui/components/date/date-range-picker
 import { Checkbox } from "@/ascendra-ui/components/ui/checkbox";
 import { SortField } from "@/ascendra-ui/components/ui/sort-field";
 import { parseSortToken } from "@/ascendra-ui/utils/order-by.util";
-import {
-  RadioGroup,
-  RadioGroupItem,
-} from "@/ascendra-ui/components/ui/radio-group";
+import { RadioGroup, RadioGroupItem } from "@/ascendra-ui/components/ui/radio-group";
 import type {
   FieldDef,
   QueryParamValues,
@@ -76,8 +61,7 @@ export function QueryFieldRenderer({ field }: QueryFieldRendererProps) {
   // drop a selection that's no longer among them rather than leave an impossible filter in place.
   // Skipped while the list is empty, so a restored value survives options that haven't loaded yet.
   const optionValuesKey = resolvedOptions.map((o) => o.value).join("\u0000");
-  const isChoiceField =
-    field.type === "select" || field.type === "multiselect" || field.type === "sort";
+  const isChoiceField = field.type === "select" || field.type === "multiselect" || field.type === "sort";
   useEffect(() => {
     if (!isChoiceField || optionValuesKey === "") return;
     const allowed = new Set(optionValuesKey.split("\u0000"));
@@ -87,8 +71,7 @@ export function QueryFieldRenderer({ field }: QueryFieldRendererProps) {
       setValue(field.name, undefined, opts);
     } else if (Array.isArray(current)) {
       // A sort token names its column before any `:desc`.
-      const columnOf = (v: string) =>
-        field.type === "sort" ? (parseSortToken(v)?.field ?? v) : v;
+      const columnOf = (v: string) => (field.type === "sort" ? (parseSortToken(v)?.field ?? v) : v);
       const kept = current.filter((v: string) => allowed.has(columnOf(v)));
       if (kept.length !== current.length) setValue(field.name, kept, opts);
     }
@@ -116,13 +99,7 @@ export function QueryFieldRenderer({ field }: QueryFieldRendererProps) {
 
       {/* ── text ─────────────────────────────────────────────────────── */}
       {field.type === "text" && (
-        <Input
-          id={inputId}
-          full
-          placeholder={field.placeholder}
-          aria-invalid={!!error}
-          {...register(field.name)}
-        />
+        <Input id={inputId} full placeholder={field.placeholder} aria-invalid={!!error} {...register(field.name)} />
       )}
 
       {/* ── number ───────────────────────────────────────────────────── */}
@@ -158,9 +135,7 @@ export function QueryFieldRenderer({ field }: QueryFieldRendererProps) {
                 aria-invalid={!!error || undefined}
                 showClear={!field.required}
               >
-                <SelectValue
-                  placeholder={field.placeholder ?? `Select ${field.label}`}
-                />
+                <SelectValue placeholder={field.placeholder ?? `Select ${field.label}`} />
               </SelectTrigger>
               <SelectContent>
                 {resolvedOptions.map((opt) => (
@@ -193,11 +168,7 @@ export function QueryFieldRenderer({ field }: QueryFieldRendererProps) {
                     );
                   })}
                   <ComboboxChipsInput
-                    placeholder={
-                      selected.length
-                        ? ""
-                        : (field.placeholder ?? `Select ${field.label}…`)
-                    }
+                    placeholder={selected.length ? "" : (field.placeholder ?? `Select ${field.label}…`)}
                     onBlur={f.onBlur}
                   />
                 </ComboboxChips>
@@ -295,10 +266,7 @@ export function QueryFieldRenderer({ field }: QueryFieldRendererProps) {
                 onBlur={f.onBlur}
                 aria-invalid={!!error}
               />
-              <FieldLabel
-                htmlFor={inputId}
-                className="cursor-pointer font-normal"
-              >
+              <FieldLabel htmlFor={inputId} className="cursor-pointer font-normal">
                 {field.checkboxLabel ?? field.label}
               </FieldLabel>
             </Field>
@@ -316,26 +284,15 @@ export function QueryFieldRenderer({ field }: QueryFieldRendererProps) {
               value={f.value ?? ""}
               onValueChange={f.onChange}
               onBlurCapture={(e: React.FocusEvent) => {
-                if (!e.currentTarget.contains(e.relatedTarget as Node))
-                  f.onBlur();
+                if (!e.currentTarget.contains(e.relatedTarget as Node)) f.onBlur();
               }}
               aria-labelledby={labelId}
               className="grid-cols-2 gap-y-1.5"
             >
               {resolvedOptions.map((opt) => (
-                <Field
-                  key={opt.value}
-                  orientation="horizontal"
-                  className="items-center"
-                >
-                  <RadioGroupItem
-                    value={opt.value}
-                    id={`${inputId}-${opt.value}`}
-                  />
-                  <FieldLabel
-                    htmlFor={`${inputId}-${opt.value}`}
-                    className="cursor-pointer font-normal"
-                  >
+                <Field key={opt.value} orientation="horizontal" className="items-center">
+                  <RadioGroupItem value={opt.value} id={`${inputId}-${opt.value}`} />
+                  <FieldLabel htmlFor={`${inputId}-${opt.value}`} className="cursor-pointer font-normal">
                     {opt.label}
                   </FieldLabel>
                 </Field>

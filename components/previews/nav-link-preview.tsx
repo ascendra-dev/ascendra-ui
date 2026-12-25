@@ -27,16 +27,10 @@ export function NavLinkDocContent() {
         <SectionHeader>Examples</SectionHeader>
 
         <div className="space-y-3">
-          <h3 className="text-sm font-medium text-foreground">
-            Active vs Inactive
-          </h3>
+          <h3 className="text-sm font-medium text-foreground">Active vs Inactive</h3>
           <p className="text-xs text-muted-foreground">
-            Active state is controlled by the{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              exact
-            </code>{" "}
-            prop (static demo — in production, active state is derived from the
-            current pathname).
+            Active state is controlled by the <code className="rounded bg-muted px-1 font-mono text-xs">exact</code>{" "}
+            prop (static demo — in production, active state is derived from the current pathname).
           </p>
           <ComponentPreview
             code={`<NavLink href="#" exact>Overview</NavLink>
@@ -54,12 +48,8 @@ export function NavLinkDocContent() {
         </div>
 
         <div className="space-y-3">
-          <h3 className="text-sm font-medium text-foreground">
-            With NavLinkBadge
-          </h3>
-          <p className="text-xs text-muted-foreground">
-            Attach a dashed badge to flag new or beta features.
-          </p>
+          <h3 className="text-sm font-medium text-foreground">With NavLinkBadge</h3>
+          <p className="text-xs text-muted-foreground">Attach a dashed badge to flag new or beta features.</p>
           <ComponentPreview
             code={`<NavLink href="#">
   Analytics

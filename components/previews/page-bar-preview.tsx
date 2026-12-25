@@ -1,6 +1,14 @@
 "use client";
 
-import { Button, DataTableBarAction, DataTableBarContent, InputGroup, InputGroupAddon, InputGroupInput, TableBar } from "@/ascendra-ui";
+import {
+  Button,
+  DataTableBarAction,
+  DataTableBarContent,
+  InputGroup,
+  InputGroupAddon,
+  InputGroupInput,
+  TableBar,
+} from "@/ascendra-ui";
 import { registry } from "@/lib/registry";
 import { LuPlus, LuSearch, LuSlidersHorizontal } from "react-icons/lu";
 import { ComponentPreview } from "../component-preview";
@@ -59,12 +67,9 @@ export function PageBarDocContent() {
         <SectionHeader>Examples</SectionHeader>
 
         <div className="space-y-3">
-          <h3 className="text-foreground text-sm font-medium">
-            Search + Filter + Action
-          </h3>
+          <h3 className="text-foreground text-sm font-medium">Search + Filter + Action</h3>
           <p className="text-muted-foreground text-xs">
-            Full toolbar pattern: search on the left, filter and primary CTA on
-            the right.
+            Full toolbar pattern: search on the left, filter and primary CTA on the right.
           </p>
           <ComponentPreview
             align="start"

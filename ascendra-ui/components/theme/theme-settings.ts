@@ -8,10 +8,10 @@
  * settings into the globals.css lines that make them permanent.
  */
 
-export type NeutralsMode = 'classic' | 'tinted';
-export type FocusStyle = 'neutral' | 'brand';
-export type SideBarStyle = 'plain' | 'branded' | 'texture';
-export type SideBarTexture = 'science' | 'chalkboard';
+export type NeutralsMode = "classic" | "tinted";
+export type FocusStyle = "neutral" | "brand";
+export type SideBarStyle = "plain" | "branded" | "texture";
+export type SideBarTexture = "science" | "chalkboard";
 
 /**
  * The textures a `texture` sidebar can tile, each a seamless image in ascendra-ui/assets/sidebar-textures/ that
@@ -19,8 +19,8 @@ export type SideBarTexture = 'science' | 'chalkboard';
  * wherever the textures are offered (ThemeBuilder does), or in the app's credits.
  */
 export const SIDEBAR_TEXTURES: { id: SideBarTexture; name: string; credit: string }[] = [
-  { id: 'science', name: 'Science', credit: 'designed by brgfx - Magnific.com' },
-  { id: 'chalkboard', name: 'Chalkboard', credit: 'designed by Olga_spb - Magnific.com' },
+  { id: "science", name: "Science", credit: "designed by brgfx - Magnific.com" },
+  { id: "chalkboard", name: "Chalkboard", credit: "designed by Olga_spb - Magnific.com" },
 ];
 
 export type ThemeSettings = {
@@ -54,64 +54,78 @@ export type SavedTheme = {
 export type ThemeCheck = {
   id: string;
   label: string;
-  level: 'pass' | 'warn' | 'fail';
+  level: "pass" | "warn" | "fail";
   detail: string;
   ratio?: number;
 };
 
-const LIBRARY_PRIMARY = '#6c47ff';
+const LIBRARY_PRIMARY = "#6c47ff";
 const LIBRARY_TINT = 0.03;
 const LIBRARY_RADIUS = 0.625;
 
 export const DEFAULT_THEME_SETTINGS: ThemeSettings = {
-  preset: 'classic',
+  preset: "classic",
   primary: LIBRARY_PRIMARY,
-  neutrals: 'classic',
+  neutrals: "classic",
   tint: LIBRARY_TINT,
-  focus: 'neutral',
+  focus: "neutral",
   radius: LIBRARY_RADIUS,
-  sideBar: 'plain',
-  sideBarTexture: 'science',
+  sideBar: "plain",
+  sideBarTexture: "science",
   fixStatusClash: true,
 };
 
 export const THEME_PRESETS: ThemePreset[] = [
   {
-    id: 'classic',
-    name: 'Classic',
-    description: 'The approved theme: violet brand, violet-grey neutrals, plain sidebar.',
+    id: "classic",
+    name: "Classic",
+    description: "The approved theme: violet brand, violet-grey neutrals, plain sidebar.",
     settings: DEFAULT_THEME_SETTINGS,
   },
   {
-    id: 'tinted',
-    name: 'Tinted',
-    description: 'Classic, with every grey a whisper of the brand and the selected items in the brand colour.',
-    settings: { ...DEFAULT_THEME_SETTINGS, preset: 'tinted', neutrals: 'tinted' },
+    id: "tinted",
+    name: "Tinted",
+    description: "Classic, with every grey a whisper of the brand and the selected items in the brand colour.",
+    settings: { ...DEFAULT_THEME_SETTINGS, preset: "tinted", neutrals: "tinted" },
   },
   {
-    id: 'school-green',
-    name: 'School green',
-    description: 'Deep green brand, tinted neutrals, a doodle texture under the sidebar.',
+    id: "school-green",
+    name: "School green",
+    description: "Deep green brand, tinted neutrals, a doodle texture under the sidebar.",
     settings: {
       ...DEFAULT_THEME_SETTINGS,
-      preset: 'school-green',
-      primary: '#016836',
-      neutrals: 'tinted',
-      sideBar: 'texture',
-      sideBarTexture: 'science',
+      preset: "school-green",
+      primary: "#016836",
+      neutrals: "tinted",
+      sideBar: "texture",
+      sideBarTexture: "science",
     },
   },
   {
-    id: 'navy',
-    name: 'Navy',
-    description: 'Navy brand, tinted neutrals, a chalkboard texture under the sidebar.',
-    settings: { ...DEFAULT_THEME_SETTINGS, preset: 'navy', primary: '#1d3a8a', neutrals: 'tinted', sideBar: 'texture', sideBarTexture: 'chalkboard' },
+    id: "navy",
+    name: "Navy",
+    description: "Navy brand, tinted neutrals, a chalkboard texture under the sidebar.",
+    settings: {
+      ...DEFAULT_THEME_SETTINGS,
+      preset: "navy",
+      primary: "#1d3a8a",
+      neutrals: "tinted",
+      sideBar: "texture",
+      sideBarTexture: "chalkboard",
+    },
   },
   {
-    id: 'maroon',
-    name: 'Maroon',
-    description: 'Maroon brand, tinted neutrals, a doodle texture under the sidebar.',
-    settings: { ...DEFAULT_THEME_SETTINGS, preset: 'maroon', primary: '#7a1f2b', neutrals: 'tinted', sideBar: 'texture', sideBarTexture: 'science' },
+    id: "maroon",
+    name: "Maroon",
+    description: "Maroon brand, tinted neutrals, a doodle texture under the sidebar.",
+    settings: {
+      ...DEFAULT_THEME_SETTINGS,
+      preset: "maroon",
+      primary: "#7a1f2b",
+      neutrals: "tinted",
+      sideBar: "texture",
+      sideBarTexture: "science",
+    },
   },
 ];
 
@@ -119,8 +133,8 @@ type Rgb = [number, number, number];
 type Oklch = { l: number; c: number; h: number };
 
 function hexToRgb(hex: string): Rgb {
-  const n = hex.replace('#', '');
-  const full = n.length === 3 ? n.replace(/./g, (ch) => ch + ch) : n.padEnd(6, '0');
+  const n = hex.replace("#", "");
+  const full = n.length === 3 ? n.replace(/./g, (ch) => ch + ch) : n.padEnd(6, "0");
   return [0, 2, 4].map((i) => parseInt(full.slice(i, i + 2), 16) || 0) as Rgb;
 }
 
@@ -180,10 +194,10 @@ const WHITE: Rgb = [255, 255, 255];
 const CLASH_DEGREES = 20;
 
 const STATUS = {
-  positive: { label: 'Success', color: '#15892b' },
-  negative: { label: 'Danger', color: '#e02e2e' },
-  warning: { label: 'Warning', color: '#c3540f' },
-  info: { label: 'Info', color: '#236dd7' },
+  positive: { label: "Success", color: "#15892b" },
+  negative: { label: "Danger", color: "#e02e2e" },
+  warning: { label: "Warning", color: "#c3540f" },
+  info: { label: "Info", color: "#236dd7" },
 } as const;
 
 type StatusKey = keyof typeof STATUS;
@@ -198,7 +212,7 @@ function clashes(primary: Oklch, status: StatusKey) {
 
 /** Text on the primary: white when it reads at 4.5:1, else near-black. */
 export function primaryForeground(primary: string): string {
-  return contrast(hexToRgb(primary), WHITE) >= 4.5 ? '#ffffff' : '#111113';
+  return contrast(hexToRgb(primary), WHITE) >= 4.5 ? "#ffffff" : "#111113";
 }
 
 function movedPositiveHue(primary: Oklch): number {
@@ -214,63 +228,62 @@ function vars(s: ThemeSettings): Record<string, string> {
   const primary = rgbToOklch(hexToRgb(s.primary));
   const out: Record<string, string> = {};
   if (s.primary.toLowerCase() !== LIBRARY_PRIMARY) {
-    out['--primary'] = s.primary;
-    out['--primary-foreground'] = primaryForeground(s.primary);
+    out["--primary"] = s.primary;
+    out["--primary-foreground"] = primaryForeground(s.primary);
   }
-  if (s.neutrals === 'tinted' && s.tint !== LIBRARY_TINT) out['--tint'] = String(s.tint);
-  if (s.radius !== LIBRARY_RADIUS) out['--radius'] = `${s.radius}rem`;
-  if (s.focus === 'brand') {
-    out['--focus-halo'] = 'color-mix(in oklab, var(--primary) 16%, transparent)';
-    out['--focus-edge'] = 'color-mix(in oklab, var(--primary) 55%, transparent)';
+  if (s.neutrals === "tinted" && s.tint !== LIBRARY_TINT) out["--tint"] = String(s.tint);
+  if (s.radius !== LIBRARY_RADIUS) out["--radius"] = `${s.radius}rem`;
+  if (s.focus === "brand") {
+    out["--focus-halo"] = "color-mix(in oklab, var(--primary) 16%, transparent)";
+    out["--focus-edge"] = "color-mix(in oklab, var(--primary) 55%, transparent)";
   }
-  if (s.sideBar === 'texture' && s.sideBarTexture !== 'science') {
-    out['--sidebar-texture'] = `var(--sidebar-texture-${s.sideBarTexture})`;
+  if (s.sideBar === "texture" && s.sideBarTexture !== "science") {
+    out["--sidebar-texture"] = `var(--sidebar-texture-${s.sideBarTexture})`;
   }
-  if (s.fixStatusClash && clashes(primary, 'positive')) {
-    out['--positive-light'] = movedPositive(primary);
-    out['--positive-dark'] = `oklch(0.76 0.2 ${movedPositiveHue(primary)})`;
-    out['--chart-3-light'] = 'oklch(0.606 0.23 281)';
-    out['--chart-3-dark'] = 'oklch(0.72 0.26 281)';
+  if (s.fixStatusClash && clashes(primary, "positive")) {
+    out["--positive-light"] = movedPositive(primary);
+    out["--positive-dark"] = `oklch(0.76 0.2 ${movedPositiveHue(primary)})`;
+    out["--chart-3-light"] = "oklch(0.606 0.23 281)";
+    out["--chart-3-dark"] = "oklch(0.72 0.26 281)";
   }
   return out;
 }
 
-
-export type ThemeMode = 'light' | 'dark';
+export type ThemeMode = "light" | "dark";
 export type ThemeModes = Record<ThemeMode, ThemeSettings>;
 
-const MODES: ThemeMode[] = ['light', 'dark'];
+const MODES: ThemeMode[] = ["light", "dark"];
 // Each mode's rule also covers a nested .dark — a branded or texture SideBar carries one, and theme.css's .dark rule
 // would otherwise reset --primary to the library's inside it.
 const MODE_SELECTOR: Record<ThemeMode, string> = {
-  light: ':root:not(.dark),\n:root:not(.dark) .dark',
-  dark: ':root.dark,\n:root.dark .dark',
+  light: ":root:not(.dark),\n:root:not(.dark) .dark",
+  dark: ":root.dark,\n:root.dark .dark",
 };
 
 const LEGACY_INLINE_VARS = [
-  '--primary',
-  '--primary-foreground',
-  '--tint',
-  '--radius',
-  '--focus-halo',
-  '--focus-edge',
-  '--sidebar-image',
-  '--sidebar-image-position',
-  '--sidebar-texture',
-  '--positive-light',
-  '--positive-dark',
-  '--chart-3-light',
-  '--chart-3-dark',
+  "--primary",
+  "--primary-foreground",
+  "--tint",
+  "--radius",
+  "--focus-halo",
+  "--focus-edge",
+  "--sidebar-image",
+  "--sidebar-image-position",
+  "--sidebar-texture",
+  "--positive-light",
+  "--positive-dark",
+  "--chart-3-light",
+  "--chart-3-dark",
 ];
 
-const STYLE_ID = 'ascendra-theme-settings';
-const ATTRS = ['data-theme-light', 'data-theme-dark', 'data-side-bar-style-light', 'data-side-bar-style-dark'];
+const STYLE_ID = "ascendra-theme-settings";
+const ATTRS = ["data-theme-light", "data-theme-dark", "data-side-bar-style-light", "data-side-bar-style-dark"];
 
 type Applied = { css: string; attrs: Record<string, string> };
 
 function block(selector: string, v: Record<string, string>) {
   const lines = Object.entries(v).map(([k, val]) => `  ${k}: ${val};`);
-  return lines.length ? `${selector} {\n${lines.join('\n')}\n}` : '';
+  return lines.length ? `${selector} {\n${lines.join("\n")}\n}` : "";
 }
 
 function resolve(modes: ThemeModes): Applied {
@@ -279,16 +292,16 @@ function resolve(modes: ThemeModes): Applied {
   for (const mode of MODES) {
     const s = modes[mode];
     css.push(block(MODE_SELECTOR[mode], vars(s)));
-    if (s.neutrals === 'tinted') attrs[`data-theme-${mode}`] = 'tinted';
-    if (s.sideBar !== 'plain') attrs[`data-side-bar-style-${mode}`] = s.sideBar;
+    if (s.neutrals === "tinted") attrs[`data-theme-${mode}`] = "tinted";
+    if (s.sideBar !== "plain") attrs[`data-side-bar-style-${mode}`] = s.sideBar;
   }
-  return { css: css.filter(Boolean).join('\n'), attrs };
+  return { css: css.filter(Boolean).join("\n"), attrs };
 }
 
 function styleElement(doc: Document) {
   let el = doc.getElementById(STYLE_ID);
   if (!el) {
-    el = doc.createElement('style');
+    el = doc.createElement("style");
     el.id = STYLE_ID;
     doc.head.appendChild(el);
   }
@@ -298,16 +311,16 @@ function styleElement(doc: Document) {
 function applyResolved({ css, attrs }: Applied, root: HTMLElement) {
   for (const name of LEGACY_INLINE_VARS) root.style.removeProperty(name);
   styleElement(root.ownerDocument).textContent = css;
-  root.removeAttribute('data-theme');
-  root.removeAttribute('data-side-bar-style');
+  root.removeAttribute("data-theme");
+  root.removeAttribute("data-side-bar-style");
   for (const name of ATTRS) {
     if (attrs[name]) root.setAttribute(name, attrs[name]);
     else root.removeAttribute(name);
   }
 }
 
-const STORAGE_KEY = 'ascendra:theme-settings';
-const CHANGE_EVENT = 'ascendra:theme-settings-change';
+const STORAGE_KEY = "ascendra:theme-settings";
+const CHANGE_EVENT = "ascendra:theme-settings-change";
 
 /**
  * Runs before first paint, so saved settings never flash the default theme. Render it inline in <head> or at the top
@@ -327,12 +340,12 @@ export function clearAppliedTheme(root: HTMLElement = document.documentElement):
 
 /** The mode on screen: dark when <html> has the .dark class next-themes sets. */
 export function currentThemeMode(): ThemeMode {
-  return document.documentElement.classList.contains('dark') ? 'dark' : 'light';
+  return document.documentElement.classList.contains("dark") ? "dark" : "light";
 }
 
 /** Applies settings without saving them — one ThemeSettings for both modes, or one for each. */
 export function applyThemeSettings(s: ThemeSettings | ThemeModes, root: HTMLElement = document.documentElement): void {
-  applyResolved(resolve('light' in s ? s : bothModes(s)), root);
+  applyResolved(resolve("light" in s ? s : bothModes(s)), root);
 }
 
 const TEXTURE_IDS = new Set<string>(SIDEBAR_TEXTURES.map((t) => t.id));
@@ -342,12 +355,16 @@ const TEXTURE_IDS = new Set<string>(SIDEBAR_TEXTURES.map((t) => t.id));
  * (`sideBar: 'photo'`, `sideBarImage`) becomes the default texture; an unknown texture becomes the default too.
  */
 const withDefaults = (s: Partial<ThemeSettings> | undefined): ThemeSettings => {
-  const { sideBarImage: _image, sideBarImagePosition: _position, ...rest } = (s ?? {}) as Partial<ThemeSettings> & {
+  const {
+    sideBarImage: _image,
+    sideBarImagePosition: _position,
+    ...rest
+  } = (s ?? {}) as Partial<ThemeSettings> & {
     sideBarImage?: unknown;
     sideBarImagePosition?: unknown;
   };
   const out = { ...DEFAULT_THEME_SETTINGS, ...rest };
-  if ((out.sideBar as string) === 'photo') out.sideBar = 'texture';
+  if ((out.sideBar as string) === "photo") out.sideBar = "texture";
   if (!TEXTURE_IDS.has(out.sideBarTexture)) out.sideBarTexture = DEFAULT_THEME_SETTINGS.sideBarTexture;
   return out;
 };
@@ -355,7 +372,7 @@ const withDefaults = (s: Partial<ThemeSettings> | undefined): ThemeSettings => {
 /** The saved settings for each mode, a mode never chosen with the library defaults; null when nothing is saved. */
 function parseSavedModes(raw: string | null): ThemeModes | null {
   try {
-    const saved = JSON.parse(raw ?? 'null');
+    const saved = JSON.parse(raw ?? "null");
     if (saved?.light || saved?.dark) return { light: withDefaults(saved.light), dark: withDefaults(saved.dark) };
     if (saved?.settings) return bothModes(withDefaults(saved.settings));
   } catch {
@@ -369,13 +386,13 @@ function parseModes(raw: string | null): ThemeModes {
 }
 
 /** The part of Web Storage a theme store uses — localStorage, or anything with the same three methods. */
-export type ThemeStorage = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>;
+export type ThemeStorage = Pick<Storage, "getItem" | "setItem" | "removeItem">;
 
 const NO_STORAGE: ThemeStorage = { getItem: () => null, setItem: () => {}, removeItem: () => {} };
 
 function deviceStorage(): ThemeStorage {
   try {
-    return typeof localStorage === 'undefined' ? NO_STORAGE : localStorage;
+    return typeof localStorage === "undefined" ? NO_STORAGE : localStorage;
   } catch {
     return NO_STORAGE;
   }
@@ -390,7 +407,7 @@ function readKey(key: string, storage: ThemeStorage = deviceStorage()): string |
 }
 
 function notifyChange() {
-  if (typeof window !== 'undefined') window.dispatchEvent(new Event(CHANGE_EVENT));
+  if (typeof window !== "undefined") window.dispatchEvent(new Event(CHANGE_EVENT));
 }
 
 function storeModes(modes: ThemeModes | null, key: string, storage: ThemeStorage) {
@@ -429,18 +446,18 @@ export function clearThemeSettings(mode?: ThemeMode): void {
 
 /** Whether two settings look the same — which preset or saved theme they started from aside. */
 export function sameThemeSettings(a: ThemeSettings, b: ThemeSettings): boolean {
-  return (Object.keys(a) as (keyof ThemeSettings)[]).every((k) => k === 'preset' || a[k] === b[k]);
+  return (Object.keys(a) as (keyof ThemeSettings)[]).every((k) => k === "preset" || a[k] === b[k]);
 }
 
-const SAVED_KEY = 'ascendra:saved-themes';
+const SAVED_KEY = "ascendra:saved-themes";
 
 function parseSavedThemes(raw: string | null): SavedTheme[] {
   try {
-    const saved = JSON.parse(raw ?? '[]');
+    const saved = JSON.parse(raw ?? "[]");
     return Array.isArray(saved)
       ? saved.map((t: SavedTheme) => ({
           ...t,
-          mode: t.mode === 'dark' ? 'dark' : 'light',
+          mode: t.mode === "dark" ? "dark" : "light",
           settings: { ...withDefaults(t.settings), preset: t.id },
         }))
       : [];
@@ -524,7 +541,11 @@ export function localThemeStore(scope?: string, storage: ThemeStorage = deviceSt
       return theme;
     },
     async removeSaved(id) {
-      writeSavedThemes(readAllSavedThemes(savedKey, storage).filter((t) => t.id !== id), savedKey, storage);
+      writeSavedThemes(
+        readAllSavedThemes(savedKey, storage).filter((t) => t.id !== id),
+        savedKey,
+        storage,
+      );
     },
   };
 }
@@ -533,7 +554,7 @@ export function localThemeStore(scope?: string, storage: ThemeStorage = deviceSt
 export function subscribeThemeSettings(onChange: () => void): () => void {
   window.addEventListener(CHANGE_EVENT, onChange);
   const observer = new MutationObserver(onChange);
-  observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class', ...ATTRS] });
+  observer.observe(document.documentElement, { attributes: true, attributeFilter: ["class", ...ATTRS] });
   return () => {
     window.removeEventListener(CHANGE_EVENT, onChange);
     observer.disconnect();
@@ -559,28 +580,30 @@ export function parseThemeSnapshot(snapshot: string): ThemeState {
 /** The sidebar style a runtime theme asked for in the mode on screen, or null — SideBar follows it when it has no variant prop. */
 export function readSideBarStyle(): SideBarStyle | null {
   const style = document.documentElement.getAttribute(`data-side-bar-style-${currentThemeMode()}`);
-  return style === 'branded' || style === 'texture' ? style : null;
+  return style === "branded" || style === "texture" ? style : null;
 }
 
 /** The app/globals.css lines, the <html> attributes and the SideBar prop that make these settings permanent. */
 export function themeSettingsToCss(input: ThemeSettings | ThemeModes): string {
-  const modes = 'light' in input ? input : bothModes(input);
+  const modes = "light" in input ? input : bothModes(input);
   const { light, dark } = modes;
   const same = sameThemeSettings(light, dark);
   const css = same
-    ? block(':root,\n.dark', vars(light))
-    : MODES.map((m) => block(MODE_SELECTOR[m], vars(modes[m]))).filter(Boolean).join('\n\n');
+    ? block(":root,\n.dark", vars(light))
+    : MODES.map((m) => block(MODE_SELECTOR[m], vars(modes[m])))
+        .filter(Boolean)
+        .join("\n\n");
   const notes: string[] = [];
-  if (light.neutrals === 'tinted' && dark.neutrals === 'tinted') notes.push('<html data-theme="tinted">');
-  else
-    for (const m of MODES) if (modes[m].neutrals === 'tinted') notes.push(`<html data-theme-${m}="tinted">`);
+  if (light.neutrals === "tinted" && dark.neutrals === "tinted") notes.push('<html data-theme="tinted">');
+  else for (const m of MODES) if (modes[m].neutrals === "tinted") notes.push(`<html data-theme-${m}="tinted">`);
   if (light.sideBar === dark.sideBar) {
-    if (light.sideBar !== 'plain') notes.push(`<SideBar variant="${light.sideBar}">`);
+    if (light.sideBar !== "plain") notes.push(`<SideBar variant="${light.sideBar}">`);
   } else
     for (const m of MODES)
-      if (modes[m].sideBar !== 'plain') notes.push(`<html data-side-bar-style-${m}="${modes[m].sideBar}">  (SideBar without a variant prop)`);
-  const body = css || '/* no overrides: the library defaults */';
-  return notes.length ? `${body}\n\n/* in app/layout.tsx:\n   ${notes.join('\n   ')} */` : body;
+      if (modes[m].sideBar !== "plain")
+        notes.push(`<html data-side-bar-style-${m}="${modes[m].sideBar}">  (SideBar without a variant prop)`);
+  const body = css || "/* no overrides: the library defaults */";
+  return notes.length ? `${body}\n\n/* in app/layout.tsx:\n   ${notes.join("\n   ")} */` : body;
 }
 
 function sidebarStops(primary: Oklch): Rgb[] {
@@ -590,55 +613,58 @@ function sidebarStops(primary: Oklch): Rgb[] {
   ];
 }
 
-const grade = (ratio: number, min: number): ThemeCheck['level'] =>
-  ratio >= min ? 'pass' : ratio >= min - 0.5 ? 'warn' : 'fail';
-
+const grade = (ratio: number, min: number): ThemeCheck["level"] =>
+  ratio >= min ? "pass" : ratio >= min - 0.5 ? "warn" : "fail";
 
 const DARK_STATUS: Record<StatusKey, string> = {
-  positive: '#31c854',
-  negative: '#f73d3d',
-  warning: '#fd7224',
-  info: '#307ff6',
+  positive: "#31c854",
+  negative: "#f73d3d",
+  warning: "#fd7224",
+  info: "#307ff6",
 };
 
 /** Readability (WCAG contrast) and brand-versus-status checks for these settings in one mode. */
-export function checkThemeSettings(s: ThemeSettings, mode: ThemeMode = 'light'): ThemeCheck[] {
+export function checkThemeSettings(s: ThemeSettings, mode: ThemeMode = "light"): ThemeCheck[] {
   const rgb = hexToRgb(s.primary);
   const primary = rgbToOklch(rgb);
-  const tinted = s.neutrals === 'tinted';
-  const dark = mode === 'dark';
+  const tinted = s.neutrals === "tinted";
+  const dark = mode === "dark";
   const page: Rgb = dark
-    ? tinted ? oklchToRgb({ l: 0.2238, c: primary.c * s.tint * 2, h: primary.h }) : [27, 27, 31]
-    : tinted ? oklchToRgb({ l: 0.9854, c: primary.c * s.tint, h: primary.h }) : [250, 250, 251];
-  const pageName = dark ? 'the dark page' : 'the muted bars';
+    ? tinted
+      ? oklchToRgb({ l: 0.2238, c: primary.c * s.tint * 2, h: primary.h })
+      : [27, 27, 31]
+    : tinted
+      ? oklchToRgb({ l: 0.9854, c: primary.c * s.tint, h: primary.h })
+      : [250, 250, 251];
+  const pageName = dark ? "the dark page" : "the muted bars";
   const checks: ThemeCheck[] = [];
   const add = (id: string, label: string, a: Rgb, b: Rgb, min = 4.5) => {
     const ratio = contrast(a, b);
     checks.push({ id, label, ratio, level: grade(ratio, min), detail: `${ratio.toFixed(2)}:1 — needs ${min}:1` });
   };
 
-  add('button-text', 'Button text on the primary', hexToRgb(primaryForeground(s.primary)), rgb);
+  add("button-text", "Button text on the primary", hexToRgb(primaryForeground(s.primary)), rgb);
   if (dark) {
     const primaryText = oklchToRgb({ l: Math.max(primary.l + 0.07, 0.66), c: primary.c, h: primary.h });
-    add('link-text', 'Primary as text (links, ghost buttons) on the dark page', primaryText, page);
+    add("link-text", "Primary as text (links, ghost buttons) on the dark page", primaryText, page);
   } else {
-    add('link-text', 'Primary as text (links, ghost buttons) on white', rgb, WHITE);
-    add('link-muted', 'Primary as text on the muted bars', rgb, page);
+    add("link-text", "Primary as text (links, ghost buttons) on white", rgb, WHITE);
+    add("link-muted", "Primary as text on the muted bars", rgb, page);
   }
-  if (s.sideBar !== 'plain') {
+  if (s.sideBar !== "plain") {
     const [top, bottom] = sidebarStops(primary);
     const ratio = Math.min(contrast(blend(WHITE, top, 0.7), top), contrast(blend(WHITE, bottom, 0.7), bottom));
     checks.push({
-      id: 'sidebar-text',
-      label: 'Sidebar muted text on the brand colour',
+      id: "sidebar-text",
+      label: "Sidebar muted text on the brand colour",
       ratio,
       level: grade(ratio, 4.5),
-      detail: `${ratio.toFixed(2)}:1 at its weakest — needs 4.5:1${s.sideBar === 'texture' ? ' (before the texture)' : ''}`,
+      detail: `${ratio.toFixed(2)}:1 at its weakest — needs 4.5:1${s.sideBar === "texture" ? " (before the texture)" : ""}`,
     });
   }
 
   for (const key of Object.keys(STATUS) as StatusKey[]) {
-    const moved = key === 'positive' && s.fixStatusClash && clashes(primary, 'positive');
+    const moved = key === "positive" && s.fixStatusClash && clashes(primary, "positive");
     const movedValue = dark ? `oklch(0.76 0.2 ${movedPositiveHue(primary)})` : movedPositive(primary);
     const color = moved ? parseOklch(movedValue) : hexToRgb(dark ? DARK_STATUS[key] : STATUS[key].color);
     add(`${key}-text`, `${STATUS[key].label} text on ${pageName}`, color, page);
@@ -646,7 +672,7 @@ export function checkThemeSettings(s: ThemeSettings, mode: ThemeMode = 'light'):
       checks.push({
         id: `${key}-clash`,
         label: `${STATUS[key].label} looks like the brand`,
-        level: moved ? 'pass' : 'warn',
+        level: moved ? "pass" : "warn",
         detail: moved
           ? `moved to ${movedValue}, away from the brand's hue`
           : `the brand's hue is within ${CLASH_DEGREES}° of ${STATUS[key].label.toLowerCase()}'s — set --${key} to another hue of the same lightness`,
@@ -656,7 +682,11 @@ export function checkThemeSettings(s: ThemeSettings, mode: ThemeMode = 'light'):
   return checks;
 }
 function parseOklch(value: string): Rgb {
-  const [l, c, h] = value.replace(/[^\d.\s]/g, ' ').trim().split(/\s+/).map(Number);
+  const [l, c, h] = value
+    .replace(/[^\d.\s]/g, " ")
+    .trim()
+    .split(/\s+/)
+    .map(Number);
   return oklchToRgb({ l, c, h });
 }
 
@@ -671,8 +701,8 @@ export function resolveTheme({ tenant, user }: ThemeLayers): ThemeModes | null {
   return user ?? tenant ?? null;
 }
 
-const CACHE_OWNER_KEY = 'ascendra:theme:last';
-const cacheKey = (where: 'user' | 'tenant', id: string) => `ascendra:theme:${where}:${id}`;
+const CACHE_OWNER_KEY = "ascendra:theme:last";
+const cacheKey = (where: "user" | "tenant", id: string) => `ascendra:theme:${where}:${id}`;
 
 function writeCache(key: string, modes: ThemeModes | null, storage: ThemeStorage) {
   try {
@@ -684,8 +714,8 @@ function writeCache(key: string, modes: ThemeModes | null, storage: ThemeStorage
 
 function readOwner(storage: ThemeStorage): ThemeCacheOwner | null {
   try {
-    const owner = JSON.parse(readKey(CACHE_OWNER_KEY, storage) ?? 'null');
-    return typeof owner?.userId === 'string' ? owner : null;
+    const owner = JSON.parse(readKey(CACHE_OWNER_KEY, storage) ?? "null");
+    return typeof owner?.userId === "string" ? owner : null;
   } catch {
     return null;
   }
@@ -705,8 +735,8 @@ export function setThemeCacheOwner(owner: ThemeCacheOwner, storage: ThemeStorage
  * and makes them the device's last owner. Other people's cached themes stay as they are.
  */
 export function cacheTheme(owner: ThemeCacheOwner, layers: ThemeLayers, storage: ThemeStorage = deviceStorage()): void {
-  writeCache(cacheKey('user', owner.userId), resolveTheme(layers), storage);
-  if (owner.tenantId) writeCache(cacheKey('tenant', owner.tenantId), layers.tenant ?? null, storage);
+  writeCache(cacheKey("user", owner.userId), resolveTheme(layers), storage);
+  if (owner.tenantId) writeCache(cacheKey("tenant", owner.tenantId), layers.tenant ?? null, storage);
   setThemeCacheOwner(owner, storage);
 }
 
@@ -714,9 +744,12 @@ export function cacheTheme(owner: ThemeCacheOwner, layers: ThemeLayers, storage:
  * The cached theme of the device's last owner — 'user' for the app, 'tenant' for the sign-in page: null when it is the
  * app's own CSS, undefined when nothing is cached.
  */
-export function readCachedTheme(where: 'user' | 'tenant', storage: ThemeStorage = deviceStorage()): ThemeModes | null | undefined {
+export function readCachedTheme(
+  where: "user" | "tenant",
+  storage: ThemeStorage = deviceStorage(),
+): ThemeModes | null | undefined {
   const owner = readOwner(storage);
-  const id = owner && (where === 'user' ? owner.userId : owner.tenantId);
+  const id = owner && (where === "user" ? owner.userId : owner.tenantId);
   if (!id) return undefined;
   const raw = readKey(cacheKey(where, id), storage);
   if (raw === null) return undefined;
@@ -729,15 +762,15 @@ export function readCachedTheme(where: 'user' | 'tenant', storage: ThemeStorage 
 
 /** Whether this device has a cached theme for its last owner, so the app can paint at once instead of waiting. */
 export function hasCachedTheme(storage: ThemeStorage = deviceStorage()): boolean {
-  return readCachedTheme('user', storage) !== undefined;
+  return readCachedTheme("user", storage) !== undefined;
 }
 
 /**
  * Runs before first paint and applies the cached theme of the device's last owner: 'user' in the app's pages, 'tenant'
  * on the sign-in pages. Render it inline at the top of that part's layout. With nothing cached, the app's own CSS shows.
  */
-export function cachedThemeScript(where: 'user' | 'tenant'): string {
-  const field = where === 'user' ? 'userId' : 'tenantId';
+export function cachedThemeScript(where: "user" | "tenant"): string {
+  const field = where === "user" ? "userId" : "tenantId";
   return `(function(){try{var o=JSON.parse(localStorage.getItem('${CACHE_OWNER_KEY}')||'null');var id=o&&o.${field};if(!id)return;var a=JSON.parse(localStorage.getItem('ascendra:theme:${where}:'+id)||'null');${APPLY_CACHED}}catch(e){}})()`;
 }
 
@@ -751,7 +784,7 @@ export type ThemeProblem = { mode: ThemeMode; check: ThemeCheck };
 export function themeProblems(modes: ThemeModes): ThemeProblem[] {
   return MODES.flatMap((mode) =>
     checkThemeSettings(modes[mode], mode)
-      .filter((check) => check.level === 'fail')
+      .filter((check) => check.level === "fail")
       .map((check) => ({ mode, check })),
   );
 }

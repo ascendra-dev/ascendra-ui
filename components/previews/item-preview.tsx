@@ -3,7 +3,18 @@
 import { ComponentPreview } from "../component-preview";
 import { SectionHeader } from "../section-header";
 import { PropsTable } from "../props-table";
-import { Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemMedia, ItemSeparator, ItemTitle, NameAvatar, RowActionButton } from "@/ascendra-ui";
+import {
+  Item,
+  ItemActions,
+  ItemContent,
+  ItemDescription,
+  ItemGroup,
+  ItemMedia,
+  ItemSeparator,
+  ItemTitle,
+  NameAvatar,
+  RowActionButton,
+} from "@/ascendra-ui";
 import { LuUser, LuSettings, LuBell, LuTrash2 } from "react-icons/lu";
 import { registry } from "@/lib/registry";
 
@@ -48,8 +59,7 @@ export function ItemDocContent() {
         <div className="space-y-3">
           <h3 className="text-sm font-medium text-foreground">Variants</h3>
           <p className="text-xs text-muted-foreground">
-            Three border styles: borderless default, outlined, and muted
-            background.
+            Three border styles: borderless default, outlined, and muted background.
           </p>
           <ComponentPreview
             align="start"
@@ -93,13 +103,7 @@ export function ItemDocContent() {
                 {(["default", "sm", "xs"] as const).map((size) => (
                   <Item key={size} variant="outline" size={size}>
                     <ItemContent>
-                      <ItemTitle>
-                        {size === "default"
-                          ? "Default"
-                          : size === "sm"
-                            ? "Small"
-                            : "Extra small"}
-                      </ItemTitle>
+                      <ItemTitle>{size === "default" ? "Default" : size === "sm" ? "Small" : "Extra small"}</ItemTitle>
                     </ItemContent>
                   </Item>
                 ))}
@@ -110,19 +114,10 @@ export function ItemDocContent() {
 
         {/* With avatar and actions */}
         <div className="space-y-3">
-          <h3 className="text-sm font-medium text-foreground">
-            With avatar and actions
-          </h3>
+          <h3 className="text-sm font-medium text-foreground">With avatar and actions</h3>
           <p className="text-xs text-muted-foreground">
-            Use{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              ItemActions
-            </code>{" "}
-            to add trailing controls like{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              RowActionButton
-            </code>
-            .
+            Use <code className="rounded bg-muted px-1 font-mono text-xs">ItemActions</code> to add trailing controls
+            like <code className="rounded bg-muted px-1 font-mono text-xs">RowActionButton</code>.
           </p>
           <ComponentPreview
             align="start"
@@ -170,15 +165,10 @@ export function ItemDocContent() {
 
         {/* List with separators */}
         <div className="space-y-3">
-          <h3 className="text-sm font-medium text-foreground">
-            With separators
-          </h3>
+          <h3 className="text-sm font-medium text-foreground">With separators</h3>
           <p className="text-xs text-muted-foreground">
-            Use{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              ItemSeparator
-            </code>{" "}
-            between groups within a list.
+            Use <code className="rounded bg-muted px-1 font-mono text-xs">ItemSeparator</code> between groups within a
+            list.
           </p>
           <ComponentPreview
             align="start"

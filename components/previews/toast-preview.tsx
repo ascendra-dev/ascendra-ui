@@ -12,9 +12,7 @@ export function ToastDocContent() {
   function handlePromise() {
     const work = new Promise<{ name: string }>((resolve, reject) => {
       setTimeout(() => {
-        Math.random() > 0.3
-          ? resolve({ name: "report_Q4_2025.pdf" })
-          : reject(new Error("Server timeout"));
+        Math.random() > 0.3 ? resolve({ name: "report_Q4_2025.pdf" }) : reject(new Error("Server timeout"));
       }, 2000);
     });
     toast.promise(work, {
@@ -64,7 +62,11 @@ toast.info("A new version of the app is available.");`}
             <Button size="sm" variant="secondary" onClick={() => toast.success("Invite sent to alex@example.com.")}>
               Success
             </Button>
-            <Button size="sm" variant="secondary" onClick={() => toast.error("Payment failed. Check your card details.")}>
+            <Button
+              size="sm"
+              variant="secondary"
+              onClick={() => toast.error("Payment failed. Check your card details.")}
+            >
               Error
             </Button>
             <Button size="sm" variant="secondary" onClick={() => toast.warning("Your trial expires in 3 days.")}>
@@ -187,7 +189,8 @@ toast.error("Draft discarded.", {
         <div className="space-y-3">
           <h3 className="text-sm font-medium text-foreground">Promise</h3>
           <p className="text-xs text-muted-foreground">
-            Pass a promise and Sonner handles the loading → success / error lifecycle automatically. 70% chance of success.
+            Pass a promise and Sonner handles the loading → success / error lifecycle automatically. 70% chance of
+            success.
           </p>
           <ComponentPreview
             code={`const work = fetch("/api/report");
@@ -207,10 +210,9 @@ toast.promise(work, {
         <div className="space-y-3">
           <h3 className="text-sm font-medium text-foreground">Loading → Update</h3>
           <p className="text-xs text-muted-foreground">
-            Use{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">toast.loading()</code>{" "}
-            to show a spinner, then resolve it by passing the same{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">id</code> to another toast call.
+            Use <code className="rounded bg-muted px-1 font-mono text-xs">toast.loading()</code> to show a spinner, then
+            resolve it by passing the same <code className="rounded bg-muted px-1 font-mono text-xs">id</code> to
+            another toast call.
           </p>
           <ComponentPreview
             code={`const id = toast.loading("Uploading file…");
@@ -241,7 +243,11 @@ toast("Stays until closed.", { duration: Infinity });`}
             <Button size="sm" variant="secondary" onClick={() => toast("Dismissed in 8 s.", { duration: 8000 })}>
               8 seconds
             </Button>
-            <Button size="sm" variant="secondary" onClick={() => toast("This toast stays until you close it.", { duration: Infinity })}>
+            <Button
+              size="sm"
+              variant="secondary"
+              onClick={() => toast("This toast stays until you close it.", { duration: Infinity })}
+            >
               Persistent
             </Button>
           </ComponentPreview>

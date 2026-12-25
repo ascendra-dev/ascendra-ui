@@ -24,9 +24,7 @@ export function BubbleBadgeDocContent() {
 
         <div className="space-y-3">
           <h3 className="text-sm font-medium text-foreground">Colors</h3>
-          <p className="text-xs text-muted-foreground">
-            Ten gradient color variants.
-          </p>
+          <p className="text-xs text-muted-foreground">Ten gradient color variants.</p>
           <ComponentPreview
             code={`<BubbleBadge color="gray">9</BubbleBadge>
 <BubbleBadge color="blue">12</BubbleBadge>
@@ -54,9 +52,7 @@ export function BubbleBadgeDocContent() {
 
         <div className="space-y-3">
           <h3 className="text-sm font-medium text-foreground">Sizes</h3>
-          <p className="text-xs text-muted-foreground">
-            Three sizes: sm (default), md, and lg.
-          </p>
+          <p className="text-xs text-muted-foreground">Three sizes: sm (default), md, and lg.</p>
           <ComponentPreview
             code={`<BubbleBadge size="sm" color="blue">sm</BubbleBadge>
 <BubbleBadge size="md" color="blue">md</BubbleBadge>
@@ -75,12 +71,8 @@ export function BubbleBadgeDocContent() {
         </div>
 
         <div className="space-y-3">
-          <h3 className="text-sm font-medium text-foreground">
-            Notification Counts
-          </h3>
-          <p className="text-xs text-muted-foreground">
-            Common usage as a notification counter on tabs or menu items.
-          </p>
+          <h3 className="text-sm font-medium text-foreground">Notification Counts</h3>
+          <p className="text-xs text-muted-foreground">Common usage as a notification counter on tabs or menu items.</p>
           <ComponentPreview
             code={`<div className="flex items-center gap-2">
   <span className="text-sm text-foreground">Invoices</span>

@@ -4,14 +4,7 @@ import { useState } from "react";
 import { ComponentPreview } from "../component-preview";
 import { SectionHeader } from "../section-header";
 import { PropsTable } from "../props-table";
-import {
-  Button,
-  Card,
-  CardPanel,
-  ErrorState,
-  NormalState,
-  WithError,
-} from "@/ascendra-ui";
+import { Button, Card, CardPanel, ErrorState, NormalState, WithError } from "@/ascendra-ui";
 import { registry } from "@/lib/registry";
 
 const meta = registry["with-error"];
@@ -21,11 +14,7 @@ function BasicDemo() {
 
   return (
     <div className="w-full max-w-sm space-y-3">
-      <Button
-        size="sm"
-        variant="secondary"
-        onClick={() => setHasFailed((v) => !v)}
-      >
+      <Button size="sm" variant="secondary" onClick={() => setHasFailed((v) => !v)}>
         {hasFailed ? "Simulate successful sync" : "Simulate sync failure"}
       </Button>
       <Card className="h-56">
@@ -71,24 +60,16 @@ export function WithErrorDocContent() {
         <SectionHeader>Examples</SectionHeader>
 
         <div className="space-y-3">
-          <h3 className="text-sm font-medium text-foreground">
-            When to reach for this instead of With State
-          </h3>
+          <h3 className="text-sm font-medium text-foreground">When to reach for this instead of With State</h3>
           <p className="text-xs text-muted-foreground">
-            Use <code className="rounded bg-muted px-1 font-mono text-xs">WithError</code>{" "}
-            when a section&apos;s content is always already available except when
-            a background action fails — no loading state, no empty result,
-            just error/normal (e.g. an optimistic value that only shows an
-            error affordance if a background refresh or sync fails). The
-            wrapper is functionally identical to{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">WithState</code>{" "}
-            — it exists purely so its name tells a reader not to look for
-            loading/empty handling in this block. If the section can
-            genuinely be loading or empty too, use{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">
-              WithState
-            </code>{" "}
-            instead so the full state set stays visible.
+            Use <code className="rounded bg-muted px-1 font-mono text-xs">WithError</code> when a section&apos;s content
+            is always already available except when a background action fails — no loading state, no empty result, just
+            error/normal (e.g. an optimistic value that only shows an error affordance if a background refresh or sync
+            fails). The wrapper is functionally identical to{" "}
+            <code className="rounded bg-muted px-1 font-mono text-xs">WithState</code> — it exists purely so its name
+            tells a reader not to look for loading/empty handling in this block. If the section can genuinely be loading
+            or empty too, use <code className="rounded bg-muted px-1 font-mono text-xs">WithState</code> instead so the
+            full state set stays visible.
           </p>
         </div>
       </div>

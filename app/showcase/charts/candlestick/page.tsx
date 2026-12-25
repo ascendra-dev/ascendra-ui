@@ -1,21 +1,18 @@
 "use client";
 
-import { Card, CardFooter, CardHeader, CardHeaderSubtitle, CardHeaderTitle, CardPanel, SimpleBadge } from "@/ascendra-ui";
 import {
-  ChartContainer,
-  ChartTooltip,
-  type ChartConfig,
-} from "@/ascendra-ui/shadcn";
+  Card,
+  CardFooter,
+  CardHeader,
+  CardHeaderSubtitle,
+  CardHeaderTitle,
+  CardPanel,
+  SimpleBadge,
+} from "@/ascendra-ui";
+import { ChartContainer, ChartTooltip, type ChartConfig } from "@/ascendra-ui/shadcn";
 import Link from "next/link";
 import { LuArrowLeft } from "react-icons/lu";
-import {
-  Bar,
-  CartesianGrid,
-  Cell,
-  ComposedChart,
-  XAxis,
-  YAxis,
-} from "recharts";
+import { Bar, CartesianGrid, Cell, ComposedChart, XAxis, YAxis } from "recharts";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -36,14 +33,7 @@ type Candle = {
 
 // ─── Data ─────────────────────────────────────────────────────────────────────
 
-function makeCandle(
-  date: string,
-  open: number,
-  high: number,
-  low: number,
-  close: number,
-  volume?: number,
-): Candle {
+function makeCandle(date: string, open: number, high: number, low: number, close: number, volume?: number): Candle {
   return {
     date,
     open,
@@ -94,13 +84,7 @@ const RED = "var(--chart-5)";
 
 // ─── Shared tooltip ───────────────────────────────────────────────────────────
 
-function OHLCTooltip({
-  payload,
-  label,
-}: {
-  payload?: Array<{ payload: Candle }>;
-  label?: string | number;
-}) {
+function OHLCTooltip({ payload, label }: { payload?: Array<{ payload: Candle }>; label?: string | number }) {
   if (!payload?.length) return null;
   const d = payload[0].payload;
   const color = d.bullish ? GREEN : RED;
@@ -113,10 +97,7 @@ function OHLCTooltip({
         { k: "Low", v: d.low },
         { k: "Close", v: d.close },
       ].map(({ k, v }) => (
-        <div
-          key={k}
-          className="flex justify-between gap-4 text-muted-foreground"
-        >
+        <div key={k} className="flex justify-between gap-4 text-muted-foreground">
           {k}
           <span className="font-medium" style={{ color }}>
             ${v.toFixed(2)}
@@ -158,13 +139,10 @@ export default function CandlestickChartsPage() {
           <span className="h-1.5 w-1.5 rounded-full bg-primary" />
           Charts
         </div>
-        <h1 className="mb-3 text-2xl font-semibold tracking-tight text-foreground">
-          Candlestick
-        </h1>
+        <h1 className="mb-3 text-2xl font-semibold tracking-tight text-foreground">Candlestick</h1>
         <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground">
-          OHLC price action built with ComposedChart — a transparent base bar
-          establishes the wick range, a coloured body bar shows open-to-close
-          movement. Green candles close higher; red candles close lower.
+          OHLC price action built with ComposedChart — a transparent base bar establishes the wick range, a coloured
+          body bar shows open-to-close movement. Green candles close higher; red candles close lower.
         </p>
       </div>
 
@@ -174,13 +152,10 @@ export default function CandlestickChartsPage() {
           <CardHeader>
             <div className="flex items-start justify-between gap-3">
               <div>
-                <CardHeaderTitle>
-                  OHLC Candlestick
-                </CardHeaderTitle>
+                <CardHeaderTitle>OHLC Candlestick</CardHeaderTitle>
                 <CardHeaderSubtitle>
-                  12 trading days — green candles indicate bullish closes, red
-                  bearish. Thin wicks show the intraday high/low range outside
-                  the body.
+                  12 trading days — green candles indicate bullish closes, red bearish. Thin wicks show the intraday
+                  high/low range outside the body.
                 </CardHeaderSubtitle>
               </div>
               <SimpleBadge variant="default" className="shrink-0 mt-px">
@@ -191,23 +166,9 @@ export default function CandlestickChartsPage() {
           <CardPanel>
             <div className="p-5">
               <ChartContainer config={ohlcConfig} className="h-80 w-full">
-                <ComposedChart
-                  data={ohlcData}
-                  margin={{ top: 4, right: 8, left: 0, bottom: 0 }}
-                >
-                  <CartesianGrid
-                    stroke="var(--border)"
-                    strokeOpacity={0.6}
-                    strokeWidth={0.5}
-                    vertical={false}
-                  />
-                  <XAxis
-                    dataKey="date"
-                    tickLine={false}
-                    axisLine={false}
-                    tick={{ fontSize: 10 }}
-                    dy={6}
-                  />
+                <ComposedChart data={ohlcData} margin={{ top: 4, right: 8, left: 0, bottom: 0 }}>
+                  <CartesianGrid stroke="var(--border)" strokeOpacity={0.6} strokeWidth={0.5} vertical={false} />
+                  <XAxis dataKey="date" tickLine={false} axisLine={false} tick={{ fontSize: 10 }} dy={6} />
                   <YAxis
                     tickLine={false}
                     axisLine={false}
@@ -219,9 +180,7 @@ export default function CandlestickChartsPage() {
                   <ChartTooltip
                     content={(props) => (
                       <OHLCTooltip
-                        payload={
-                          props.payload as unknown as Array<{ payload: Candle }>
-                        }
+                        payload={props.payload as unknown as Array<{ payload: Candle }>}
                         label={props.label}
                       />
                     )}
@@ -243,11 +202,7 @@ export default function CandlestickChartsPage() {
                     isAnimationActive={false}
                   >
                     {ohlcData.map((d, i) => (
-                      <Cell
-                        key={i}
-                        fill={d.bullish ? GREEN : RED}
-                        fillOpacity={0.5}
-                      />
+                      <Cell key={i} fill={d.bullish ? GREEN : RED} fillOpacity={0.5} />
                     ))}
                   </Bar>
                   {/* Body: transparent base lifts the coloured bar to min(open,close) */}
@@ -277,17 +232,11 @@ export default function CandlestickChartsPage() {
           <CardFooter>
             <div className="flex justify-center gap-6 w-full">
               <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
-                <span
-                  className="h-3 w-3 rounded-sm shrink-0"
-                  style={{ background: GREEN }}
-                />
+                <span className="h-3 w-3 rounded-sm shrink-0" style={{ background: GREEN }} />
                 Bullish (close &gt; open)
               </div>
               <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
-                <span
-                  className="h-3 w-3 rounded-sm shrink-0"
-                  style={{ background: RED }}
-                />
+                <span className="h-3 w-3 rounded-sm shrink-0" style={{ background: RED }} />
                 Bearish (close &lt; open)
               </div>
             </div>
@@ -299,12 +248,10 @@ export default function CandlestickChartsPage() {
           <CardHeader>
             <div className="flex items-start justify-between gap-3">
               <div>
-                <CardHeaderTitle>
-                  Candlestick + Volume
-                </CardHeaderTitle>
+                <CardHeaderTitle>Candlestick + Volume</CardHeaderTitle>
                 <CardHeaderSubtitle>
-                  Price candles in the upper pane and volume bars below — higher
-                  volume on Jan 20 confirms the breakout move to new highs.
+                  Price candles in the upper pane and volume bars below — higher volume on Jan 20 confirms the breakout
+                  move to new highs.
                 </CardHeaderSubtitle>
               </div>
               <SimpleBadge variant="blue" className="shrink-0 mt-px">
@@ -316,23 +263,9 @@ export default function CandlestickChartsPage() {
             <div className="p-5 flex flex-col gap-1">
               {/* Price pane */}
               <ChartContainer config={volumeConfig} className="h-56 w-full">
-                <ComposedChart
-                  data={volumeData}
-                  margin={{ top: 4, right: 8, left: 0, bottom: 0 }}
-                >
-                  <CartesianGrid
-                    stroke="var(--border)"
-                    strokeOpacity={0.6}
-                    strokeWidth={0.5}
-                    vertical={false}
-                  />
-                  <XAxis
-                    dataKey="date"
-                    tickLine={false}
-                    axisLine={false}
-                    tick={{ fontSize: 10 }}
-                    dy={6}
-                  />
+                <ComposedChart data={volumeData} margin={{ top: 4, right: 8, left: 0, bottom: 0 }}>
+                  <CartesianGrid stroke="var(--border)" strokeOpacity={0.6} strokeWidth={0.5} vertical={false} />
+                  <XAxis dataKey="date" tickLine={false} axisLine={false} tick={{ fontSize: 10 }} dy={6} />
                   <YAxis
                     tickLine={false}
                     axisLine={false}
@@ -344,9 +277,7 @@ export default function CandlestickChartsPage() {
                   <ChartTooltip
                     content={(props) => (
                       <OHLCTooltip
-                        payload={
-                          props.payload as unknown as Array<{ payload: Candle }>
-                        }
+                        payload={props.payload as unknown as Array<{ payload: Candle }>}
                         label={props.label}
                       />
                     )}
@@ -367,11 +298,7 @@ export default function CandlestickChartsPage() {
                     isAnimationActive={false}
                   >
                     {volumeData.map((d, i) => (
-                      <Cell
-                        key={i}
-                        fill={d.bullish ? GREEN : RED}
-                        fillOpacity={0.5}
-                      />
+                      <Cell key={i} fill={d.bullish ? GREEN : RED} fillOpacity={0.5} />
                     ))}
                   </Bar>
                   <Bar
@@ -403,10 +330,7 @@ export default function CandlestickChartsPage() {
                 }}
                 className="h-20 w-full"
               >
-                <ComposedChart
-                  data={volumeData}
-                  margin={{ top: 0, right: 8, left: 0, bottom: 0 }}
-                >
+                <ComposedChart data={volumeData} margin={{ top: 0, right: 8, left: 0, bottom: 0 }}>
                   <XAxis dataKey="date" hide />
                   <YAxis
                     tickLine={false}
@@ -416,18 +340,9 @@ export default function CandlestickChartsPage() {
                     tickFormatter={(v) => `${(v / 1000).toFixed(0)}k`}
                     tickCount={2}
                   />
-                  <Bar
-                    dataKey="volume"
-                    barSize={12}
-                    radius={[2, 2, 0, 0]}
-                    isAnimationActive={false}
-                  >
+                  <Bar dataKey="volume" barSize={12} radius={[2, 2, 0, 0]} isAnimationActive={false}>
                     {volumeData.map((d, i) => (
-                      <Cell
-                        key={i}
-                        fill={d.bullish ? GREEN : RED}
-                        fillOpacity={0.45}
-                      />
+                      <Cell key={i} fill={d.bullish ? GREEN : RED} fillOpacity={0.45} />
                     ))}
                   </Bar>
                 </ComposedChart>
@@ -437,24 +352,15 @@ export default function CandlestickChartsPage() {
           <CardFooter>
             <div className="flex justify-center gap-6 w-full">
               <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
-                <span
-                  className="h-3 w-3 rounded-sm shrink-0"
-                  style={{ background: GREEN }}
-                />
+                <span className="h-3 w-3 rounded-sm shrink-0" style={{ background: GREEN }} />
                 Bullish
               </div>
               <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
-                <span
-                  className="h-3 w-3 rounded-sm shrink-0"
-                  style={{ background: RED }}
-                />
+                <span className="h-3 w-3 rounded-sm shrink-0" style={{ background: RED }} />
                 Bearish
               </div>
               <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
-                <span
-                  className="h-2 w-3 rounded-sm shrink-0"
-                  style={{ background: "var(--chart-4)", opacity: 0.5 }}
-                />
+                <span className="h-2 w-3 rounded-sm shrink-0" style={{ background: "var(--chart-4)", opacity: 0.5 }} />
                 Volume
               </div>
             </div>

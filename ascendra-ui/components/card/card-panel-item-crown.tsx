@@ -44,8 +44,7 @@ const lineNudgeActiveClasses: Record<string, string> = {
   warning: "border-orange-400",
 };
 
-export interface CardPanelItemCrownProps
-  extends React.ComponentProps<"div">, VariantProps<typeof crownLabelVariants> {
+export interface CardPanelItemCrownProps extends React.ComponentProps<"div">, VariantProps<typeof crownLabelVariants> {
   nudge?: boolean;
   nudgeVariant?: keyof typeof nudgeActiveClasses;
 }
@@ -63,9 +62,7 @@ export function CardPanelItemCrown({
       <div
         className={cn(
           "pointer-events-none absolute inset-0 -top-px border-t border-dashed",
-          nudge
-            ? lineNudgeActiveClasses[nudgeVariant]
-            : lineVariantClasses[variant ?? "secondary"],
+          nudge ? lineNudgeActiveClasses[nudgeVariant] : lineVariantClasses[variant ?? "secondary"],
         )}
       />
       <div

@@ -60,17 +60,29 @@ export function ChartLegendDocContent() {
               <div className="space-y-1">
                 <p className="text-center text-[0.65rem] text-muted-foreground">round</p>
                 <ChartLegendGroup>
-                  <ChartLegend variant="chart-1" shape="round">Revenue</ChartLegend>
-                  <ChartLegend variant="chart-2" shape="round">Expenses</ChartLegend>
-                  <ChartLegend variant="chart-3" shape="round">Profit</ChartLegend>
+                  <ChartLegend variant="chart-1" shape="round">
+                    Revenue
+                  </ChartLegend>
+                  <ChartLegend variant="chart-2" shape="round">
+                    Expenses
+                  </ChartLegend>
+                  <ChartLegend variant="chart-3" shape="round">
+                    Profit
+                  </ChartLegend>
                 </ChartLegendGroup>
               </div>
               <div className="space-y-1">
                 <p className="text-center text-[0.65rem] text-muted-foreground">square</p>
                 <ChartLegendGroup>
-                  <ChartLegend variant="chart-1" shape="square">Revenue</ChartLegend>
-                  <ChartLegend variant="chart-2" shape="square">Expenses</ChartLegend>
-                  <ChartLegend variant="chart-3" shape="square">Profit</ChartLegend>
+                  <ChartLegend variant="chart-1" shape="square">
+                    Revenue
+                  </ChartLegend>
+                  <ChartLegend variant="chart-2" shape="square">
+                    Expenses
+                  </ChartLegend>
+                  <ChartLegend variant="chart-3" shape="square">
+                    Profit
+                  </ChartLegend>
                 </ChartLegendGroup>
               </div>
             </div>
@@ -92,10 +104,18 @@ export function ChartLegendDocContent() {
 </ChartLegendGroup>`}
           >
             <ChartLegendGroup>
-              <ChartLegend variant="chart-1" size="xs">xs · Q1</ChartLegend>
-              <ChartLegend variant="chart-2" size="sm">sm · Q2</ChartLegend>
-              <ChartLegend variant="chart-3" size="md">md · Q3</ChartLegend>
-              <ChartLegend variant="chart-4" size="lg">lg · Q4</ChartLegend>
+              <ChartLegend variant="chart-1" size="xs">
+                xs · Q1
+              </ChartLegend>
+              <ChartLegend variant="chart-2" size="sm">
+                sm · Q2
+              </ChartLegend>
+              <ChartLegend variant="chart-3" size="md">
+                md · Q3
+              </ChartLegend>
+              <ChartLegend variant="chart-4" size="lg">
+                lg · Q4
+              </ChartLegend>
             </ChartLegendGroup>
           </ComponentPreview>
         </div>
@@ -134,9 +154,7 @@ export function ChartLegendDocContent() {
         {/* Alignment */}
         <div className="space-y-3">
           <h3 className="text-sm font-medium text-foreground">Alignment</h3>
-          <p className="text-xs text-muted-foreground">
-            The group wrapper supports left, center, and right alignment.
-          </p>
+          <p className="text-xs text-muted-foreground">The group wrapper supports left, center, and right alignment.</p>
           <ComponentPreview
             code={`<ChartLegendGroup align="left">
   <ChartLegend variant="chart-1">Planned</ChartLegend>
@@ -186,10 +204,18 @@ export function ChartLegendDocContent() {
 </ChartLegendGroup>`}
           >
             <ChartLegendGroup align="left">
-              <ChartLegend variant="chart-1" shape="square">Enterprise</ChartLegend>
-              <ChartLegend variant="chart-2" shape="square">Mid-Market</ChartLegend>
-              <ChartLegend variant="chart-3" shape="square">SMB</ChartLegend>
-              <ChartLegend variant="chart-4" shape="square">Self-Serve</ChartLegend>
+              <ChartLegend variant="chart-1" shape="square">
+                Enterprise
+              </ChartLegend>
+              <ChartLegend variant="chart-2" shape="square">
+                Mid-Market
+              </ChartLegend>
+              <ChartLegend variant="chart-3" shape="square">
+                SMB
+              </ChartLegend>
+              <ChartLegend variant="chart-4" shape="square">
+                Self-Serve
+              </ChartLegend>
             </ChartLegendGroup>
           </ComponentPreview>
         </div>

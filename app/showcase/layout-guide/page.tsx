@@ -4,9 +4,39 @@ import { useState } from "react";
 import Link from "next/link";
 import { LuChevronDown, LuCode, LuEye, LuShieldCheck } from "react-icons/lu";
 
-import { AsideContent, BackLink, Button, Card, CardFooter, CardFooterIcon, CardHeader, CardHeaderSubtitle, CardHeaderTitle, CardPanel, CardPanelItem, CardPanelItemCrown, CardPanelItemGroup, DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger, MainContent, PageHeader, PageHeaderAction, PageHeaderGroup, PageMain, PageSubtitle, PageTitle, PageWrapper, SimpleAlert, Switch, TabContent, TabList, Tabs, TabTrigger } from "@/ascendra-ui";
-
-
+import {
+  AsideContent,
+  BackLink,
+  Button,
+  Card,
+  CardFooter,
+  CardFooterIcon,
+  CardHeader,
+  CardHeaderSubtitle,
+  CardHeaderTitle,
+  CardPanel,
+  CardPanelItem,
+  CardPanelItemCrown,
+  CardPanelItemGroup,
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+  MainContent,
+  PageHeader,
+  PageHeaderAction,
+  PageHeaderGroup,
+  PageMain,
+  PageSubtitle,
+  PageTitle,
+  PageWrapper,
+  SimpleAlert,
+  Switch,
+  TabContent,
+  TabList,
+  Tabs,
+  TabTrigger,
+} from "@/ascendra-ui";
 
 import { cn } from "@/ascendra-ui/shadcn";
 import { CodeBlock } from "@/components/code-block";
@@ -54,9 +84,7 @@ function Variant({
   return (
     <div className="flex flex-col gap-2">
       <div>
-        <p className="text-[0.6875rem] font-semibold uppercase tracking-wider text-muted-foreground/70">
-          {label}
-        </p>
+        <p className="text-[0.6875rem] font-semibold uppercase tracking-wider text-muted-foreground/70">{label}</p>
         {note && <p className="text-muted-foreground text-xs mt-0.5">{note}</p>}
       </div>
       <div className="overflow-hidden rounded-xl border">
@@ -79,10 +107,7 @@ function Variant({
           </div>
         )}
         {view === "code" && code ? (
-          <CodeBlock
-            code={code}
-            className="[&>div]:rounded-none [&>div]:border-0"
-          />
+          <CodeBlock code={code} className="[&>div]:rounded-none [&>div]:border-0" />
         ) : (
           <div className={cn(!noPad && "p-6")}>{children}</div>
         )}
@@ -101,7 +126,10 @@ export default function LayoutGuidePage() {
     <>
       {/* Breadcrumb */}
       <p className="mb-8 text-xs text-muted-foreground">
-        <Link href="/showcase" className="hover:text-foreground transition-colors rounded-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        <Link
+          href="/showcase"
+          className="hover:text-foreground transition-colors rounded-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+        >
           Overview
         </Link>
         <span className="mx-1.5">/</span>
@@ -114,9 +142,8 @@ export default function LayoutGuidePage() {
       <div className="flex flex-col gap-1.5">
         <h1 className="text-2xl font-semibold tracking-tight">Layout System</h1>
         <p className="text-muted-foreground text-sm">
-          A composition guide showing how Ascendra&apos;s layout components
-          assemble into full pages. These patterns are the canonical structure
-          for all new pages, including forms.
+          A composition guide showing how Ascendra&apos;s layout components assemble into full pages. These patterns are
+          the canonical structure for all new pages, including forms.
         </p>
       </div>
 
@@ -169,9 +196,7 @@ export default function LayoutGuidePage() {
           <PageHeader>
             <PageHeaderGroup>
               <PageTitle>Settings</PageTitle>
-              <PageSubtitle>
-                Manage your account preferences and security settings
-              </PageSubtitle>
+              <PageSubtitle>Manage your account preferences and security settings</PageSubtitle>
             </PageHeaderGroup>
           </PageHeader>
         </Variant>
@@ -214,9 +239,7 @@ export default function LayoutGuidePage() {
           <PageHeader>
             <PageHeaderGroup>
               <PageTitle>Connections</PageTitle>
-              <PageSubtitle>
-                Manage integrations connected to your workspace
-              </PageSubtitle>
+              <PageSubtitle>Manage integrations connected to your workspace</PageSubtitle>
             </PageHeaderGroup>
             <PageHeaderAction>
               <Button>Add connection</Button>
@@ -256,9 +279,7 @@ export default function LayoutGuidePage() {
           <PageHeader>
             <PageHeaderGroup>
               <PageTitle>Authentication</PageTitle>
-              <PageSubtitle>
-                Configure sign-in methods for your users
-              </PageSubtitle>
+              <PageSubtitle>Configure sign-in methods for your users</PageSubtitle>
             </PageHeaderGroup>
             <PageHeaderAction>
               <DropdownMenu>
@@ -268,11 +289,7 @@ export default function LayoutGuidePage() {
                     <LuChevronDown className="text-muted-foreground transition-transform duration-300 group-data-[state=open]:rotate-180" />
                   </Button>
                 </DropdownMenuTrigger>
-                <DropdownMenuContent
-                  sideOffset={8}
-                  align="end"
-                  onCloseAutoFocus={(e) => e.preventDefault()}
-                >
+                <DropdownMenuContent sideOffset={8} align="end" onCloseAutoFocus={(e) => e.preventDefault()}>
                   <DropdownMenuItem>
                     <LuEye /> Preview sign-up flow
                   </DropdownMenuItem>
@@ -341,9 +358,7 @@ export default function Page() {
               <PageHeader>
                 <PageHeaderGroup>
                   <PageTitle>Team Settings</PageTitle>
-                  <PageSubtitle>
-                    Configure preferences and access for your team
-                  </PageSubtitle>
+                  <PageSubtitle>Configure preferences and access for your team</PageSubtitle>
                 </PageHeaderGroup>
               </PageHeader>
             </div>
@@ -355,15 +370,11 @@ export default function Page() {
                   <Card>
                     <CardHeader>
                       <CardHeaderTitle>General</CardHeaderTitle>
-                      <CardHeaderSubtitle>
-                        Basic team information
-                      </CardHeaderSubtitle>
+                      <CardHeaderSubtitle>Basic team information</CardHeaderSubtitle>
                     </CardHeader>
                     <CardPanel>
                       <CardPanelItem>
-                        <p className="text-sm text-muted-foreground">
-                          Panel items go here
-                        </p>
+                        <p className="text-sm text-muted-foreground">Panel items go here</p>
                       </CardPanelItem>
                     </CardPanel>
                   </Card>
@@ -422,9 +433,7 @@ export default function Page() {
             <PageHeader>
               <PageHeaderGroup>
                 <PageTitle>User Profile</PageTitle>
-                <PageSubtitle>
-                  Manage your personal information and preferences
-                </PageSubtitle>
+                <PageSubtitle>Manage your personal information and preferences</PageSubtitle>
               </PageHeaderGroup>
             </PageHeader>
           </div>
@@ -441,15 +450,11 @@ export default function Page() {
                 <MainContent>
                   <Card>
                     <CardHeader>
-                      <CardHeaderTitle>
-                        Personal details
-                      </CardHeaderTitle>
+                      <CardHeaderTitle>Personal details</CardHeaderTitle>
                     </CardHeader>
                     <CardPanel>
                       <CardPanelItem>
-                        <p className="text-sm text-muted-foreground">
-                          Fields here
-                        </p>
+                        <p className="text-sm text-muted-foreground">Fields here</p>
                       </CardPanelItem>
                     </CardPanel>
                   </Card>
@@ -459,9 +464,7 @@ export default function Page() {
                 <MainContent>
                   <Card>
                     <CardHeader>
-                      <CardHeaderTitle>
-                        Password &amp; 2FA
-                      </CardHeaderTitle>
+                      <CardHeaderTitle>Password &amp; 2FA</CardHeaderTitle>
                     </CardHeader>
                   </Card>
                 </MainContent>
@@ -470,9 +473,7 @@ export default function Page() {
                 <MainContent>
                   <Card>
                     <CardHeader>
-                      <CardHeaderTitle>
-                        Notification preferences
-                      </CardHeaderTitle>
+                      <CardHeaderTitle>Notification preferences</CardHeaderTitle>
                     </CardHeader>
                   </Card>
                 </MainContent>
@@ -503,9 +504,7 @@ export default function Page() {
           <Card>
             <CardHeader>
               <CardHeaderTitle>Section title</CardHeaderTitle>
-              <CardHeaderSubtitle>
-                Optional subtitle that describes the section purpose
-              </CardHeaderSubtitle>
+              <CardHeaderSubtitle>Optional subtitle that describes the section purpose</CardHeaderSubtitle>
             </CardHeader>
           </Card>
         </Variant>
@@ -529,12 +528,8 @@ export default function Page() {
         >
           <Card>
             <CardHeader>
-              <CardHeaderTitle>
-                Email authentication
-              </CardHeaderTitle>
-              <CardHeaderSubtitle>
-                Allow users to sign in with their email address
-              </CardHeaderSubtitle>
+              <CardHeaderTitle>Email authentication</CardHeaderTitle>
+              <CardHeaderSubtitle>Allow users to sign in with their email address</CardHeaderSubtitle>
             </CardHeader>
             <CardFooter>
               <CardFooterIcon />
@@ -560,10 +555,7 @@ export default function Page() {
 </MainContent>`}
         >
           <div className="flex flex-col gap-6">
-            <SimpleAlert>
-              You are viewing a read-only snapshot. Contact your admin to make
-              changes.
-            </SimpleAlert>
+            <SimpleAlert>You are viewing a read-only snapshot. Contact your admin to make changes.</SimpleAlert>
             <Card>
               <CardHeader>
                 <CardHeaderTitle>Permissions</CardHeaderTitle>
@@ -611,9 +603,7 @@ export default function Page() {
             <Card danger>
               <CardHeader>
                 <CardHeaderTitle>Danger zone</CardHeaderTitle>
-                <CardHeaderSubtitle>
-                  Irreversible actions — proceed with care
-                </CardHeaderSubtitle>
+                <CardHeaderSubtitle>Irreversible actions — proceed with care</CardHeaderSubtitle>
               </CardHeader>
             </Card>
           </div>
@@ -655,50 +645,34 @@ export default function Page() {
           <div className="flex flex-col gap-4">
             <Card collapseable="expanded">
               <CardHeader>
-                <CardHeaderTitle>
-                  Notification preferences
-                </CardHeaderTitle>
-                <CardHeaderSubtitle>
-                  Choose when and how you receive notifications
-                </CardHeaderSubtitle>
+                <CardHeaderTitle>Notification preferences</CardHeaderTitle>
+                <CardHeaderSubtitle>Choose when and how you receive notifications</CardHeaderSubtitle>
               </CardHeader>
               <CardPanel>
                 <CardPanelItem>
-                  <p className="text-sm text-muted-foreground">
-                    Panel content goes here
-                  </p>
+                  <p className="text-sm text-muted-foreground">Panel content goes here</p>
                 </CardPanelItem>
               </CardPanel>
             </Card>
             <Card collapseable="collapsed">
               <CardHeader>
-                <CardHeaderTitle>
-                  Advanced settings
-                </CardHeaderTitle>
-                <CardHeaderSubtitle>
-                  These settings are collapsed by default
-                </CardHeaderSubtitle>
+                <CardHeaderTitle>Advanced settings</CardHeaderTitle>
+                <CardHeaderSubtitle>These settings are collapsed by default</CardHeaderSubtitle>
               </CardHeader>
               <CardPanel>
                 <CardPanelItem>
-                  <p className="text-sm text-muted-foreground">
-                    Panel content goes here
-                  </p>
+                  <p className="text-sm text-muted-foreground">Panel content goes here</p>
                 </CardPanelItem>
               </CardPanel>
             </Card>
             <Card collapseable="collapsed" hasError>
               <CardHeader>
                 <CardHeaderTitle>Billing details</CardHeaderTitle>
-                <CardHeaderSubtitle>
-                  Collapsed with a validation error outline
-                </CardHeaderSubtitle>
+                <CardHeaderSubtitle>Collapsed with a validation error outline</CardHeaderSubtitle>
               </CardHeader>
               <CardPanel>
                 <CardPanelItem>
-                  <p className="text-sm text-muted-foreground">
-                    Panel content goes here
-                  </p>
+                  <p className="text-sm text-muted-foreground">Panel content goes here</p>
                 </CardPanelItem>
               </CardPanel>
             </Card>
@@ -731,9 +705,7 @@ export default function Page() {
               <CardHeaderTitle>Account deletion</CardHeaderTitle>
             </CardHeader>
             <CardPanel>
-              <CardPanelItem>
-                Allow users to delete their accounts from the profile page
-              </CardPanelItem>
+              <CardPanelItem>Allow users to delete their accounts from the profile page</CardPanelItem>
             </CardPanel>
           </Card>
         </Variant>
@@ -767,13 +739,10 @@ export default function Page() {
               <CardHeaderTitle>Password policy</CardHeaderTitle>
             </CardHeader>
             <CardPanel>
-              <CardPanelItem>
-                Require a minimum of 8 characters
-              </CardPanelItem>
+              <CardPanelItem>Require a minimum of 8 characters</CardPanelItem>
               <CardPanelItem className="relative">
                 <CardPanelItemCrown variant={"default"}>
-                  Authenticator application must be enabled to generate backup
-                  codes
+                  Authenticator application must be enabled to generate backup codes
                 </CardPanelItemCrown>
                 Reject known compromised passwords
               </CardPanelItem>
@@ -809,20 +778,13 @@ export default function Page() {
         >
           <Card>
             <CardHeader>
-              <CardHeaderTitle>
-                Sign-up restrictions
-              </CardHeaderTitle>
+              <CardHeaderTitle>Sign-up restrictions</CardHeaderTitle>
             </CardHeader>
             <CardPanel>
               <CardPanelItem>
                 <CardPanelItemGroup>
-                  <p className="text-sm">
-                    Restrict sign-up to specific email domains
-                  </p>
-                  <SimpleAlert>
-                    Existing users outside the allowed domains retain their
-                    access.
-                  </SimpleAlert>
+                  <p className="text-sm">Restrict sign-up to specific email domains</p>
+                  <SimpleAlert>Existing users outside the allowed domains retain their access.</SimpleAlert>
                 </CardPanelItemGroup>
               </CardPanelItem>
             </CardPanel>
@@ -872,10 +834,7 @@ export function CollapsibleSection() {
           <Card>
             <CardHeader>
               <div className="flex items-center gap-2">
-                <Switch
-                  checked={!panelCollapsed}
-                  onClick={() => setPanelCollapsed((prev) => !prev)}
-                />
+                <Switch checked={!panelCollapsed} onClick={() => setPanelCollapsed((prev) => !prev)} />
                 <CardHeaderTitle>Email sign-up</CardHeaderTitle>
               </div>
               <CardHeaderSubtitle className="ml-8">
@@ -883,12 +842,8 @@ export function CollapsibleSection() {
               </CardHeaderSubtitle>
             </CardHeader>
             <CardPanel collapsed={panelCollapsed}>
-              <CardPanelItem>
-                Minimum password length: 8 characters
-              </CardPanelItem>
-              <CardPanelItem>
-                Reject known compromised passwords
-              </CardPanelItem>
+              <CardPanelItem>Minimum password length: 8 characters</CardPanelItem>
+              <CardPanelItem>Reject known compromised passwords</CardPanelItem>
             </CardPanel>
             <CardFooter>
               <CardFooterIcon icon={LuShieldCheck} />
@@ -934,50 +889,33 @@ export function CollapsibleSection() {
         >
           <div className="flex items-center justify-end gap-2 border-b px-4 py-3">
             <span className="text-xs text-muted-foreground">Dimmed aside</span>
-            <Switch
-              checked={asideDimmed}
-              onClick={() => setAsideDimmed((prev) => !prev)}
-            />
+            <Switch checked={asideDimmed} onClick={() => setAsideDimmed((prev) => !prev)} />
           </div>
           <div className="flex flex-col items-start gap-8 p-6 sm:flex-row">
             <MainContent>
               <Card>
                 <CardHeader>
-                  <CardHeaderTitle>
-                    Password sign-in
-                  </CardHeaderTitle>
-                  <CardHeaderSubtitle>
-                    Require users to authenticate with a password
-                  </CardHeaderSubtitle>
+                  <CardHeaderTitle>Password sign-in</CardHeaderTitle>
+                  <CardHeaderSubtitle>Require users to authenticate with a password</CardHeaderSubtitle>
                 </CardHeader>
                 <CardPanel>
-                  <CardPanelItem>
-                    Minimum password length: 8 characters
-                  </CardPanelItem>
-                  <CardPanelItem>
-                    Reject known compromised passwords
-                  </CardPanelItem>
+                  <CardPanelItem>Minimum password length: 8 characters</CardPanelItem>
+                  <CardPanelItem>Reject known compromised passwords</CardPanelItem>
                 </CardPanel>
               </Card>
             </MainContent>
             <AsideContent dimmed={asideDimmed}>
               <div className="flex min-w-48 flex-col gap-3 text-sm">
                 <div className="border-border border-b pb-3">
-                  <p className="text-xs text-muted-foreground mb-0.5">
-                    Min. password length
-                  </p>
+                  <p className="text-xs text-muted-foreground mb-0.5">Min. password length</p>
                   <p>8 characters</p>
                 </div>
                 <div className="border-border border-b pb-3">
-                  <p className="text-xs text-muted-foreground mb-0.5">
-                    Compromised passwords
-                  </p>
+                  <p className="text-xs text-muted-foreground mb-0.5">Compromised passwords</p>
                   <p>Rejected</p>
                 </div>
                 <div>
-                  <p className="text-xs text-muted-foreground mb-0.5">
-                    Password rules
-                  </p>
+                  <p className="text-xs text-muted-foreground mb-0.5">Password rules</p>
                   <p>None</p>
                 </div>
               </div>
@@ -1009,23 +947,14 @@ export function CollapsibleSection() {
 </div>`}
         >
           <div className="rounded border bg-muted/40 px-6 py-4 text-sm text-muted-foreground">
-            <p className="font-mono text-xs mb-2 text-foreground">
-              .app-container
-            </p>
+            <p className="font-mono text-xs mb-2 text-foreground">.app-container</p>
             <p>
               Applies{" "}
-              <code className="rounded bg-muted px-1 font-mono text-xs">
-                w-[calc(100%-var(--app-layout-spacing))]
-              </code>{" "}
-              with{" "}
-              <code className="rounded bg-muted px-1 font-mono text-xs">
-                mx-auto max-w-6xl
-              </code>
-              .
+              <code className="rounded bg-muted px-1 font-mono text-xs">w-[calc(100%-var(--app-layout-spacing))]</code>{" "}
+              with <code className="rounded bg-muted px-1 font-mono text-xs">mx-auto max-w-6xl</code>.
             </p>
             <p className="mt-1">
-              Responsive spacing:{" "}
-              <strong className="text-foreground">24px</strong> mobile →{" "}
+              Responsive spacing: <strong className="text-foreground">24px</strong> mobile →{" "}
               <strong className="text-foreground">40px</strong> tablet/desktop.
             </p>
           </div>

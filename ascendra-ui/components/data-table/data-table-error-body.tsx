@@ -1,17 +1,11 @@
-'use client';
+"use client";
 
-import {
-  Empty,
-  EmptyDescription,
-  EmptyHeader,
-  EmptyMedia,
-  EmptyTitle,
-} from '@/ascendra-ui/components/ui/empty';
-import { EmptyBody } from '@/ascendra-ui/components/ui/table';
-import { Button } from '@/ascendra-ui/components/ui/button';
-import { useOptionalQueryContext } from '@/ascendra-ui/providers/data-table-query/data-table-query.provider';
-import { cn } from '@/ascendra-ui/shadcn';
-import { LucideAlertCircle } from 'lucide-react';
+import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/ascendra-ui/components/ui/empty";
+import { EmptyBody } from "@/ascendra-ui/components/ui/table";
+import { Button } from "@/ascendra-ui/components/ui/button";
+import { useOptionalQueryContext } from "@/ascendra-ui/providers/data-table-query/data-table-query.provider";
+import { cn } from "@/ascendra-ui/shadcn";
+import { LucideAlertCircle } from "lucide-react";
 
 interface DataTableErrorBodyProps {
   title?: string;
@@ -27,7 +21,7 @@ interface DataTableErrorBodyProps {
 }
 
 export function DataTableErrorBody({
-  title = 'Failed to load data',
+  title = "Failed to load data",
   description,
   isError: isErrorProp,
   error: errorProp,
@@ -49,7 +43,7 @@ export function DataTableErrorBody({
           </EmptyMedia>
           <EmptyTitle>{title}</EmptyTitle>
           <EmptyDescription>
-            {description ?? errorProp?.message ?? queryCtx?.error?.message ?? 'Something went wrong.'}
+            {description ?? errorProp?.message ?? queryCtx?.error?.message ?? "Something went wrong."}
           </EmptyDescription>
         </EmptyHeader>
         {retry && (
